@@ -16,6 +16,10 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Movement (in progress).** Test walking, running and ground clicks with npm test. The play area keeps 30 cm clear of the shelves and 25 cm clear of the fountain. Physical touch testing and remapping are pending.
 
+**Validation on main.** Run `npm run test:mutation` in `client/` after the ordinary tests. GEO scored 99.21% (123 killed, three timeouts and one survivor). The survivor removes the explicit zero-fill check. With the current grammar, 16 digits plus an internal compression require at least 32 characters, already rejected by the 31-character limit. Keep the explicit guard for clarity. Stryker uses the Node command runner and excludes tsconfig.json from its sandbox. Type checking remains part of the production build.
+
+**Next step.** Continue Architecture and Movement separately from the tagged client. See ROADMAP.md for pending checks and README.md for prototype measurements.
+
 ## Provenance
 
 Initial DESIGN, token, AGENTS and SKILL templates came from [design.dev](https://design.dev/ai/). Global styles, specifications and TOML profiles were adapted manually for [Codex](https://developers.openai.com/codex/subagents/). The original French DESIGN.md passed all 17 design.dev rules. That result applies to the original design file only.
