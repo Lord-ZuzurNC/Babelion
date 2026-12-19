@@ -1,4 +1,4 @@
-"""Contrôles autonomes du dossier de conception. Python 3.11+."""
+"""Standalone checks for the design documents. Python 3.11+."""
 from pathlib import Path
 import math
 import re
@@ -33,7 +33,7 @@ for rank in (0, 31, 32, 159, 160, 639, 640, G*640-1, G*640):
     wall, row = divmod(shelf, 5)
     assert (depth*G + zero_geo)*640 + (wall*5 + row)*32 + book == rank
 assert pow(29, 1312000, 640) != 0
-# Miniature de trois pages de deux symboles ternaires, permutation illustrative.
+# Three pages of two ternary symbols each, using an illustrative permutation.
 q = 9
 seen = set()
 for rank in range(q**3):
@@ -43,5 +43,4 @@ for rank in range(q**3):
     assert rank == k + (pages[1]-k-1) % q*q + (pages[2]-k-2) % q*q*q
     seen.add(pages)
 assert len(seen) == q**3
-print("OK — liens, profils, styles, bornes du rang et 729 livres miniatures.")
-
+print("OK — links, profiles, styles, rank boundaries and 729 miniature books.")

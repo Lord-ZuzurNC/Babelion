@@ -1,175 +1,174 @@
 # :: Babelion
 
-**Cahier des charges produit et technique • édition initiale • MIT**
+**Product and technical requirements • First edition • MIT**
 
-Babelion est un monde 3D partagé où l’on parcourt les œuvres que permet un format fini. Deux personnes qui ouvrent la même page dans la même version du monde doivent lire exactement les mêmes caractères, même après disparition de tous les serveurs. Le réseau sert à se rencontrer et à publier des découvertes.
+Babelion is a shared 3D world where people explore every work a finite format can represent. Two readers opening the same page in the same world version must see identical characters, even after every server disappears. The network lets people meet and share discoveries.
 
-[Roadmap et critères de sortie](ROADMAP.md) · [Contrat mathématique](docs/CORE.md) · [Interface](DESIGN.md) · [Reprise Codex](CODEX.md)
+[Roadmap and release criteria](ROADMAP.md) · [Mathematical specification](docs/CORE.md) · [Interface](DESIGN.md) · [Codex handoff](CODEX.md)
 
-> Tout ce qui peut être écrit est déjà écrit.  
-> Tout ce qui peut être vu existe déjà.  
-> Tout ce qui peut être entendu résonne quelque part.  
-> Il ne reste qu’à le trouver.  
-> Bienvenue dans Babelion.
+> Everything that can be written has already been written.  
+> Everything that can be seen already exists.  
+> Everything that can be heard echoes somewhere.  
+> All that remains is to find it.  
+> Welcome to Babelion.
 
-## 1. Portée et décisions
+## 1. Scope and decisions
 
-Le nom Babelion, le signe `::`, les livres entiers, la lecture à la demande, le rendu très basse résolution, le multijoueur de proximité et les nœuds auto-hébergeables structurent le projet. Les paramètres chiffrés de performances sont des objectifs à mesurer. La grammaire détaillée, les quotas, la palette et les découpages de versions sont des propositions de travail. Aucune version jouable n’est livrée avec ce dossier initial.
+The project centers on the name Babelion, the `::` symbol, whole books, on-demand reading, very low resolution rendering, proximity multiplayer and self-hosted nodes. Performance figures are targets to measure. The detailed grammar, quotas, palette and release boundaries are working proposals. This initial documentation ships without a playable build.
 
-- Le lecteur peut visiter une salle sans compte, retrouver un livre et emporter sa destination hors ligne.
-- L’explorateur peut parcourir un étage à pied, changer d’échelle et conserver son itinéraire.
-- Un groupe peut se retrouver à la fontaine, partir ensemble, se séparer et comparer ses découvertes.
-- L’opérateur peut lancer un nœud indépendant, définir sa politique sociale puis se fédérer volontairement.
-- La première version majeure couvre le texte. Les autres médias ont chacun leur propre format versionné. Aucune blockchain, transaction de voyage, économie ou obligation de servir de relais.
+- Readers can enter a room without an account, find a book again and take its address offline.
+- Explorers can walk across a floor, change scale and save their route.
+- Groups can meet at the fountain, travel together, split up and compare discoveries.
+- Operators can run independent nodes, set local community rules and opt into federation.
+- The first major release covers text. Each future medium gets its own versioned format. No blockchain, travel transactions, economy or mandatory relaying.
 
-**Parcours de référence.** Entrer dans `::`, franchir la porte 0, marcher jusqu’à une étagère, ouvrir la page 203, copier sa destination, revenir à la fontaine, passer par la porte 5 et retrouver la salle. Un second appareil importe le repère et ouvre cette page sans récupérer son texte sur le réseau.
+**Reference journey.** Enter `::`, take door 0, walk to a shelf, open page 203, copy its address, return to the fountain and take door 5 back to the room. A second device imports the bookmark and opens that page without fetching its text over the network.
 
-## 2. Géographie et navigation
+## 2. Geography and navigation
 
-Un bâtiment offre 16 étages de 16 salles de lecture. Un hexagone ordinaire contient quatre murs garnis et deux passages. Deux voisins par salle ne permettent que des chaînes ou des cycles. Les embranchements sont des espaces de circulation supplémentaires, sans emplacement de livre. Un atrium à six branches distribue les ailes, les carrefours ont trois passages, les vestibules quatre et les puits permettent les trajets verticaux par escalier ou ascenseur. La première maquette peut relier quatre ailes de quatre salles à un atrium dont les deux autres ouvertures desservent les puits. Tester la connexité et la réciprocité des portes avant de retenir un plan.
+A building has 16 floors of 16 reading rooms. An ordinary hexagon has four walls of books and two passages. Two neighbors per room can only form chains or cycles. Junctions occupy additional circulation spaces with no book slots. A six-way atrium serves the wings, junctions have three exits, vestibules have four and shafts provide vertical travel by stairs or elevator. The first prototype may connect four wings of four rooms each to an atrium whose two remaining openings lead to shafts. Check connectivity and reciprocal doors before adopting a layout.
 
-Un joueur dans un passage conserve un identifiant local de zone de circulation et une position relative. Les coordonnées GEO identifient les salles. Les espaces de circulation ne gonflent pas le dénominateur des visites. Prévoir un point d’arrivée dégagé pour chaque destination. Le vide vertical laisse deviner les étages dans le brouillard sans les simuler tous.
+A player in a passage keeps a local circulation zone ID and relative position. GEO coordinates identify rooms. Circulation areas do not increase the number of rooms used to calculate exploration progress. Provide a clear arrival point for every destination. Fog reveals glimpses of distant floors across the shaft without simulating every floor.
 
-L’explorateur affiche dans l’ordre multivers, univers, superamas, amas, galaxie, système solaire, planète, continent, pays, région, département, ville, quartier, bâtiment, étage, salle. Chaque choix ajoute un chiffre hexadécimal. Afficher 16 enfants et le chemin sélectionné. Passer des points lumineux aux sphères, puis aux cartes, volumes urbains et intérieurs par changement de scène. Remonter avec `..`. Le niveau géographique est indépendant de la profondeur documentaire.
+The explorer shows, in order, multiverse, universe, supercluster, cluster, galaxy, solar system, planet, continent, country, region, department, city, neighborhood, building, floor and room. Each selection adds a hexadecimal digit. Display 16 children and the current path. Switch scenes from points of light to spheres, maps, city blocks and interiors. Use `..` to go up. Geographic level and document depth are independent.
 
-## 3. Adresses et téléphone
+## 3. Addresses and phone
 
-| Entrée | Comportement |
+| Input | Behavior |
 |---|---|
-| `::` | Accueil universel |
-| `::1` | Première salle de la profondeur zéro |
-| `1.2.0` | Sélection d’un territoire dans l’atlas |
-| `1.2.0::` | Voyage vers la salle complétée par des zéros |
-| `::/::1#2.4.17.203` | Profondeur zéro, première salle, mur 2, étagère 4, livre 17, page 203 |
-| `*` | Tirage d’une GEO valide |
-| `~` | Dernière destination hors lobby |
-| `@pseudo` | Profil, rejoindre seulement avec consentement |
+| `::` | Universal lobby |
+| `::1` | First room at depth zero |
+| `1.2.0` | Select a territory in the atlas |
+| `1.2.0::` | Travel to the room obtained by filling the remaining digits with zeros |
+| `::/::1#2.4.17.203` | Depth zero, first room, wall 2, shelf 4, book 17, page 203 |
+| `*` | Pick a valid GEO at random |
+| `~` | Last destination outside the lobby |
+| `@username` | View a profile. Joining requires consent. |
 
-Le téléphone rétro monochrome s’ouvre à la demande. Accueil, composer, coordonnées, scanner de livre, historique, favoris locaux, contacts, messages, groupes, atlas, découvertes, collections, itinéraires, statistiques, réseau et paramètres. Montrer la profondeur active. Une GEO seule s’applique à celle-ci sauf `::` qui ramène toujours au lobby. La commande de retour mémorise aussi la profondeur. Les grands identifiants se copient sans troncature malgré un aperçu court. Prévoir import et export `.babelion`, puis étudier les liens `babelion://`. Afficher origine et destination avant de suivre un lien reçu. Une adresse invalide laisse le joueur sur place.
+The retro monochrome phone opens on demand. Provide home, dialer, coordinates, book scanner, history, local favorites, contacts, messages, groups, atlas, discoveries, collections, routes, statistics, network and settings. Display the active depth. A bare GEO uses that depth except `::`, which always returns to the lobby. Remember depth when returning to the last destination. Copy long identifiers in full even when previews are abbreviated. Support `.babelion` import and export, then evaluate `babelion://` links. Show source and destination before following a received link. Invalid input leaves the player in place.
 
-Le voyage brouille le téléphone puis l’image pendant le chargement, révèle le nouveau lieu et rend le contrôle. Charger hors du rendu courant. En cas d’échec conserver la position initiale, expliquer et proposer de réessayer. Réduction des animations, coupe simple et statut textuel. Ne jamais retarder une arrivée pour finir une animation.
+During loading, distort the phone and then the scene, reveal the destination and restore control. Prepare the new scene separately. On failure keep the original position, explain the problem and offer a retry. With reduced motion, use a cut and a text status. Never delay arrival to complete an animation.
 
-## 4. Lobby et fontaine
+## 4. Lobby and fountain
 
-| Porte | Fonction et recette |
+| Door | Function and acceptance criteria |
 |---|---|
-| 0 Origine | Rejoindre `::1` à profondeur zéro depuis toute instance. |
-| 1 Hasard | Tirer huit octets par `crypto.getRandomValues`, rejeter lobby et destinations hors domaine. Animer les 16 chiffres dans 16 zones de bruit de l’image du jeu, sans capture du bureau. |
-| 2 Découvertes | Trier les publications accessibles par date ou likes. Un lieu amène au point sûr, un marque-page place devant le livre et ouvre la page. |
-| 3 Expéditions | Groupe public, amis ou privé. Le leader propose la GEO. Confirmer ou suivre volontairement, puis circuler librement. Autoriser départ, dissolution, changement de leader et itinéraire associé. |
-| 4 Observatoire | Zoom récursif, choix réversible, adresse visible à chaque étape, confirmation au bâtiment ou à la salle. |
-| 5 Réminiscence | Restaurer la dernière position valide hors lobby, orientation comprise. Sans historique rester au lobby. Le passage par `::` ne remplace jamais cette valeur. |
+| 0 Origin | Reach `::1` at depth zero from any instance. |
+| 1 Chance | Draw eight bytes with `crypto.getRandomValues`. Reject the lobby and out-of-range destinations. Animate 16 digits in 16 noisy regions of the game image without capturing the desktop. |
+| 2 Discoveries | Sort accessible posts by date or likes. A place leads to a safe arrival point. A bookmark positions the reader at the book and opens the page. |
+| 3 Expeditions | Public, friends-only or private groups. The leader proposes a GEO. Members confirm or opt into automatic travel, then move freely. Support leaving, disbanding, transferring leadership and attaching a route. |
+| 4 Observatory | Recursive zoom, reversible selections, visible address and confirmation at building or room level. |
+| 5 Reminiscence | Restore the last valid position and orientation outside the lobby. With no history, stay in the lobby. Passing through `::` never overwrites the saved location. |
 
-Fontaine hexagonale, eau pixelisée, monolithe central et joints dorés. Construire le glyphe cistercien à partir de segments instanciés activés par masque. Unités en haut à droite, dizaines en haut à gauche, centaines en bas à droite, milliers en bas à gauche. Variante Babelion avec triangle ascendant pour 5 et descendant pour 6 avant symétries. Valider visuellement les dix chiffres et leurs combinaisons. Zéro proposé par tige seule. Au-delà de 9 999, ajouter un groupe de quatre chiffres par sculpture. Fournir l’équivalent décimal accessible.
+Build a hexagonal fountain with pixelated water, a central monolith and gold seams. Compose a Cistercian numeral from instanced segments controlled by masks. Place units at top right, tens at top left, hundreds at bottom right and thousands at bottom left. Before mirroring, the Babelion variant uses an upward triangle for 5 and a downward triangle for 6. Visually check all ten digits and their combinations. A bare stem is the proposed zero. Above 9,999, add one sculpture per additional four-digit group. Provide an accessible decimal equivalent.
 
-Actualiser toutes les quelques secondes. Indiquer le périmètre du compteur, les sessions actives du réseau connu et l’heure de collecte. Distinguer déconnexion et zéro. Le mouvement de pierre et le son grave sont désactivables. Référence d’étude signalée par le créateur, [notae-elegantissimae](https://github.com/alelouis/notae-elegantissimae). Concevoir les segments indépendamment, vérifier la licence avant toute reprise.
+Refresh every few seconds. Show what the counter covers, active sessions on the known network and collection time. Distinguish disconnection from zero. Allow stone movement and low tones to be disabled. The creator cited [notae-elegantissimae](https://github.com/alelouis/notae-elegantissimae) for study. Design the segments independently and verify the license before reusing material.
 
-## 5. Contrôles, livre et rendu
+## 5. Controls, books and rendering
 
-| Entrée | Action |
+| Input | Action |
 |---|---|
-| WASD ou ZQSD, Maj | Marche et course, touches configurables |
-| Souris ou glissement | Orienter le regard |
-| Clic gauche ou toucher | Livre, interaction, porte ou marche au point accessible le plus proche |
-| Clic droit ou retour | Ranger ou revenir |
-| Molette ou balayage | Tourner les pages, défiler dans les menus |
-| Tab, Échap | Téléphone, puis menu ou fermeture selon le contexte |
+| WASD or ZQSD, Shift | Walk and run, with remappable keys |
+| Mouse movement or drag | Look around |
+| Left click or tap | Take a book, interact, use a door or walk to the nearest reachable point |
+| Right click or Back | Put away or return |
+| Wheel or swipe | Turn pages or scroll menus |
+| Tab, Escape | Phone, then menu or close according to context |
 
-Un mouvement manuel interrompt la marche automatique. Donner priorité aux commandes de l’interface, puis aux objets, puis au sol. En saisie, bloquer les raccourcis du monde, libérer le pointeur et préserver la navigation Tab. Prévoir des commandes tactiles explicites et un bouton de retour. La navigation à la souris seule doit permettre tout le parcours de référence.
+Manual movement cancels automatic walking. Prioritize UI controls, then objects, then the floor. While typing, suppress world shortcuts, release the pointer and preserve Tab navigation. Provide explicit touch controls and a back button. The entire reference journey must work with a mouse alone.
 
-Chaque mur a cinq étagères de 32 livres. Cibler la face de l’étagère avec un rayon et convertir les coordonnées locales en ligne et colonne. Tester les bords et les interstices. Animer seulement le volume choisi. Consulter, changer de page, sauter à une page, copier le repère et ranger. Ne jamais retirer l’ouvrage chez les autres joueurs.
+Each wall has five shelves of 32 books. Raycast against the shelf face and convert local coordinates to row and column. Test edges and gaps. Animate only the selected volume. Read, turn pages, jump to a page, copy the bookmark and put the book back. Other players retain access to the book.
 
-Esthétique PS1, brutaliste, silencieuse, lumière simulée, textures 32 à 128 px, nearest, sans anticrénelage, ombres dynamiques ni reflets calculés. Rendu interne 320 × 180, variante 426 × 240, agrandissement pixelisé, interface et lecture natives. Distance de visibilité de départ 20 à 40 m. Palette et caractères définis dans [DESIGN.md](DESIGN.md).
+Aim for quiet, brutalist PS1 architecture. Use simulated light, 32–128 px textures and nearest filtering. Disable antialiasing, dynamic shadows and computed reflections. Render internally at 320 × 180 or 426 × 240, upscale with visible pixels and keep the interface and reading view at native resolution. Start with a 20–40 m view distance. See [DESIGN.md](DESIGN.md) for color and typography.
 
-- Conserver géométrie, collisions et interactions dans la salle active. Précharger les métadonnées des voisines. Recycler les objets et libérer les ressources GPU des salles sorties du cache.
-- Éliminer par champ de vision, puis par ouvertures visibles avec plans de découpe et limite de distance. Gérer cycles, demi-tours et puits. Garder les collisions nécessaires même derrière la caméra.
-- Au-delà de 10 m, texture d’ensemble. De 3 à 10 m, rangées. Sous 3 m, livres instanciés. Mutualiser maillages et atlas. Mesurer les appels de rendu.
-- Dériver les paramètres visuels de l’adresse canonique et d’un domaine versionné par échelle. Planète, ville et bâtiment transmettent matériaux, lumière, ciel, usure et ambiance. La décoration et les choix graphiques ne changent jamais les pages.
+- Keep geometry, collisions and interactions in the active room. Prefetch neighboring metadata. Pool objects and release GPU resources when rooms leave the cache.
+- Cull by view frustum, then visible portals with clipping planes and a distance limit. Handle cycles, abrupt turns and shafts. Keep necessary collisions behind the camera.
+- Beyond 10 m, use a single shelf texture. From 3 to 10 m, use rows. Below 3 m, instance individual books. Share meshes and texture atlases. Measure draw calls.
+- Derive visual parameters from the canonical address and a versioned domain for each scale. Inherit materials, light, sky, wear and ambience from planet, city and building. Decoration and graphics settings never change pages.
 
-## 6. Réseau et présence
+## 6. Network and presence
 
-Solo hors ligne après installation PWA, client connecté ou serveur volontaire. Le serveur minimal tient les sessions, groupes, abonnements et événements sociaux. Les livres, décors et pages sont calculés localement. Un navigateur fermé ne sert jamais de nœud. Pas de maillage pair-à-pair obligatoire.
+Support offline solo play after PWA installation, connected clients and voluntary servers. The minimal server manages sessions, groups, subscriptions and social events. Clients compute books, scenery and pages locally. A closed browser never acts as a node. No full peer mesh is required.
 
-**Paquet de mouvement proposé**, 18 octets de charge utile avant enveloppe. Entiers réseau en ordre grand-boutiste à confirmer par vecteurs communs. La zone et sa génération figurent dans l’enveloppe de lot. Refuser les lots d’une ancienne zone après voyage.
+**Proposed movement packet**, 18 payload bytes before framing. Use big-endian integers, pending shared test vectors. Include the zone and its generation in the batch envelope. Reject batches from a previous zone after travel.
 
-| Décalage | Champ | Octets |
+| Offset | Field | Bytes |
 |---|---|---:|
-| 0 | Session attribuée par le serveur | 4 |
-| 4 | X, Y, Z locaux quantifiés sur 16 bits chacun | 6 |
-| 10 | Lacet, inclinaison | 4 |
+| 0 | Server-assigned session | 4 |
+| 4 | Local X, Y, Z quantized to 16 bits each | 6 |
+| 10 | Yaw and pitch | 4 |
 | 14 | Animation | 1 |
-| 15 | Drapeaux d’état | 1 |
-| 16 | Séquence circulaire | 2 |
+| 15 | State flags | 1 |
+| 16 | Wrapping sequence number | 2 |
 
-Émettre à 10 Hz en mouvement, interpoler côté client. Vérifier session, bornes locales, séquences y compris retour à zéro, vitesse et transitions de zone. Remplacer les positions périmées avant envoi en cas de congestion. Ne pas perdre les événements fiables de groupe et d’arrivée. BLAKE3 sur lieu canonique versionné pour le routage, vérification de la référence en cas de conflit. Éviter la transmission répétée de grandes coordonnées.
+Send at 10 Hz while moving and interpolate on the client. Validate sessions, local bounds, sequence rollover, speed and zone transitions. Replace stale positions before sending under congestion. Preserve reliable group and arrival events. Route by BLAKE3 of the versioned canonical location and verify the reference on conflict. Avoid repeatedly sending long coordinates.
 
-Commencer par salle courante, avant, arrière, dessus et dessous accessibles. Adapter aux connexions des carrefours. Côté client filtrer distance, champ, portes puis occlusion résiduelle. Les membres éloignés du groupe peuvent partager un indicateur grossier avec consentement. Dans le lobby privilégier un seul espace logique. Tester les 16 voisins prioritaires à 10 Hz, 16 suivants à 5 Hz, 64 à 1 Hz et silhouettes agrégées plus loin. Ne jamais présenter ces silhouettes comme des positions exactes. Instances supplémentaires uniquement si les mesures l’imposent, avec regroupement des amis.
+Start with the current room and reachable rooms ahead, behind, above and below. Adapt to junction connectivity. On the client, filter by distance, view, portals and remaining occlusion. Distant group members may share coarse indicators with consent. Favor one logical lobby. Test 16 priority neighbors at 10 Hz, the next 16 at 5 Hz, 64 at 1 Hz and aggregate silhouettes farther away. Never present these silhouettes as exact positions. Add instances only if measurements require them and keep friends together.
 
-**Fédération progressive.** Une racine coordonne accueil, annuaire, versions et statistiques. Nœuds régionaux, communautaires et personnels peuvent se rattacher en arbre ou se joindre directement. Le nœud hébergeant une salle arbitre sa présence. Prévoir identifiants d’événements, dédoublonnage, expiration, prévention des boucles et resynchronisation après partition. Si la racine tombe, conserver lecture, visites et services locaux, indiquer les données incomplètes. Les règles de confiance, les conflits de noms et la coordination entre racines restent à spécifier avant 0.5. Le lobby global dépend encore de son coordinateur.
+**Incremental federation.** A root coordinates the lobby, directory, versions and statistics. Regional, community and personal nodes may form a tree or connect directly. The room host arbitrates presence. Provide event IDs, deduplication, expiry, loop prevention and resynchronization after partitions. If the root fails, retain reading, visits and local services while indicating incomplete data. Specify trust rules, naming conflicts and coordination between roots before 0.5. The global lobby still depends on its coordinator.
 
-## 7. Identité, messages et traces
+## 7. Identity, messages and traces
 
-Identité Ed25519 générée localement, clé publique de 32 octets, signature de 64 octets. Employer une bibliothèque maintenue, authentifier par défi unique à durée courte lié au serveur puis utiliser la session. Ne jamais envoyer la clé privée. Prévoir export chiffré, restauration et avertissement en cas de perte. Aucun e-mail obligatoire. Signer les publications persistantes dans un format canonique versionné. Une signature établit l’auteur, la première observation est relative à un nœud et une date. Pas de revendication d’antériorité universelle.
+Generate Ed25519 identities locally with a 32-byte public key and 64-byte signatures. Use a maintained library, authenticate with a unique, short-lived, server-bound challenge and then use the session. Never send the private key. Provide encrypted export, recovery and a warning about key loss. No mandatory email. Sign persistent posts in a canonical versioned format. Signatures establish authorship. First observation is relative to a node and date, with no universal priority claim.
 
-Le chat local, de groupe ou privé consenti reste en mémoire. Propositions de 256 caractères par message, 100 messages par historique et cinq envois par dix secondes. Purger la session à la déconnexion, exclure corps des journaux, télémétrie et sauvegardes. Une copie faite par un destinataire demeure possible. Autoriser lettres latines, accents français, chiffres, espace et ponctuation suivante.
+Local, group and consensual private chat stays in memory. Proposed limits are 256 characters per message, 100 messages per history and five sends per ten seconds. Clear the session on disconnect and exclude message bodies from logs, telemetry and backups. Recipients can retain copies. Allow Latin letters, French accents, digits, spaces and the following punctuation.
 
 ~~~text
 .,!?:;/#-_=+~"'^&*()@$%
 ~~~
 
-Reconnaître uniquement des destinations validées. Afficher le texte sans interprétation HTML. Joindre les longues coordonnées par objet borné au lieu de les injecter dans le fil. L’utilisateur peut bloquer, masquer et quitter. Chaque nœud applique ses quotas, filtres d’alias, règles de publication et limitations anti-spam. Les contenus générés peuvent être offensants. Fournir des commandes de masquage et de signalement pour les publications. Les traces restent une couche facultative, sans effet sur la bibliothèque.
+Recognize only validated destinations. Display plain text without interpreting HTML. Attach long coordinates as bounded objects. Users can block, hide and leave. Each node enforces quotas, alias filters, publication rules and spam limits. Generated material can be offensive. Provide hiding and reporting controls for posts. Social traces are optional and cannot change the library.
 
-| Objet public | Syntaxe | Action |
+| Public object | Syntax | Action |
 |---|---|---|
-| Découverte | `@pseudo/#nom` | Visiter un lieu |
-| Marque-page | `@pseudo/$nom` | Ouvrir un livre ou une page |
-| Itinéraire | `@pseudo/%nom` | Suivre des étapes ordonnées séparées par `&` |
-| Collection | `@pseudo/&&nom` | Lire dans l’ordre `+` ou visiter les originaux |
+| Discovery | `@username/#name` | Visit a place |
+| Bookmark | `@username/$name` | Open a book or page |
+| Route | `@username/%name` | Follow ordered stops separated by `&` |
+| Collection | `@username/&&name` | Read items in `+` order or visit the originals |
 
-Conserver des listes structurées, échapper les séparateurs à l’export et lier l’objet à la clé de l’auteur. Une collection communautaire a un responsable et des contributeurs autorisés. Montrer les étapes indisponibles et permettre de les sauter. Les favoris personnels restent locaux jusqu’à publication explicite. Likes dédoublonnés par identité et objet, retrait possible. Atlas filtrable par popularité, dates, visites, commentaires, distance à l’origine ou amis. Définir la métrique de distance avant d’activer ce classement.
+Store structured lists, escape separators on export and bind objects to author keys. A community collection has an owner and authorized contributors. Show unavailable stops and allow skipping. Personal favorites stay local until explicitly published. Deduplicate likes by identity and object and allow withdrawal. Filter the atlas by popularity, dates, visits, comments, distance from origin or friends. Define distance before enabling that ranking.
 
-Une annotation est un mot de marge, budget proposé 24 octets UTF-8. Montrer huit annotations puis ouvrir la liste sur téléphone. Un tag occupe deux rangées de trois mots choisis dans un dictionnaire versionné de 4 096 entrées, soit 72 bits. Stocker surface, coordonnées et rotation. Autoriser sol, murs et montants, exclure volumes, portes et commandes. Limiter par surface et charger seulement à proximité.
+A margin annotation contains one word with a proposed 24-byte UTF-8 budget. Display eight annotations and open the full list on the phone. A tag has two rows of three words from a versioned dictionary of 4,096 entries, requiring 72 bits. Store surface, coordinates and rotation. Allow floors, walls and shelf supports. Exclude books, doors and controls. Limit tags per surface and load nearby tags only.
 
-Budget brut indicatif de 192 octets par trace avec référence compacte et signature. 3 200 traces valent 614 400 octets, indépendamment de leur répartition. Mesurer séparément index, réplication et stockage des adresses complètes dédupliquées. Paginer les zones denses. Une empreinte seule ne permet pas de retrouver une destination.
+Estimate 192 raw bytes per trace including compact reference and signature. 3,200 traces require 614,400 bytes regardless of distribution. Measure indexes, replication and deduplicated full addresses separately. Paginate dense areas. A digest alone cannot recover a destination.
 
-## 8. Exploration et progression
+## 8. Exploration and progress
 
-Compter une salle après entrée effective, une fois par joueur et une fois par ensemble global de référence. Séparer passages, visites et premières observations. Le retour au même lieu ne fait pas progresser le compteur. Définir les règles anti-automatisation avant tout classement public. Affichage public du pseudo du premier visiteur sur consentement. Distinguer statistiques locales privées et partagées.
+Count a room upon actual entry, once per player and once per global reference set. Separate crossings, visits and first observations. Revisiting a room does not advance progress. Define anti-automation rules before public rankings. Show the first visitor’s username only with consent. Separate private local statistics from shared statistics.
 
-Afficher à la fois compte exact, fraction et pourcentage par étage, bâtiment, quartier, ville et profondeur. Un bâtiment complet contient 256 salles, un quartier 4 096 et une ville 65 536, sauf réservations. Exclure lobby et adresses invalides. Afficher en notation scientifique les valeurs non nulles qui s’arrondiraient à zéro. Séparer la progression de la profondeur zéro de celle de tout Babelion.
+Display exact counts, fractions and percentages by floor, building, neighborhood, city and depth. A full building has 256 rooms, a neighborhood 4,096 and a city 65,536, subject to reservations. Exclude the lobby and invalid addresses. Use scientific notation for nonzero values that would round to zero. Distinguish depth-zero progress from progress across Babelion.
 
-Conserver des ensembles clairsemés par profondeur, comparer listes triées et Roaring 64. Un million de GEO brutes occupent 8 Mo avant index. Un bitmap dense de 2^64 bits coûterait 2 Eio. HyperLogLog est envisageable pour les estimations fédérées explicitement étiquetées. Il ne prouve ni l’identité d’un premier visiteur ni une visite individuelle. Fusionner par union, jamais par simple somme de nœuds.
+Store sparse sets per depth. Compare sorted lists with Roaring 64. One million raw GEO values occupy 8 MB before indexing. A dense bitmap of 2^64 bits costs 2 EiB. Consider HyperLogLog for explicitly labeled federated estimates. It cannot prove who arrived first or whether an individual visited. Merge by union. Summing node counts would double-count visits.
 
-## 9. Architecture cible
+## 9. Target architecture
 
-| Couche | Décision et justification |
+| Layer | Decision and rationale |
 |---|---|
-| Client | TypeScript, Three.js et WebGL 2 pour contrôler l’instanciation et la résolution. PWA pour le hors-ligne. |
-| Moteur | Rust partagé natif et WebAssembly, grands entiers ou blocs bornés. Comparer à BigInt JS pour coût et taille. Exécuter les calculs longs en Worker. |
-| Stockage local | IndexedDB pour historique, favoris, visites, fichiers importés et paramètres. Cache applicatif versionné, reprise après mise à jour. |
-| Nœud | Rust, Tokio pour les entrées/sorties asynchrones, Axum pour HTTP et WebSocket sécurisé. Files limitées, calculs lourds hors exécuteur réseau. |
-| Protocole | Messages binaires versionnés, négociation des versions du monde et du réseau. Refuser une version incompatible sans réinterprétation. |
-| Intégrité | BLAKE3 pour empreintes et paramètres procéduraux, Ed25519 pour l’auteur. Comparer le poids WASM à SHA-256 natif avant gel. |
-| Déploiement | Client statique, serveur Docker auto-hébergeable et stockage persistant séparé. Choix de base serveur ouvert. |
+| Client | TypeScript, Three.js and WebGL 2 for control over instancing and resolution. PWA for offline use. |
+| Engine | Shared native and WebAssembly Rust, big integers or bounded blocks. Compare cost and size against JS BigInt. Run long computations in a Worker. |
+| Local storage | IndexedDB for history, favorites, visits, imported files and settings. Version the app cache and recover after updates. |
+| Node | Rust, Tokio for asynchronous I/O, Axum for HTTP and secure WebSockets. Bound queues and keep heavy computation off the network runtime. |
+| Protocol | Versioned binary messages. Negotiate world and network versions. Reject incompatible versions without reinterpreting them. |
+| Integrity | BLAKE3 for fingerprints and procedural parameters, Ed25519 for authorship. Compare WASM footprint with native SHA-256 before freezing the format. |
+| Deployment | Static client, self-hosted Docker server and separate persistent storage. Server database selection remains open. |
 
-Le client fonctionne sans compte ni nœud après installation. Un nœud ne reçoit aucun texte de lecture par défaut. Documenter les données visibles par les relais, notamment zone et présence. Prévoir reconnexion, expiration des sessions, export des repères, restauration et migration des données. Versionner le format média indépendamment du protocole et de la décoration. Aucun fichier binaire découvert ne doit s’exécuter automatiquement.
+After installation the client works without an account or node. Nodes receive no reading text by default. Document data visible to relays, including zone and presence. Provide reconnection, session expiry, bookmark export, restoration and data migration. Version media formats independently of the protocol and decoration. Never automatically execute discovered binaries.
 
-## 10. Budgets et validation
+## 10. Budgets and validation
 
-| Mesure | Cible initiale à vérifier |
+| Metric | Initial target to verify |
 |---|---|
-| Premier chargement compressé | Moins de 5 Mo hors musique facultative, WASM inclus |
-| Mémoire client | Moins de 100 Mo additionnels, mesurer GPU séparément |
-| Rendu | 60 images/s à 320 × 180, soit environ 16,7 ms par image |
-| Lecture | Moins de 10 ms pour une page ordinaire à chaud, isoler import et initialisation |
-| Réseau | Moins de 10 Ko/s par client en salle ordinaire, publier aussi le débit réel avec enveloppes |
-| Concurrence | Aucune capacité annoncée avant essai. Viser un lobby logique commun. |
+| Compressed initial download | Under 5 MB including WASM, excluding optional music |
+| Client memory | Under 100 MB incremental usage, measure GPU separately |
+| Rendering | 60 fps at 320 × 180, about 16.7 ms per frame |
+| Reading | Under 10 ms for a typical warm page, separating import and initialization |
+| Network | Under 10 kB/s per client in an ordinary room. Also report actual framed traffic. |
+| Concurrency | Make no capacity claims before testing. Aim for one shared logical lobby. |
 
-À 10 Hz et 18 octets, le débit sortant utile théorique vaut 180 × N × min(N−1, K) octets/s avec K destinataires par joueur. Pour 1 000 joueurs, diffusion totale 179,82 Mo/s, K = 32 donne 5,76 Mo/s. Ne pas extrapoler depuis dix joueurs sans mesurer densité et coût de sélection.
+At 10 Hz and 18 bytes, theoretical outgoing payload is 180 × N × min(N−1, K) bytes/s for K recipients per player. With 1,000 players, full broadcast uses 179.82 MB/s and K = 32 uses 5.76 MB/s. Measure density and selection cost before extrapolating from ten players.
 
-Mesurer 1, 10, 100, 1 000 et 10 000 sessions, puis 100 000 simulées si infrastructure disponible. Comparer foule compacte, salles dispersées, passages simultanés et pertes de liaison. Relever CPU, RAM, files, réseau entrant et sortant, latences p50/p95/p99, FPS, ressources GPU et croissance du cache. Documenter matériel, navigateur, build, durée et population. Tester ordinateur modeste, mobile tactile, AZERTY et QWERTY. Le protocole de recette figure dans [ROADMAP.md](ROADMAP.md).
+Measure 1, 10, 100, 1,000 and 10,000 sessions, then 100,000 simulated sessions if infrastructure permits. Compare crowds, dispersed rooms, simultaneous crossings and lost connections. Record CPU, RAM, queues, inbound and outbound traffic, p50/p95/p99 latency, FPS, GPU resources and cache growth. Document hardware, browser, build, duration and population. Test modest desktops, touch devices, AZERTY and QWERTY. See [ROADMAP.md](ROADMAP.md) for acceptance tests.
 
-## 11. Limites et arbitrages
+## 11. Limits and open decisions
 
-L’exhaustivité porte sur le format choisi. Un livre trouvé ne garantit aucune vérité. La recherche d’un texte doit construire une occurrence compatible et indiquer son remplissage. Elle ne prouve ni découverte historique ni unicité d’un extrait. Un alias dépend de son annuaire. Les longs identifiants autonomes restent indispensables. La disponibilité d’un service social, la persistance d’une adresse et la pérennité de son interpréteur sont trois problèmes distincts. Publier spécification et vecteurs de référence avant de figer la version 1.
-
+Exhaustiveness applies to the selected format. Finding a book does not establish truth. Text search should construct a compatible occurrence and disclose padding. This proves neither historical discovery nor uniqueness of an excerpt. Aliases depend on directories. Long self-contained identifiers remain necessary. Social service availability, address persistence and long-term interpreter support are separate concerns. Publish specifications and reference vectors before freezing version 1.

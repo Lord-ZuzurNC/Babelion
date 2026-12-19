@@ -1,19 +1,18 @@
-# Babelion • instructions de dépôt
+# Babelion • Repository instructions
 
-Lire [CODEX.md](CODEX.md) pour l’état courant, [PRODUCT.md](PRODUCT.md) pour les exigences et [ROADMAP.md](ROADMAP.md) pour les critères. Pour le moteur, lire [CORE](docs/CORE.md). Pour une interface, lire [DESIGN.md](DESIGN.md), tokens.css et globals.css.
+Read [CODEX.md](CODEX.md) for current status, [PRODUCT.md](PRODUCT.md) for requirements and [ROADMAP.md](ROADMAP.md) for acceptance criteria. For engine work, read [CORE](docs/CORE.md). For UI work, read [DESIGN.md](DESIGN.md), tokens.css and globals.css.
 
-## Stack et conventions
+## Stack and conventions
 
-Répondre et documenter en français, conserver les identifiants de code en anglais. TypeScript strict et Three.js pour le client, Rust partagé avec WASM pour le texte, Tokio et Axum pour le nœud. Garder les fonctions de conversion indépendantes du rendu et du réseau. Ne pas convertir les GEO en Number JS. Ne jamais utiliser un hash comme inverse d’un livre. Préserver la lecture locale, la compatibilité des versions et le symbole `::`.
+Write repository documentation, comments and identifiers in English. Reply in the user's language. Use strict TypeScript and Three.js for the client, shared Rust and WASM for text, and Tokio and Axum for the node. Keep conversion functions independent of rendering and networking. Never convert GEO values to JavaScript Number or use a hash to reverse a book. Preserve local reading, version compatibility and the `::` symbol.
 
-## Setup et vérification
+## Setup and verification
 
-- Examiner `git status --short` et les manifestes présents. Ce lot documentaire ne fournit pas encore d’application ni de serveur.
-- Lancer `python3 scripts/check_docs.py` depuis la racine avec Python 3.11+. Après modification du design, réexécuter le [linter](https://design.dev/ai/design-md-linter/) sur le seul DESIGN.md.
-- Lorsqu’un workspace Cargo existe, vérifier `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings` et `cargo test --workspace`. Pour le client, employer les scripts réellement déclarés et le gestionnaire du verrou présent.
-- Livrer des changements ciblés, des tests de régression et un compte rendu des contrôles exécutés ou bloqués. Mettre à jour CODEX.md après chaque jalon. Ne pas publier de secrets, historique de chat ou clés de joueurs.
+- Inspect `git status --short` and existing manifests. This documentation package does not yet include a client or server.
+- Run `python3 scripts/check_docs.py` at the repository root with Python 3.11+. After design changes, run the [linter](https://design.dev/ai/design-md-linter/) again on DESIGN.md alone.
+- Once a Cargo workspace exists, run `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace`. For the client, use declared scripts and the package manager indicated by the lockfile.
+- Deliver focused changes, regression tests and a summary of checks run or blocked. Update CODEX.md after each milestone. Keep secrets, chat history and player keys out of the repository.
 
-## Spécialistes
+## Specialists
 
-Voir [SKILLS.md](SKILLS.md). Les profils de revue sont facultatifs. Pour une délégation demandée, préciser le périmètre et consolider les constats avant de modifier les contrats.
-
+See [SKILLS.md](SKILLS.md). Review profiles are optional. When delegation is requested, define the scope and consolidate findings before changing contracts.

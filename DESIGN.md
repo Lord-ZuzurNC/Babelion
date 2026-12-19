@@ -1,6 +1,6 @@
 ---
 name: Babelion
-description: Bibliothèque hexagonale de basalte, papier ivoire et or mat.
+description: A hexagonal library of basalt, ivory paper and matte gold.
 colors:
   primary: "#F6CB72"
   on-primary: "#111518"
@@ -48,32 +48,32 @@ components:
 
 ## Overview
 
-Le logo :: forme quatre points carrés. Dans le lobby, la fontaine dorée guide le regard entre six arches de basalte. Le brouillard masque les étages lointains. Le téléphone apparaît sur demande.
+The :: logo forms four square dots. In the lobby, a golden fountain draws the eye between six basalt arches. Fog obscures distant floors. The phone appears on demand.
 
 ## Colors
 
-Or pour action et focus, ivoire pour lecture, gris bleu pour métadonnées. Une erreur associe texte et couleur.
+Use gold for actions and focus, ivory for reading and blue-gray for metadata. Pair error colors with explanatory text.
 
 ## Typography
 
-Georgia pour titres et livres, system-ui pour commandes, monospace pour coordonnées copiables. Garder le texte à résolution native.
+Use Georgia for headings and books, system-ui for controls and monospace for copyable coordinates. Keep text at native resolution.
 
 ## Layout
 
-Grille de 8 px. Marges de 16 px sur mobile, 24 px sur ordinateur. Limiter la lecture à 80 caractères par ligne et proposer un mode fluide.
+Use an 8 px grid with 16 px mobile margins and 24 px desktop margins. Limit reading lines to 80 characters and offer a fluid layout.
 
 ## Elevation & Depth
 
-Distinguer les plans par la lumière et le brouillard. Superposer le téléphone sur un fond opaque. Éviter les ombres dynamiques.
+Separate planes with light and fog. Overlay the phone on an opaque background. Avoid dynamic shadows.
 
 ## Shapes
 
-Hexagones pour architecture, coins de 2 px pour commandes. Conserver la silhouette des quatre points à 16 px.
+Use hexagons for architecture and 2 px corners for controls. Keep the four dots recognizable at 16 px.
 
 ## Components
 
-Bouton principal de 44 px minimum, contour de focus visible. Afficher la progression du voyage et une commande de retour en cas d’échec.
+Make the primary button at least 44 px tall with a visible focus outline. Show travel progress and a back action on failure.
 
 ## Do's and Don'ts
 
-Respecter la réduction des animations. Remplacer le bruit par une coupe franche. Éviter les flashs et la pixellisation des menus.
+Respect reduced motion. Replace noise with a direct cut. Avoid flashes and pixelated menus.

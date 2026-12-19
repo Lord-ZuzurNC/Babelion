@@ -1,21 +1,21 @@
-# Contrat du monde texte • proposition à éprouver avant 0.2
+# Text world specification • Proposal to validate before 0.2
 
-## Domaine
+## Domain
 
-Alphabet ordonné proposé `abcdefghijklmnopqrstuvwxyz ,.`, soit a à z puis espace U+0020, virgule et point. Aucun accent dans ce profil. La langue du chat est indépendante. Fixer l’ordre avec les vecteurs avant publication. 40 lignes de 80 symboles sans encoder les sauts de ligne, 410 pages par volume. Une salle pleine contient 640 livres et 262 400 pages.
+Proposed ordered alphabet `abcdefghijklmnopqrstuvwxyz ,.`, meaning a through z followed by space U+0020, comma and period. This profile excludes accents. Chat language is independent. Freeze the order with reference vectors before publication. Each page contains 40 lines of 80 symbols without encoded line breaks. Each volume has 410 pages. A full room contains 640 books and 262,400 pages.
 
-Soit Q = 29^3200 et N = Q^410. Un rang de livre dans [0,N[ demande au pire 6 373 672 bits, soit 796 709 octets ou 1 593 418 chiffres hexadécimaux. Un bloc de page de largeur fixe demande 1 944 octets. Un hash court n’identifie pas de façon réversible les N livres. Les adresses courtes désignent un sous-ensemble.
+Let Q = 29^3200 and N = Q^410. A book rank in [0, N) requires at most 6,373,672 bits, or 796,709 bytes or 1,593,418 hexadecimal digits. A fixed-width page block requires 1,944 bytes. A short hash cannot reversibly identify all N books. Short addresses cover a subset.
 
-## Grammaire de travail
+## Working grammar
 
-- GEO explicite de 16 chiffres hexadécimaux séparés par des points, insensible à la casse en entrée. Une unique occurrence de `::` remplit au moins une position nulle. Canoniser en minuscules, comprimer la plus longue suite de zéros, la première en cas d’égalité. Normaliser sur huit octets avant comparaison. Préserver les zéros intérieurs. Sans compression, moins de 16 chiffres indique un chemin dans l’atlas.
-- Profondeur D en hexadécimal non signé sans zéros initiaux. `::` abrège zéro. Pour une compression interne, fixer la largeur au nombre de chiffres de D maximal et utiliser une seule suite `::` entre chiffres hexadécimaux contigus. Préférer la forme minimale sans compression si plus courte. Le slash sépare les deux espaces de compression.
-- FULL = `D/GEO#mur.étagère.livre.page`. Champs documentaires décimaux indexés à partir de 1. Bornes 4, 5, 32, 410. Refuser négatifs, fractions, caractères inattendus, adresses trop longues, deux compressions dans un champ ou dépassements. Vérifier la longueur avant conversion. Un repère de livre omet la page et s’ouvre sur 1. Pour les échanges, joindre version, type de média et adresse normalisée. Définir le conteneur binaire avant gel.
-- Réserver GEO zéro dans toutes les profondeurs pour le même lobby extérieur au catalogue. Refuser un livre au lobby. Les coordonnées de circulation ne sont pas publiables comme livres. Ce choix simplifie le calcul et doit être confirmé.
+- An explicit GEO contains 16 dot-separated hexadecimal digits. Accept either case. One `::` fills at least one zero position. Canonicalize to lowercase and compress the longest zero run, taking the first on ties. Normalize to eight bytes before comparison. Preserve internal zeros. Without compression, fewer than 16 digits denote an atlas path.
+- Depth D uses unsigned hexadecimal without leading zeros. `::` abbreviates zero. For internal compression, use the number of digits of the maximum D as the width and allow one `::` run between contiguous hexadecimal digits. Prefer minimal uncompressed form when shorter. The slash separates the two compression domains.
+- FULL = `D/GEO#wall.shelf.book.page`. Document fields use one-based decimal indexes with upper bounds 4, 5, 32 and 410. Reject negative values, fractions, unexpected characters, oversized addresses, two compressions in one field and overflow. Check length before conversion. A book bookmark omits the page and opens at 1. Include version, media type and normalized address in exchanges. Define the binary container before freezing the format.
+- Reserve GEO zero at every depth for the same lobby outside the catalog. Reject book addresses in the lobby. Circulation coordinates cannot be published as books. This simplifying choice needs confirmation.
 
-## Rang et inverse
+## Rank and inverse
 
-G = 2^64 − 1 salles utilisables par profondeur pleine. Pour g entre 1 et G, mur m, étagère e et livre l, calculer en entiers exacts.
+G = 2^64 − 1 usable rooms per full depth. For g from 1 to G, wall m, shelf e and book l, use exact integer arithmetic.
 
 ~~~text
 slot = ((m - 1) * 5 + e - 1) * 32 + l - 1
@@ -23,7 +23,7 @@ r = (D * G + g - 1) * 640 + slot
 Dmax = (N - 1) div (640 * G)
 ~~~
 
-Accepter uniquement r < N. La dernière profondeur et la dernière salle peuvent être partielles. Nombre de salles documentaires = plafond(N / 640). Inverse par divisions euclidiennes, où divmod donne quotient et reste.
+Accept only r < N. The final depth and room may be partial. The number of rooms with books is ceil(N / 640). Invert using Euclidean division, where divmod returns the quotient and remainder.
 
 ~~~text
 room, slot = divmod(r, 640)
@@ -33,19 +33,18 @@ m0, e0 = divmod(wallShelf, 5)
 g, m, e, l = g0 + 1, m0 + 1, e0 + 1, l0 + 1
 ~~~
 
-Ces divisions inversent le rangement, car chaque reste a exactement la largeur du champ retiré. La page est un curseur dans le livre. Même rang pour les pages 1 et 410. Cas de référence, rang 0 → `::/::1#1.1.1.1`, 639 → `::/::1#4.5.32.1`, 640 → `::/::2#1.1.1.1`, 640G → `1/::1#1.1.1.1`.
+Each remainder spans exactly the range of the field removed, so these divisions reverse the layout. Page numbers are cursors within a book. Pages 1 and 410 have the same book rank. Reference cases are rank 0 → `::/::1#1.1.1.1`, 639 → `::/::1#4.5.32.1`, 640 → `::/::2#1.1.1.1` and 640G → `1/::1#1.1.1.1`.
 
-## Lecture directe et recherche
+## Direct reading and search
 
-Décomposer r en 410 chiffres en base Q, de poids faible en premier. Appeler B0 le premier chiffre. Une permutation est un mélange sans doublon que l’on peut inverser. Déterministe signifie que les mêmes entrées produisent toujours les mêmes sorties. Modulo désigne le reste, comme 17 mod 5 = 2.
+Split r into 410 base-Q digits, least significant first. Call the first digit B0. A permutation is a reversible shuffle without duplicates. Deterministic means identical inputs always produce identical outputs. Modulo returns the remainder, as in 17 mod 5 = 2.
 
-Piste simple à tester, indépendante de toute fonction de sécurité. P0 = F(B0), avec F une permutation fixe du domaine des pages. Pour chaque autre indice i, Pi = (Bi + décalage(version,B0,i)) mod Q. Dériver un décalage reproductible de 3 200 symboles en fixant l’encodage des paramètres et le procédé de conversion. Pour éviter un biais avec des octets uniformes, garder les octets inférieurs à 232 puis prendre le reste par 29. Le choix de F et du générateur reste ouvert. Une simple translation de la première page rendrait les pages voisines trop similaires.
+A simple candidate to test has no security role. P0 = F(B0), where F is a fixed permutation over the page domain. For each other index i, Pi = (Bi + offset(version,B0,i)) mod Q. Derive a reproducible 3,200-symbol offset by specifying parameter encoding and conversion. To prevent bias with uniform bytes, retain bytes below 232 and take the remainder modulo 29. The choice of F and generator remains open. A simple shift of the first page would make neighboring pages too similar.
 
-Pour inverser, récupérer B0 avec F inverse, soustraire chaque décalage modulo Q puis recomposer le rang. Chaque étape est bijective à B0 fixé. Tester exhaustivement une miniature avec les mêmes conventions. Pour chercher un extrait, choisir page, position et remplissage, fixer B0 si nécessaire et calculer les blocs concernés. Afficher l’occurrence construite. La recherche de toutes les occurrences est hors périmètre.
+To invert, recover B0 using the inverse of F, subtract each offset modulo Q and reconstruct the rank. Each remaining step is bijective for fixed B0. Exhaustively test a miniature using the same conventions. To search for an excerpt, choose a page, position and padding, set B0 if needed and compute the affected blocks. Display the constructed occurrence. Finding every occurrence is out of scope.
 
-**Coût réel.** Une FULL géographique arbitraire doit être lue puis convertie en blocs. Cette étape peut toucher toute l’adresse. Séparer import à froid et lecture après indexation. Proposer un conteneur local à blocs fixes ou clairsemés, zéros implicites, pour accéder à B0 et Bi seuls. Valider chaque bloc < Q, la taille et la cohérence du format. Pour les petites GEO, les blocs supérieurs sont nuls. Ne jamais régénérer les 409 autres pages pour lire la page 203.
+**Actual cost.** Reading and converting an arbitrary FULL address into blocks may touch the entire address. Separate cold import from indexed reading. Consider a local fixed-width or sparse container with implicit zeros for direct access to B0 and Bi alone. Validate every block < Q, size and format consistency. Small GEO values have zero upper blocks. Never regenerate the other 409 pages to read page 203.
 
-## Recette avant gel
+## Acceptance before freezing the format
 
-Tester extrêmes 0, N−1, N, frontières d’étage et profondeur, sérialisation canonique, caractères répétés, inverse texte complet, alias expiré, import corrompu et lecture sans nœud. Comparer octet pour octet Rust natif, WASM et deux navigateurs. Conserver les vecteurs versionnés dans le dépôt. Un changement de permutation, alphabet ou ordre d’octets crée une nouvelle version lisible en parallèle.
-
+Test 0, N−1, N, floor and depth boundaries, canonical serialization, repeated characters, full-text inversion, expired aliases, corrupted imports and offline reading. Compare native Rust, WASM and two browsers byte for byte. Commit versioned vectors. Changes to permutation, alphabet or byte order require a new version while retaining support for older versions.

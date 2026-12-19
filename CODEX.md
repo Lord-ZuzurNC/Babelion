@@ -1,22 +1,21 @@
-# Reprendre Babelion dans Codex
+# Resuming Babelion in Codex
 
-Le point d’entrée automatique du dépôt est AGENTS.md. Ce fichier transmet les décisions utiles sans nécessiter la conversation initiale.
+AGENTS.md is the automatic entry point for repository instructions. This handoff captures key decisions so work can continue without the original conversation.
 
-**État initial.** Conception et styles préparés, jeu à construire. Branche de préparation `docs/babelion`. Vérifier la branche et les manifestes réels avant de travailler. Licence MIT et README d’origine préservés.
+**Initial state.** Design and styles are ready. The game remains to be built. Preparation branch `docs/babelion`. Check the actual branch and manifests before starting. The original MIT license and README are preserved.
 
-**Intention du créateur.** Un monde impossible à visiter entièrement, même à 1 % à l’échelle de l’ensemble des livres, où l’on peut toujours retrouver une œuvre. Priorité au poids minimal, à la basse résolution extrême, au multijoueur de proximité et à la navigation naturelle sur AZERTY et mobile. Rendre les choix techniques compréhensibles et les challenger par des mesures. Le nom Babelion et les quatre points `::` sont arrêtés.
+**Creator's intent.** Build a world so vast that even visiting 1% of all books is out of reach, yet any work can always be found again. Prioritize a small footprint, extremely low resolution, proximity multiplayer and natural navigation on AZERTY keyboards and mobile devices. Explain technical choices clearly and challenge assumptions with measurements. The Babelion name and four-dot `::` mark are settled.
 
-**Décisions à préserver.** Livres entiers et lecture directe. Téléphone pour les sauts, lobby unique visé, six portes et fontaine cistercienne avec 6 inversé. Serveur minimal auto-hébergeable avant fédération. Ni blockchain ni dépendance réseau pour les livres. Les possibilités multimédias futures ne doivent pas retarder Genesis.
+**Decisions to preserve.** Whole books with direct page access. Phone for long jumps, one shared lobby as the goal, six doors and a Cistercian fountain with an inverted 6. Start with a minimal self-hosted server before federation. No blockchain or network dependency for reading. Future media support must not delay Genesis.
 
-**Risque principal.** Une GEO de 64 bits ne couvre qu’une petite partie des livres. Le modèle proposé emploie la profondeur et une dernière salle partielle. Ne pas annoncer de bijection implémentée avant tests. Le mélange, les performances et la capacité du lobby restent à valider.
+**Main risk.** A 64-bit GEO covers only a small fraction of all books. The proposed model adds depth and allows a partial last room. Verify the implementation before claiming a bijection. The shuffle, performance and lobby capacity still need validation.
 
-**Prochaine tâche suggérée.** Commencer les étapes 1 à 3 de Genesis dans ROADMAP.md. Livrer un parcours `:: → ::1 → :: → porte 5 → ::1` avec tests de navigation. Reporter le réseau et les livres complets aux jalons suivants.
+**Suggested next task.** Start Genesis steps 1–3 in ROADMAP.md. Deliver the journey `:: → ::1 → :: → door 5 → ::1` with navigation tests. Defer networking and whole books to later milestones.
 
-## Message à coller dans une nouvelle conversation
+## Prompt for a new conversation
 
-> Reprends Babelion dans ce dépôt. Lis AGENTS.md, CODEX.md, PRODUCT.md, ROADMAP.md et DESIGN.md. Vérifie l’état réel du code, liste les écarts puis réalise la première tranche inachevée de Genesis avec ses tests. Préserve les choix validés et distingue les hypothèses des mesures. Réponds en français.
+> Resume Babelion in this repository. Read AGENTS.md, CODEX.md, PRODUCT.md, ROADMAP.md and DESIGN.md. Check the actual code, list gaps and implement the first unfinished part of Genesis with tests. Preserve confirmed decisions and distinguish assumptions from measurements. Keep repository documentation in English and reply in my language.
 
 ## Provenance
 
-Modèles de départ issus des générateurs [design.dev](https://design.dev/ai/) pour DESIGN, tokens, AGENTS et SKILL. Adaptation manuelle des styles globaux, spécifications et profils TOML au format [Codex](https://developers.openai.com/codex/subagents/). DESIGN.md initial vérifié sur design.dev, 17 règles sur 17. Ce résultat porte sur le fichier de design, pas sur une interface jouable.
-
+Initial DESIGN, token, AGENTS and SKILL templates came from [design.dev](https://design.dev/ai/). Global styles, specifications and TOML profiles were adapted manually for [Codex](https://developers.openai.com/codex/subagents/). The original French DESIGN.md passed all 17 design.dev rules. That result applies to the original design file only.

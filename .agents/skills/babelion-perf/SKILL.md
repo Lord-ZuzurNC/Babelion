@@ -1,10 +1,9 @@
 ---
 name: babelion-perf
-description: Mesurer le poids, les temps de rendu ou le trafic de Babelion sur un prototype disponible.
+description: Measure download size, rendering time or network traffic on an available Babelion prototype.
 ---
 
-1. Relever build, matériel, résolution, navigateur et état du cache. Ne pas transformer une estimation en mesure.
-2. Pour le client, répéter le trajet de Genesis cent fois. Distinguer CPU, mémoire GPU et temps d’image. Pour la lecture, isoler import à froid et page à chaud.
-3. Pour un serveur de test autorisé, monter progressivement en charge, comparer foule et dispersion. Mesurer les octets réels et les files.
-4. Rapporter p50, p95, p99, durée, taille de l’échantillon et écarts aux budgets du chapitre 10. Si le binaire manque, produire uniquement le protocole.
-
+1. Record build, hardware, resolution, browser and cache state. Keep estimates separate from measurements.
+2. For the client, repeat the Genesis journey 100 times. Separate CPU, GPU memory and frame times. For reading, isolate cold import and warm page access.
+3. On an authorized test server, increase load gradually and compare crowds against dispersed players. Measure actual bytes and queues.
+4. Report p50, p95, p99, duration, sample size and deviations from the budgets in section 10. If no binary exists, provide only the test plan.
