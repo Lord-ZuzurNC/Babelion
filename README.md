@@ -16,11 +16,11 @@ Babelion is a 3D library where every book will have an address. Imagine finding 
 
 ### A first walk through the prototype
 
-1. Start at the fountain in the hall, marked `::`. Click or tap **0 · Origine** to reach the first reading room, `::1`.
+1. Start on **Aleph ℵ**, the floating island at `::`. This is the only place with a fountain. Click or tap **0 · Origine** to reach the first reading room, `::1`.
 2. Click the floor to walk towards a shelf. Drag to look around. Pick a book spine you can recognize.
 3. Go back with **Retour**. In the hall, take **5 · Réminiscence**. You should be facing the same book at the same distance.
 4. Look for the two arches and take **Suivante** to the next room. Turn around again and take **Précédente** to come back. In this prototype, the rooms form a chain on each floor. Both ends lead to the hall.
-5. Back in the hall, try **1 · Hasard** for a random room address. The prototype reuses one room design, so watch the address change.
+5. Back in the hall, try **1 · Hasard** for a random room address. Try `::1` and `::2` for two rooms on the same planet. Dial `8::` for a cold library, `3::` for gilded shelves or `b::` for ruins.
 
 | To… | Use |
 |---|---|
@@ -88,7 +88,7 @@ For direct access to page 203, the proposed decoder needs the first block and bl
 ### Saving bytes and rendering work
 
 - **Pixels.** At 16:9, 160 × 90 means 14,400 pixels per frame, one quarter of 320 × 180. The client draws locally. Reducing the resolution changes rendering work, not the number of bytes sent by a server.
-- **Geometry.** The prototype groups shelves and book spines into instances of the same box. It reuses two scenes and skips rendering when neither camera nor scene changes.
+- **Geometry.** The prototype groups shelves and book spines into instances of the same box. It updates one library instance buffer on arrival and reuses two scenes and skips rendering when neither camera nor scene changes.
 - **Addresses.** A compact GEO takes eight bytes. A full book rank can require 796,709 bytes. A short fingerprint can check an address but cannot reconstruct every book.
 - **Presence.** The proposed 18-byte movement packet uses 4 bytes for the session, 6 for position, 4 for orientation, 2 for animation and flags, and 2 for sequencing. Batching can share the zone identifier. A server can discard stale motion updates while preserving reliable travel events.
 
@@ -108,6 +108,10 @@ One production build of the Movement prototype (tag `v0.0.4b`) ran in headless C
 These timings include the two frame waits. They do not measure raw frame cost or prove sustained 60 fps. A single heap comparison cannot establish leak freedom. Total process memory, GPU usage, physical phones and live network traffic remain unmeasured.
 
 To compare builds, keep the same device, browser, viewport and cache state. Record the commit and the gzip sizes from `npm run build`. Repeat the same route 100 times, verify both destinations on each trip and report the timing distribution separately from memory. The initial budgets are [listed in PRODUCT.md](PRODUCT.md).
+
+## Discord notifications
+
+The [workflow](.github/workflows/discord_webhook.yml) uses the repository secret `DISCORD_WEBHOOK_URL` to announce pushes to `main` and published GitHub releases. Tag-only pushes are silent.
 
 ## License
 

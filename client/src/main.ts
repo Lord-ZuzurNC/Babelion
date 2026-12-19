@@ -13,10 +13,11 @@ const message = document.querySelector('#message')!
 const location = document.querySelector('#location')!
 const renderer = new WebGLRenderer({ canvas })
 const camera = new PerspectiveCamera(68, 1, 0.05, 32)
-const lobby = createScene(true)
-const room = createScene(false)
+const { scene: lobby } = createScene(true)
+const { scene: room, configure } = createScene(false)
+let displayed = 0n
 const monolith = lobby.getObjectByName('monolith')!
-const arrival = { geo: 0n, x: -2, z: 4, yaw: -0.14, pitch: 0 }
+const arrival = { geo: 0n, x: -2.4, z: 6.4, yaw: -0.1, pitch: 0 }
 let state: State = { current: { ...arrival }, last: null }
 let scene = lobby
 
@@ -33,13 +34,13 @@ window.addEventListener('resize', resize)
 canvas.addEventListener('webglcontextrestored', resize)
 
 function describe() {
-  location.textContent = state.current.geo === 0n ? ':: Accueil' : formatGeo(state.current.geo)
+  location.textContent = state.current.geo === 0n ? 'ℵ Aleph · ::' : formatGeo(state.current.geo)
   status.textContent = scene === lobby ? '6 sessions simulées' : ''
   if (scene === room) {
     for (const { door, label } of labels) {
       if (door.parent !== room) continue
       const next = adjacent(state.current.geo, door.userData.door === 2)
-      label.textContent = next === 0n ? 'Accueil' : door.userData.label + ' · ' + (next & 15n).toString(16)
+      label.textContent = next === 0n ? 'ℵ Aleph' : door.userData.label + ' · ' + (next & 15n).toString(16)
     }
   }
 }
@@ -62,6 +63,10 @@ function arrive(target: bigint | '~') {
   state = travel(state, target)
   scene = state.current.geo === 0n ? lobby : room
   if (scene === lobby) state.current = { ...arrival }
+  else if (displayed !== state.current.geo) {
+    configure(state.current.geo)
+    displayed = state.current.geo
+  }
   movement.reset()
   dialog.close()
   canvas.focus()
@@ -154,7 +159,7 @@ renderer.setAnimationLoop(now => {
       continue
     }
     point.copy(door.position)
-    point.y = 1.25
+    point.y -= .95
     point.project(camera)
     label.hidden = Math.abs(point.z) > 1 || Math.abs(point.x) > .95 || Math.abs(point.y) > .9
     if (!label.hidden && scene === lobby) {

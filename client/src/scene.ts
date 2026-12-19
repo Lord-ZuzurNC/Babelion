@@ -1,10 +1,18 @@
+import { libraryStyle } from './style-seed.ts'
 import * as THREE from 'three'
 
 const doors = ['Origine', 'Hasard', 'Découvertes', 'Expéditions', 'Observatoire', 'Réminiscence']
 const turn = Math.PI / 3
-const gold = 0xffcf76
-const stone = 0x38474e
-const shadow = 0x161e23
+const palettes = {
+  warm: { stone: 0x945636, shadow: 0x311a1a, wood: 0x9e5936, trim: 0xffcb69, light: 0xffdbac, mist: 0x84472d,
+    books: [0x773f31, 0xc98a53, 0x38585c, 0x94afa9, 0x472e2c, 0xe2c393] },
+  cold: { stone: 0x7197b0, shadow: 0x162640, wood: 0x507691, trim: 0xb5eaff, light: 0xafe3ff, mist: 0xa2bdca,
+    books: [0x314158, 0x7d9bb5, 0xcad3dc, 0x375979, 0x99babc, 0x536688] },
+  noble: { stone: 0x8e7189, shadow: 0x2a1328, wood: 0x582040, trim: 0xffcc66, light: 0xffead5, mist: 0x69577b,
+    books: [0x7a1942, 0xba9152, 0x53204a, 0xe1bb87, 0x362445, 0xac3945] },
+  ruin: { stone: 0x777e58, shadow: 0x202c27, wood: 0x5d503b, trim: 0xb6ac72, light: 0xd9e4b7, mist: 0x788977,
+    books: [0x535543, 0x818768, 0x745a42, 0xaca288, 0x424837, 0x697361] },
+}
 
 function texture(draw: (ctx: CanvasRenderingContext2D) => void) {
   const canvas = document.createElement('canvas')
@@ -48,32 +56,60 @@ function portal(i: number, lobby: boolean) {
   return door
 }
 
-export function createScene(lobby: boolean): THREE.Scene {
+export function createScene(lobby: boolean) {
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(0x536672)
-  scene.fog = new THREE.Fog(0x536672, 8, 24)
+  let gold = 0xffcc69, stone = 0x385174, shadow = 0x101931
+  const fog = new THREE.Fog(0x0c2046, 12, 31)
+  scene.fog = fog
+  if (lobby) scene.background = texture(ctx => {
+    const glow = ctx.createLinearGradient(0, 0, 0, 128)
+    glow.addColorStop(0, '#02051a')
+    glow.addColorStop(.49, '#21497d')
+    glow.addColorStop(.8, '#081536')
+    glow.addColorStop(1, '#020514')
+    ctx.fillStyle = glow
+    ctx.fillRect(0, 0, 128, 128)
+  })
   const sun = new THREE.DirectionalLight(0xffe6bc, 2.3)
   sun.position.set(-4, 8, 3)
-  scene.add(sun, new THREE.HemisphereLight(0xf3faff, 0xada5a2, 2.8))
+  const sky = new THREE.HemisphereLight(0xc3dfff, 0x7787ae, 2.5)
+  scene.add(sun, sky)
 
   const paving = texture(ctx => {
     ctx.fillStyle = '#242f36'
     ctx.fillRect(0, 0, 128, 128)
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 64; i++) {
       ctx.fillStyle = ['#435158', '#45545b', '#48575d'][i * 7 % 5 % 3]!
-      ctx.fillRect(i % 4 * 32, Math.floor(i / 4) * 32, 31, 31)
+      ctx.fillRect(i % 8 * 16, Math.floor(i / 8) * 16, 15, 15)
+    }
+    if (lobby) {
+      const pool = ctx.createRadialGradient(64, 64, 8, 64, 64, 55)
+      pool.addColorStop(0, '#14babb99')
+      pool.addColorStop(.35, '#14315c33')
+      pool.addColorStop(1, '#04051b88')
+      ctx.fillStyle = pool
+      ctx.fillRect(0, 0, 128, 128)
+      ctx.strokeStyle = '#b29358'
+      for (const r of [16, 18, 50]) {
+        ctx.beginPath()
+        for (let i = 0; i < 6; i++) ctx.lineTo(64 + r * Math.cos(i * turn), 64 + r * Math.sin(i * turn))
+        ctx.closePath()
+        ctx.stroke()
+      }
     }
   })
   paving.wrapS = paving.wrapT = THREE.RepeatWrapping
-  paving.repeat.set(2, 2)
+  if (!lobby) paving.repeat.set(2, 2)
   const floor = new THREE.Mesh(new THREE.CircleGeometry(16 / Math.sqrt(3), 6),
-    new THREE.MeshBasicMaterial({ map: paving }))
+    new THREE.MeshBasicMaterial({ map: paving, color: 0xb6d6ff }))
   floor.rotation.x = -Math.PI / 2
   floor.userData.floor = true
   scene.add(floor)
 
   // Batch masonry, trim and book spines in a single draw.
-  const blocks: { matrix: THREE.Matrix4, color: number }[] = []
+  let count = 0
+  const masonry = new THREE.InstancedMesh(new THREE.BoxGeometry(), new THREE.MeshLambertMaterial(), lobby ? 512 : 2048)
+  const tint = new THREE.Color()
   const pivot = new THREE.Object3D()
   const block = new THREE.Object3D()
   function box(x: number, y: number, z: number, w: number, h: number, d: number, color: number, tilt = 0) {
@@ -81,76 +117,75 @@ export function createScene(lobby: boolean): THREE.Scene {
     block.scale.set(w, h, d)
     block.rotation.z = tilt
     block.updateMatrix()
-    blocks.push({ matrix: pivot.matrix.clone().multiply(block.matrix), color })
+    if (count >= masonry.instanceMatrix.count) throw new RangeError('Scene exceeds instance capacity')
+    masonry.setMatrixAt(count, block.matrix.premultiply(pivot.matrix))
+    masonry.setColorAt(count++, tint.setHex(color))
   }
 
-  const height = lobby ? 6 : 7
+  function arch(open: boolean) {
+    for (const side of [-1, 1]) {
+      box(side * 1.83, 1.39, -7.85, .45, 2.78, .5, shadow)
+      box(side * 1.83, 2.75, -7.83, .64, .22, .62, open ? gold : stone)
+      box(side * 1.83, .32, -7.83, .68, .64, .6, stone)
+      if (open) box(side * 1.65, 1.5, -7.58, .08, 2.5, .08, gold)
+    }
+    for (let j = 0; j < 13; j++) {
+      const a = j * Math.PI / 12
+      box(1.84 * Math.cos(a), 2.76 + 1.84 * Math.sin(a), -7.85, .46, .45, .54,
+        j === 6 && open ? gold : j % 2 ? stone : shadow, a)
+    }
+  }
+
   for (let i = 0; i < 6; i++) {
+    if (!lobby && i !== 2 && i !== 3) continue
     pivot.rotation.y = -i * turn
     pivot.updateMatrix()
-    box(0, height / 2, -8.25, 9.3, height, .5, stone)
-    box(0, .16, -7.92, 9.2, .32, .16, shadow)
-    box(0, height - .35, -7.88, 9.2, .5, .45, shadow)
-    box(0, height - .56, -7.64, 9.2, .055, .05, gold)
-    for (let y = height; y < height + 16; y += 4) {
-      box(0, y + 2, -9, 10.5, 4, .2, shadow)
-      box(0, y, -8, 9.3, .4, 2, stone)
-      for (let j = -4; j <= 4; j++) {
-        box(j, y + .55, -7.65, .075, 1, .075, stone)
-        if (j % 2 === 0) box(j, y + 2, -8, .47, 4, .6, stone)
+    if (lobby) {
+      // Each portal floats beyond the walkable hexagon on its own basalt outcrop.
+      const gap = [3, 7, 9, 5, 11, 4][i]
+      const rise = [0, 1.7, 3, .7, 4, .4][i]
+      box(0, -.2, -7.96, 9.24, .42, .16, stone)
+      for (let j = 1; j < gap; j++) {
+        box(0, rise * j / gap - .1, -8 - j, 2.2, .22, .68, stone)
       }
-      box(0, y + 1, -7.65, 9, .1, .12, stone)
-    }
-    const passage = lobby || i === 2 || i === 3
-    const pillar = height - .4
-    for (const side of [-1, 1]) {
-      box(side * 4.2, pillar / 2, -7.93, .64, pillar, .43, shadow)
-      box(side * 4.2, pillar / 2, -7.75, .4, pillar, .28, 0x51626b)
-      if (passage) {
-        box(side * 3.42, 2.6, -7.88, .33, 2.3, .25, shadow)
-        box(side * 3.42, 2.65, -7.73, .16, 1.65, .14, gold)
-      }
-    }
-
-    if (passage) {
-      const door = portal(i, lobby)
-      door.applyMatrix4(pivot.matrix)
-      scene.add(door)
-      for (const side of [-1, 1]) {
-        box(side * 1.83, 1.39, -7.85, .45, 2.78, .3, shadow)
-        box(side * 1.83, 2.75, -7.83, .64, .22, .45, 0x748087)
-        box(side * 1.83, .32, -7.83, .68, .64, .45, stone)
-      }
-      for (let j = 0; j < 13; j++) {
-        const a = j * Math.PI / 12
-        box(1.84 * Math.cos(a), 2.76 + 1.84 * Math.sin(a), -7.85, .46, .45, .32,
-          j === 6 ? gold : shadow, a)
-      }
-    } else {
-      const bindings = [0x773f31, 0xc98a53, 0x38585c, 0x94afa9, 0x472e2c, 0xe2c393]
-      box(0, 3.3, -7.93, 7.8, 6.2, .16, shadow)
-      box(0, 6.25, -7.7, 7.8, .14, .4, 0x865737)
-      for (let row = 0; row < 5; row++) {
-        const base = .35 + row * 1.18
-        box(0, base, -7.7, 7.8, .14, .4, 0x865737)
-        for (let col = 0; col < 32; col++) {
-          const index = (col * 41 + row * 37 + i * 13) % 104
-          const h = .78 + index % 7 * .04
-          const x = (col - 15.5) * .24
-          const z = -7.7 - index % 4 * .015
-          box(x, base + .07 + h / 2, z, .21, h, .3, bindings[index % bindings.length]!)
-          box(x, base + h - .12, z + .16, .17, .08, .025, gold)
+      for (let j = 0; j < 8; j++) {
+        const k = i * 8 + j
+        const x = (k % 2 ? 1 : -1) * (4 + k * 7 % 10)
+        const y = (k * 17 % 23) - 8
+        const z = -13 - k * 13 % 15
+        const size = .4 + (k * 11 % 7) * .45
+        box(x, y, z, size, size * .5, size, stone)
+        box(x, y - size * .57, z, size * .64, size * .8, size * .8, shadow)
+        if (j % 2 === 0) {
+          for (let n = 1; n <= 6; n++) box(x + size / 2 + n * .64, y + size / 4 + n * .32, z, .5, .17, 1, stone)
         }
       }
+      const altitude = 12 + i * 1.8
+      box(-3, altitude, -8, 3.6, 1, 3, stone)
+      box(-3, altitude - 1.2, -8, 2.4, 2, 1.8, shadow)
+      for (let n = 0; n < 4; n++) box(-.5 + n, altitude + n * .5, -8, .8, .26, 1.6, stone)
+      pivot.translateZ(-gap)
+      pivot.position.y = rise
+      pivot.updateMatrix()
+      box(0, -.24, -8, 5, .5, 2.5, stone)
+      for (let n = -2; n <= 2; n++) {
+        const h = 3.8 - Math.abs(n) + .4 * Math.sin(i + n)
+        box(n, -.5 - h / 2, -8, .97, h, 2, n % 2 ? stone : shadow)
+      }
     }
+    const door = portal(i, lobby)
+    door.applyMatrix4(pivot.matrix)
+    scene.add(door)
+    if (lobby) arch(i < 2 || i === 5)
+    pivot.position.set(0, 0, 0)
   }
 
   if (lobby) {
     const water = texture(ctx => {
-      ctx.fillStyle = '#448b94'
+      ctx.fillStyle = '#15ced2'
       ctx.fillRect(0, 0, 128, 128)
       for (let i = 0; i < 240; i++) {
-        ctx.fillStyle = i % 3 ? '#6cbac0' : '#b6e4dc'
+        ctx.fillStyle = i % 3 ? '#69ffff' : '#d6ffff'
         ctx.fillRect(i * 83 % 127, i * i * 19 % 131, 7, 2)
       }
     })
@@ -170,17 +205,99 @@ export function createScene(lobby: boolean): THREE.Scene {
       pivot.updateMatrix()
       box(.36, 1.8, .21, .03, 1.96, .03, gold)
       // Cistercian units occupy the upper right of the stem.
-      box(-.12, 1.85, .38, .042, .95, .04, gold)
-      box(.06, 2.31, .38, .4, .04, .04, gold)
-      box(.06, 2.12, .38, .04, .53, .04, gold, -Math.PI / 4)
+      box(-.12, 1.85, .39, .105, .95, .045, gold)
+      box(.06, 2.31, .39, .4, .095, .045, gold)
+      box(.06, 2.12, .39, .095, .53, .045, gold, -Math.PI / 4)
     }
   }
 
-  const masonry = new THREE.InstancedMesh(new THREE.BoxGeometry(), new THREE.MeshLambertMaterial(), blocks.length)
-  blocks.forEach(({ matrix, color }, i) => {
-    masonry.setMatrixAt(i, matrix)
-    masonry.setColorAt(i, new THREE.Color(color))
-  })
+  function configure(geo: bigint) {
+    const { mood, motif, variant } = libraryStyle(geo)
+    const palette = palettes[mood]
+    stone = palette.stone
+    shadow = palette.shadow
+    gold = palette.trim
+    sun.color.setHex(palette.light)
+    sky.color.setHex(palette.light)
+    floor.material.color.setHex(palette.light)
+    fog.color.setHex(palette.mist)
+    scene.background = fog.color
+    count = 0
+    const height = 7 + (variant >>> 28) * .085
+    for (let i = 0; i < 6; i++) {
+      pivot.rotation.y = -i * turn
+      pivot.updateMatrix()
+      const passage = i === 2 || i === 3
+      box(0, height / 2, -8.25, 9.3, height, .5, stone)
+      box(0, .16, -7.92, 9.2, .32, .16, shadow)
+      box(0, height - .35, -7.88, 9.2, .5, .45, shadow)
+      box(0, height - .56, -7.64, 9.2, .055, .05, gold)
+      for (let y = height; y < height + 16; y += 4) {
+        box(0, y + 2, -9, 10.5, 4, .2, shadow)
+        box(0, y, -8, 9.3, .4, 2, stone)
+        for (let j = -4; j <= 4; j++) {
+          if (mood === 'ruin' && (j + i + variant + Math.floor(y)) % 3 === 0) continue
+          box(j, y + .55, -7.65, .075, 1, .075, stone)
+          if (j % 2 === 0) box(j, y + 2, -8, .47, 4, .6, stone)
+        }
+        box(0, y + 1, -7.65, 9, .1, .12, stone)
+      }
+      for (const side of [-1, 1]) {
+        box(side * 4.2, height / 2, -7.93, .64, height, .43, shadow)
+        box(side * 4.2, height / 2, -7.75, .4, height, .28, stone)
+        for (let j = 0; j < 3; j++) {
+          const y = 1 + j * 2 + ((variant >>> (i * 4)) % 5) * .16
+          box(side * 4.2, y, -7.7, .56, .13, .5, gold)
+        }
+      }
+      if (mood === 'ruin') {
+        for (let n = 0; n < 8; n++) {
+          const wear = (variant >>> (n * 3 + i)) % 9
+          box(-3.5 + n, height - 1 - wear * .13, -7.43, .14 + wear * .06, .8 + wear * .26, .12, 0x455433)
+        }
+      }
+      if (passage) {
+        arch(true)
+        continue
+      }
+      const pitch = (height - 1.1) / 5
+      box(0, height / 2, -7.93, 7.8, height - .4, .16, shadow)
+      for (let row = 0; row <= 5; row++) {
+        const base = .35 + row * pitch
+        box(0, base, -7.7, 7.8, .14, .4, palette.wood)
+        if (row === 5) break
+        for (let col = 0; col < 32; col++) {
+          const index = (col * 41 + row * 37 + i * 13 + (variant >>> (i * 3 + row))) % 104
+          const h = pitch - .4 + index % 7 * .04
+          const x = (col - 15.5) * .24
+          const z = -7.7 - index % 4 * .015
+          box(x, base + .07 + h / 2, z, .21, h, .3, palette.books[index % palette.books.length])
+          box(x, base + h - .12, z + .16, .17, .08, .025, gold)
+        }
+      }
+      for (const side of [-1, 1]) {
+        const x = side * 3.74
+        if (motif === 'arcade') {
+          for (let j = 0; j < 5; j++) {
+            const a = j * Math.PI / 10
+            box(side * (2.55 + 1.2 * Math.cos(a)), height - 2 + 1.2 * Math.sin(a), -7.48, .24, .42, .22, palette.wood, side * a)
+          }
+        } else if (motif === 'spire') {
+          box(x, height / 2, -7.55, .24, height, .24, gold)
+          box(x, height - .7, -7.5, .6, .6, .3, gold, Math.PI / 4)
+        } else {
+          box(x, height / 2, -7.55, .3, height, .25, stone)
+          box(x, height - 1, -7.48, .84, .34, .23, gold)
+        }
+      }
+    }
+    masonry.count = count
+    masonry.instanceMatrix.needsUpdate = true
+    masonry.instanceColor!.needsUpdate = true
+    masonry.computeBoundingSphere()
+  }
+
+  masonry.count = count
   scene.add(masonry)
-  return scene
+  return { scene, configure }
 }

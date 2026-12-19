@@ -48,7 +48,9 @@ components:
 
 ## Overview
 
-The :: logo forms four square dots. In the lobby, a golden fountain draws the eye between six basalt arches. Fog obscures distant floors. The phone appears on demand.
+The :: logo forms four square dots. Aleph ℵ is the place at ::, outside time and space. Its solitary fountain stands on an island of basalt. Six arches float at different distances among fragments of stone and stairs. A midnight blue halo reveals their silhouettes. Reserve luminous accents for the gold of the portals and the turquoise water.
+
+Libraries have their own visual language. Give the visitor a sense of smallness and a reason to explore. Materials, light and architectural motifs belong to the planet. Vary proportions, ornament placement and bindings by location. Keep every shelf accessible, even in ruins. Fog obscures distant floors. The phone appears on demand.
 
 ## Colors
 

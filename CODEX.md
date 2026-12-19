@@ -18,6 +18,8 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Movement (v0.0.4b).** Keyboard remapping and independent touch controls are available. The camera stays 30 cm clear of shelves and 25 cm clear of the fountain. The Chromium check compared the view before and after recall byte for byte and verified simultaneous walking, running and dragging via emulated touch. A real device check is still needed before stable Genesis. Next, implement the variable counter and validate its digit combinations. See ROADMAP.md for pending checks and README.md for prototype measurements.
 
+**Atmosphere (v0.0.5b).** Aleph ℵ is the single place at `::` with its own island and fountain. The library generator uses `style/v1` and a folded FNV-1a hash of the planet prefix for compatible mood and motif selections. The full room GEO drives local detail. Four palettes and three motifs are a starting set. Combinations can repeat. The visual hash is independent of the future book format. Returning to `::1` after visiting three other planets produced an identical screenshot in Chromium. The production gzip estimate rose from 140.63 to 142.19 kB.
+
 ## Provenance
 
 Initial DESIGN, token, AGENTS and SKILL templates came from [design.dev](https://design.dev/ai/). Global styles, specifications and TOML profiles were adapted manually for [Codex](https://developers.openai.com/codex/subagents/). The original French DESIGN.md passed all 17 design.dev rules. That result applies to the original design file only.

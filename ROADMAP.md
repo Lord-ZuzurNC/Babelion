@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.0.4b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.4b).
+The latest validated tag is [v0.0.5b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.5b).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -10,8 +10,9 @@ The latest validated tag is [v0.0.4b](https://github.com/Lord-ZuzurNC/Babelion/t
 | Coordinates | v0.0.2b | Merged, tagged | GEO parsing, canonical form, random selection and pose restoration. Main adds regression and mutation tests after the tag. |
 | Architecture | v0.0.3b | Merged, tagged | Reciprocal room passages, floor boundaries, a simulated fountain and four walls of shelves. Tested in Chromium and with seven GEO tests. |
 | Movement | v0.0.4b | Merged, tagged | Remapping, storage, collision handling, drag, ground clicks and simultaneous touch inputs tested. A physical phone check remains part of Genesis validation. |
+| Atmosphere | v0.0.5b | Merged, tagged | Aleph ℵ, floating arches, planetary palettes and motifs, deterministic room details. Checked all six arches and identical rendering after revisiting a room. |
 
-Movement passes 23 ordinary tests. The Stryker score is 97.67% across GEO, controls and bindings (501 killed, three timeouts and 12 survivors). Rendering and touch UI integration were tested separately in Chromium.
+Atmosphere passes 25 ordinary tests. The Stryker score is 97.72% across GEO, controls, bindings and style seeds (511 killed, three timeouts and 12 survivors). Rendering and touch UI integration were tested separately in Chromium.
 
 The next features are the variable fountain counter, phone polish and performance validation. See [measurements](README.md) for the current prototype baseline.
 

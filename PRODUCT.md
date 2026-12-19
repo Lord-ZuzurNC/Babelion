@@ -36,7 +36,7 @@ The explorer shows, in order, multiverse, universe, supercluster, cluster, galax
 
 | Input | Behavior |
 |---|---|
-| `::` | Universal lobby |
+| `::` | Aleph ℵ, the universal lobby |
 | `::1` | First room at depth zero |
 | `1.2.0` | Select a territory in the atlas |
 | `1.2.0::` | Travel to the room obtained by filling the remaining digits with zeros |
@@ -49,7 +49,9 @@ The retro monochrome phone opens on demand. Provide home, dialer, coordinates, b
 
 During loading, distort the phone and then the scene, reveal the destination and restore control. Prepare the new scene separately. On failure keep the original position, explain the problem and offer a retry. With reduced motion, use a cut and a text status. Never delay arrival to complete an animation.
 
-## 4. Lobby and fountain
+## 4. Aleph ℵ and the fountain
+
+Aleph is the universal lobby at `::`. It exists outside time and space, everywhere and nowhere. Its architecture is unique and independent of the planetary generator. Only Aleph has a fountain. Six portals float beyond a walkable stone island amid suspended steps and fragments. The steps are scenery in Genesis. Select a portal directly.
 
 | Door | Function and acceptance criteria |
 |---|---|
@@ -79,12 +81,12 @@ Manual movement cancels automatic walking. Prioritize UI controls, then objects,
 
 Each wall has five shelves of 32 books. Raycast against the shelf face and convert local coordinates to row and column. Test edges and gaps. Animate only the selected volume. Read, turn pages, jump to a page, copy the bookmark and put the book back. Other players retain access to the book.
 
-Aim for quiet, brutalist PS1 architecture. Use simulated light, 32–128 px textures and nearest filtering. Disable antialiasing, dynamic shadows and computed reflections. Render internally at 320 × 180 or 426 × 240, upscale with visible pixels and keep the interface and reading view at native resolution. Start with a 20–40 m view distance. See [DESIGN.md](DESIGN.md) for color and typography.
+Aim for quiet, brutalist PS1 architecture. Use simulated light, 32–128 px textures and nearest filtering. Disable antialiasing, dynamic shadows and computed reflections. Render internally at 160 × 90 at 16:9, adapting the width to the viewport, upscale with visible pixels and keep the interface and reading view at native resolution. Start with a 20–40 m view distance. See [DESIGN.md](DESIGN.md) for color and typography.
 
 - Keep geometry, collisions and interactions in the active room. Prefetch neighboring metadata. Pool objects and release GPU resources when rooms leave the cache.
 - Cull by view frustum, then visible portals with clipping planes and a distance limit. Handle cycles, abrupt turns and shafts. Keep necessary collisions behind the camera.
 - Beyond 10 m, use a single shelf texture. From 3 to 10 m, use rows. Below 3 m, instance individual books. Share meshes and texture atlases. Measure draw calls.
-- Derive visual parameters from the canonical address and a versioned domain for each scale. Inherit materials, light, sky, wear and ambience from planet, city and building. Decoration and graphics settings never change pages.
+- Derive visual parameters from the canonical address and a versioned domain for each scale. The first seven hexadecimal GEO digits identify the planet. Choose a compatible set of materials, lighting and architectural motifs once per planet. Vary proportions, ornament placement and bindings by location. Keep addresses, book slots and passages independent of the visual seed. Decoration and graphics settings never change pages.
 
 ## 6. Network and presence
 
