@@ -1,1 +1,134 @@
-import '../../globals.css'
+import { PerspectiveCamera, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
+import { formatGeo, parseGeo, randomGeo, travel, type State } from './geo.ts'
+import { createScene } from './scene.ts'
+import { controls } from './controls.ts'
+
+const canvas = document.querySelector('canvas')!
+const dialog = document.querySelector('dialog')!
+const input = document.querySelector('input')!
+const status = document.querySelector('#status')!
+const message = document.querySelector('#message')!
+const location = document.querySelector('#location')!
+const renderer = new WebGLRenderer({ canvas })
+const camera = new PerspectiveCamera(68, 1, 0.05, 32)
+const lobby = createScene(true)
+const room = createScene(false)
+const arrival = { geo: 0n, x: -2, z: 4, yaw: -0.14, pitch: 0 }
+let state: State = { current: { ...arrival }, last: null }
+let scene = lobby
+
+let dirty = true
+function resize() {
+  dirty = true
+  const aspect = canvas.clientWidth / canvas.clientHeight
+  camera.aspect = aspect
+  camera.updateProjectionMatrix()
+  renderer.setSize(Math.round(90 * aspect), 90, false)
+}
+resize()
+window.addEventListener('resize', resize)
+canvas.addEventListener('webglcontextrestored', resize)
+
+function describe() {
+  location.textContent = state.current.geo === 0n ? ':: Accueil' : formatGeo(state.current.geo)
+  status.textContent = scene === lobby ? '6 sessions simulées' : ''
+}
+describe()
+
+function error(text: string) {
+  (dialog.open ? message : status).textContent = text
+}
+
+function go(address: string) {
+  const parsed = parseGeo(address)
+  if (parsed?.kind === 'path') return error('Chemin d’atlas. Ajoutez :: pour voyager.')
+  const target = address === '*' ? randomGeo() : address === '~' ? '~' : parsed?.geo
+  if (target === undefined) return error('Adresse GEO invalide.')
+  if (target === '~' && !state.last) return error('Aucune salle mémorisée.')
+  dirty = true
+  state = travel(state, target)
+  scene = state.current.geo === 0n ? lobby : room
+  if (scene === lobby) state.current = { ...arrival }
+  movement.reset()
+  dialog.close()
+  describe()
+}
+
+const ray = new Raycaster()
+function interact(x: number, y: number) {
+  ray.setFromCamera(new Vector2(2 * x / canvas.clientWidth - 1, 1 - 2 * y / canvas.clientHeight), camera)
+  const hit = ray.intersectObjects(scene.children)[0]
+  if (!hit) return
+  const { door, floor } = hit.object.userData
+  if (floor) return movement.walk(hit.point.x, hit.point.z)
+  if (door === undefined) return
+  if (scene === room) return go('::')
+  const target = ['::1', '*', null, null, null, '~'][door]
+  if (target) go(target)
+  else error('Porte indisponible dans Genesis.')
+}
+
+function back() {
+  if (dialog.open) dialog.close()
+  else if (scene === room) go('::')
+  else openPhone()
+}
+const movement = controls(canvas, interact, back)
+
+function openPhone() {
+  movement.reset()
+  message.textContent = ''
+  input.value = ''
+  dialog.showModal()
+}
+document.querySelector('#back')!.addEventListener('click', back)
+document.querySelector('#phone')!.addEventListener('click', openPhone)
+document.querySelector('#close')!.addEventListener('click', () => dialog.close())
+document.querySelector('form')!.onsubmit = event => {
+  event.preventDefault()
+  go(input.value)
+}
+for (const button of document.querySelectorAll<HTMLButtonElement>('[data-target]')) {
+  button.onclick = () => go(button.dataset.target!)
+}
+window.addEventListener('keydown', event => {
+  if (dialog.open || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
+  if (event.key === 'Tab' || event.key === 'Escape') {
+    event.preventDefault()
+    openPhone()
+  } else if (event.key === 'Enter' && document.activeElement === document.body) {
+    interact(canvas.clientWidth / 2, canvas.clientHeight / 2)
+  }
+})
+
+const labels = [...lobby.children, ...room.children].filter(object => object.userData.label).map(door => {
+  const label = document.createElement('span')
+  label.className = 'sign'
+  label.textContent = door.userData.label
+  document.body.append(label)
+  return { door, label }
+})
+const point = new Vector3()
+
+let previous = performance.now()
+renderer.setAnimationLoop(now => {
+  const pose = state.current
+  if (!dialog.open) movement.step(pose, Math.min(0.05, (now - previous) / 1000))
+  previous = now
+  if (!dirty && camera.position.x === pose.x && camera.position.z === pose.z &&
+      camera.rotation.y === pose.yaw && camera.rotation.x === pose.pitch) return
+  dirty = false
+  camera.position.set(pose.x, 1.65, pose.z)
+  camera.rotation.set(pose.pitch, pose.yaw, 0, 'YXZ')
+  renderer.render(scene, camera)
+  for (const { door, label } of labels) {
+    point.copy(door.position)
+    point.y = 1.25
+    point.project(camera)
+    label.hidden = door.parent !== scene || Math.abs(point.z) > 1 || Math.abs(point.x) > .95 || Math.abs(point.y) > .9
+    if (!label.hidden) {
+      label.style.left = (point.x + 1) * 50 + '%'
+      label.style.top = (1 - point.y) * 50 + '%'
+    }
+  }
+})

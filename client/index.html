@@ -4,9 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Babelion · Genesis</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%23F6CB72' d='M0 0h1v1H0zM2 0h1v1H2zM0 2h1v1H0zM2 2h1v1H2z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
-  <h1>:: Babelion</h1>
+  <canvas class="world" aria-label="Bibliothèque en 3D"></canvas>
+  <header><strong><span>::</span> Babelion</strong><output id="location"></output></header>
+  <footer>
+    <button id="back">Retour</button>
+    <span id="status" role="status"></span>
+    <button id="phone">Téléphone</button>
+  </footer>
+  <dialog class="phone" aria-labelledby="title">
+    <h1 id="title">Téléphone</h1>
+    <p>Profondeur 0 · Hors ligne</p>
+    <form>
+      <label for="geo">Adresse GEO</label>
+      <input id="geo" class="address" placeholder="::1" autocomplete="off" autofocus required>
+      <button class="button-primary">Voyager</button>
+    </form>
+    <p id="message" role="alert"></p>
+    <nav>
+      <button data-target="::">:: Accueil</button>
+      <button data-target="::1">0 · Origine</button>
+      <button data-target="*">1 · Hasard</button>
+      <button data-target="~">5 · Réminiscence</button>
+    </nav>
+    <button id="close">Fermer</button>
+  </dialog>
   <script type="module" src="./src/main.ts"></script>
 </body>
 </html>

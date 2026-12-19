@@ -1,0 +1,30 @@
+@import "../../globals.css";
+body { overflow: hidden; }
+.world { height: 100dvh; touch-action: none; }
+header, footer {
+  position: fixed; left: 0; right: 0; padding: 16px;
+  display: flex; justify-content: space-between; align-items: center;
+  pointer-events: none; text-shadow: 0 1px 4px black;
+}
+header { top: 0; background: linear-gradient(#111518bb, transparent); }
+strong { font: var(--title); }
+strong span, output { color: var(--primary); }
+output { font: var(--address); overflow-wrap: anywhere; text-align: right; margin-left: 16px; }
+footer { bottom: 0; text-align: center; gap: 8px; }
+button, input { background: var(--background); color: var(--on-surface); border: 1px solid var(--secondary); padding: 8px 12px; pointer-events: auto; }
+button:hover { border-color: var(--primary); }
+dialog { width: min(360px, 94vw); border: 1px solid var(--primary); color: var(--on-surface); }
+dialog::backdrop { background: #0009; }
+h1 { margin: 0; }
+form, nav { display: grid; gap: 8px; }
+nav { margin-bottom: 16px; }
+input { min-width: 0; }
+@media (max-width: 600px) {
+  strong { font-size: 1.3rem; }
+  footer { font-size: .85rem; }
+}
+.sign {
+  position: fixed; transform: translate(-50%, -50%); pointer-events: none;
+  padding: 2px 5px; background: #111518ed; white-space: nowrap;
+  font: bold clamp(12px, 1.5vw, 18px) monospace;
+}
