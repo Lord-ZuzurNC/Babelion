@@ -109,10 +109,6 @@ These timings include the two frame waits. They do not measure raw frame cost or
 
 To compare builds, keep the same device, browser, viewport and cache state. Record the commit and the gzip sizes from `npm run build`. Repeat the same route 100 times, verify both destinations on each trip and report the timing distribution separately from memory. The initial budgets are [listed in PRODUCT.md](PRODUCT.md).
 
-## Discord notifications
-
-The [workflow](.github/workflows/discord_webhook.yml) uses the repository secret `DISCORD_WEBHOOK_URL` to announce pushes to `main` and published GitHub releases. Tag-only pushes are silent.
-
 ## License
 
 [MIT](LICENSE)

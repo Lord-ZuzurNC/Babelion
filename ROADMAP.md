@@ -14,7 +14,7 @@ The latest validated tag is [v0.0.5b](https://github.com/Lord-ZuzurNC/Babelion/t
 
 Atmosphere passes 25 ordinary tests. The Stryker score is 97.72% across GEO, controls, bindings and style seeds (511 killed, three timeouts and 12 survivors). Rendering and touch UI integration were tested separately in Chromium.
 
-The next features are the variable fountain counter, phone polish and performance validation. See [measurements](README.md) for the current prototype baseline.
+The next steps are Atrium (v0.0.6b, Aleph scale and circulation for groups of 32), Fountain (v0.0.7b, variable Cistercian counter), phone polish and performance validation. See [measurements](README.md) for the current prototype baseline.
 
 ## Milestones
 
@@ -27,6 +27,7 @@ Version 1.0 targets the first public demonstration of the complete text experien
 | 0.3 Nexus | Tokio node, sessions, presence, groups, chat, door 3 and identity | Two clients meet and separate. Reading survives outages. Verify chat cleanup, disconnection, zone changes and load up to 1,000 simulated clients. |
 | 0.4 Vestigia | Door 2, posts, likes, tags, annotations, routes, collections and visits | Demonstrate signing, hiding, ranking, deduplication and pagination of 3,200 traces concentrated on one page and then dispersed. |
 | 0.5 Constellation | Door 4, full atlas, federation, Docker and recovery | Two participating nodes share a discovery, disconnect and converge without duplicates. Test density and 10,000 sessions where possible. |
+| Before 1.0.0 · Planetary identities | Publish the visual generator and its mathematical specification alongside the atlas | Verify deterministic reconstruction, compatibility of asset families, distribution and collision measurements, versioning and reference vectors. |
 | 1.0 Logos | Stable text world, all doors, PWA, published formats and protocol | Complete PRODUCT acceptance tests, save compatibility, documented hardware benchmarks and standalone reconstruction instructions. Publish deviations. |
 | 2.0 Imago | Images with versioned resolution, palette and pixel order | Decode a region and reproduce a reference image on two devices. Provide display controls. |
 | 3.0 Sonus | Audio with defined duration, channels and sample rate | Reproducible seeking, opt-in playback, bounded volume and collections. |
@@ -40,6 +41,12 @@ Version 1.0 targets the first public demonstration of the complete text experien
 3. Build a graybox scene with camera, collisions, an adjacent room and a reciprocal doorway. Check orientation, keys, ground clicks and mobile resizing.
 4. Add the fountain, signs, phone and fog. Check 0, 5, 6, 9,999 and 10,000 on the counter with clearly labeled simulated data.
 5. Measure compressed size, frame time and resources after 100 round trips. Record results, limitations and the next task in CODEX.md.
+
+## Planetary identities before 1.0.0
+
+Schedule this work with the Constellation atlas and complete it before Logos. Keep the visual rules in a dedicated `docs/PLANETS.md` and link them from the atlas and design guide. Keep book ranking and inversion in [CORE](docs/CORE.md).
+
+The first seven hexadecimal GEO digits give 28 bits, or 268,435,456 planet prefixes. The remaining 36 bits address locations within each planet. Store versioned generators and compatible asset families instead of enumerating all planets. Specify which properties come from each scale, how seeds map to choices, what constitutes a repeated identity and which differences remain visible at 160 × 90. Measure repetition and publish examples across clients before freezing the format. Aleph is outside this system.
 
 ## Decisions before publication
 
