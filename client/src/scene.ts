@@ -134,11 +134,12 @@ export function createScene(lobby: boolean): THREE.Scene {
         const base = .35 + row * 1.18
         box(0, base, -7.7, 7.8, .14, .4, 0x865737)
         for (let col = 0; col < 32; col++) {
-          const index = (col * 41 + row * 37 + i * 13) % 103
+          const index = (col * 41 + row * 37 + i * 13) % 104
           const h = .78 + index % 7 * .04
           const x = (col - 15.5) * .24
-          box(x, base + .07 + h / 2, -7.7, .22, h, .3, bindings[index % bindings.length]!)
-          box(x, base + h - .12, -7.54, .17, .08, .025, gold)
+          const z = -7.7 - index % 4 * .015
+          box(x, base + .07 + h / 2, z, .21, h, .3, bindings[index % bindings.length]!)
+          box(x, base + h - .12, z + .16, .17, .08, .025, gold)
         }
       }
     }
