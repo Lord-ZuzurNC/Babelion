@@ -1,3 +1,5 @@
+import { setupTouch } from './touch.ts'
+import { setupBindings } from './bindings.ts'
 import { PerspectiveCamera, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
 import { adjacent, formatGeo, parseGeo, randomGeo, travel, type State } from './geo.ts'
 import { createScene } from './scene.ts'
@@ -13,6 +15,7 @@ const renderer = new WebGLRenderer({ canvas })
 const camera = new PerspectiveCamera(68, 1, 0.05, 32)
 const lobby = createScene(true)
 const room = createScene(false)
+const monolith = lobby.getObjectByName('monolith')!
 const arrival = { geo: 0n, x: -2, z: 4, yaw: -0.14, pitch: 0 }
 let state: State = { current: { ...arrival }, last: null }
 let scene = lobby
@@ -66,8 +69,9 @@ function arrive(target: bigint | '~') {
 }
 
 const ray = new Raycaster()
+const screen = new Vector2()
 function interact(x: number, y: number) {
-  ray.setFromCamera(new Vector2(2 * x / canvas.clientWidth - 1, 1 - 2 * y / canvas.clientHeight), camera)
+  ray.setFromCamera(screen.set(2 * x / canvas.clientWidth - 1, 1 - 2 * y / canvas.clientHeight), camera)
   const hit = ray.intersectObjects(scene.children)[0]
   if (!hit) return
   const { door, floor } = hit.object.userData
@@ -94,6 +98,8 @@ function back() {
   else openPhone()
 }
 const movement = controls(canvas, interact, back)
+setupBindings(document.querySelector('#keys')!)
+setupTouch(movement.press)
 
 function openPhone() {
   movement.reset()
@@ -143,10 +149,18 @@ renderer.setAnimationLoop(now => {
   camera.rotation.set(pose.pitch, pose.yaw, 0, 'YXZ')
   renderer.render(scene, camera)
   for (const { door, label } of labels) {
+    if (door.parent !== scene) {
+      label.hidden = true
+      continue
+    }
     point.copy(door.position)
     point.y = 1.25
     point.project(camera)
-    label.hidden = door.parent !== scene || Math.abs(point.z) > 1 || Math.abs(point.x) > .95 || Math.abs(point.y) > .9
+    label.hidden = Math.abs(point.z) > 1 || Math.abs(point.x) > .95 || Math.abs(point.y) > .9
+    if (!label.hidden && scene === lobby) {
+      ray.setFromCamera(screen.set(point.x, point.y), camera)
+      label.hidden = ray.intersectObject(monolith).length > 0
+    }
     if (!label.hidden) {
       label.style.left = (point.x + 1) * 50 + '%'
       label.style.top = (1 - point.y) * 50 + '%'

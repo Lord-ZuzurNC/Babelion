@@ -2,16 +2,16 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.0.3b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.3b).
+The latest validated tag is [v0.0.4b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.4b).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
 | Foundation | [v0.0.1b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.1b) | Merged, tagged | Clean npm install, strict type check, production build and documentation checks passed. |
 | Coordinates | v0.0.2b | Merged, tagged | GEO parsing, canonical form, random selection and pose restoration. Main adds regression and mutation tests after the tag. |
 | Architecture | v0.0.3b | Merged, tagged | Reciprocal room passages, floor boundaries, a simulated fountain and four walls of shelves. Tested in Chromium and with seven GEO tests. |
-| Movement | v0.0.4b | In progress | Keyboard, drag, click, collisions and emulated touch exercised. Physical touch checks and key remapping remain open. |
+| Movement | v0.0.4b | Merged, tagged | Remapping, storage, collision handling, drag, ground clicks and simultaneous touch inputs tested. A physical phone check remains part of Genesis validation. |
 
-The Movement checkout runs 19 ordinary tests. Stryker detected 385 of 397 mutations across GEO and controls (382 killed, three timeouts and 12 survivors). The 96.98% score excludes rendering and UI integration.
+Movement passes 23 ordinary tests. The Stryker score is 97.67% across GEO, controls and bindings (501 killed, three timeouts and 12 survivors). Rendering and touch UI integration were tested separately in Chromium.
 
 The next features are the variable fountain counter, phone polish and performance validation. See [measurements](README.md) for the current prototype baseline.
 

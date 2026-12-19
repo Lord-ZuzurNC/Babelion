@@ -162,6 +162,7 @@ export function createScene(lobby: boolean): THREE.Scene {
       const part = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 6, 1, false, Math.PI / 6),
         color === 0xffffff ? new THREE.MeshBasicMaterial({ map: water }) : new THREE.MeshLambertMaterial({ color }))
       part.position.y = y
+      if (h > 1) part.name = 'monolith'
       scene.add(part)
     }
     for (let i = 0; i < 6; i++) {

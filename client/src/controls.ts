@@ -1,4 +1,5 @@
 import type { Pose } from './geo.ts'
+import { actionFor } from './bindings.ts'
 
 const walls = Array.from({ length: 6 }, (_, i) => ({
   x: Math.sin(i * Math.PI / 3), z: -Math.cos(i * Math.PI / 3),
@@ -34,9 +35,12 @@ function constrain(point: Point, lobby: boolean) {
 }
 
 export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: number) => void, back: () => void) {
-  const keys = new Set<string>()
-  const held = (...names: string[]) => Number(names.some(name => keys.has(name)))
-  const paused = () => document.querySelector('dialog[open], input:focus, textarea:focus, [contenteditable]:focus')
+  const keys = new Map<string, string>()
+  function held(action: string) {
+    for (const key of keys.values()) if (key === action) return 1
+    return 0
+  }
+  const paused = () => document.querySelector('dialog[open], input:focus, select:focus, textarea:focus, [contenteditable]:focus')
   let target: Point | undefined
   let pointer: PointerEvent | undefined
   let dragging = false
@@ -48,20 +52,25 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
     dx = dy = 0
   }
 
+  function press(key: string, down: boolean, source = 'touch:' + key) {
+    if (!down) return void keys.delete(source)
+    keys.set(source, key)
+    if (key !== 'shift') target = undefined
+  }
+
   window.addEventListener('blur', reset)
   window.addEventListener('keydown', event => {
     if (paused() || event.ctrlKey || event.altKey || event.metaKey) return
-    const key = event.key.toLowerCase()
-    if (!/^(w|a|s|d|z|q|shift|arrow(up|down|left|right))$/.test(key)) return
+    const key = actionFor(event.key.toLowerCase())
+    if (!key) return
     event.preventDefault()
-    keys.add(key)
-    if (key !== 'shift') target = undefined
+    press(key, true, event.code || event.key.toLowerCase())
   })
-  window.addEventListener('keyup', event => keys.delete(event.key.toLowerCase()))
+  window.addEventListener('keyup', event => keys.delete(event.code || event.key.toLowerCase()))
 
   canvas.style.touchAction = 'none'
   canvas.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || paused()) return
+    if (pointer || (!event.isPrimary && event.pointerType !== 'touch') || event.button !== 0 || paused()) return
     canvas.setPointerCapture(event.pointerId)
     pointer = event
     dragging = false
@@ -96,8 +105,8 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
     pose.pitch = Math.max(-1.45, Math.min(1.45, pose.pitch - dy * 0.006))
     dx = dy = 0
 
-    const forward = held('w', 'z', 'arrowup') - held('s', 'arrowdown')
-    const right = held('d') - held('a', 'q')
+    const forward = held('w') - held('s')
+    const right = held('d') - held('a')
     const lobby = pose.geo === 0n
     const speed = held('shift') ? 6 : 3
     if (forward || right) {
@@ -140,5 +149,5 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
     constrain(pose, lobby)
   }
 
-  return { step, walk(x: number, z: number) { target = { x, z } }, reset }
+  return { step, walk(x: number, z: number) { target = { x, z } }, reset, press }
 }

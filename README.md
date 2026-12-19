@@ -19,15 +19,17 @@ Babelion is a 3D library where every book will have an address. Imagine finding 
 1. Start at the fountain in the hall, marked `::`. Click or tap **0 · Origine** to reach the first reading room, `::1`.
 2. Click the floor to walk towards a shelf. Drag to look around. Pick a book spine you can recognize.
 3. Go back with **Retour**. In the hall, take **5 · Réminiscence**. You should be facing the same book at the same distance.
-4. Turn around and take **Suivante** to the next room. Turn around again and take **Précédente** to come back. In this prototype, the rooms form a chain on each floor. Both ends lead to the hall.
+4. Look for the two arches and take **Suivante** to the next room. Turn around again and take **Précédente** to come back. In this prototype, the rooms form a chain on each floor. Both ends lead to the hall.
 5. Back in the hall, try **1 · Hasard** for a random room address. The prototype reuses one room design, so watch the address change.
 
 | To… | Use |
 |---|---|
-| Walk or run | WASD or ZQSD, hold Shift to run |
+| Walk or run | WASD or ZQSD, hold Shift to run. On touchscreens, hold an arrow and **Courir** |
 | Look around | Drag, or use the left and right arrows to turn |
-| Travel | Click a door or open **Téléphone** with Tab |
+| Travel | Click a door, face it and press Enter, or open **Téléphone** with Tab |
 | Return | Right-click or choose **Retour** |
+
+Use **Téléphone → Touches** to change the four walking keys and the run key. Each key can serve only one action. The arrow keys stay available. Changes are saved on this device when browser storage is available. Use **Réinitialiser les touches** to restore the defaults. On touchscreens, hold a direction with one finger and drag the scene with another to look around.
 
 The phone accepts `::` for the hall, `::1` for the first room, `*` for a random destination and `~` for the last saved location. A partial path like `1.0.a` selects a region in the planned atlas. Add `::` to turn it into a room address. An invalid address leaves you in place. History currently lasts only for the open session.
 
@@ -94,14 +96,14 @@ For `P` moving players at 10 updates per second and at most `K` recipients per p
 
 ## Measurements
 
-One production build of the Movement prototype (commit `36f2d6e`) ran in headless Chromium 155 on Linux with an Intel Core i7-13700KF and software WebGL. After warm-up, the test used a 390 × 844 CSS viewport, a 42 × 90 drawing buffer and emulated touch. Each timed cycle returned to the hall and reopened the saved room by phone, waiting one animation frame after each transition.
+One production build of the Movement prototype (tag `v0.0.4b`) ran in headless Chromium 155 on Linux with an Intel Core i7-13700KF and software WebGL. After warm-up, the test used a 390 × 844 CSS viewport, a 42 × 90 drawing buffer and emulated touch. Each timed cycle returned to the hall and reopened the saved room by phone, waiting one animation frame after each transition.
 
 | Measurement | Result |
 |---|---|
-| Production HTML, CSS and JavaScript, Vite gzip estimate | 139.16 kB total |
+| Production HTML, CSS and JavaScript, Vite gzip estimate | 140.63 kB total |
 | 100 round trips | 3.32 s |
-| Round-trip duration, p50 / p95 / p99 | 33.3 / 33.6 / 33.7 ms |
-| JavaScript heap after forced collection, before → after | 4.43 → 4.61 MB |
+| Round-trip duration, p50 / p95 / p99 | 33.3 / 33.6 / 33.8 ms |
+| JavaScript heap after forced collection, before → after | 4.55 → 4.72 MB |
 
 These timings include the two frame waits. They do not measure raw frame cost or prove sustained 60 fps. A single heap comparison cannot establish leak freedom. Total process memory, GPU usage, physical phones and live network traffic remain unmeasured.
 

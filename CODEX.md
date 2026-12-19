@@ -14,7 +14,9 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Validation on main.** Run `npm run test:mutation` in `client/` after the ordinary tests. GEO scored 99.28% (134 killed, three timeouts and one survivor). The survivor removes the explicit zero-fill check. With the current grammar, 16 digits plus an internal compression require at least 32 characters, already rejected by the 31-character limit. Keep the explicit guard for clarity. Stryker uses the Node command runner and excludes tsconfig.json from its sandbox. Type checking remains part of the production build.
 
-**Architecture (v0.0.3b).** Reciprocal arches connect consecutive GEO values within one floor. Zero is reserved for the lobby. Chromium passed the adjacent-room round trip and 100 phone cycles. Next, complete Movement. See ROADMAP.md for pending checks and README.md for prototype measurements.
+**Architecture (v0.0.3b).** Reciprocal arches connect consecutive GEO values within one floor. Zero is reserved for the lobby. Chromium passed the adjacent-room round trip and 100 phone cycles. The first floor contains 15 reading rooms because GEO zero is reserved.
+
+**Movement (v0.0.4b).** Keyboard remapping and independent touch controls are available. The camera stays 30 cm clear of shelves and 25 cm clear of the fountain. The Chromium check compared the view before and after recall byte for byte and verified simultaneous walking, running and dragging via emulated touch. A real device check is still needed before stable Genesis. Next, implement the variable counter and validate its digit combinations. See ROADMAP.md for pending checks and README.md for prototype measurements.
 
 ## Provenance
 

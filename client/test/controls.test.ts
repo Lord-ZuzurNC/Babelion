@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { controls } from '../src/controls.ts'
+import { setupBindings } from '../src/bindings.ts'
 
 function player(geo = 1n, z = 0) {
   const keyboard = new EventTarget()
   const ui = { open: false, returns: 0, captured: 0 }
   Object.assign(globalThis, { window: keyboard, document: { querySelector: (selector: string) => {
-    assert.ok(selector)
+    assert.equal(selector, 'dialog[open], input:focus, select:focus, textarea:focus, [contenteditable]:focus')
     return ui.open
   } } })
   const canvas = new EventTarget() as HTMLCanvasElement
@@ -18,11 +19,11 @@ function player(geo = 1n, z = 0) {
       { clientX, clientY, button: 0, pointerId: 1, isPrimary: true }, options))
   }
   return {
-    pose, ui, keyboard, canvas,
+    pose, ui, keyboard, canvas, press: movement.press, reset: movement.reset,
     step: (dt = 0.1) => movement.step(pose, dt),
     pointer,
-    key(key: string, down = true) {
-      return keyboard.dispatchEvent(Object.assign(new Event(down ? 'keydown' : 'keyup', { cancelable: true }), { key }))
+    key(key: string, down = true, code = '') {
+      return keyboard.dispatchEvent(Object.assign(new Event(down ? 'keydown' : 'keyup', { cancelable: true }), { key, code }))
     },
     click(clientX: number, clientY: number) {
       for (const type of ['pointerdown', 'pointerup']) {
@@ -31,6 +32,144 @@ function player(geo = 1n, z = 0) {
     },
   }
 }
+
+test('touch and keyboard releases are independent, including aliases and both shift keys', () => {
+  const { key, press, pose, step, reset, click } = player()
+  click(5, 0)
+  press('w', true)
+  key('w')
+  key('w', false)
+  step()
+  assert.ok(Math.abs(pose.z + 0.3) < 1e-9)
+  key('z')
+  key('w')
+  press('w', false)
+  key('z', false)
+  key('Shift', true, 'ShiftLeft')
+  key('Shift', true, 'ShiftRight')
+  key('Shift', false, 'ShiftLeft')
+  step()
+  assert.ok(Math.abs(pose.z + 0.9) < 1e-9)
+  key('Shift', false, 'ShiftRight')
+  key('w', false)
+  step()
+  assert.equal(pose.x, 0)
+  press('d', true)
+  reset()
+  step()
+  assert.equal(pose.x, 0)
+  press('a', true)
+  step()
+  assert.ok(Math.abs(pose.x + 0.3) < 1e-9)
+})
+
+test('a second finger can look while walking, without stealing an active canvas drag', () => {
+  const { pointer, press, step, pose, ui } = player()
+  const finger = { pointerId: 2, pointerType: 'touch', isPrimary: false }
+  press('w', true)
+  pointer('pointerdown', 0, 0, finger)
+  pointer('pointerdown', 50, 0, { ...finger, pointerId: 3 })
+  assert.equal(ui.captured, 2)
+  pointer('pointermove', 10, 0, finger)
+  pointer('pointerup', 10, 0, finger)
+  step()
+  assert.equal(pose.yaw, -0.06)
+  assert.ok(pose.z < 0)
+})
+
+test('the phone validates, saves and resets bindings independently of the touch pad and arrows', () => {
+  const { key, press, step, pose } = player()
+  let saved: string | null = null
+  const storage = {
+    getItem: (name: string) => name === 'babelion.keys' ? saved : null,
+    setItem(name: string, value: string) { saved = value },
+  }
+  class Field {
+    value = ''
+    textContent = ''
+    onchange?: () => void
+    onclick?: () => void
+    role = ''
+    children: (Field | string)[] = []
+    options = new Map<string, string>()
+    append(...items: (Field | string)[]) { this.children.push(...items) }
+    add(option: { text: string, value: string }) { this.options.set(option.value, option.text) }
+  }
+  const selects: Field[] = []
+  let reset: Field, status: Field
+  function createElement(tag: string) {
+    assert.ok(['p', 'label', 'select', 'button'].includes(tag))
+    const element = new Field()
+    if (tag === 'select') selects.push(element)
+    if (tag === 'button') reset = element
+    if (tag === 'p') status = element
+    return element
+  }
+  Object.assign(document, { createElement })
+  Object.assign(window, { localStorage: storage, Option: class { constructor(text: string, value: string) { Object.assign(this, { text, value }) } } })
+  function open() {
+    selects.length = 0
+    const container = new Field()
+    setupBindings(container as unknown as HTMLElement)
+    return { reset, status, container }
+  }
+  function bind(i: number, value: string) {
+    selects[i].value = value
+    selects[i].onchange!()
+  }
+  const first = open()
+  assert.equal(first.status.textContent, '')
+  assert.equal(first.status.role, 'status')
+  assert.match(first.reset.textContent, /Réinitialiser/)
+  assert.deepEqual(first.container.children.slice(5), [first.reset, first.status])
+  for (const [i, select] of selects.entries()) {
+    const label = first.container.children[i] as Field
+    assert.ok(label.children[0])
+    assert.equal(label.children[1], select)
+    assert.equal(select.options.get('i'), 'I')
+    assert.equal(select.options.get('shift'), 'Maj')
+  }
+  saved = 'i,j'
+  assert.equal(open().container.children.length, 7)
+  assert.equal(selects[0].value, 'z/w')
+  saved = 'i,j,k,l,Tab'
+  const panel = open()
+  assert.equal(key('Tab'), true)
+  assert.equal(selects[0].value, 'z/w')
+  bind(0, 'q')
+  assert.match(panel.status.textContent, /déjà utilisée/)
+  assert.equal(selects[0].value, 'z/w')
+  const custom = ['i', 'j', 'k', 'l', 'r']
+  custom.forEach((value, i) => bind(i, value))
+  assert.match(panel.status.textContent, /mises à jour/)
+  assert.equal(saved, custom.join(','))
+  const restored = open()
+  assert.deepEqual(selects.map(select => select.value), custom)
+  for (const old of ['w', 'z', 'a', 'q', 's', 'd', 'Shift']) assert.equal(key(old), true)
+  key('I')
+  key('r')
+  step()
+  assert.ok(Math.abs(pose.z + 0.6) < 1e-9)
+  key('i', false)
+  key('r', false)
+  press('shift', true)
+  press('s', true)
+  step()
+  assert.equal(pose.z, 0)
+  press('s', false)
+  press('shift', false)
+  key('ArrowUp')
+  step()
+  assert.ok(Math.abs(pose.z + 0.3) < 1e-9)
+  key('ArrowUp', false)
+  storage.setItem = () => { throw Error('unavailable') }
+  restored.reset.onclick!()
+  assert.match(restored.status.textContent, /session/)
+  assert.equal(key('i'), true)
+  assert.equal(key('z'), false)
+  storage.getItem = () => { throw Error('unavailable') }
+  assert.match(open().status.textContent, /indisponible/)
+})
 
 test('running and ground clicks stop at all six walls and corners', () => {
   for (let i = 0; i < 12; i++) {

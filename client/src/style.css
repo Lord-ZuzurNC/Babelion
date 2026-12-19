@@ -28,3 +28,10 @@ input { min-width: 0; }
   padding: 2px 5px; background: #111518ed; white-space: nowrap;
   font: bold clamp(12px, 1.5vw, 18px) monospace;
 }
+#keys { margin-bottom: 16px; }
+#keys summary { cursor: pointer; color: var(--primary); line-height: var(--target); }
+#keys label { display: flex; align-items: center; justify-content: space-between; margin-block: 8px; }
+#keys select {
+  font: inherit; width: 6em; min-height: var(--target); padding: 8px;
+  color: var(--on-surface); background: var(--background); border: 1px solid var(--secondary);
+}
