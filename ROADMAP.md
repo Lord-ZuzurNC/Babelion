@@ -2,13 +2,13 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.0.2b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.2b). The next two version numbers are reserved for work in progress.
+The latest validated tag is [v0.0.3b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.3b).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
 | Foundation | [v0.0.1b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.1b) | Merged, tagged | Clean npm install, strict type check, production build and documentation checks passed. |
 | Coordinates | v0.0.2b | Merged, tagged | GEO parsing, canonical form, random selection and pose restoration. Main adds regression and mutation tests after the tag. |
-| Architecture | v0.0.3b | In progress | The lobby and a room with four walls of shelves are connected. Verify circulation beyond the closed passage. |
+| Architecture | v0.0.3b | Merged, tagged | Reciprocal room passages, floor boundaries, a simulated fountain and four walls of shelves. Tested in Chromium and with seven GEO tests. |
 | Movement | v0.0.4b | In progress | Keyboard, drag, click, collisions and emulated touch exercised. Physical touch checks and key remapping remain open. |
 
 The Movement checkout runs 19 ordinary tests. Stryker detected 385 of 397 mutations across GEO and controls (382 killed, three timeouts and 12 survivors). The 96.98% score excludes rendering and UI integration.

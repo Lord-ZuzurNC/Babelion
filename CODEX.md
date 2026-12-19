@@ -12,13 +12,9 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Coordinates (v0.0.2b).** GEO parsing, canonical formatting, random selection and exact pose restoration work at depth zero. Run npm test for regression tests.
 
-**Architecture (in progress).** The 160 × 90 scene at 16:9 includes the lobby, a simulated counter, one reusable room with four walls of 160 decorative books each, a return door and a closed passage. Click a door or press Tab to dial.
+**Validation on main.** Run `npm run test:mutation` in `client/` after the ordinary tests. GEO scored 99.28% (134 killed, three timeouts and one survivor). The survivor removes the explicit zero-fill check. With the current grammar, 16 digits plus an internal compression require at least 32 characters, already rejected by the 31-character limit. Keep the explicit guard for clarity. Stryker uses the Node command runner and excludes tsconfig.json from its sandbox. Type checking remains part of the production build.
 
-**Movement (in progress).** Test walking, running and ground clicks with npm test. The play area keeps 30 cm clear of the shelves and 25 cm clear of the fountain. Physical touch testing and remapping are pending.
-
-**Validation on main.** Run `npm run test:mutation` in `client/` after the ordinary tests. GEO scored 99.21% (123 killed, three timeouts and one survivor). The survivor removes the explicit zero-fill check. With the current grammar, 16 digits plus an internal compression require at least 32 characters, already rejected by the 31-character limit. Keep the explicit guard for clarity. Stryker uses the Node command runner and excludes tsconfig.json from its sandbox. Type checking remains part of the production build.
-
-**Next step.** Continue Architecture and Movement separately from the tagged client. See ROADMAP.md for pending checks and README.md for prototype measurements.
+**Architecture (v0.0.3b).** Reciprocal arches connect consecutive GEO values within one floor. Zero is reserved for the lobby. Chromium passed the adjacent-room round trip and 100 phone cycles. Next, complete Movement. See ROADMAP.md for pending checks and README.md for prototype measurements.
 
 ## Provenance
 

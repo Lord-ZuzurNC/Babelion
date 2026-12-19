@@ -55,3 +55,10 @@ export function randomGeo(): bigint {
     if (geo !== 0n) return geo
   }
 }
+
+// A floor is a chain of rooms. Both ends lead back to the lobby.
+export function adjacent(geo: bigint, forward: boolean): bigint {
+  const room = geo & 15n
+  if (forward) return room === 15n ? 0n : geo + 1n
+  return room === 0n ? 0n : geo - 1n
+}

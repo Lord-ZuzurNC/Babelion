@@ -18,7 +18,7 @@ function texture(draw: (ctx: CanvasRenderingContext2D) => void) {
 }
 
 function portal(i: number, lobby: boolean) {
-  const closed = lobby ? i >= 2 && i <= 4 : i === 2
+  const closed = lobby && i >= 2 && i <= 4
   const map = texture(ctx => {
     ctx.beginPath()
     ctx.arc(64, 48, 62, Math.PI, 2 * Math.PI)
@@ -35,15 +35,15 @@ function portal(i: number, lobby: boolean) {
     ctx.stroke()
     const digits = ['111101101101111', '010110010010111', '111001111100111',
       '111001111001111', '101101111001001', '111100111001111']
-    const glyph = lobby ? digits[i] : closed ? '000101010101000' : '000101000101000'
+    const glyph = lobby ? digits[i] : i === 2 ? '000100010100000' : '000001010001000'
     for (let j = 0; j < 15; j++) {
       if (glyph[j] === '1') ctx.fillRect(43 + j % 3 * 14, 24 + Math.floor(j / 3) * 10, 14, 10)
     }
   })
   const door = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 4.4),
     new THREE.MeshBasicMaterial({ map, alphaTest: .5, fog: false }))
-  if (lobby || !closed) door.userData.door = i
-  door.userData.label = lobby ? doors[i] + (closed ? ' · Fermé' : '') : closed ? 'Passage fermé' : 'Accueil'
+  door.userData.door = i
+  door.userData.label = lobby ? doors[i] + (closed ? ' · Fermé' : '') : i === 2 ? 'Suivante' : 'Précédente'
   door.position.set(0, 2.2, -7.94)
   return door
 }
@@ -124,7 +124,7 @@ export function createScene(lobby: boolean): THREE.Scene {
       for (let j = 0; j < 13; j++) {
         const a = j * Math.PI / 12
         box(1.84 * Math.cos(a), 2.76 + 1.84 * Math.sin(a), -7.85, .46, .45, .32,
-          j === 6 && (lobby || i === 3) ? gold : shadow, a)
+          j === 6 ? gold : shadow, a)
       }
     } else {
       const bindings = [0x773f31, 0xc98a53, 0x38585c, 0x94afa9, 0x472e2c, 0xe2c393]

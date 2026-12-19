@@ -12,14 +12,15 @@
 
 Babelion is a 3D library where every book will have an address. Imagine finding a page, sending its address to a friend and reading the same words on two devices, even when the library's servers are offline.
 
-**Genesis is in development.** The first two beta tags contain the project foundation and address logic. The 3D prototype is still being tested. There is no installer yet. The books are decorative, the fountain count is simulated and multiplayer is planned for Nexus.
+**Genesis is in development.** The 3D prototype is available from the Architecture beta onward. There is no installer yet. The books are decorative, the fountain count is simulated and multiplayer is planned for Nexus.
 
 ### A first walk through the prototype
 
 1. Start at the fountain in the hall, marked `::`. Click or tap **0 · Origine** to reach the first reading room, `::1`.
 2. Click the floor to walk towards a shelf. Drag to look around. Pick a book spine you can recognize.
 3. Go back with **Retour**. In the hall, take **5 · Réminiscence**. You should be facing the same book at the same distance.
-4. Try **1 · Hasard** for a random room address. The prototype reuses one room design, so watch the address change.
+4. Turn around and take **Suivante** to the next room. Turn around again and take **Précédente** to come back. In this prototype, the rooms form a chain on each floor. Both ends lead to the hall.
+5. Back in the hall, try **1 · Hasard** for a random room address. The prototype reuses one room design, so watch the address change.
 
 | To… | Use |
 |---|---|
@@ -34,7 +35,7 @@ The phone accepts `::` for the hall, `::1` for the first room, `*` for a random 
 
 ### Run locally
 
-Use Git, Node.js 26 with npm, Python 3.11+ for documentation checks and a WebGL 2 browser. From the repository root, run the following commands. The main branch currently opens the client scaffold. If you have the development checkout, switch to `codex/v0.0.4b-movement` for the interactive scene before installing dependencies.
+Use Git, Node.js 26 with npm, Python 3.11+ for documentation checks and a WebGL 2 browser. From the repository root, run the following commands. The main branch includes the interactive scene.
 
 ```sh
 python3 scripts/check_docs.py
