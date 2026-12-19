@@ -12,7 +12,9 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Coordinates (v0.0.2b).** GEO parsing, canonical formatting, random selection and exact pose restoration work at depth zero. Run npm test for regression tests.
 
-**Architecture (in progress).** The 160 × 90 scene at 16:9 includes the lobby, a simulated counter, one reusable room with four walls of 160 decorative books each, a return door and a closed passage. Click a door or press Tab to dial. Next, validate movement near walls and the fountain.
+**Architecture (in progress).** The 160 × 90 scene at 16:9 includes the lobby, a simulated counter, one reusable room with four walls of 160 decorative books each, a return door and a closed passage. Click a door or press Tab to dial.
+
+**Movement (in progress).** Test walking, running and ground clicks with npm test. The play area keeps 30 cm clear of the shelves and 25 cm clear of the fountain. Physical touch testing and remapping are pending.
 
 ## Provenance
 

@@ -3,17 +3,31 @@ import type { Pose } from './geo.ts'
 const walls = Array.from({ length: 6 }, (_, i) => ({
   x: Math.sin(i * Math.PI / 3), z: -Math.cos(i * Math.PI / 3),
 }))
-const radius = 1.4
+const wallLimit = 7.2
+const halfSide = wallLimit / Math.sqrt(3)
+const radius = 1.65
 type Point = { x: number, z: number }
 
 function constrain(point: Point, lobby: boolean) {
-  for (const { x, z } of walls) {
-    const excess = Math.max(0, point.x * x + point.z * z - 7.7)
-    point.x -= excess * x
-    point.z -= excess * z
+  let nearest: Point | undefined
+  let max = wallLimit
+  for (const wall of walls) {
+    const distance = point.x * wall.x + point.z * wall.z
+    if (distance > max) {
+      max = distance
+      nearest = wall
+    }
   }
+  if (nearest) {
+    // Project onto the finite side so both walls agree at a corner.
+    const { x, z } = nearest
+    const along = Math.max(-halfSide, Math.min(halfSide, point.z * x - point.x * z))
+    point.x = wallLimit * x - along * z
+    point.z = wallLimit * z + along * x
+  }
+  if (!lobby) return
   const distance = Math.hypot(point.x, point.z)
-  if (lobby && distance < radius) {
+  if (distance < radius) {
     point.x = distance ? point.x * radius / distance : 0
     point.z = distance ? point.z * radius / distance : radius
   }
@@ -90,8 +104,16 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
       target = undefined
       const sin = Math.sin(pose.yaw), cos = Math.cos(pose.yaw)
       const stride = speed * dt / Math.hypot(forward, right)
+      const x = pose.x, z = pose.z
       pose.x += (right * cos - forward * sin) * stride
       pose.z -= (right * sin + forward * cos) * stride
+      if (lobby && (x || z) && Math.hypot(pose.x, pose.z) < radius) {
+        // Slide along the tangent without adding speed on glancing impacts.
+        const distance = Math.hypot(x, z)
+        const correction = (radius - (pose.x * x + pose.z * z) / distance) / distance
+        pose.x += x * correction
+        pose.z += z * correction
+      }
     } else if (target) {
       constrain(target, lobby)
       const x = target.x - pose.x, z = target.z - pose.z
@@ -103,9 +125,10 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
       } else {
         const stride = speed * dt / distance
         if (lobby && Math.hypot(pose.x + x * stride, pose.z + z * stride) < radius) {
-          // Follow the shorter arc until a straight step clears the fountain.
+          // Spend only the remaining stride on the arc after reaching the rim.
           const side = pose.x * z < pose.z * x ? -1 : 1
-          const angle = Math.atan2(pose.z, pose.x) + side * speed * dt / radius
+          const arc = speed * dt - (Math.hypot(pose.x, pose.z) - radius)
+          const angle = Math.atan2(pose.z, pose.x) + side * arc / radius
           pose.x = radius * Math.cos(angle)
           pose.z = radius * Math.sin(angle)
         } else {
