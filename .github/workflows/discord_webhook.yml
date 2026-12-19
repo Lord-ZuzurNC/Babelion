@@ -1,0 +1,25 @@
+name: Notify Discord · Babelion
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Lord-ZuzurNC/discord-commit-webhook@v1
+        with:
+          webhook_url: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          color: 'F6CB72'
+          repo_format: 'ℵ · {repo}'
+          title_format: '📚 {count} new {commits} on {branch}'
+          commit_format: '📖 {sha} {subject} — {author}'
+          footer_format: ':: {branch} · {pusher}'
+          more_format: '➕ {count} more {commits}'
+          release_title_format: '🏷️ New release: {name}'
+          release_footer_format: 'ℵ · {repo} · {tag}'
