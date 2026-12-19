@@ -1,0 +1,20 @@
+@import "./tokens.css";
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body { margin: 0; background: var(--background); color: var(--on-surface); font: var(--body); }
+h1 { font: var(--title); }
+canvas.world { display: block; width: 100%; image-rendering: pixelated; }
+.phone { padding: var(--space-md); background: var(--surface); max-block-size: 100dvh; overflow: auto; }
+.book { font-family: Georgia, serif; max-width: 80ch; overflow-wrap: anywhere; white-space: pre-wrap; }
+.address { font: var(--address); overflow-wrap: anywhere; user-select: text; }
+.status { color: var(--secondary); background: var(--background); }
+[role="alert"] { color: var(--error); background: var(--surface); }
+a { color: var(--primary); }
+button, input { font: inherit; min-height: var(--target); min-width: var(--target); }
+button { padding: 12px 20px; border: 0; border-radius: var(--radius-sm); color: var(--on-primary); background: var(--primary); cursor: pointer; }
+button:disabled { cursor: default; color: var(--secondary); background: var(--surface); }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+@media (min-width: 48rem) { .phone { padding: var(--space-lg); } }
+@media (prefers-reduced-motion: reduce) {
+  .phone, .travel, .book { transition: none; animation: none; }
+}
