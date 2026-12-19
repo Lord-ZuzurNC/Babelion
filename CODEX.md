@@ -10,7 +10,9 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Main risk.** A 64-bit GEO covers only a small fraction of all books. The proposed model adds depth and allows a partial last room. Verify the implementation before claiming a bijection. The shuffle, performance and lobby capacity still need validation.
 
-**Next step.** Implement and test GEO navigation independently of rendering.
+**Coordinates (v0.0.2b).** GEO parsing, canonical formatting, random selection and exact pose restoration work at depth zero. Run npm test for regression tests.
+
+**Next step.** Build the hexagonal scene and test movement.
 
 ## Provenance
 
