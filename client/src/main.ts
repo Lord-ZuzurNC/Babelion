@@ -1,5 +1,5 @@
 import { PerspectiveCamera, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
-import { formatGeo, parseGeo, randomGeo, travel, type State } from './geo.ts'
+import { adjacent, formatGeo, parseGeo, randomGeo, travel, type State } from './geo.ts'
 import { createScene } from './scene.ts'
 import { controls } from './controls.ts'
 
@@ -32,8 +32,14 @@ canvas.addEventListener('webglcontextrestored', resize)
 function describe() {
   location.textContent = state.current.geo === 0n ? ':: Accueil' : formatGeo(state.current.geo)
   status.textContent = scene === lobby ? '6 sessions simulées' : ''
+  if (scene === room) {
+    for (const { door, label } of labels) {
+      if (door.parent !== room) continue
+      const next = adjacent(state.current.geo, door.userData.door === 2)
+      label.textContent = next === 0n ? 'Accueil' : door.userData.label + ' · ' + (next & 15n).toString(16)
+    }
+  }
 }
-describe()
 
 function error(text: string) {
   (dialog.open ? message : status).textContent = text
@@ -45,12 +51,17 @@ function go(address: string) {
   const target = address === '*' ? randomGeo() : address === '~' ? '~' : parsed?.geo
   if (target === undefined) return error('Adresse GEO invalide.')
   if (target === '~' && !state.last) return error('Aucune salle mémorisée.')
+  arrive(target)
+}
+
+function arrive(target: bigint | '~') {
   dirty = true
   state = travel(state, target)
   scene = state.current.geo === 0n ? lobby : room
   if (scene === lobby) state.current = { ...arrival }
   movement.reset()
   dialog.close()
+  canvas.focus()
   describe()
 }
 
@@ -62,7 +73,16 @@ function interact(x: number, y: number) {
   const { door, floor } = hit.object.userData
   if (floor) return movement.walk(hit.point.x, hit.point.z)
   if (door === undefined) return
-  if (scene === room) return go('::')
+  if (scene === room) {
+    const forward = door === 2
+    arrive(adjacent(state.current.geo, forward))
+    if (scene === room) {
+      // Start inside the reciprocal arch, facing into the new room.
+      const yaw = forward ? 0 : Math.PI / 3
+      Object.assign(state.current, { x: 5.5 * Math.sin(yaw), z: 5.5 * Math.cos(yaw), yaw })
+    }
+    return
+  }
   const target = ['::1', '*', null, null, null, '~'][door]
   if (target) go(target)
   else error('Porte indisponible dans Genesis.')
@@ -96,7 +116,7 @@ window.addEventListener('keydown', event => {
   if (event.key === 'Tab' || event.key === 'Escape') {
     event.preventDefault()
     openPhone()
-  } else if (event.key === 'Enter' && document.activeElement === document.body) {
+  } else if (event.key === 'Enter' && (document.activeElement === document.body || document.activeElement === canvas)) {
     interact(canvas.clientWidth / 2, canvas.clientHeight / 2)
   }
 })
@@ -108,6 +128,7 @@ const labels = [...lobby.children, ...room.children].filter(object => object.use
   document.body.append(label)
   return { door, label }
 })
+describe()
 const point = new Vector3()
 
 let previous = performance.now()

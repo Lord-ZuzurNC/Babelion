@@ -1,0 +1,10 @@
+{
+  "testRunner": "command",
+  "commandRunner": { "command": "node --test test/*.test.ts" },
+  "coverageAnalysis": "off",
+  "ignorePatterns": ["tsconfig.json", "dist"],
+  "mutate": ["src/geo.ts"],
+  "reporters": ["clear-text"],
+  "thresholds": { "break": 95 },
+  "concurrency": 4
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { formatGeo, parseGeo, randomGeo, travel, type State } from '../src/geo.ts'
+import { adjacent, formatGeo, parseGeo, randomGeo, travel, type State } from '../src/geo.ts'
 
 const lobby: State = {
   current: { geo: 0n, x: 0, z: 0, yaw: 0, pitch: 0 },
@@ -38,7 +38,7 @@ test('rejects malformed, oversized and out-of-range destinations', () => {
     assert.equal(parseGeo(input), null, input)
   }
   for (const geo of [-1n, 1n << 64n]) {
-    assert.throws(() => formatGeo(geo), RangeError)
+    assert.throws(() => formatGeo(geo), { name: 'RangeError', message: /64 unsigned bits/ })
     assert.equal(travel(lobby, geo), lobby)
   }
 })
@@ -65,4 +65,28 @@ test('Chance draws eight bytes and retries the reserved lobby', (t) => {
   })
   assert.equal(randomGeo(), 0xffffffffffffffffn)
   assert.equal(draws, 2)
+})
+
+test('the highest room is reachable and the lobby never replaces history', () => {
+  const max = 0xffffffffffffffffn
+  const room = travel(lobby, max)
+  assert.equal(room.current.geo, max)
+  assert.equal(room.last, null)
+  const back = travel(room, 0n)
+  back.current.x = 2
+  assert.deepEqual(travel(back, 0n), back)
+  assert.deepEqual(travel(back, 1n).last, room.current)
+})
+
+test('passages are reciprocal and never overflow into another floor', () => {
+  for (const base of [0n, 16n, 0xfffffffffffffff0n]) {
+    const first = base || 1n
+    assert.equal(adjacent(first, false), 0n)
+    for (let geo = first; geo < base + 15n; geo++) {
+      const next = adjacent(geo, true)
+      assert.equal(next, geo + 1n)
+      assert.equal(adjacent(next, false), geo)
+    }
+    assert.equal(adjacent(base + 15n, true), 0n)
+  }
 })

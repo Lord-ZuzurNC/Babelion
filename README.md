@@ -1,2 +1,112 @@
-# Babelion
-Everything that can be written has been. Everything that can be seen exists. Everything that can be heard resonnate somewhere. It just needs to be discovered. Welcome to Babelion. 
+# :: Babelion
+
+> Everything that can be written has already been written.<br>
+> Everything that can be seen already exists.<br>
+> Everything that can be heard echoes somewhere.<br>
+> All that remains is to find it.<br>
+> Welcome to Babelion.
+
+[Explore](#explore) · [Contribute](#contribute) · [Architecture](#architecture) · [Measurements](#measurements) · [Roadmap](ROADMAP.md)
+
+## Explore
+
+Babelion is a 3D library where every book will have an address. Imagine finding a page, sending its address to a friend and reading the same words on two devices, even when the library's servers are offline.
+
+**Genesis is in development.** The 3D prototype is available from the Architecture beta onward. There is no installer yet. The books are decorative, the fountain count is simulated and multiplayer is planned for Nexus.
+
+### A first walk through the prototype
+
+1. Start at the fountain in the hall, marked `::`. Click or tap **0 · Origine** to reach the first reading room, `::1`.
+2. Click the floor to walk towards a shelf. Drag to look around. Pick a book spine you can recognize.
+3. Go back with **Retour**. In the hall, take **5 · Réminiscence**. You should be facing the same book at the same distance.
+4. Turn around and take **Suivante** to the next room. Turn around again and take **Précédente** to come back. In this prototype, the rooms form a chain on each floor. Both ends lead to the hall.
+5. Back in the hall, try **1 · Hasard** for a random room address. The prototype reuses one room design, so watch the address change.
+
+| To… | Use |
+|---|---|
+| Walk or run | WASD or ZQSD, hold Shift to run |
+| Look around | Drag, or use the left and right arrows to turn |
+| Travel | Click a door or open **Téléphone** with Tab |
+| Return | Right-click or choose **Retour** |
+
+The phone accepts `::` for the hall, `::1` for the first room, `*` for a random destination and `~` for the last saved location. A partial path like `1.0.a` selects a region in the planned atlas. Add `::` to turn it into a room address. An invalid address leaves you in place. History currently lasts only for the open session.
+
+## Contribute
+
+### Run locally
+
+Use Git, Node.js 26 with npm, Python 3.11+ for documentation checks and a WebGL 2 browser. From the repository root, run the following commands. The main branch includes the interactive scene.
+
+```sh
+python3 scripts/check_docs.py
+cd client
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. No game server or account is required. The interface is currently in French.
+
+### Verify a change
+
+Run these commands in `client/`.
+
+| Command | What it checks |
+|---|---|
+| `npm test` | Node's regression tests for the checked-out branch |
+| `npm run build` | Strict TypeScript checks and a production build in `dist/` |
+| `npm run test:mutation` | Stryker changes one piece of logic at a time and reruns the tests |
+
+For example, replacing `geo > maxGeo` with `geo >= maxGeo` wrongly rejects the last room. A good test detects that change. For each survivor, decide whether behavior actually differs. If it does, add a small regression test. Inspect timeouts separately. The configured minimum overall score is 95%. Stryker runs during development only.
+
+Start with [the product requirements](PRODUCT.md) and [the acceptance criteria](ROADMAP.md). Keep a step on its own branch. Record the checks and open questions before merging. See [the contributor instructions](AGENTS.md) for branch cleanup and [the design guide](DESIGN.md) for visual changes.
+
+## Architecture
+
+### What runs today
+
+The TypeScript address module is independent of Three.js. It parses an address, normalizes it and keeps a snapshot of the last room position and camera angles. A visit to the hall preserves that snapshot. The prototype draws a 3D scene on a small canvas and places readable controls on top at display resolution.
+
+A GEO contains 16 hexadecimal digits, or 64 bits. Store it as a `bigint` in JavaScript. An eight-byte value identifies one location within a depth. Zero is reserved for the hall. A single `::` expands to the missing zeros. When writing a GEO, compress the longest run of zeros, choosing the first in a tie.
+
+### How a book will get its address
+
+The [proposed text format](docs/CORE.md) gives each page 40 lines of 80 symbols from a 29-symbol alphabet. A book contains 410 pages. There are therefore `Q = 29^3200` possible pages and `N = Q^410` possible books. A room holds `4 × 5 × 32 = 640` books.
+
+One layer of rooms cannot hold all those books. The proposal adds a nonnegative depth `D`. For a room number `g` between 1 and `G = 2^64 − 1`, use one-based wall, shelf and book numbers.
+
+```text
+slot = ((wall − 1) × 5 + shelf − 1) × 32 + book − 1
+rank = (D × G + g − 1) × 640 + slot
+```
+
+Room 1 at depth zero contains ranks 0 through 639. Room 2 begins at 640. Reject ranks at or above `N` because the final room can be partial. Division by 640 recovers the room index and the remainder gives the slot. The page number moves the reader within that volume.
+
+For direct access to page 203, the proposed decoder needs the first block and block 202, counting from zero. Indexing the blocks avoids regenerating 409 other pages. Importing an arbitrary full address may still require reading the entire address. The shuffle and the native and WebAssembly implementations still need validation.
+
+### Saving bytes and rendering work
+
+- **Pixels.** At 16:9, 160 × 90 means 14,400 pixels per frame, one quarter of 320 × 180. The client draws locally. Reducing the resolution changes rendering work, not the number of bytes sent by a server.
+- **Geometry.** The prototype groups shelves and book spines into instances of the same box. It reuses two scenes and skips rendering when neither camera nor scene changes.
+- **Addresses.** A compact GEO takes eight bytes. A full book rank can require 796,709 bytes. A short fingerprint can check an address but cannot reconstruct every book.
+- **Presence.** The proposed 18-byte movement packet uses 4 bytes for the session, 6 for position, 4 for orientation, 2 for animation and flags, and 2 for sequencing. Batching can share the zone identifier. A server can discard stale motion updates while preserving reliable travel events.
+
+For `P` moving players at 10 updates per second and at most `K` recipients per player, the estimated outgoing payload is `180 × P × min(P − 1, K)` bytes/s. With 1,000 players and 32 recipients that is 5.76 MB/s before framing. This is a calculation for a future server. See [the protocol proposal](PRODUCT.md).
+
+## Measurements
+
+One production build of the Movement prototype (commit `36f2d6e`) ran in headless Chromium 155 on Linux with an Intel Core i7-13700KF and software WebGL. After warm-up, the test used a 390 × 844 CSS viewport, a 42 × 90 drawing buffer and emulated touch. Each timed cycle returned to the hall and reopened the saved room by phone, waiting one animation frame after each transition.
+
+| Measurement | Result |
+|---|---|
+| Production HTML, CSS and JavaScript, Vite gzip estimate | 139.16 kB total |
+| 100 round trips | 3.32 s |
+| Round-trip duration, p50 / p95 / p99 | 33.3 / 33.6 / 33.7 ms |
+| JavaScript heap after forced collection, before → after | 4.43 → 4.61 MB |
+
+These timings include the two frame waits. They do not measure raw frame cost or prove sustained 60 fps. A single heap comparison cannot establish leak freedom. Total process memory, GPU usage, physical phones and live network traffic remain unmeasured.
+
+To compare builds, keep the same device, browser, viewport and cache state. Record the commit and the gzip sizes from `npm run build`. Repeat the same route 100 times, verify both destinations on each trip and report the timing distribution separately from memory. The initial budgets are [listed in PRODUCT.md](PRODUCT.md).
+
+## License
+
+[MIT](LICENSE)

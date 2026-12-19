@@ -8,7 +8,7 @@ export function parseGeo(input: string): Address | null {
   const parts = input.split('::')
   if (parts.length > 2 || parts.some(part => part && !dottedDigits.test(part))) return null
 
-  const [left = '', right] = parts
+  const [left, right] = parts
   const prefix = left.replaceAll('.', '')
   if (right === undefined) {
     if (prefix.length < 16) return { kind: 'path', path: left.toLowerCase() }
@@ -54,4 +54,11 @@ export function randomGeo(): bigint {
     const geo = view.getBigUint64(0)
     if (geo !== 0n) return geo
   }
+}
+
+// A floor is a chain of rooms. Both ends lead back to the lobby.
+export function adjacent(geo: bigint, forward: boolean): bigint {
+  const room = geo & 15n
+  if (forward) return room === 15n ? 0n : geo + 1n
+  return room === 0n ? 0n : geo - 1n
 }
