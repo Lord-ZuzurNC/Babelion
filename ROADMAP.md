@@ -1,6 +1,23 @@
 # Babelion roadmap
 
-All milestones are planned. Version 1.0 targets the first public demonstration of the complete text experience. The 0.x releases validate individual risks. Names and scope may change.
+## Genesis progress
+
+The latest validated tag is [v0.0.2b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.2b). The next two version numbers are reserved for work in progress.
+
+| Step | Version | Status | Evidence and remaining work |
+|---|---|---|---|
+| Foundation | [v0.0.1b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.1b) | Merged, tagged | Clean npm install, strict type check, production build and documentation checks passed. |
+| Coordinates | v0.0.2b | Merged, tagged | GEO parsing, canonical form, random selection and pose restoration. Main adds regression and mutation tests after the tag. |
+| Architecture | v0.0.3b | In progress | The lobby and a room with four walls of shelves are connected. Verify circulation beyond the closed passage. |
+| Movement | v0.0.4b | In progress | Keyboard, drag, click, collisions and emulated touch exercised. Physical touch checks and key remapping remain open. |
+
+The Movement checkout runs 19 ordinary tests. Stryker detected 385 of 397 mutations across GEO and controls (382 killed, three timeouts and 12 survivors). The 96.98% score excludes rendering and UI integration.
+
+The next features are the variable fountain counter, phone polish and performance validation. See [measurements](README.md) for the current prototype baseline.
+
+## Milestones
+
+Version 1.0 targets the first public demonstration of the complete text experience. The 0.x releases validate individual risks. Names and scope may change.
 
 | Version | Deliverable | Exit criteria |
 |---|---|---|
@@ -27,7 +44,10 @@ All milestones are planned. Version 1.0 targets the first public demonstration o
 
 Freeze address vocabulary and the text profile after proof and measurement. Choose reference devices, node storage and first-visit rules. Define lobby authority, counter scope and federation conflict handling before claiming a worldwide total.
 
-## Release policy
+## Branches and releases
+
+Keep each step on its own branch until its acceptance checks pass. Merge validated work into `main`, verify the remote commit and keep the release tag. Delete merged step branches locally and remotely. Keep `docs/babelion` available for parallel edits to the README, roadmap and handoff. Sync it with `main` before editing, then check links and merge the documentation back.
+
 
 Each step has a branch named `codex/vX.Y.Zb-step`. Tag validated beta steps in numeric order, starting with `v0.0.1b` (Foundation), `v0.0.2b` (Coordinates), `v0.0.3b` (Architecture) and `v0.0.4b` (Movement). Continue from `v0.0.9b` to `v0.0.10b` as needed until Genesis ships as `v0.1.0`. Betas may also follow a stable release.
 
