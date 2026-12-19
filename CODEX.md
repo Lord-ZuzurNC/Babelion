@@ -2,7 +2,7 @@
 
 AGENTS.md is the automatic entry point for repository instructions. This handoff captures key decisions so work can continue without the original conversation.
 
-**Initial state.** Design and styles are ready. The game remains to be built. Preparation branch `docs/babelion`. Check the actual branch and manifests before starting. The original MIT license and README are preserved.
+**Foundation (v0.0.1b).** The client scaffold uses strict TypeScript, Vite and Three.js. From `client/` with Node 26 and npm, run `npm ci`, `npm test`, `npm run build` and `npm run dev`. No engine or server yet. See ROADMAP.md for tag and release rules.
 
 **Creator's intent.** Build a world so vast that even visiting 1% of all books is out of reach, yet any work can always be found again. Prioritize a small footprint, extremely low resolution, proximity multiplayer and natural navigation on AZERTY keyboards and mobile devices. Explain technical choices clearly and challenge assumptions with measurements. The Babelion name and four-dot `::` mark are settled.
 
@@ -10,11 +10,7 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Main risk.** A 64-bit GEO covers only a small fraction of all books. The proposed model adds depth and allows a partial last room. Verify the implementation before claiming a bijection. The shuffle, performance and lobby capacity still need validation.
 
-**Suggested next task.** Start Genesis steps 1–3 in ROADMAP.md. Deliver the journey `:: → ::1 → :: → door 5 → ::1` with navigation tests. Defer networking and whole books to later milestones.
-
-## Prompt for a new conversation
-
-> Resume Babelion in this repository. Read AGENTS.md, CODEX.md, PRODUCT.md, ROADMAP.md and DESIGN.md. Check the actual code, list gaps and implement the first unfinished part of Genesis with tests. Preserve confirmed decisions and distinguish assumptions from measurements. Keep repository documentation in English and reply in my language.
+**Next step.** Implement and test GEO navigation independently of rendering.
 
 ## Provenance
 

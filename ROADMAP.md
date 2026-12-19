@@ -26,3 +26,14 @@ All milestones are planned. Version 1.0 targets the first public demonstration o
 ## Decisions before publication
 
 Freeze address vocabulary and the text profile after proof and measurement. Choose reference devices, node storage and first-visit rules. Define lobby authority, counter scope and federation conflict handling before claiming a worldwide total.
+
+## Release policy
+
+Each step has a branch named `codex/vX.Y.Zb-step`. Tag validated beta steps in numeric order, starting with `v0.0.1b` (Foundation), `v0.0.2b` (Coordinates), `v0.0.3b` (Architecture) and `v0.0.4b` (Movement). Continue from `v0.0.9b` to `v0.0.10b` as needed until Genesis ships as `v0.1.0`. Betas may also follow a stable release.
+
+Patch versions (Z > 0) get Git tags only. Reserve GitHub Releases and distribution artifacts for minor and major milestones (Z = 0).
+
+| Channel | Git tag | GitHub prerelease | Distribution at a milestone |
+|---|---|---|---|
+| Beta | `vX.Y.Zb` | Yes | Optional installer and/or versioned Docker image with `docker-compose.yml`. Never update `latest`. |
+| Stable | `vX.Y.Z` | No | Installer, versioned Docker image and Docker `latest`, with `docker-compose.yml`. |
