@@ -38,7 +38,7 @@ test('rejects malformed, oversized and out-of-range destinations', () => {
     assert.equal(parseGeo(input), null, input)
   }
   for (const geo of [-1n, 1n << 64n]) {
-    assert.throws(() => formatGeo(geo), RangeError)
+    assert.throws(() => formatGeo(geo), { name: 'RangeError', message: /64 unsigned bits/ })
     assert.equal(travel(lobby, geo), lobby)
   }
 })
@@ -65,4 +65,15 @@ test('Chance draws eight bytes and retries the reserved lobby', (t) => {
   })
   assert.equal(randomGeo(), 0xffffffffffffffffn)
   assert.equal(draws, 2)
+})
+
+test('the highest room is reachable and the lobby never replaces history', () => {
+  const max = 0xffffffffffffffffn
+  const room = travel(lobby, max)
+  assert.equal(room.current.geo, max)
+  assert.equal(room.last, null)
+  const back = travel(room, 0n)
+  back.current.x = 2
+  assert.deepEqual(travel(back, 0n), back)
+  assert.deepEqual(travel(back, 1n).last, room.current)
 })

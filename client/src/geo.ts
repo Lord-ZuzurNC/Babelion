@@ -8,7 +8,7 @@ export function parseGeo(input: string): Address | null {
   const parts = input.split('::')
   if (parts.length > 2 || parts.some(part => part && !dottedDigits.test(part))) return null
 
-  const [left = '', right] = parts
+  const [left, right] = parts
   const prefix = left.replaceAll('.', '')
   if (right === undefined) {
     if (prefix.length < 16) return { kind: 'path', path: left.toLowerCase() }
