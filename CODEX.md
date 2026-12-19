@@ -20,6 +20,8 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Atmosphere (v0.0.5b).** Aleph ℵ is the single place at `::` with its own island and fountain. The library generator uses `style/v1` and a folded FNV-1a hash of the planet prefix for compatible mood and motif selections. The full room GEO drives local detail. Four palettes and three motifs are a starting set. Combinations can repeat. The visual hash is independent of the future book format. Returning to `::1` after visiting three other planets produced an identical screenshot in Chromium. The production gzip estimate rose from 140.63 to 142.19 kB.
 
+**Atrium (v0.0.6b).** Only Aleph uses the threefold scene scale. The viewpoint and walking speed stay at human scale. The collision radius is 4.5 m and the island edge has a 30 cm margin. All six distant arches respond to clicks. A temporary overhead view used 32 static figures, excluded from the build. The production gzip estimate is 142.34 kB. Next, drive the numeral with simulated counts in Fountain.
+
 ## Provenance
 
 Initial DESIGN, token, AGENTS and SKILL templates came from [design.dev](https://design.dev/ai/). Global styles, specifications and TOML profiles were adapted manually for [Codex](https://developers.openai.com/codex/subagents/). The original French DESIGN.md passed all 17 design.dev rules. That result applies to the original design file only.

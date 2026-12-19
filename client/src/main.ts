@@ -1,3 +1,4 @@
+import { alephScale } from './aleph.ts'
 import { setupTouch } from './touch.ts'
 import { setupBindings } from './bindings.ts'
 import { PerspectiveCamera, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
@@ -12,12 +13,12 @@ const status = document.querySelector('#status')!
 const message = document.querySelector('#message')!
 const location = document.querySelector('#location')!
 const renderer = new WebGLRenderer({ canvas })
-const camera = new PerspectiveCamera(68, 1, 0.05, 32)
+const camera = new PerspectiveCamera(68, 1, 0.05, 32 * alephScale)
 const { scene: lobby } = createScene(true)
 const { scene: room, configure } = createScene(false)
 let displayed = 0n
 const monolith = lobby.getObjectByName('monolith')!
-const arrival = { geo: 0n, x: -2.4, z: 6.4, yaw: -0.1, pitch: 0 }
+const arrival = { geo: 0n, x: -2.8 * alephScale, z: 6.4 * alephScale, yaw: -0.14, pitch: .14 }
 let state: State = { current: { ...arrival }, last: null }
 let scene = lobby
 
@@ -158,8 +159,8 @@ renderer.setAnimationLoop(now => {
       label.hidden = true
       continue
     }
-    point.copy(door.position)
-    point.y -= .95
+    door.getWorldPosition(point)
+    point.y -= .95 * scene.scale.y
     point.project(camera)
     label.hidden = Math.abs(point.z) > 1 || Math.abs(point.x) > .95 || Math.abs(point.y) > .9
     if (!label.hidden && scene === lobby) {

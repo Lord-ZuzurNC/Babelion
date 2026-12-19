@@ -1,15 +1,15 @@
+import { islandApothem, basinRadius } from './aleph.ts'
 import type { Pose } from './geo.ts'
 import { actionFor } from './bindings.ts'
 
 const walls = Array.from({ length: 6 }, (_, i) => ({
   x: Math.sin(i * Math.PI / 3), z: -Math.cos(i * Math.PI / 3),
 }))
-const wallLimit = 7.2
-const halfSide = wallLimit / Math.sqrt(3)
-const radius = 1.65
+const radius = basinRadius + .3
 type Point = { x: number, z: number }
 
 function constrain(point: Point, lobby: boolean) {
+  const wallLimit = lobby ? islandApothem - .3 : 7.2
   let nearest: Point | undefined
   let max = wallLimit
   for (const wall of walls) {
@@ -22,6 +22,7 @@ function constrain(point: Point, lobby: boolean) {
   if (nearest) {
     // Project onto the finite side so both walls agree at a corner.
     const { x, z } = nearest
+    const halfSide = wallLimit / Math.sqrt(3)
     const along = Math.max(-halfSide, Math.min(halfSide, point.z * x - point.x * z))
     point.x = wallLimit * x - along * z
     point.z = wallLimit * z + along * x

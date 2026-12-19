@@ -53,6 +53,8 @@ During loading, distort the phone and then the scene, reveal the destination and
 
 Aleph is the universal lobby at `::`. It exists outside time and space, everywhere and nowhere. Its architecture is unique and independent of the planetary generator. Only Aleph has a fountain. Six portals float beyond a walkable stone island amid suspended steps and fragments. The steps are scenery in Genesis. Select a portal directly.
 
+Aleph spans 48 m between opposite sides. Its 8.4 m basin surrounds a basalt monolith with the gold numeral in relief on all six faces. Allow several groups to gather and move independently. At a radius of 8 m, 32 evenly spaced positions have a center-to-center distance of 16 × sin(π / 32), about 1.57 m. This layout check makes no claim about server capacity.
+
 | Door | Function and acceptance criteria |
 |---|---|
 | 0 Origin | Reach `::1` at depth zero from any instance. |

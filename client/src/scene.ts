@@ -1,3 +1,4 @@
+import { alephScale } from './aleph.ts'
 import { libraryStyle } from './style-seed.ts'
 import * as THREE from 'three'
 
@@ -59,7 +60,8 @@ function portal(i: number, lobby: boolean) {
 export function createScene(lobby: boolean) {
   const scene = new THREE.Scene()
   let gold = 0xffcc69, stone = 0x385174, shadow = 0x101931
-  const fog = new THREE.Fog(0x0c2046, 12, 31)
+  if (lobby) scene.scale.setScalar(alephScale)
+  const fog = new THREE.Fog(0x0c2046, 12 * scene.scale.x, 31 * scene.scale.x)
   scene.fog = fog
   if (lobby) scene.background = texture(ctx => {
     const glow = ctx.createLinearGradient(0, 0, 0, 128)
@@ -78,9 +80,11 @@ export function createScene(lobby: boolean) {
   const paving = texture(ctx => {
     ctx.fillStyle = '#242f36'
     ctx.fillRect(0, 0, 128, 128)
-    for (let i = 0; i < 64; i++) {
+    const tiles = lobby ? 16 : 8
+    const width = 128 / tiles
+    for (let i = 0; i < tiles * tiles; i++) {
       ctx.fillStyle = ['#435158', '#45545b', '#48575d'][i * 7 % 5 % 3]!
-      ctx.fillRect(i % 8 * 16, Math.floor(i / 8) * 16, 15, 15)
+      ctx.fillRect(i % tiles * width, Math.floor(i / tiles) * width, width - .5, width - .5)
     }
     if (lobby) {
       const pool = ctx.createRadialGradient(64, 64, 8, 64, 64, 55)
@@ -90,6 +94,16 @@ export function createScene(lobby: boolean) {
       ctx.fillStyle = pool
       ctx.fillRect(0, 0, 128, 128)
       ctx.strokeStyle = '#b29358'
+      for (let i = 0; i < 6; i++) {
+        ctx.save()
+        ctx.translate(64, 64)
+        ctx.rotate(i * turn)
+        ctx.fillStyle = '#17203766'
+        ctx.fillRect(-6, 15, 12, 41)
+        ctx.fillStyle = '#af915a'
+        ctx.fillRect(-1, 47, 2, 6)
+        ctx.restore()
+      }
       for (const r of [16, 18, 50]) {
         ctx.beginPath()
         for (let i = 0; i < 6; i++) ctx.lineTo(64 + r * Math.cos(i * turn), 64 + r * Math.sin(i * turn))
@@ -189,25 +203,27 @@ export function createScene(lobby: boolean) {
         ctx.fillRect(i * 83 % 127, i * i * 19 % 131, 7, 2)
       }
     })
+    const face = -Math.PI / 8
     for (const [r, h, y, color] of [
-      [1.4, .16, .08, shadow], [1.3, .4, .34, stone], [1.36, .08, .55, gold],
-      [1.36, .1, .64, shadow], [1.25, .02, .7, 0xffffff], [.54, .12, .78, gold],
-      [.43, 1.96, 1.8, shadow], [.44, .07, 2.8, gold],
+      [1.4, .09, .045, shadow], [1.32, .15, .16, stone], [1.36, .04, .255, gold],
+      [1.36, .06, .30, shadow], [1.25, .045, .34, 0xffffff], [.94, .24, .45, 0xffffff],
+      [.88, .04, .59, gold], [.67, 2.98, 2.1, shadow], [.7, .07, 3.625, gold],
     ] as const) {
       const part = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 6, 1, false, Math.PI / 6),
         color === 0xffffff ? new THREE.MeshBasicMaterial({ map: water }) : new THREE.MeshLambertMaterial({ color }))
       part.position.y = y
+      if (y >= .59) part.rotation.y = face
       if (h > 1) part.name = 'monolith'
       scene.add(part)
     }
     for (let i = 0; i < 6; i++) {
-      pivot.rotation.y = i * turn
+      pivot.rotation.y = face + i * turn
       pivot.updateMatrix()
-      box(.36, 1.8, .21, .03, 1.96, .03, gold)
-      // Cistercian units occupy the upper right of the stem.
-      box(-.12, 1.85, .39, .105, .95, .045, gold)
-      box(.06, 2.31, .39, .4, .095, .045, gold)
-      box(.06, 2.12, .39, .095, .53, .045, gold, -Math.PI / 4)
+      box(.335, 2.1, .58, .032, 2.98, .032, gold)
+      // Raised Cistercian six, repeated on each face so all groups can read it.
+      box(-.29, 2.1, .615, .105, 2.36, .105, gold)
+      box(.045, 3.22, .615, .76, .115, .105, gold)
+      box(.045, 2.88, .615, .115, .98, .105, gold, -Math.PI / 4)
     }
   }
 

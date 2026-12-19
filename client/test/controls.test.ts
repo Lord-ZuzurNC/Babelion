@@ -209,34 +209,34 @@ test('manual AZERTY movement cancels a click and normalizes diagonal speed', () 
 
 test('only the lobby blocks keyboard movement through the fountain', () => {
   for (const geo of [0n, 1n]) {
-    const { pose, key, step } = player(geo, 3)
+    const { pose, key, step } = player(geo, 6)
     key('ArrowUp')
-    for (let frame = 0; frame < 10; frame++) step()
-    assert.ok(Math.abs(pose.z - (geo === 0n ? 1.65 : 0)) < 1e-9)
+    for (let frame = 0; frame < 20; frame++) step()
+    assert.ok(Math.abs(pose.z - (geo === 0n ? 4.5 : 0)) < 1e-9)
   }
 })
 
 test('a ground click across the fountain reaches the target without jumping or clipping', () => {
-  const { pose, click, step } = player(0n, 1.8)
-  click(0, -4)
-  for (let frame = 0; frame < 50; frame++) {
+  const { pose, click, step } = player(0n, 4.65)
+  click(0, -7)
+  for (let frame = 0; frame < 100; frame++) {
     const { x, z } = pose
     step()
     assert.ok(Math.hypot(pose.x - x, pose.z - z) <= 0.3 + 1e-9)
-    assert.ok(Math.hypot(pose.x, pose.z) >= 1.65 - 1e-9)
+    assert.ok(Math.hypot(pose.x, pose.z) >= 4.5 - 1e-9)
   }
   assert.equal(pose.x, 0)
-  assert.equal(pose.z, -4)
+  assert.equal(pose.z, -7)
 })
 
 test('grazing the fountain cannot accelerate a running step', () => {
-  const { pose, key, step } = player(0n, 1.65)
+  const { pose, key, step } = player(0n, 4.5)
   pose.yaw = 1.2
   key('Shift')
   key('w')
   step()
-  assert.ok(Math.hypot(pose.x, pose.z - 1.65) <= 0.6 + 1e-9)
-  assert.ok(Math.hypot(pose.x, pose.z) >= 1.65 - 1e-9)
+  assert.ok(Math.hypot(pose.x, pose.z - 4.5) <= 0.6 + 1e-9)
+  assert.ok(Math.hypot(pose.x, pose.z) >= 4.5 - 1e-9)
 })
 
 test('drag starts at five pixels, accumulates motion and clamps pitch without walking', () => {
@@ -365,10 +365,10 @@ test('Shift speeds up automatic walking and turning cancels it', () => {
 
 test('clicks inside the fountain stop at its rim and detours take the nearer side', () => {
   for (const side of [-1, 1]) {
-    const { pose, click, step } = player(0n, 2)
+    const { pose, click, step } = player(0n, 5)
     click(0, 0)
     for (let i = 0; i < 4; i++) step()
-    assert.equal(pose.z, 1.65)
+    assert.ok(Math.abs(pose.z - 4.5) < 1e-9)
     click(side, -4)
     step()
     assert.ok(pose.x * side > 0)
@@ -377,25 +377,52 @@ test('clicks inside the fountain stop at its rim and detours take the nearer sid
 
 test('the fountain also blocks a sideways approach and off-center clicks', () => {
   const { pose, key, step, click } = player(0n)
-  pose.x = 2.1
+  pose.x = 4.95
   key('a')
   step()
-  assert.ok(Math.abs(pose.x - 1.8) < 1e-9)
+  assert.ok(Math.abs(pose.x - 4.65) < 1e-9)
   step()
-  assert.ok(Math.abs(pose.x - 1.65) < 1e-9)
+  assert.ok(Math.abs(pose.x - 4.5) < 1e-9)
   key('a', false)
   click(0.3, 0.4)
   for (let i = 0; i < 20; i++) step()
-  assert.ok(Math.abs(pose.x - 0.99) < 1e-9)
-  assert.ok(Math.abs(pose.z - 1.32) < 1e-9)
+  assert.ok(Math.abs(pose.x - 2.7) < 1e-9)
+  assert.ok(Math.abs(pose.z - 3.6) < 1e-9)
 })
 
 test('a glancing impact slides along the tangent from the east', () => {
   const { pose, step, key } = player(0n)
-  pose.x = 1.65
+  pose.x = 4.5
   key('a')
   key('w')
   step()
-  assert.ok(Math.abs(pose.x - 1.65) < 1e-9)
+  assert.ok(Math.abs(pose.x - 4.5) < 1e-9)
   assert.ok(Math.abs(pose.z + 0.3 / Math.SQRT2) < 1e-9)
+})
+
+test('Aleph fits 32 separated positions with a clear path to every island edge', () => {
+  const ring = Array.from({ length: 32 }, (_, i) => {
+    const angle = i * Math.PI / 16
+    return { x: 8 * Math.sin(angle), z: 8 * Math.cos(angle) }
+  })
+  for (const [i, start] of ring.entries()) {
+    const { pose, click, step } = player(0n)
+    Object.assign(pose, start)
+    const next = ring[(i + 1) % ring.length]
+    assert.ok(Math.hypot(next.x - pose.x, next.z - pose.z) > 1.5)
+    click(-start.x, -start.z)
+    for (let frame = 0; frame < 110; frame++) {
+      step()
+      assert.ok(Math.hypot(pose.x, pose.z) >= 4.5 - 1e-9)
+    }
+    assert.ok(Math.hypot(pose.x + start.x, pose.z + start.z) < 1e-9)
+  }
+  for (let i = 0; i < 6; i++) {
+    const { pose, click, step } = player(0n)
+    Object.assign(pose, ring[0])
+    const x = Math.sin(i * Math.PI / 3), z = -Math.cos(i * Math.PI / 3)
+    click(40 * x, 40 * z)
+    for (let frame = 0; frame < 160; frame++) step()
+    assert.ok(Math.hypot(pose.x - 23.7 * x, pose.z - 23.7 * z) < 1e-9)
+  }
 })

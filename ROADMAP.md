@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.0.5b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.5b).
+The latest validated tag is [v0.0.6b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.6b).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -11,10 +11,11 @@ The latest validated tag is [v0.0.5b](https://github.com/Lord-ZuzurNC/Babelion/t
 | Architecture | v0.0.3b | Merged, tagged | Reciprocal room passages, floor boundaries, a simulated fountain and four walls of shelves. Tested in Chromium and with seven GEO tests. |
 | Movement | v0.0.4b | Merged, tagged | Remapping, storage, collision handling, drag, ground clicks and simultaneous touch inputs tested. A physical phone check remains part of Genesis validation. |
 | Atmosphere | v0.0.5b | Merged, tagged | Aleph ℵ, floating arches, planetary palettes and motifs, deterministic room details. Checked all six arches and identical rendering after revisiting a room. |
+| Atrium | v0.0.6b | Merged, tagged | Enlarged Aleph, raised gold numeral, suspended arches and 32 simulated standing positions. Online capacity tests belong to Nexus. |
 
-Atmosphere passes 25 ordinary tests. The Stryker score is 97.72% across GEO, controls, bindings and style seeds (511 killed, three timeouts and 12 survivors). Rendering and touch UI integration were tested separately in Chromium.
+Atrium passes 26 ordinary tests. The Stryker score is 97.74% across GEO, controls, Aleph dimensions, bindings and style seeds (515 killed, three timeouts and 12 survivors). Rendering and touch UI integration were tested separately in Chromium.
 
-The next steps are Atrium (v0.0.6b, Aleph scale and circulation for groups of 32), Fountain (v0.0.7b, variable Cistercian counter), phone polish and performance validation. See [measurements](README.md) for the current prototype baseline.
+The next steps are Fountain (v0.0.7b, variable Cistercian counter), phone polish and performance validation. See [measurements](README.md) for the current prototype baseline.
 
 ## Milestones
 
