@@ -25,3 +25,5 @@ rustc-ice-*.txt
 
 /client/node_modules/
 /client/dist/
+
+/client/.stryker-tmp/

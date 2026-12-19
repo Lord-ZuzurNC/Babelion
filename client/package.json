@@ -5,12 +5,14 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "test": "node --test test/*.test.ts"
+    "test": "node --test test/*.test.ts",
+    "test:mutation": "stryker run"
   },
   "dependencies": {
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
     "@types/node": "^26.6.12",
     "@types/three": "^0.187.0",
     "typescript": "^7.1.2",
