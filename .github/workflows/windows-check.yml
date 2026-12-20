@@ -3,8 +3,12 @@ on:
   push:
     branches: ['codex/v0.1.0-beta.1-windows-check']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release to test
+        default: v0.1.0-beta.1
+        required: true
 permissions:
-  actions: read
   contents: read
 jobs:
   verify:
@@ -14,10 +18,8 @@ jobs:
       - name: Fetch Genesis beta installer
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          $run = gh run list -R $env:GITHUB_REPOSITORY -w genesis.yml -b v0.1.0-beta.1 -L 1 --json databaseId --jq '.[0].databaseId'
-          if (!$run) { throw 'No tag workflow' }
-          gh run download $run -R $env:GITHUB_REPOSITORY -n desktop-Windows
+          TAG: ${{ inputs.tag || 'v0.1.0-beta.1' }}
+        run: gh release download "$env:TAG" -R $env:GITHUB_REPOSITORY -p '*x64-setup.exe'
       - name: Install and open the embedded WebView2 game
         shell: pwsh
         run: |
@@ -56,11 +58,27 @@ jobs:
               $bitmap.Dispose()
             }
             [Native]::SetForegroundWindow($window)
-            Save-Window 'aleph'
+            function Wait-Scene($name) {
+              for ($attempt = 0; $attempt -lt 30; $attempt++) {
+                Start-Sleep -Seconds 1
+                Save-Window $name
+                $shot = [System.Drawing.Bitmap]::new("$pwd\$name.png")
+                $matchesScene = 0
+                for ($y=100; $y -lt 430; $y+=20) {
+                  for ($x=100; $x -lt 860; $x+=20) {
+                    $pixel = $shot.GetPixel($x,$y)
+                    $blue = $pixel.B - $pixel.R
+                    if (($name -eq 'aleph' -and $blue -gt 20) -or ($name -eq 'origin' -and $blue -lt -20)) { $matchesScene++ }
+                  }
+                }
+                $shot.Dispose()
+                if ($matchesScene -gt 100) { return }
+              }
+              throw "No rendered scene for $name"
+            }
+            Wait-Scene 'aleph'
             [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
-            Start-Sleep -Seconds 3
-            Save-Window 'origin'
-            if ((Get-FileHash aleph.png).Hash -eq (Get-FileHash origin.png).Hash) { throw 'Unchanged image' }
+            Wait-Scene 'origin'
           } finally {
             if (!$process.HasExited) { Stop-Process -Id $process.Id }
           }
