@@ -26,7 +26,7 @@
     <div id="engraving" aria-hidden="true"></div>
     <div class="display">
     <h1 id="title">Babelion <small>Hors ligne</small></h1>
-    <div class="coordinates">P0 · <span id="here"></span></div>
+    <button class="coordinates" id="coordinates" title="Coordonnées">P0 · <span id="here"></span> <b>›</b></button>
     <form>
       <input id="geo" class="address" aria-label="Adresse GEO" placeholder="Composer une GEO" inputmode="none" autocomplete="off" spellcheck="false" required>
       <button>Voyager</button>
@@ -38,6 +38,8 @@
       <button data-target="::1"><b>⌂</b>Origine</button>
       <button data-target="*"><b>⚄</b>Hasard</button>
       <button data-target="~"><b>↶</b>Réminiscence</button>
+      <button id="recent"><b>◷</b>Historique</button>
+      <button id="stars"><b>☆</b>Favoris</button>
     </nav>
     <section>
     <details>
@@ -53,6 +55,7 @@
     <details id="keys"><summary>Touches</summary></details>
     </section>
     </div>
+    <section id="notebook" hidden aria-label="Navigation"></section>
     </div>
     <div id="pad" inert></div>
     <div class="rail">

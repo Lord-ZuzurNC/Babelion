@@ -44,7 +44,15 @@ Use **Téléphone → Touches** to change the four walking keys and the run key.
 
 A jump folds the scene into **::** and opens onto the destination. **Hasard** reveals all 16 hexadecimal digits in four rows, including leading zeroes. A key press or tap dismisses the effect. With reduced motion, check the address at the top of the screen. If a room cannot be prepared, **Réessayer** retries the same destination and **Retour** keeps your current view.
 
-The phone accepts `::` for the hall, `::1` for the first room, `*` for a random destination and `~` for the last saved location. A partial path like `1.0.a` selects a region in the planned atlas. Add `::` to turn it into a room address. An invalid address leaves you in place. History currently lasts only for the open session.
+The phone accepts `::` for the hall, `::1` for the first room, `*` for a random destination and `~` for the last saved location. A partial path like `1.0.a` selects a region in the planned atlas. Add `::` to turn it into a room address. An invalid address leaves you in place. Réminiscence remembers your exact position for the open session.
+
+### Finding and sharing rooms
+
+Tap the coordinate line just below **Babelion**. **Copier la GEO** copies the full room address. **Partager** opens the system share sheet where supported. Only the address is shared. Your favorite name stays private. Passages have no room address.
+
+Enter a name and select **Ajouter aux favoris**. Open **Favoris** to travel, rename or remove a saved room. **Historique** keeps the last 64 distinct rooms, most recent first. Aleph and passages are excluded. Clearing history takes two taps and leaves favorites intact.
+
+Both lists stay in this browser on this device. Clearing site data removes them. If storage is unavailable, the affected list works for this session only and the phone shows a warning.
 
 ## Contribute
 

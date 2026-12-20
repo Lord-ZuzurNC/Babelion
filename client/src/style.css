@@ -79,7 +79,7 @@ nav b { display: block; font: 26px/30px monospace; }
 .rail button, #pad button { background: #292a2e; border: 2px outset #444349; box-shadow: 0 3px #09090c; }
 .rail button { width: 32%; font-size: 14px; }
 #mark { font: bold 28px/1 monospace; letter-spacing: 3px; }
-#apps { overflow: hidden; max-height: 256px; }
+#apps { overflow: hidden; max-height: 360px; }
 #apps:has(details[open]) { max-height: none; }
 .dial #apps, .dial #apps:has(details[open]) { max-height: 0; }
 #pad { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; overflow: hidden; max-height: 0; margin: 0; }
@@ -132,3 +132,19 @@ body:has(dialog[open]) #shaft { visibility: hidden; }
   }
 }
 .phone.depart :is(#pad, #apps) { transition: none; }
+.phone #coordinates { width: 100%; text-align: left; border: 0; border-block: 1px solid #715130; }
+#coordinates b { float: right; }
+.browsing :is(#apps, form, #take, #message, #coordinates) { display: none; }
+.browsing #mark, .browsing #pad { display: none; }
+#notebook { margin-top: 12px; max-height: min(55dvh, 460px); overflow-y: auto; }
+#notebook > * { width: 100%; margin: 0 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#notebook p { font-size: 14px; }
+#notebook p:empty { display: none; }
+#notebook .address { padding: 10px 0; font-size: 17px; }
+#notebook > button:first-child { font-weight: bold; text-align: left; background: #291d0b; }
+@media (max-height: 640px) {
+  .phone:not(.dial) nav button { display: flex; align-items: center; gap: 5px; font-size: 13px; }
+  nav b { font-size: 17px; }
+  .phone #coordinates { margin: 3px 0; font-size: 13px; }
+  .phone .display { padding: 8px; }
+}

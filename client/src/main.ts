@@ -1,3 +1,5 @@
+import { page } from './notebook.ts'
+import { recent, roomAddress } from './places.ts'
 import { setupJump } from './jump.ts'
 import { bookHand } from './hands.ts'
 import { setupLamp } from './lamp.ts'
@@ -203,6 +205,8 @@ function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect) {
   putBack()
   dirty = true
   state = next
+  const address = roomAddress(state.current)
+  if (address) void page('recent', entries => recent(entries, address))
   scene = geo === 0n ? lobby : room
   if (animateJump) {
     reveal = effect
@@ -299,7 +303,7 @@ const movement = controls(canvas, interact, back)
 setupBindings(document.querySelector('#keys')!)
 setupTouch(movement.press)
 
-const wake = setupPhone(dialog, input)
+const wake = setupPhone(dialog, input, go)
 function openPhone() {
   stopJump()
   if (riding) return
@@ -313,7 +317,7 @@ function openPhone() {
   movement.reset()
   message.textContent = ''
   input.value = ''
-  wake(location.textContent!, state.current.geo)
+  wake(location.textContent!, state.current)
 }
 document.querySelector('#back')!.addEventListener('click', back)
 document.querySelector('#phone')!.addEventListener('click', openPhone)

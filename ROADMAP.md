@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.0.11b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.11b).
+The latest validated tag is [v0.0.12b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.12b).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -17,11 +17,11 @@ The latest validated tag is [v0.0.11b](https://github.com/Lord-ZuzurNC/Babelion/
 | Circulation | v0.0.9b | Merged, tagged | Four wings with corridors, junctions, vestibules and a central atrium. Walkable thresholds, reciprocal exits and passage recall. |
 | Verticality | v0.0.10b | Merged, tagged | Suspended stairs, engraved lift and sixteen stops. Tested floor boundaries, touch controls and interrupted rides. |
 | Travel | v0.0.11b | Merged, tagged | GEO fold, 16-cell Chance reveal, staged room generation, retry and reduced motion. |
-| Navigation | v0.0.12b | Next | Coordinate tools, history and local favorites. |
-| Performance | v0.0.13b | Planned | Profile the complete prototype, GPU resources, memory and frame times. |
+| Navigation | v0.0.12b | Merged, tagged | Full GEO copy and native sharing, named local favorites, 64 recent rooms. Reload, concurrent tabs and storage failures tested. |
+| Performance | v0.0.13b | Next | Profile the complete prototype, GPU resources, memory and frame times. |
 | Genesis | v0.1.0 | Planned | Stable installer and Docker Compose distribution. |
 
-Travel passes 41 ordinary tests. Stryker scored 97.75% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy and numerals (728 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
+Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
 
 After Fountain, each extra group floats on a separate basalt column. Chromium checks covered all six moving portals and stationary controls with reduced motion.
 

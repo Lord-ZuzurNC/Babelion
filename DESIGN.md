@@ -58,7 +58,7 @@ Use gold for actions and focus, ivory for reading and blue-gray for metadata. Pa
 
 ## Typography
 
-Use Georgia for headings and books, system-ui for controls and monospace for copyable coordinates. Keep text at native resolution.
+Use Georgia for headings and books, system-ui for controls and monospace for copyable coordinates. Keep text at native resolution. The phone coordinate line opens the full GEO for copying or sharing. Keep each favorite name and its complete address visible together. Distinguish temporary storage from persistence.
 
 ## Layout
 

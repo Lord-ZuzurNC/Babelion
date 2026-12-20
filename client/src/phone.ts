@@ -1,8 +1,10 @@
+import { setupNavigation } from './navigation.ts'
+import type { Pose } from './geo.ts'
 import './presence.css'
 import { simulatedSessions } from './fountain.ts'
 import { groups, strokes } from './numerals.ts'
 
-export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement) {
+export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement, go: (address: string) => void) {
   const keys = '0123456789ABCDEF.⌫'
   const pad = document.querySelector<HTMLElement>('#pad')!
   const home = document.querySelector<HTMLButtonElement>('#home')!
@@ -39,6 +41,7 @@ export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement) {
   }
   stamp.addEventListener('sample', () => { if (dialog.open) presence() })
 
+  const navigation = setupNavigation(dialog, go)
   function dial(open: boolean) {
     dialog.classList.toggle('dial', open)
     pad.inert = !open
@@ -48,11 +51,13 @@ export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement) {
   }
   input.onfocus = () => dial(true)
   home.onclick = () => {
+    navigation.close()
     dial(false)
     dialog.querySelector<HTMLButtonElement>('nav button')!.focus()
   }
   dialog.oncancel = event => {
-    if (!pad.inert) {
+    if (navigation.back()) event.preventDefault()
+    else if (!pad.inert) {
       event.preventDefault()
       home.click()
     }
@@ -79,15 +84,16 @@ export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement) {
     pad.append(key)
   }
   dialog.onkeydown = event => {
-    if (event.ctrlKey || event.metaKey || event.altKey || event.target instanceof HTMLSelectElement) return
+    if (dialog.classList.contains('browsing') || event.ctrlKey || event.metaKey || event.altKey || event.target instanceof HTMLSelectElement) return
     const key = event.key
     if (!/^[0-9a-f.:*~]$/i.test(key) && key !== 'Backspace') return
     if (event.target !== input) input.focus()
     const button = key === ':' ? mark : pad.children[keys.indexOf(key === 'Backspace' ? '⌫' : key.toUpperCase())]
     if (button instanceof HTMLElement) light(button)
   }
-  return (address: string, geo: bigint) => {
-    aleph = geo === 0n
+  return (address: string, pose: Pose) => {
+    navigation.close(pose)
+    aleph = pose.geo === 0n
     presence()
     dial(false)
     for (const details of dialog.querySelectorAll('details')) details.open = false
