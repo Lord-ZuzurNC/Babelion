@@ -33,7 +33,7 @@ jobs:
             @'
           const { chromium } = require('playwright-core')
           ;(async () => {
-            const browser = await chromium.connectOverCDP('http://127.0.0.1:9222')
+            const browser = await chromium.connectOverCDP('http://127.0.0.1:9222').catch(() => chromium.connectOverCDP('http://[::1]:9222'))
             const context = browser.contexts()[0]
             const page = context.pages()[0] || await context.waitForEvent('page')
             page.on('pageerror', e => console.error(e.message))
@@ -51,6 +51,18 @@ jobs:
           '@ | Set-Content smoke.cjs
             Start-Sleep -Seconds 10
             if ($process.HasExited) { throw "Client exited $($process.ExitCode)" }
+            Get-Process -Name babelion,msedgewebview2 -ErrorAction SilentlyContinue | Select-Object ProcessName,MainWindowTitle,Id
+            Get-NetTCPConnection -LocalPort 9222 -ErrorAction SilentlyContinue | Select-Object LocalAddress,State
+            Get-ChildItem 'C:\Program Files (x86)\Microsoft\EdgeWebView\Application' -ErrorAction SilentlyContinue
+            Add-Type -AssemblyName UIAutomationClient
+            $root = [System.Windows.Automation.AutomationElement]::RootElement
+            $windows = $root.FindAll([System.Windows.Automation.TreeScope]::Children,[System.Windows.Automation.Condition]::TrueCondition)
+            foreach ($window in $windows) {
+              if ($window.Current.ProcessId -eq $process.Id) {
+                $window.Current.Name
+                $window.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name } | Select-Object -First 30
+              }
+            }
             node smoke.cjs
             if ($LASTEXITCODE) { throw 'WebView2 test failed' }
           } finally {
