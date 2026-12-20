@@ -1,0 +1,65 @@
+name: Windows installer check
+on:
+  push:
+    branches: ['codex/v0.1.0-beta.1-windows-check']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch Genesis beta installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $run = gh run list -R $env:GITHUB_REPOSITORY -w genesis.yml -b v0.1.0-beta.1 -L 1 --json databaseId --jq '.[0].databaseId'
+          if (!$run) { throw 'No tag workflow' }
+          gh run download $run -R $env:GITHUB_REPOSITORY -n desktop-Windows
+      - run: npm install --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+      - name: Install and open the embedded WebView2 game
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem -Recurse -Filter '*x64-setup.exe' | Select-Object -First 1
+          $installer = Start-Process $setup.FullName -ArgumentList '/S' -PassThru -Wait
+          if ($installer.ExitCode) { throw "Setup failed $($installer.ExitCode)" }
+          $app = "$env:LOCALAPPDATA\Babelion\babelion.exe"
+          if (!(Test-Path $app)) { throw "Missing $app" }
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222 --enable-unsafe-swiftshader'
+          $process = Start-Process $app -PassThru
+          try {
+            @'
+          const { chromium } = require('playwright-core')
+          ;(async () => {
+            const browser = await chromium.connectOverCDP('http://127.0.0.1:9222')
+            const context = browser.contexts()[0]
+            const page = context.pages()[0] || await context.waitForEvent('page')
+            page.on('pageerror', e => console.error(e.message))
+            await page.waitForSelector('#location:not(:empty)')
+            const location = () => page.innerText('#location')
+            console.log(await location())
+            await page.screenshot({path: 'aleph.png'})
+            await page.click('#phone')
+            await page.click('[data-target="::1"]')
+            if (await location() !== '::1') throw Error('Origin')
+            await page.click('#back')
+            if (!(await location()).includes('Aleph')) throw Error('Return')
+            await browser.close()
+          })().catch(e => { console.error(e); process.exit(1) })
+          '@ | Set-Content smoke.cjs
+            Start-Sleep -Seconds 10
+            if ($process.HasExited) { throw "Client exited $($process.ExitCode)" }
+            node smoke.cjs
+            if ($LASTEXITCODE) { throw 'WebView2 test failed' }
+          } finally {
+            if (!$process.HasExited) { Stop-Process -Id $process.Id }
+          }
+          $remove = Start-Process "$env:LOCALAPPDATA\Babelion\uninstall.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($remove.ExitCode -or (Test-Path $app)) { throw 'Uninstall failed' }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: windows-aleph
+          path: aleph.png
