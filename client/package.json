@@ -17,5 +17,13 @@
     "@types/three": "^0.187.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.4"
+  },
+  "overrides": {
+    "@stryker-mutator/core": {
+      "minimatch": "11.0.19",
+      "typed-rest-client": {
+        "qs": "6.17.2"
+      }
+    }
   }
 }
