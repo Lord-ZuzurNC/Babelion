@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.0.13b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.13b).
+The latest validated tag is [v0.1.0-beta.1](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.1).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -19,6 +19,7 @@ The latest validated tag is [v0.0.13b](https://github.com/Lord-ZuzurNC/Babelion/
 | Travel | v0.0.11b | Merged, tagged | GEO fold, 16-cell Chance reveal, staged room generation, retry and reduced motion. |
 | Navigation | v0.0.12b | Merged, tagged | Full GEO copy and native sharing, named local favorites, 64 recent rooms. Reload, concurrent tabs and storage failures tested. |
 | Performance | v0.0.13b | Merged, tagged | [Rendering, images, local relay and framed simulation](docs/perf/README.md). Physical GPU, mobile hardware and production networking remain open. |
+| Genesis beta | v0.1.0-beta.1 | Prerelease | [Desktop, Linux server and Docker](docs/GENESIS.md). Test WebView compatibility and remote HTTPS before stable. |
 | Genesis | v0.1.0 | Planned | Stable installer and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
@@ -67,12 +68,13 @@ Freeze address vocabulary and the text profile after proof and measurement. Choo
 
 Keep each step on its own branch until its acceptance checks pass. Merge validated work into `main`, verify the remote commit and keep the release tag. Delete merged step branches locally and remotely. Keep `docs/babelion` available for parallel edits to the README, roadmap and handoff. Sync it with `main` before editing, then check links and merge the documentation back.
 
+Use full SemVer for new tags and preserve v0.0.1b through v0.0.13b. Prefix Git tags with `v` and omit it in manifests. Use `codex/vX.Y.Z-beta.N-step` or the corresponding channel for branches. Counters start at one.
 
-Each step has a branch named `codex/vX.Y.Zb-step`. Tag validated beta steps in numeric order, starting with `v0.0.1b` (Foundation), `v0.0.2b` (Coordinates), `v0.0.3b` (Architecture) and `v0.0.4b` (Movement). Continue from `v0.0.9b` to `v0.0.10b` as needed until Genesis ships as `v0.1.0`. Betas may also follow a stable release.
+| Channel | Git tag | Publication |
+|---|---|---|
+| Development | `v0.2.0-alpha.1` | Tag only. Use `v0.2.0-alpha.1.1` for a correction to step one. |
+| Beta | `v0.1.0-beta.1` | GitHub prerelease, installers, Compose and versioned Docker. |
+| Candidate | `v0.1.0-rc.1` | Same as beta. |
+| Stable | `v0.1.0` | GitHub release, installers, Compose and versioned Docker. Update latest only on the newest stable line. |
 
-Patch versions (Z > 0) get Git tags only. Reserve GitHub Releases and distribution artifacts for minor and major milestones (Z = 0).
-
-| Channel | Git tag | GitHub prerelease | Distribution at a milestone |
-|---|---|---|---|
-| Beta | `vX.Y.Zb` | Yes | Optional installer and/or versioned Docker image with `docker-compose.yml`. Never update `latest`. |
-| Stable | `vX.Y.Z` | No | Installer, versioned Docker image and Docker `latest`, with `docker-compose.yml`. |
+For a blocking or security fix to Genesis, test `v0.1.1-beta.1` and publish `v0.1.1` as Genesis after approval. Keep Codex development on `v0.2.0-alpha.N`. Debian uses the literal beta version. For stable packaging use `0.1.0-stable.1` because dpkg sorts plain `0.1.0` below `0.1.0-beta.1`. Check the upgrade path before publication.

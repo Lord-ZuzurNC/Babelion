@@ -12,7 +12,7 @@
 
 Babelion is a 3D library where every book will have an address. Imagine finding a page, sending its address to a friend and reading the same words on two devices, even when the library's servers are offline.
 
-**Genesis is in development.** The 3D prototype is available from the Architecture beta onward. There is no installer yet. Books can be held but have no readable pages yet, the fountain count is simulated and multiplayer is planned for Nexus.
+**[Install Genesis beta](docs/GENESIS.md)** on Windows or Linux. Play locally or test a Linux server on AMD64 or ARM64. Books can be held but have no readable pages yet, the fountain count is simulated and multiplayer is planned for Nexus.
 
 ### A first walk through the prototype
 
@@ -114,6 +114,12 @@ For direct access to page 203, the proposed decoder needs the first block and bl
 - **Presence.** The proposed 18-byte movement packet uses 4 bytes for the session, 6 for position, 4 for orientation, 2 for animation and flags, and 2 for sequencing. Batching can share the zone identifier. A server can discard stale motion updates while preserving reliable travel events.
 
 For `P` moving players at 10 updates per second and at most `K` recipients per player, the estimated outgoing payload is `180 × P × min(P − 1, K)` bytes/s. With 1,000 players and 32 recipients that is 5.76 MB/s before framing. This is a calculation for a future server. See [the protocol proposal](PRODUCT.md).
+
+### Build the distributions
+
+With the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) installed, run `npm ci` in `client/`, then `npm exec -- tauri build --bundles deb,appimage -- --locked` on Linux or replace `deb,appimage` with `nsis` on Windows. The desktop embeds the web build.
+
+For the Linux server, build the web client first. Run `cargo build --manifest-path server/Cargo.toml --release --locked` from the repository root. Start `server/target/release/babelion-server --root client/dist` for development. Run `scripts/package-server.sh` with debhelper installed or `docker build -t babelion-server .` on the target architecture. The container copies the native binary and web build.
 
 ## Measurements
 

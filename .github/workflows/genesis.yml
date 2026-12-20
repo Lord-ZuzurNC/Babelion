@@ -52,7 +52,7 @@ jobs:
           cd client/src-tauri/target/release/bundle
           test -s "$(ls appimage/*.AppImage)"
           test "$(dpkg-deb -f deb/*.deb Version)" = "$(node -p "require('../../../../package.json').version")"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: desktop-${{ runner.os }}
           if-no-files-found: error
@@ -95,7 +95,7 @@ jobs:
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8081/ | grep Babelion
           test "$(curl -fsS http://127.0.0.1:8081/health | jq -r .version)" = "$(node -p "require('./client/package.json').version")"
           docker save genesis | gzip > ${{ runner.arch }}.tar.gz
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: server-${{ runner.arch }}
           path: |
@@ -117,7 +117,7 @@ jobs:
           git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_REF"
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: artifacts
           merge-multiple: true
@@ -131,13 +131,18 @@ jobs:
           find artifacts -type f ! -name '*.tar.gz' -exec cp {} assets/ \;
           test "$(ls assets | wc -l)" = 5
           cp docker-compose.yml assets/
-          (cd assets && sha256sum * > SHA256SUMS)
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           for arch in X64 ARM64; do
             docker load -i "artifacts/$arch.tar.gz"
+            docker tag genesis "$IMAGE:$version"
+            platform=amd64
+            if [ "$arch" = ARM64 ]; then platform=arm64; fi
+            test "$(docker inspect --format '{{.Architecture}}' genesis)" = "$platform"
+            docker save "$IMAGE:$version" | gzip > "assets/babelion-server-$version-linux-$platform.tar.gz"
             docker tag genesis "$IMAGE:$version-$arch"
             docker push "$IMAGE:$version-$arch"
           done
           docker buildx imagetools create -t "$IMAGE:$version" "$IMAGE:$version-X64" "$IMAGE:$version-ARM64"
+          (cd assets && sha256sum * > SHA256SUMS)
           gh release create --repo "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" assets/* --verify-tag --prerelease --latest=false \
             --title "Genesis · $GITHUB_REF_NAME" --notes-file docs/GENESIS.md
