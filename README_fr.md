@@ -1,0 +1,180 @@
+# :: Babelion
+
+[English](README.md) · Français
+
+Explore une immense bibliothèque en 3D et en pixel art. Promène-toi entre les étagères, franchis une porte au hasard et garde tes salles préférées dans le téléphone du jeu.
+
+## Jouer à Genesis · v0.1.0-beta.1
+
+**1. Télécharge le jeu pour ton PC.** Tu peux jouer hors ligne, sans compte ni serveur.
+
+[Windows 64 bits (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/Babelion_0.1.0-beta.1_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/Babelion_0.1.0-beta.1_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/Babelion_0.1.0-beta.1_amd64.AppImage)
+
+Sous Windows, lance le fichier `.exe`. Sous Linux, ouvre le `.deb` avec la logithèque ou autorise l’exécution de l’AppImage dans ses propriétés.
+
+**2. Lance Babelion et clique sur Origine.** Clique au sol pour marcher et fais glisser la souris pour regarder autour de toi. Pour découvrir une autre bibliothèque, ouvre **Téléphone → Hasard**.
+
+**3. Envie de tester un serveur ?** Ouvre **Téléphone → Serveur · Test HTTP**.
+
+- **Serveur existant** — Saisis l’adresse fournie par la personne qui l’héberge, par exemple `https://bibliotheque.example.org`, puis clique sur **Tester**.
+- **Ton propre serveur** — Sur un PC Linux, installe aussi le paquet serveur AMD64. Saisis ensuite `http://127.0.0.1:8080` et clique sur **Tester**.
+
+Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/babelion-server_0.1.0-beta.1_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/babelion-server_0.1.0-beta.1_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/docker-compose.yml)
+
+**Que permet cette bêta ?** Le test affiche la version du serveur et son temps de réponse. Tu joues encore en solo. Tu peux prendre un livre en main. La lecture et le multijoueur arriveront plus tard.
+
+<details>
+<summary>Utiliser Docker ou un Raspberry Pi</summary>
+
+Avec Docker, télécharge le fichier Compose et lance `docker compose up -d` dans son dossier. Sur le même PC, teste `http://127.0.0.1:8080`.
+
+Sur un Raspberry Pi sous Linux 64 bits, choisis le serveur ARM64. Par défaut, le serveur accepte uniquement les connexions depuis la machine qui l’héberge. Pour le joindre depuis un autre PC, configure un accès HTTPS en suivant le [guide d’hébergement en anglais](docs/GENESIS.md), puis saisis cette adresse dans le jeu.
+
+</details>
+
+[Guide de jeu](#explorer) · [Contribuer](#contribuer) · [Architecture](#architecture) · [Mesures](#mesures) · [Feuille de route en anglais](ROADMAP.md)
+
+## Explorer
+
+> Tout ce qui peut être écrit a déjà été écrit.<br>
+> Tout ce qui peut être vu a déjà été vu.<br>
+> Tout ce qui peut être entendu résonne déjà quelque part.<br>
+> Il ne reste plus qu’à le trouver.<br>
+> Bienvenue dans Babelion.
+
+### Première balade
+
+1. Tu arrives sur **Aleph ℵ**, l’île flottante à l’adresse `::`. C’est le seul endroit où tu trouveras une fontaine. Clique ou appuie sur **0 · Origine** pour rejoindre la première salle de lecture, `::1`.
+2. Clique au sol pour te rapprocher d’une étagère. Fais glisser la souris ou le doigt pour regarder autour de toi. Repère un livre facile à reconnaître.
+3. Choisis **Retour**, puis emprunte la porte **5 · Réminiscence** sur Aleph. Tu devrais retrouver le même livre devant toi, à la même distance.
+4. Passe sous l’arche **Suivante** pour changer de salle, puis retourne-toi et emprunte **Précédente** pour revenir. Tu peux marcher jusqu’à l’ouverture ou sélectionner l’arche. Depuis `::1`, traverse le **Vestibule A** puis le **Couloir A** pour atteindre l’**Atrium**. Les lignes dorées mènent aux quatre ailes. **Retour** te ramène sur Aleph. **Réminiscence** peut aussi te ramener dans un passage.
+5. Dans l’atrium, entre dans l’**Escalier**. Choisis **Monter** ou **Descendre** (Page haut ou Page bas) pour suivre les marches suspendues, étage par étage. Retourne-toi pour retrouver l’arche de l’atrium.
+6. Dans l’**Ascenseur**, sélectionne **Choisir l’étage** ou clique sur une tablette de la dalle. Le signe de gauche indique le nombre d’étages (16), celui de droite l’étage actuel. Choisis une destination de 0 à F. La réduction des animations rend le trajet instantané. Si tu choisis **Retour** en chemin, tu rejoins Aleph et **Réminiscence** garde en mémoire le palier de départ.
+7. Sur Aleph, essaie **1 · Hasard** pour découvrir une salle au hasard. Les salles `::1` et `::2` sont sur la même planète. Compose `8::` pour voir une bibliothèque froide, `3::` pour des étagères dorées ou `b::` pour des ruines.
+
+### Commandes
+
+| Action | Commande |
+|---|---|
+| Marcher ou courir | ZQSD ou WASD, avec Maj pour courir. Sur écran tactile, maintiens une flèche et **Courir**. |
+| Regarder autour de toi | Fais glisser la souris ou le doigt, ou tourne avec les flèches gauche et droite. |
+| Voyager | Clique sur une porte, place-toi face à elle et appuie sur Entrée, ou ouvre le **Téléphone** avec Tab. |
+| Revenir | Clic droit ou **Retour**. |
+
+Dans **Téléphone → Touches**, tu peux modifier les quatre touches de déplacement et celle de course. Chaque touche ne peut servir qu’à une action. Les flèches restent disponibles. Les réglages sont conservés sur cet appareil si le stockage local est disponible. **Réinitialiser les touches** rétablit les commandes d’origine. Sur écran tactile, maintiens une direction avec un doigt et fais glisser l’autre pour regarder autour de toi.
+
+Choisis **Lampe** pour éclairer les étagères de la main gauche. Clique sur le dos d’un livre pour le prendre de la main droite. Si le téléphone est sorti, clique sur un livre visible ou appuie sur **Livre** pour saisir celui au centre de l’écran. Il faut une main libre. **Reposer** remet le livre à sa place. Quand tu ranges le téléphone, le livre passe dans ta main droite. Un voyage le renvoie sur son étagère.
+
+### Téléphone et voyages
+
+Ouvre le **Téléphone** pour voir tes coordonnées et tes raccourcis. Sélectionne **Composer une GEO** ou commence à écrire pour déployer le clavier. La touche **::** du bas insère les deux caractères. **Accueil** replie le clavier sans effacer ta saisie. **Ranger** remet le téléphone dans ta poche.
+
+Compose `::` pour Aleph, `::1` pour la première salle, `*` pour une destination aléatoire et `~` pour revenir au dernier lieu mémorisé. Un chemin partiel comme `1.0.a` désigne une région du futur atlas. Ajoute `::` pour obtenir l’adresse d’une salle. Une adresse incorrecte te laisse sur place. **Réminiscence** conserve ta position exacte pendant la session.
+
+Lors d’un saut, le décor se replie vers **::** puis s’ouvre sur ta destination. **Hasard** révèle les 16 chiffres hexadécimaux sur quatre rangées, zéros initiaux compris. Appuie sur une touche ou touche l’écran pour interrompre l’effet. Si tu as réduit les animations, retrouve l’adresse en haut de l’écran. En cas d’échec, **Réessayer** relance le voyage et **Retour** conserve ta vue actuelle.
+
+### Retrouver et partager une salle
+
+Appuie sur les coordonnées sous **Babelion**. **Copier la GEO** copie l’adresse complète de la salle. **Partager** ouvre le menu de partage du système si disponible. Seule l’adresse est transmise. Le nom du favori reste privé. Les passages n’ont pas d’adresse de salle.
+
+Saisis un nom et sélectionne **Ajouter aux favoris**. Depuis **Favoris**, tu peux rejoindre, renommer ou supprimer une salle enregistrée. L’**Historique** conserve les 64 dernières salles distinctes, de la plus récente à la plus ancienne, hors Aleph et passages. Deux appuis suffisent pour le vider sans toucher aux favoris.
+
+Les deux listes restent sur cet appareil, dans l’application ou le navigateur utilisé. Effacer les données du site les supprime. Si le stockage est indisponible, le téléphone t’avertit et la liste concernée reste utilisable pendant la session.
+
+### Fontaine et présence simulée
+
+Ouvre **Téléphone → Fontaine · Simulation** pour essayer un nombre, simuler une déconnexion ou arrêter les animations. En mode automatique, le nombre change toutes les cinq secondes. Une tige dorée seule représente zéro. Une face vide indique une déconnexion. Lis les groupes de quatre chiffres de haut en bas. Pour 10 000, un 1 flotte sur une colonne de basalte au-dessus du zéro. Décoche **Animer Aleph** pour immobiliser l’eau, les reliefs, les arches et les fragments flottants.
+
+Sur la tranche du téléphone, le total simulé du réseau apparaît au-dessus du nombre local. **Fontaine · Simulation** affiche leur équivalent décimal. En attendant les présences réelles prévues pour Nexus, la simulation attribue la moitié du total à Aleph et un quart à un bâtiment.
+
+## Contribuer
+
+### Lancer le jeu en local
+
+Installe Git, Node.js 26 avec npm, Python 3.11 ou plus récent pour les contrôles documentaires et un navigateur compatible WebGL 2. Depuis la racine du dépôt, exécute ces commandes.
+
+```sh
+python3 scripts/check_docs.py
+cd client
+npm ci
+npm run dev
+```
+
+Ouvre l’adresse locale affichée par Vite. Aucun compte ni serveur de jeu n’est nécessaire. L’interface est en français.
+
+### Vérifier une modification
+
+Depuis `client/`, utilise les commandes suivantes.
+
+| Commande | Vérification |
+|---|---|
+| `npm test` | Tests de régression Node de la branche actuelle |
+| `npm run build` | Vérification TypeScript stricte et compilation de production dans `dist/` |
+| `npm run test:mutation` | Stryker modifie un élément de logique à la fois et relance les tests |
+
+Par exemple, remplacer `geo > maxGeo` par `geo >= maxGeo` exclut la dernière salle. Un bon test détecte cette erreur. Pour chaque mutation survivante, vérifie si le comportement change réellement. Si oui, ajoute un test de régression ciblé. Examine séparément les dépassements de délai. Le score global minimal est de 95 %. Stryker sert uniquement au développement.
+
+Commence par les [exigences du produit](PRODUCT.md) et les [critères de validation](ROADMAP.md). Utilise une branche par étape et consigne les vérifications et les questions ouvertes avant la fusion. Consulte les [consignes de contribution](AGENTS.md) pour le nettoyage des branches et le [guide graphique](DESIGN.md) pour les changements visuels.
+
+## Architecture
+
+### Fonctionnement actuel
+
+Le module TypeScript des adresses fonctionne indépendamment de Three.js. Il analyse et normalise les adresses, puis mémorise la dernière position et les angles de la caméra dans la salle. Un passage par Aleph préserve ces données. Le jeu dessine la scène 3D sur une petite surface et superpose les commandes à la résolution de l’écran.
+
+Une GEO contient 16 chiffres hexadécimaux, soit 64 bits. En JavaScript, utilise un `bigint`. Huit octets identifient un lieu à une profondeur donnée. Zéro est réservé à Aleph. Un seul `::` remplace les zéros manquants. À l’écriture, abrège la plus longue suite de zéros, ou la première en cas d’égalité.
+
+### Comment les livres recevront leur adresse
+
+Le [format de texte proposé](docs/CORE.md) prévoit 40 lignes de 80 symboles par page, un alphabet de 29 symboles et 410 pages par livre. Cela donne `Q = 29^3200` pages possibles et `N = Q^410` livres possibles. Une salle contient `4 × 5 × 32 = 640` livres.
+
+Une seule couche de salles ne suffit pas. Le modèle ajoute une profondeur entière `D` supérieure ou égale à zéro. Pour une salle `g` comprise entre 1 et `G = 2^64 − 1`, la numérotation des murs, des étagères et des livres commence à 1.
+
+```text
+slot = ((wall − 1) × 5 + shelf − 1) × 32 + book − 1
+rank = (D × G + g − 1) × 640 + slot
+```
+
+À la profondeur zéro, la première salle contient les rangs 0 à 639. La deuxième commence à 640. Il faut rejeter les rangs supérieurs ou égaux à `N`, car la dernière salle peut être incomplète. La division entière par 640 donne l’indice de la salle et le reste donne l’emplacement. Le numéro de page indique la position dans le volume.
+
+Pour accéder directement à la page 203, le décodeur proposé utilise le premier bloc et le bloc 202, en comptant à partir de zéro. L’indexation évite de régénérer les 409 autres pages. Importer une adresse complète quelconque peut toutefois nécessiter sa lecture intégrale. La permutation et les implémentations native et WebAssembly restent à valider.
+
+### Économiser des octets et du travail de rendu
+
+- **Pixels.** Au format 16/9, une image de 160 × 90 contient 14 400 pixels, soit le quart d’une image de 320 × 180. Le rendu est local. La résolution change le coût graphique sans modifier le trafic du serveur.
+- **Géométrie.** Les étagères et les dos des livres sont des instances du même bloc. Le jeu met à jour un tampon d’instances à l’arrivée, réutilise deux scènes et saute le rendu quand la caméra et la scène restent immobiles.
+- **Adresses.** Une GEO compacte occupe huit octets. Le rang complet d’un livre peut en demander 796 709. Une empreinte courte peut vérifier une adresse, mais ne permet pas de reconstruire tous les livres.
+- **Présence.** Le paquet de déplacement envisagé occupe 18 octets, dont 4 pour la session, 6 pour la position, 4 pour l’orientation, 2 pour l’animation et les indicateurs, et 2 pour le numéro de séquence. Regrouper les mises à jour permet de partager l’identifiant de zone. Le serveur pourra écarter les mouvements périmés tout en garantissant la livraison des événements de voyage.
+
+Pour `P` joueurs en mouvement à 10 mises à jour par seconde et au plus `K` destinataires par joueur, le débit sortant estimé est de `180 × P × min(P − 1, K)` octets/s. Pour 1 000 joueurs et 32 destinataires, cela donne 5,76 Mo/s avant encapsulation. Cette estimation concerne le futur serveur multijoueur. Voir la [proposition de protocole](PRODUCT.md).
+
+### Construire les paquets
+
+Installe les [prérequis de Tauri 2](https://v2.tauri.app/start/prerequisites/). Dans `client/`, lance `npm ci`, puis `npm exec -- tauri build --bundles deb,appimage -- --locked` sous Linux. Sous Windows, remplace `deb,appimage` par `nsis`. L’application embarque la version Web compilée.
+
+Pour le serveur Linux, compile d’abord le client Web. Depuis la racine, lance `cargo build --manifest-path server/Cargo.toml --release --locked`. En développement, démarre le serveur avec `server/target/release/babelion-server --root client/dist`. Sur l’architecture cible, utilise `scripts/package-server.sh` avec debhelper installé ou `docker build -t babelion-server .`. Le conteneur embarque le binaire natif et la version Web.
+
+## Mesures
+
+Le [bilan des performances v0.0.13b](docs/perf/README.md) compare 1 à 100 sessions dans Aleph, dans quatre salles ou dans des salles séparées. Le client partage les textures des passages et actualise uniquement la partie occupée des tampons d’instances. Les essais réseau se déroulent séparément du jeu hors ligne.
+
+### Premiers prototypes
+
+Le prototype Movement (`v0.0.4b`) a été testé en version de production sous Chromium 155 sans interface, sous Linux avec un Intel Core i7-13700KF et un rendu WebGL logiciel. Après échauffement, la vue tactile émulée mesurait 390 × 844 pixels CSS et le tampon de rendu 42 × 90 pixels. Chaque cycle revenait à Aleph et rouvrait la salle mémorisée par téléphone, avec une attente d’une image après chaque transition.
+
+| Mesure | Résultat |
+|---|---|
+| HTML, CSS et JavaScript de production, estimation gzip de Vite | 140,63 Ko au total |
+| 100 allers-retours | 3,32 s |
+| Durée d’un aller-retour, p50 / p95 / p99 | 33,3 / 33,6 / 33,8 ms |
+| Mémoire JavaScript après ramasse-miettes forcé, avant → après | 4,55 → 4,72 Mo |
+
+Ces durées incluent les deux attentes. Elles ne permettent ni d’isoler le coût d’une image ni de garantir 60 images/s en continu. Une seule comparaison mémoire ne suffit pas à exclure une fuite. Ces essais ne mesuraient pas la mémoire totale du processus, le GPU, les téléphones physiques ni le trafic réseau réel.
+
+Fountain ajoute 1,17 Ko à Atrium, soit 143,51 Ko au total après compression gzip estimée. Sous Chromium en rendu logiciel, 100 allers-retours entre Aleph et la salle précédente ont pris 33,3 ms par trajet aller-retour en médiane et 33,5 ms au p95, avec deux attentes d’image. La mémoire JavaScript après ramasse-miettes forcé est passée de 4,84 à 4,95 Mo.
+
+Pour comparer deux versions, garde le même appareil, le même navigateur, les mêmes dimensions et le même état du cache. Note le commit et les tailles gzip de `npm run build`. Répète le parcours 100 fois en vérifiant les deux destinations à chaque tour. Présente la distribution des durées séparément des mesures mémoire. Les [objectifs initiaux](PRODUCT.md) servent de référence.
+
+## Licence
+
+[MIT](LICENSE)

@@ -1,18 +1,46 @@
 # :: Babelion
 
+English · [Français](README_fr.md)
+
+Explore a vast 3D library in pixel art. Walk between shelves, take a door to a random room and save your favorite places on your in-game phone.
+
+## Play Genesis · v0.1.0-beta.1
+
+**1. Download the game for your PC.** You can play offline without an account or a server.
+
+[Windows 64-bit (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/Babelion_0.1.0-beta.1_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/Babelion_0.1.0-beta.1_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/Babelion_0.1.0-beta.1_amd64.AppImage)
+
+On Windows, run the `.exe`. On Linux, open the `.deb` in your software installer or allow the AppImage to run in its file properties.
+
+**2. Open Babelion and click Origine.** Click the floor to walk and drag to look around. Try **Téléphone → Hasard** to discover another library.
+
+**3. Want to try a server?** Open **Téléphone → Serveur · Test HTTP**.
+
+- **Existing server** — Enter the address your host gave you, such as `https://library.example.org`, then click **Tester**.
+- **Your own server** — On a Linux PC, install the AMD64 server package alongside the game. Enter `http://127.0.0.1:8080` and click **Tester**.
+
+Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/babelion-server_0.1.0-beta.1_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/babelion-server_0.1.0-beta.1_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/docker-compose.yml)
+
+**What works in this beta?** The test shows the server version and response time. You still play solo. You can pick up books, but reading and multiplayer are coming later.
+
+<details>
+<summary>Using Docker or a Raspberry Pi</summary>
+
+With Docker, download the Compose file and run `docker compose up -d` in its folder. On the same PC, test `http://127.0.0.1:8080`.
+
+For a Raspberry Pi running 64-bit Linux, choose the ARM64 server. By default, the server only accepts connections from its own machine. To reach it from another PC, follow the [hosting guide](docs/GENESIS.md) to set up HTTPS and enter that address in the game.
+
+</details>
+
+[Installation help](docs/GENESIS.md) · [Game guide](#explore) · [Contribute](#contribute) · [Architecture](#architecture) · [Measurements](#measurements) · [Roadmap](ROADMAP.md)
+
+## Explore
+
 > Everything that can be written has already been written.<br>
 > Everything that can be seen already exists.<br>
 > Everything that can be heard echoes somewhere.<br>
 > All that remains is to find it.<br>
 > Welcome to Babelion.
-
-[Explore](#explore) · [Contribute](#contribute) · [Architecture](#architecture) · [Measurements](#measurements) · [Roadmap](ROADMAP.md)
-
-## Explore
-
-Babelion is a 3D library where every book will have an address. Imagine finding a page, sending its address to a friend and reading the same words on two devices, even when the library's servers are offline.
-
-**[Install Genesis beta](docs/GENESIS.md)** on Windows or Linux. Play locally or test a Linux server on AMD64 or ARM64. Books can be held but have no readable pages yet, the fountain count is simulated and multiplayer is planned for Nexus.
 
 ### A first walk through the prototype
 
@@ -26,12 +54,11 @@ Open **Téléphone → Fontaine · Simulation** to try a count, simulate a disco
 2. Click the floor to walk towards a shelf. Drag to look around. Pick a book spine you can recognize.
 3. Go back with **Retour**. In the hall, take **5 · Réminiscence**. You should be facing the same book at the same distance.
 4. Look for the two arches and take **Suivante** to the next room. Turn around again and take **Précédente** to come back. Walk through an opening or select its arch. From `::1`, take **Vestibule A**, then **Couloir A** to **Atrium**. Follow the gold lines to the four wings. **Retour** takes you to Aleph and **Réminiscence** can return you to a passage.
-
 5. Enter **Escalier** in the atrium. Select **Monter** or **Descendre** (Page Up or Page Down) to follow the floating steps one floor at a time. Turn around for the arch back to the atrium.
 6. In **Ascenseur**, select **Choisir l’étage** or click a tablet on the slab. The left numeral stands for 16 floors and the right one shows the current floor. Choose a stop from 0 to F. Reduced motion skips the ride. **Retour** during a ride leaves for Aleph and preserves the departure landing for recall.
+7. Back in the hall, try **1 · Hasard** for a random room address. Try `::1` and `::2` for two rooms on the same planet. Dial `8::` for a cold library, `3::` for gilded shelves or `b::` for ruins.
 
 The phone edge shows the last simulated network total above the local count. Try **Fontaine · Simulation** for decimal equivalents. Until Nexus supplies real presence, the demo uses half the total on Aleph and a quarter in a building.
-5. Back in the hall, try **1 · Hasard** for a random room address. Try `::1` and `::2` for two rooms on the same planet. Dial `8::` for a cold library, `3::` for gilded shelves or `b::` for ruins.
 
 | To… | Use |
 |---|---|
