@@ -5,7 +5,8 @@ import { alephScale } from './aleph.ts'
 import { setupTouch } from './touch.ts'
 import { setupBindings } from './bindings.ts'
 import { PerspectiveCamera, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
-import { adjacent, formatGeo, parseGeo, randomGeo, travel, type State } from './geo.ts'
+import { destination, exits, threshold, type Exit } from './circulation.ts'
+import { formatGeo, parseGeo, randomGeo, travel, type State } from './geo.ts'
 import { createScene } from './scene.ts'
 import { controls } from './controls.ts'
 
@@ -19,7 +20,7 @@ const renderer = new WebGLRenderer({ canvas })
 const camera = new PerspectiveCamera(68, 1, 0.05, 32 * alephScale)
 const { scene: lobby, animate } = createScene(true)
 const { scene: room, configure, bookAt } = createScene(false)
-let displayed = 0n
+let displayed = 0n, displayedZone: string | undefined
 const monolith = lobby.getObjectByName('monolith')!
 const arrival = { geo: 0n, x: -2.8 * alephScale, z: 6.4 * alephScale, yaw: -0.14, pitch: .14 }
 let state: State = { current: { ...arrival }, last: null }
@@ -39,14 +40,21 @@ window.addEventListener('resize', resize)
 canvas.addEventListener('webglcontextrestored', resize)
 
 function describe() {
-  location.textContent = state.current.geo === 0n ? 'ℵ Aleph · ::' : formatGeo(state.current.geo)
+  const { geo, zone } = state.current
+  location.textContent = zone ? zone + ' · Étage ' + (geo >> 4n & 15n).toString(16)
+    : geo === 0n ? 'ℵ Aleph · ::' : formatGeo(geo)
   status.textContent = ''
   document.querySelector<HTMLElement>('#counter')!.hidden = scene !== lobby
   if (scene === room) {
     for (const { door, label } of labels) {
       if (door.parent !== room) continue
-      const next = adjacent(state.current.geo, door.userData.door === 2)
-      label.textContent = next === 0n ? 'ℵ Aleph' : door.userData.label + ' · ' + (next & 15n).toString(16)
+      const side = door.userData.door
+      const next = exits(geo, zone).get(side)?.to
+      door.visible = next !== undefined || zone === 'Atrium'
+      door.layers.set(door.visible ? 0 : 1)
+      if (next === undefined) label.textContent = 'Puits · Fermé'
+      else if (typeof next === 'string') label.textContent = next
+      else label.textContent = (zone ? 'Salle' : door.userData.label) + ' · ' + next.toString(16)
     }
   }
 }
@@ -64,14 +72,17 @@ function go(address: string) {
   arrive(target)
 }
 
-function arrive(target: bigint | '~') {
+function arrive(target: bigint | '~' | Exit) {
   putBack()
   dirty = true
-  state = travel(state, target)
+  if (typeof target === 'object') {
+    state = { current: destination(state.current.geo, target), last: { ...state.current } }
+  } else state = travel(state, target)
   scene = state.current.geo === 0n ? lobby : room
   if (scene === lobby) state.current = { ...arrival }
-  else if (displayed !== state.current.geo) {
-    configure(state.current.geo)
+  else if (displayed !== state.current.geo || displayedZone !== state.current.zone) {
+    displayedZone = state.current.zone
+    configure(state.current.geo, displayedZone)
     displayed = state.current.geo
   }
   movement.reset()
@@ -112,7 +123,7 @@ function reach(x: number, y: number) {
 }
 take.onclick = () => book.hidden ? reach(0, 0) : putBack()
 dialog.onclick = event => {
-  if (event.target === dialog && scene === room && event.clientX < dialog.getBoundingClientRect().left) {
+  if (event.target === dialog && scene === room && !state.current.zone && event.clientX < dialog.getBoundingClientRect().left) {
     reach(2 * event.clientX / canvas.clientWidth - 1, 1 - 2 * event.clientY / canvas.clientHeight)
   }
 }
@@ -124,7 +135,8 @@ const ray = new Raycaster()
 const screen = new Vector2()
 function interact(x: number, y: number) {
   ray.setFromCamera(screen.set(2 * x / canvas.clientWidth - 1, 1 - 2 * y / canvas.clientHeight), camera)
-  const hit = ray.intersectObjects(scene.children)[0]
+  const hits = ray.intersectObjects(scene.children)
+  const hit = state.current.zone === 'Atrium' ? hits.find(h => h.object.userData.door !== undefined) ?? hits[0] : hits[0]
   if (!hit) return
   const { door, floor } = hit.object.userData
   if (floor) return movement.walk(hit.point.x, hit.point.z)
@@ -134,13 +146,9 @@ function interact(x: number, y: number) {
     return
   }
   if (scene === room) {
-    const forward = door === 2
-    arrive(adjacent(state.current.geo, forward))
-    if (scene === room) {
-      // Start inside the reciprocal arch, facing into the new room.
-      const yaw = forward ? 0 : Math.PI / 3
-      Object.assign(state.current, { x: 5.5 * Math.sin(yaw), z: 5.5 * Math.cos(yaw), yaw })
-    }
+    const path = exits(state.current.geo, state.current.zone).get(door)
+    if (!path) return error('Puits fermé. Accès vertical à venir.')
+    arrive(path)
     return
   }
   const target = ['::1', '*', null, null, null, '~'][door]
@@ -161,7 +169,7 @@ const wake = setupPhone(dialog, input)
 function openPhone() {
   status.textContent = ''
   if (!book.hidden && !hand(true)) return error('Reposez le livre ou rangez la lampe.')
-  take.hidden = scene === lobby
+  take.hidden = scene === lobby || !!state.current.zone
   if (!book.hidden) {
     book.classList.add('left')
     lampButton.disabled = true
@@ -169,7 +177,7 @@ function openPhone() {
   movement.reset()
   message.textContent = ''
   input.value = ''
-  wake(location.textContent!)
+  wake(location.textContent!, state.current.geo)
 }
 document.querySelector('#back')!.addEventListener('click', back)
 document.querySelector('#phone')!.addEventListener('click', openPhone)
@@ -203,9 +211,16 @@ const point = new Vector3()
 
 let previous = performance.now()
 renderer.setAnimationLoop(now => {
-  const pose = state.current
+  let pose = state.current
   if (!dialog.open) movement.step(pose, Math.min(0.05, (now - previous) / 1000))
   previous = now
+  if (scene === room && !dialog.open && pose.x ** 2 + pose.z ** 2 >= 49) {
+    const path = threshold(pose)
+    if (path) {
+      arrive(path)
+      pose = state.current
+    }
+  }
   const animated = scene === lobby && animate!(now)
   if (!dirty && !animated && camera.position.x === pose.x && camera.position.z === pose.z &&
       camera.rotation.y === pose.yaw && camera.rotation.x === pose.pitch) {
@@ -217,7 +232,7 @@ renderer.setAnimationLoop(now => {
   if (scene === room) lamp(pose.x, pose.z)
   renderer.render(scene, camera)
   for (const { door, label } of labels) {
-    if (door.parent !== scene) {
+    if (door.parent !== scene || !door.visible) {
       label.hidden = true
       continue
     }

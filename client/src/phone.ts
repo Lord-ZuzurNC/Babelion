@@ -1,4 +1,6 @@
-import { strokes } from './numerals.ts'
+import './presence.css'
+import { simulatedSessions } from './fountain.ts'
+import { groups, strokes } from './numerals.ts'
 
 export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement) {
   const keys = '0123456789ABCDEF.⌫'
@@ -6,14 +8,36 @@ export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement) {
   const home = document.querySelector<HTMLButtonElement>('#home')!
   const mark = document.querySelector<HTMLButtonElement>('#mark')!
   const engraving = document.querySelector('#engraving')!
-  for (const n of [29, 40, 80, 410]) {
-    const glyph = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-    glyph.setAttribute('viewBox', '-1.5 -2.5 3 5')
-    const path = document.createElementNS(glyph.namespaceURI, 'path')
-    path.setAttribute('d', strokes(n).map(([a, b, c, d]) => `M${a} ${-b}L${c} ${-d}`).join(''))
-    glyph.append(path)
-    engraving.append(glyph)
+  engraving.removeAttribute('aria-hidden')
+  engraving.setAttribute('role', 'img')
+  const stamp = document.querySelector('#stamp')!
+  const counts = document.createElement('span')
+  stamp.after(counts)
+  let aleph = true
+  function presence() {
+    const total = simulatedSessions
+    engraving.replaceChildren()
+    const scope = aleph ? 'Aleph' : 'Bâtiment'
+    // shortcut: dummy local shares until Nexus supplies zone counts.
+    const local = total === null ? null : Math.floor(total / (aleph ? 2 : 4))
+    const text = total === null ? 'Simulation déconnectée' : `Simulation · Réseau ${total} · ${scope} ${local}`
+    counts.textContent = ' · ' + text
+    engraving.setAttribute('aria-label', text)
+    for (const count of [total, local]) {
+      if (count === null) break
+      const slot = document.createElement('div')
+      for (const n of groups(count)) {
+        const glyph = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+        glyph.setAttribute('viewBox', '-1.5 -2.5 3 5')
+        const path = document.createElementNS(glyph.namespaceURI, 'path')
+        path.setAttribute('d', strokes(n).map(([a, b, c, d]) => `M${a} ${-b}L${c} ${-d}`).join(''))
+        glyph.append(path)
+        slot.append(glyph)
+      }
+      engraving.append(slot)
+    }
   }
+  stamp.addEventListener('sample', () => { if (dialog.open) presence() })
 
   function dial(open: boolean) {
     dialog.classList.toggle('dial', open)
@@ -62,7 +86,9 @@ export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement) {
     const button = key === ':' ? mark : pad.children[keys.indexOf(key === 'Backspace' ? '⌫' : key.toUpperCase())]
     if (button instanceof HTMLElement) light(button)
   }
-  return (address: string) => {
+  return (address: string, geo: bigint) => {
+    aleph = geo === 0n
+    presence()
     dial(false)
     for (const details of dialog.querySelectorAll('details')) details.open = false
     document.querySelector('#here')!.textContent = address

@@ -25,7 +25,9 @@ Open **Téléphone → Fontaine · Simulation** to try a count, simulate a disco
 1. Start on **Aleph ℵ**, the floating island at `::`. This is the only place with a fountain. Click or tap **0 · Origine** to reach the first reading room, `::1`.
 2. Click the floor to walk towards a shelf. Drag to look around. Pick a book spine you can recognize.
 3. Go back with **Retour**. In the hall, take **5 · Réminiscence**. You should be facing the same book at the same distance.
-4. Look for the two arches and take **Suivante** to the next room. Turn around again and take **Précédente** to come back. In this prototype, the rooms form a chain on each floor. Both ends lead to the hall.
+4. Look for the two arches and take **Suivante** to the next room. Turn around again and take **Précédente** to come back. Walk through an opening or select its arch. From `::1`, take **Vestibule A**, then **Couloir A** to **Atrium**. Follow the gold lines to the four wings. The two gated shafts are closed until Verticality. **Retour** takes you to Aleph and **Réminiscence** can return you to a passage.
+
+The phone edge shows the last simulated network total above the local count. Try **Fontaine · Simulation** for decimal equivalents. Until Nexus supplies real presence, the demo uses half the total on Aleph and a quarter in a building.
 5. Back in the hall, try **1 · Hasard** for a random room address. Try `::1` and `::2` for two rooms on the same planet. Dial `8::` for a cold library, `3::` for gilded shelves or `b::` for ruins.
 
 | To… | Use |

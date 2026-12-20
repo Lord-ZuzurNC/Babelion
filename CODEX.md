@@ -26,7 +26,9 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Aleph follow-up.** Separate upper basalt columns and floating architecture share the fountain clock. The walkable island stays fixed. The production gzip estimate is 143.78 kB.
 
-**Phone (v0.0.8b).** The phone and arms are screen overlays. The lamp adds one local point light to reading rooms. Volume numbers 1–640 identify shelf slots within a room for the hand prototype only. No page content yet. Chromium checked keyboard, simulated touch, landscape, invalid GEO, book handling, lamp and 100 round trips. Production gzip estimate 147.05 kB. Next, validate Genesis performance and check physical devices.
+**Phone (v0.0.8b).** The phone and arms are screen overlays. The lamp adds one local point light to reading rooms. Volume numbers 1–640 identify shelf slots within a room for the hand prototype only. No page content yet. Chromium checked keyboard, simulated touch, landscape, invalid GEO, book handling, lamp and 100 round trips. Production gzip estimate 147.05 kB.
+
+**Circulation (v0.0.9b).** Two reusable graphs cover the origin floor and all other floors. Wings A–D span slots 0–3, 4–7, 8–b and c–f, skipping Aleph. A and C share a shortcut. Each passage stores its local zone with the first valid floor GEO as an anchor. Never count that anchor as a visit. One scene is reconfigured for rooms and passages. Atrium sides 2 and 5 are reserved for Verticality (v0.0.10b). All 93 circulation mutants were killed. Chromium validated walking, clicks, exact passage recall, 100 round trips and simulated phone counters. The gzip estimate is 148.20 kB. Phone back engravings await visible remote avatars in Nexus.
 
 ## Provenance
 

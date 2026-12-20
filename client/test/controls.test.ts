@@ -426,3 +426,25 @@ test('Aleph fits 32 separated positions with a clear path to every island edge',
     assert.ok(Math.hypot(pose.x - 23.7 * x, pose.z - 23.7 * z) < 1e-9)
   }
 })
+
+test('corridor walls stop movement and ground targets on both sides', () => {
+  for (const sign of [-1, 1]) {
+    const { pose, step, click, press } = player()
+    Object.assign(pose, { zone: 'Couloir A' })
+    click(sign * 8, 4)
+    for (let i = 0; i < 30; i++) step()
+    assert.equal(pose.x, sign * 2.44)
+    assert.equal(pose.z, 4)
+    press(sign > 0 ? 'd' : 'a', true)
+    step()
+    assert.equal(pose.x, sign * 2.44)
+  }
+})
+
+test('vestibules retain their full width', () => {
+  const { pose, step, click } = player()
+  Object.assign(pose, { zone: 'Vestibule A' })
+  click(5, 0)
+  for (let i = 0; i < 20; i++) step()
+  assert.equal(pose.x, 5)
+})

@@ -35,7 +35,7 @@ export function formatGeo(geo: bigint): string {
   return [...digits.slice(0, start)].join('.') + '::' + [...digits.slice(start + length)].join('.')
 }
 
-export type Pose = { geo: bigint, x: number, z: number, yaw: number, pitch: number }
+export type Pose = { geo: bigint, zone?: string, x: number, z: number, yaw: number, pitch: number }
 export type State = { current: Pose, last: Pose | null }
 
 export function travel(state: State, target: bigint | '~'): State {
@@ -54,11 +54,4 @@ export function randomGeo(): bigint {
     const geo = view.getBigUint64(0)
     if (geo !== 0n) return geo
   }
-}
-
-// A floor is a chain of rooms. Both ends lead back to the lobby.
-export function adjacent(geo: bigint, forward: boolean): bigint {
-  const room = geo & 15n
-  if (forward) return room === 15n ? 0n : geo + 1n
-  return room === 0n ? 0n : geo - 1n
 }

@@ -8,7 +8,8 @@ const walls = Array.from({ length: 6 }, (_, i) => ({
 const radius = basinRadius + .3
 type Point = { x: number, z: number }
 
-function constrain(point: Point, lobby: boolean) {
+function constrain(point: Point, lobby: boolean, zone?: string) {
+  if (zone?.startsWith('Couloir')) point.x = Math.max(-2.44, Math.min(2.44, point.x))
   const wallLimit = lobby ? islandApothem - .3 : 7.2
   let nearest: Point | undefined
   let max = wallLimit
@@ -125,7 +126,7 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
         pose.z += z * correction
       }
     } else if (target) {
-      constrain(target, lobby)
+      constrain(target, lobby, pose.zone)
       const x = target.x - pose.x, z = target.z - pose.z
       const distance = Math.hypot(x, z)
       if (distance <= speed * dt) {
@@ -147,7 +148,7 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
         }
       }
     } else return
-    constrain(pose, lobby)
+    constrain(pose, lobby, pose.zone)
   }
 
   return { step, walk(x: number, z: number) { target = { x, z } }, reset, press }

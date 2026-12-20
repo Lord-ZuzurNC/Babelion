@@ -1,3 +1,4 @@
+import { exits } from './circulation.ts'
 import { fountain } from './fountain.ts'
 import { alephScale } from './aleph.ts'
 import { libraryStyle } from './style-seed.ts'
@@ -45,7 +46,7 @@ function portal(i: number, lobby: boolean) {
     ctx.stroke()
     const digits = ['111101101101111', '010110010010111', '111001111100111',
       '111001111001111', '101101111001001', '111100111001111']
-    const glyph = lobby ? digits[i] : i === 2 ? '000100010100000' : '000001010001000'
+    const glyph = lobby ? digits[i] : '010101010000000'
     for (let j = 0; j < 15; j++) {
       if (glyph[j] === '1') ctx.fillRect(43 + j % 3 * 14, 24 + Math.floor(j / 3) * 10, 14, 10)
     }
@@ -164,7 +165,6 @@ export function createScene(lobby: boolean) {
     })
   }
   for (let i = 0; i < 6; i++) {
-    if (!lobby && i !== 2 && i !== 3) continue
     pivot.rotation.y = -i * turn
     pivot.updateMatrix()
     let base = count
@@ -250,7 +250,7 @@ export function createScene(lobby: boolean) {
   }
 
   const shelves: number[] = []
-  function configure(geo: bigint) {
+  function configure(geo: bigint, zone?: string) {
     const { mood, motif, variant } = libraryStyle(geo)
     const palette = palettes[mood]
     stone = palette.stone
@@ -263,11 +263,28 @@ export function createScene(lobby: boolean) {
     scene.background = fog.color
     count = 0
     shelves.length = 0
-    const height = 7 + (variant >>> 28) * .085
+    const paths = exits(geo, zone)
+    const atrium = zone === 'Atrium'
+    const corridor = zone?.startsWith('Couloir')
+    const height = atrium ? 14 : corridor ? 5 : 7 + (variant >>> 28) * .085
+    if (corridor) {
+      pivot.rotation.y = 0
+      pivot.updateMatrix()
+      for (const side of [-1, 1]) {
+        box(side * 3.2, 2.5, 0, .4, 5, 16, shadow)
+        for (let z = -6; z <= 6; z += 3) {
+          box(side * 2.9, 2.5, z, .32, 5, .45, stone)
+          box(side * 2.9, 3.4, z, .4, .18, .54, gold)
+          box(side * 1.65, 4.65, z, 3.3, .32, .45, stone)
+        }
+        box(side * 1.4, .012, 0, .07, .02, 16, gold)
+      }
+      box(0, 5, 0, 6, .25, 16, shadow)
+    }
     for (let i = 0; i < 6; i++) {
       pivot.rotation.y = -i * turn
       pivot.updateMatrix()
-      const passage = i === 2 || i === 3
+      const passage = paths.has(i) || atrium
       box(0, height / 2, -8.25, 9.3, height, .5, stone)
       box(0, .16, -7.92, 9.2, .32, .16, shadow)
       box(0, height - .35, -7.88, 9.2, .5, .45, shadow)
@@ -296,10 +313,37 @@ export function createScene(lobby: boolean) {
           box(-3.5 + n, height - 1 - wear * .13, -7.43, .14 + wear * .06, .8 + wear * .26, .12, 0x455433)
         }
       }
+      if (zone) {
+        for (const side of [-1, 1]) {
+          box(side * 3.3, height / 2, -7.62, .55, height, .5, stone)
+          box(side * 3.3, 4.8, -7.62, .7, .24, .65, gold)
+          if (atrium) {
+            for (let y = 6; y < height; y += 3) {
+              box(side * 1.4, y, -7.62, 2.8, .26, .68, stone)
+              box(side * 1.4, y + 1.2, -7.9, 1.5, 2, .24, shadow)
+            }
+          }
+        }
+        if (!passage) {
+          box(0, 2.6, -7.9, 4, 5, .3, shadow)
+          for (let j = 0; j < 4; j++) box(j % 2 - .5, 2 + (j >> 1), -7.68, .47, .47, .16, gold)
+        }
+      }
+      if (atrium) {
+        box(0, .018, -2.35, 2.75, .02, .09, gold)
+        box(0, .018, -2, 2.32, .02, .07, stone)
+        if (paths.has(i)) {
+          for (const x of [-1.35, 1.35]) box(x, .018, -5.15, .06, .02, 5.6, gold)
+        } else {
+          for (let j = -2; j <= 2; j++) box(j * .55, 1.9, -7.6, .18, 3.8, .22, stone)
+          box(0, 1.9, -7.6, 3.3, .26, .26, shadow)
+        }
+      }
       if (passage) {
-        arch(true)
+        arch(paths.has(i))
         continue
       }
+      if (zone) continue
       const pitch = (height - 1.1) / 5
       box(0, height / 2, -7.93, 7.8, height - .4, .16, shadow)
       for (let row = 0; row <= 5; row++) {

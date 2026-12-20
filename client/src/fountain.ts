@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import { groups, strokes } from './numerals.ts'
 
+export let simulatedSessions: number | null = null
+
 export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number, gold: number, tower: THREE.Group, drift: (time: number) => void) {
   const cube = new THREE.BoxGeometry()
   const streams = new THREE.InstancedMesh(cube, new THREE.MeshBasicMaterial({ map: water }), 6)
@@ -70,11 +72,13 @@ export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number,
       previous = current
       current = sample.value === 'auto' ? sequence[index++ % sequence.length]
         : sample.value === 'offline' ? null : Number(sample.value)
+      simulatedSessions = current
       changed = next !== 0 && current !== previous && current !== null ? now : -Infinity
       next = sample.value === 'auto' ? now + 5000 : Infinity
       counter.textContent = current === null ? 'Simulation déconnectée' :
         current + (current === 1 ? ' session simulée' : ' sessions simulées')
       stamp.textContent = current === null ? 'Déconnecté' : new Date().toLocaleTimeString('fr-FR')
+      stamp.dispatchEvent(new Event('sample'))
       frame = -1
     }
     if (frame !== -1 && (!motion.checked || tick === frame)) return false
