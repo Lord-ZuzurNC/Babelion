@@ -42,6 +42,8 @@ The phone edge shows the last simulated network total above the local count. Try
 
 Use **Téléphone → Touches** to change the four walking keys and the run key. Each key can serve only one action. The arrow keys stay available. Changes are saved on this device when browser storage is available. Use **Réinitialiser les touches** to restore the defaults. On touchscreens, hold a direction with one finger and drag the scene with another to look around.
 
+A jump folds the scene into **::** and opens onto the destination. **Hasard** reveals all 16 hexadecimal digits in four rows, including leading zeroes. A key press or tap dismisses the effect. With reduced motion, check the address at the top of the screen. If a room cannot be prepared, **Réessayer** retries the same destination and **Retour** keeps your current view.
+
 The phone accepts `::` for the hall, `::1` for the first room, `*` for a random destination and `~` for the last saved location. A partial path like `1.0.a` selects a region in the planned atlas. Add `::` to turn it into a room address. An invalid address leaves you in place. History currently lasts only for the open session.
 
 ## Contribute

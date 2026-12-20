@@ -32,6 +32,8 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Verticality (v0.0.10b).** Atrium sides 2 and 5 lead to stairs and lift. Only the floor nibble changes within the building, preserving the special origin anchor. Travel is guided between landings. Render at most three gallery levels above and below the current level with one reusable masonry batch and a separate lift slab. Tested 0–F boundaries, recall after an interrupted ride, reduced motion and touch in Chromium. All 142 circulation mutants were killed. Production gzip estimate 149.93 kB. Next, Travel (v0.0.11b).
 
+**Travel (v0.0.11b).** Stage matrices and colors for up to 2,048 instances in a reusable CPU batch (155,648 bytes of attributes). Publish after generation succeeds. The overlay samples only the low-resolution game canvas after a WebGL draw. Controls and location update independently of the one-second effect. Chromium checks covered leading zeros, rapid input, interrupted effects, retry and reduced motion. In a Chromium software-rendered 960 × 540 run, after 100 warm-up jumps and 500 rapid jumps across four GEO values, forced-GC JS heap rose from 4.99 to 5.21 MB. Backing storage stayed at 954,795 bytes. Recheck with longer runs during Performance. Production gzip estimate 151.32 kB. Next, Navigation (v0.0.12b).
+
 ## Provenance
 
 Initial DESIGN, token, AGENTS and SKILL templates came from [design.dev](https://design.dev/ai/). Global styles, specifications and TOML profiles were adapted manually for [Codex](https://developers.openai.com/codex/subagents/). The original French DESIGN.md passed all 17 design.dev rules. That result applies to the original design file only.

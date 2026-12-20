@@ -121,3 +121,14 @@ nav b { display: block; font: 26px/30px monospace; }
 #lift button:disabled { background: var(--primary); color: var(--background); }
 #cancel { margin-top: 8px; width: 100%; }
 body:has(dialog[open]) #shaft { visibility: hidden; }
+#jump { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; z-index: 3; }
+#failure { background: var(--background); color: var(--on-surface); border: 1px solid var(--primary); }
+#failure p { max-width: 32ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .phone.depart:not([open]) { display: block; pointer-events: none; z-index: 4; animation: fold .32s ease-in forwards; }
+  @keyframes fold {
+    40% { transform: skewY(-6deg) scaleX(.85); }
+    to { transform: translate(-35vw, -10vh) scale(.015); visibility: hidden; opacity: 0; }
+  }
+}
+.phone.depart :is(#pad, #apps) { transition: none; }

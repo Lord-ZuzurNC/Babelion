@@ -126,6 +126,8 @@ export function createScene(lobby: boolean) {
   // Batch masonry, trim and book spines in a single draw.
   let count = 0
   const masonry = new THREE.InstancedMesh(new THREE.BoxGeometry(), new THREE.MeshLambertMaterial(), lobby ? 512 : 2048)
+  // Build away from the displayed room. This batch is never uploaded to the GPU.
+  const draft = lobby ? masonry : new THREE.InstancedMesh(masonry.geometry, masonry.material, 2048)
   const tint = new THREE.Color()
   const pivot = new THREE.Object3D()
   const block = new THREE.Object3D()
@@ -135,8 +137,8 @@ export function createScene(lobby: boolean) {
     block.rotation.z = tilt
     block.updateMatrix()
     if (count >= masonry.instanceMatrix.count) throw new RangeError('Scene exceeds instance capacity')
-    masonry.setMatrixAt(count, block.matrix.premultiply(pivot.matrix))
-    masonry.setColorAt(count++, tint.setHex(color))
+    draft.setMatrixAt(count, block.matrix.premultiply(pivot.matrix))
+    draft.setColorAt(count++, tint.setHex(color))
   }
 
   function arch(open: boolean) {
@@ -258,8 +260,6 @@ export function createScene(lobby: boolean) {
     const digit = Number(level(geo))
     const bottom = -Math.min(3, digit)
     const top = Math.min(3, 15 - digit)
-    fog.near = 7
-    fog.far = 24
     for (let i = 0; i < 6; i++) {
       pivot.rotation.y = -i * turn
       pivot.updateMatrix()
@@ -326,45 +326,34 @@ export function createScene(lobby: boolean) {
         Math.hypot(dx, dy) + .08, .11, .03, gold, Math.atan2(dy, dx))
     }
     pivot.rotation.x = 0
-    slab.count = count - start
-    for (let i = 0; i < slab.count; i++) {
-      masonry.getMatrixAt(start + i, block.matrix)
-      masonry.getColorAt(start + i, tint)
-      slab.setMatrixAt(i, block.matrix)
-      slab.setColorAt(i, tint)
-    }
-    count = start
-    slab.instanceMatrix.needsUpdate = true
-    slab.instanceColor!.needsUpdate = true
-    slab.computeBoundingSphere()
+    return start
   }
 
-  const shelves: number[] = []
+  function publish(mesh: THREE.InstancedMesh, start: number, end: number) {
+    mesh.count = end - start
+    if (!mesh.instanceColor) mesh.setColorAt(0, tint)
+    mesh.instanceMatrix.array.set(draft.instanceMatrix.array.subarray(start * 16, end * 16))
+    mesh.instanceColor!.array.set(draft.instanceColor!.array.subarray(start * 3, end * 3))
+    mesh.instanceMatrix.needsUpdate = true
+    mesh.instanceColor!.needsUpdate = true
+    mesh.computeBoundingSphere()
+  }
+
+  let shelves: number[] = [], nextShelves: number[] = []
   function configure(geo: bigint, zone?: string) {
     const { mood, motif, variant } = libraryStyle(geo)
     const palette = palettes[mood]
     stone = palette.stone
     shadow = palette.shadow
     gold = palette.trim
-    sun.color.setHex(palette.light)
-    sky.color.setHex(palette.light)
-    floor.material.color.setHex(palette.light)
-    fog.color.setHex(palette.mist)
-    scene.background = fog.color
     count = 0
-    shelves.length = 0
+    pivot.rotation.set(0, 0, 0)
+    nextShelves.length = 0
     const paths = exits(geo, zone)
     const atrium = zone === 'Atrium'
     const corridor = zone?.startsWith('Couloir')
     const vertical = zone === 'Escalier' || zone === 'Ascenseur'
-    slab.visible = zone === 'Ascenseur'
-    slab.layers.set(slab.visible ? 0 : 1)
-    floor.visible = !vertical
-    floor.layers.set(vertical ? 1 : 0)
-    fog.near = 12
-    fog.far = 31
-    masonry.position.y = 0
-    if (vertical) shaft(geo, slab.visible)
+    const slabStart = vertical ? shaft(geo, zone === 'Ascenseur') : undefined
     const height = atrium ? 14 : corridor ? 5 : 7 + (variant >>> 28) * .085
     if (corridor) {
       pivot.rotation.y = 0
@@ -444,7 +433,7 @@ export function createScene(lobby: boolean) {
         const base = .35 + row * pitch
         box(0, base, -7.7, 7.8, .14, .4, palette.wood)
         if (row === 5) break
-        shelves.push(count)
+        nextShelves.push(count)
         for (let col = 0; col < 32; col++) {
           const index = (col * 41 + row * 37 + i * 13 + (variant >>> (i * 3 + row))) % 104
           const h = pitch - .4 + index % 7 * .04
@@ -470,10 +459,23 @@ export function createScene(lobby: boolean) {
         }
       }
     }
-    masonry.count = count
-    masonry.instanceMatrix.needsUpdate = true
-    masonry.instanceColor!.needsUpdate = true
-    masonry.computeBoundingSphere()
+    if (slabStart !== undefined) publish(slab, slabStart, count)
+    publish(masonry, 0, slabStart ?? count)
+    const previous = shelves
+    shelves = nextShelves
+    nextShelves = previous
+    slab.visible = slabStart !== undefined
+    slab.layers.set(slab.visible ? 0 : 1)
+    floor.visible = !vertical
+    floor.layers.set(vertical ? 1 : 0)
+    fog.near = vertical ? 7 : 12
+    fog.far = vertical ? 24 : 31
+    masonry.position.y = 0
+    sun.color.setHex(palette.light)
+    sky.color.setHex(palette.light)
+    floor.material.color.setHex(palette.light)
+    fog.color.setHex(palette.mist)
+    scene.background = fog.color
   }
 
   masonry.count = count

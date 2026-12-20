@@ -80,4 +80,6 @@ Make the primary button at least 44 px tall with a visible focus outline. Show t
 
 ## Do's and Don'ts
 
+During a GEO jump, fold the phone and four quarters of the old view into the amber :: mark. Open onto the destination. Chance resolves the drawn address from left to right in a 4 × 4 grid of noisy fragments. Keep both effects near one second and let input dismiss them immediately.
+
 Respect reduced motion. Replace noise with a direct cut. Avoid flashes and pixelated menus.

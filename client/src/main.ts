@@ -1,3 +1,4 @@
+import { setupJump } from './jump.ts'
 import { bookHand } from './hands.ts'
 import { setupLamp } from './lamp.ts'
 import { setupPhone } from './phone.ts'
@@ -16,6 +17,20 @@ const input = document.querySelector('input')!
 const status = document.querySelector('#status')!
 const message = document.querySelector('#message')!
 const location = document.querySelector('#location')!
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const jump = setupJump(canvas, dialog, reducedMotion)
+const failure = document.querySelector<HTMLDialogElement>('#failure')!
+const retry = document.querySelector<HTMLButtonElement>('#retry')!
+document.querySelector<HTMLButtonElement>('#stay')!.onclick = () => failure.close()
+function failed(text: string, again: () => void) {
+  movement.reset()
+  document.querySelector('#problem')!.textContent = text
+  retry.onclick = () => {
+    failure.close()
+    again()
+  }
+  failure.showModal()
+}
 const renderer = new WebGLRenderer({ canvas })
 const camera = new PerspectiveCamera(68, 1, 0.05, 32 * alephScale)
 const { scene: lobby, animate } = createScene(true)
@@ -93,10 +108,17 @@ function error(text: string) {
 function go(address: string) {
   const parsed = parseGeo(address)
   if (parsed?.kind === 'path') return error('Chemin d’atlas. Ajoutez :: pour voyager.')
-  const target = address === '*' ? randomGeo() : address === '~' ? '~' : parsed?.geo
+  let target: bigint | '~' | undefined = address === '~' ? '~' : parsed?.geo
+  if (address === '*') {
+    try {
+      target = randomGeo()
+    } catch {
+      return failed('Tirage indisponible. Vous restez sur place.', () => go(address))
+    }
+  }
   if (target === undefined) return error('Adresse GEO invalide.')
   if (target === '~' && !state.last) return error('Aucune salle mémorisée.')
-  arrive(target)
+  arrive(target, address === '*' ? 'chance' : 'geo')
 }
 
 let riding: ((now: number) => void) | undefined
@@ -111,7 +133,7 @@ function ride(target: bigint) {
   const origin = level(from.geo)
   const delta = Number(target - origin)
   const duration = stairs ? 3400 : 650 + Math.abs(delta) * 210
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduced = reducedMotion.matches
   shaft.hidden = true
   status.textContent = 'Vers l’étage ' + target.toString(16).toUpperCase()
   for (const { label } of labels) label.hidden = true
@@ -146,20 +168,48 @@ function ride(target: bigint) {
   }
 }
 
-function arrive(target: Pose | bigint | '~' | Exit) {
+type Effect = 'chance' | 'geo'
+let reveal: Effect | undefined
+function stopJump() {
+  reveal = undefined
+  jump.stop()
+}
+window.addEventListener('pointerdown', stopJump, true)
+window.addEventListener('keydown', stopJump, true)
+reducedMotion.addEventListener('change', stopJump)
+function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect) {
+  stopJump()
+  const next = typeof target === 'object'
+    ? { current: 'geo' in target ? target : destination(state.current.geo, target), last: { ...state.current } }
+    : travel(state, target)
+  const { geo, zone } = next.current
+  const animateJump = effect && !reducedMotion.matches
+  if (animateJump) {
+    renderer.render(scene, camera)
+    jump.capture()
+  }
+  if (geo === 0n) next.current = { ...arrival }
+  else if (displayed !== geo || displayedZone !== zone) {
+    try {
+      configure(geo, zone)
+    } catch {
+      return failed('Impossible de préparer la destination. Position conservée.', () => arrive(target, effect))
+    }
+    displayedZone = zone
+    displayed = geo
+  }
   if (riding) displayedZone = undefined
   riding = undefined
   putBack()
   dirty = true
-  if (typeof target === 'object') {
-    state = { current: 'geo' in target ? target : destination(state.current.geo, target), last: { ...state.current } }
-  } else state = travel(state, target)
-  scene = state.current.geo === 0n ? lobby : room
-  if (scene === lobby) state.current = { ...arrival }
-  else if (displayed !== state.current.geo || displayedZone !== state.current.zone) {
-    displayedZone = state.current.zone
-    configure(state.current.geo, displayedZone)
-    displayed = state.current.geo
+  state = next
+  scene = geo === 0n ? lobby : room
+  if (animateJump) {
+    reveal = effect
+    if (dialog.open) {
+      dialog.classList.add('depart')
+      dialog.inert = true
+    }
   }
   movement.reset()
   dialog.close()
@@ -251,6 +301,7 @@ setupTouch(movement.press)
 
 const wake = setupPhone(dialog, input)
 function openPhone() {
+  stopJump()
   if (riding) return
   status.textContent = ''
   if (!book.hidden && !hand(true)) return error('Reposez le livre ou rangez la lampe.')
@@ -275,7 +326,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-target]
   button.onclick = () => go(button.dataset.target!)
 }
 window.addEventListener('keydown', event => {
-  if (dialog.open || lift.open || riding || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
+  if (failure.open || dialog.open || lift.open || riding || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
   if (!shaft.hidden && !up.hidden && event.key === 'PageUp') up.click()
   else if (!shaft.hidden && !up.hidden && event.key === 'PageDown') down.click()
   else if (!shaft.hidden && !panel.hidden && event.key === 'Enter' && document.activeElement === canvas && Math.cos(state.current.yaw) > 0) {
@@ -307,9 +358,10 @@ renderer.setAnimationLoop(now => {
     return
   }
   let pose = state.current
+  const { x, z } = pose
   if (!dialog.open) movement.step(pose, Math.min(0.05, (now - previous) / 1000))
   previous = now
-  if (scene === room && !dialog.open && pose.x ** 2 + pose.z ** 2 >= 49) {
+  if (scene === room && (pose.x !== x || pose.z !== z) && pose.x ** 2 + pose.z ** 2 >= 49) {
     const path = threshold(pose)
     if (path) {
       arrive(path)
@@ -326,6 +378,10 @@ renderer.setAnimationLoop(now => {
   camera.rotation.set(pose.pitch, pose.yaw, 0, 'YXZ')
   if (scene === room) lamp(pose.x, pose.z)
   renderer.render(scene, camera)
+  if (reveal) {
+    jump.play(reveal === 'chance' ? pose.geo : undefined)
+    reveal = undefined
+  }
   for (const { door, label } of labels) {
     if (door.parent !== scene || !door.visible) {
       label.hidden = true

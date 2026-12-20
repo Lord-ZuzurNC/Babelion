@@ -20,9 +20,13 @@ export function parseGeo(input: string): Address | null {
   return { kind: 'geo', geo: BigInt('0x' + prefix + '0'.repeat(zeros) + suffix) }
 }
 
-export function formatGeo(geo: bigint): string {
+export function hexAddress(geo: bigint): string {
   if (geo < 0n || geo > maxGeo) throw new RangeError('GEO must fit in 64 unsigned bits')
-  const digits = geo.toString(16).padStart(16, '0')
+  return geo.toString(16).padStart(16, '0')
+}
+
+export function formatGeo(geo: bigint): string {
+  const digits = hexAddress(geo)
   let start = 0
   let length = 0
   for (const match of digits.matchAll(/0+/g)) {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { formatGeo, parseGeo, randomGeo, travel, type State } from '../src/geo.ts'
+import { hexAddress, formatGeo, parseGeo, randomGeo, travel, type State } from '../src/geo.ts'
 
 const lobby: State = {
   current: { geo: 0n, x: 0, z: 0, yaw: 0, pitch: 0 },
@@ -76,4 +76,13 @@ test('the highest room is reachable and the lobby never replaces history', () =>
   back.current.x = 2
   assert.deepEqual(travel(back, 0n), back)
   assert.deepEqual(travel(back, 1n).last, room.current)
+})
+
+test('Chance displays the exact sixteen digits, including leading zeroes', t => {
+  t.mock.method(crypto, 'getRandomValues', (bytes: Uint8Array) => {
+    bytes.set([0, 1, 10, 0xbc, 0xde, 0xf0, 0x34, 0x56])
+    return bytes
+  })
+  assert.equal(hexAddress(randomGeo()), '00010abcdef03456')
+  assert.equal(hexAddress(0xffffffffffffffffn), 'ffffffffffffffff')
 })
