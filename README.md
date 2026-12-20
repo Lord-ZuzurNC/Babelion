@@ -117,6 +117,10 @@ For `P` moving players at 10 updates per second and at most `K` recipients per p
 
 ## Measurements
 
+[Performance v0.0.13b](docs/perf/README.md) compares 1 to 100 sessions across Aleph, four rooms and private rooms. The client shares passage textures and uploads only the active part of reused instance buffers. The network experiments run separately from the offline game.
+
+### Earlier prototypes
+
 One production build of the Movement prototype (tag `v0.0.4b`) ran in headless Chromium 155 on Linux with an Intel Core i7-13700KF and software WebGL. After warm-up, the test used a 390 × 844 CSS viewport, a 42 × 90 drawing buffer and emulated touch. Each timed cycle returned to the hall and reopened the saved room by phone, waiting one animation frame after each transition.
 
 | Measurement | Result |

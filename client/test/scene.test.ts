@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { InstancedMesh } from 'three'
+import { InstancedMesh, Mesh } from 'three'
 import { createScene } from '../src/scene.ts'
 
 test('failed generation preserves the live room, retry matches a clean build', t => {
@@ -13,6 +13,10 @@ test('failed generation preserves the live room, retry matches a clean build', t
   t.after(() => { globalThis.document = original })
   Object.assign(globalThis, { document: { createElement: () => ({ getContext: () => context }) } })
   const room = createScene(false)
+  const doors = room.scene.children.filter((child): child is Mesh => child instanceof Mesh && child.userData.door !== undefined)
+  assert.equal(doors.length, 6)
+  assert.equal(new Set(doors.map(door => door.material)).size, 1)
+  assert.equal(new Set(doors.map(door => door.geometry)).size, 1)
   const snapshot = () => ({
     count: room.masonry.count,
     matrices: room.masonry.instanceMatrix.array.slice(0, room.masonry.count * 16),
@@ -32,4 +36,7 @@ test('failed generation preserves the live room, retry matches a clean build', t
   fail.mock.restore()
   room.configure(0x8000000000000000n)
   assert.deepEqual(snapshot(), expected)
+  for (const attr of [room.masonry.instanceMatrix, room.masonry.instanceColor!]) {
+    assert.deepEqual(attr.updateRanges, [{ start: 0, count: expected.count * attr.itemSize }])
+  }
 })

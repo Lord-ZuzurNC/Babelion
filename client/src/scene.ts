@@ -29,8 +29,7 @@ function texture(draw: (ctx: CanvasRenderingContext2D) => void) {
   return map
 }
 
-function portal(i: number, lobby: boolean) {
-  const closed = lobby && i >= 2 && i <= 4
+function portalMaterial(i?: number, closed = false) {
   const map = texture(ctx => {
     ctx.beginPath()
     ctx.arc(64, 48, 62, Math.PI, 2 * Math.PI)
@@ -47,17 +46,12 @@ function portal(i: number, lobby: boolean) {
     ctx.stroke()
     const digits = ['111101101101111', '010110010010111', '111001111100111',
       '111001111001111', '101101111001001', '111100111001111']
-    const glyph = lobby ? digits[i] : '010101010000000'
+    const glyph = i === undefined ? '010101010000000' : digits[i]
     for (let j = 0; j < 15; j++) {
       if (glyph[j] === '1') ctx.fillRect(43 + j % 3 * 14, 24 + Math.floor(j / 3) * 10, 14, 10)
     }
   })
-  const door = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 4.4),
-    new THREE.MeshBasicMaterial({ map, alphaTest: .5, fog: false }))
-  door.userData.door = i
-  door.userData.label = lobby ? doors[i] + (closed ? ' · Fermé' : '') : i === 2 ? 'Suivante' : 'Précédente'
-  door.position.set(0, 2.2, -7.94)
-  return door
+  return new THREE.MeshBasicMaterial({ map, alphaTest: .5, fog: false })
 }
 
 export function createScene(lobby: boolean) {
@@ -167,6 +161,8 @@ export function createScene(lobby: boolean) {
       for (let i = start; i < end; i++) data[i * 16 + 13] = heights[i - start] + dy
     })
   }
+  const plane = new THREE.PlaneGeometry(3.2, 4.4)
+  const passageMaterial = lobby ? null : portalMaterial()
   for (let i = 0; i < 6; i++) {
     pivot.rotation.y = -i * turn
     pivot.updateMatrix()
@@ -210,7 +206,11 @@ export function createScene(lobby: boolean) {
         box(n, -.5 - h / 2, -8, .97, h, 2, n % 2 ? stone : shadow)
       }
     }
-    const door = portal(i, lobby)
+    const closed = lobby && i >= 2 && i <= 4
+    const door = new THREE.Mesh(plane, passageMaterial ?? portalMaterial(i, closed))
+    door.userData.door = i
+    door.userData.label = lobby ? doors[i] + (closed ? ' · Fermé' : '') : i === 2 ? 'Suivante' : 'Précédente'
+    door.position.set(0, 2.2, -7.94)
     door.applyMatrix4(pivot.matrix)
     scene.add(door)
     if (lobby) {
@@ -248,7 +248,7 @@ export function createScene(lobby: boolean) {
     }
     animate = fountain(scene, water, face, gold, tower, time => {
       for (const move of floats) move(time)
-      masonry.instanceMatrix.needsUpdate = true
+      upload(masonry.instanceMatrix, masonry.count)
     })
   }
 
@@ -329,13 +329,20 @@ export function createScene(lobby: boolean) {
     return start
   }
 
+  // Multiple arrivals can precede one render. Only the last active prefix matters.
+  function upload(attribute: THREE.InstancedBufferAttribute, count: number) {
+    attribute.clearUpdateRanges()
+    attribute.addUpdateRange(0, count * attribute.itemSize)
+    attribute.needsUpdate = true
+  }
+
   function publish(mesh: THREE.InstancedMesh, start: number, end: number) {
     mesh.count = end - start
     if (!mesh.instanceColor) mesh.setColorAt(0, tint)
     mesh.instanceMatrix.array.set(draft.instanceMatrix.array.subarray(start * 16, end * 16))
     mesh.instanceColor!.array.set(draft.instanceColor!.array.subarray(start * 3, end * 3))
-    mesh.instanceMatrix.needsUpdate = true
-    mesh.instanceColor!.needsUpdate = true
+    upload(mesh.instanceMatrix, mesh.count)
+    upload(mesh.instanceColor!, mesh.count)
     mesh.computeBoundingSphere()
   }
 

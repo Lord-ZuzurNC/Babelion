@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.0.12b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.12b).
+The latest validated tag is [v0.0.13b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.13b).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -18,14 +18,14 @@ The latest validated tag is [v0.0.12b](https://github.com/Lord-ZuzurNC/Babelion/
 | Verticality | v0.0.10b | Merged, tagged | Suspended stairs, engraved lift and sixteen stops. Tested floor boundaries, touch controls and interrupted rides. |
 | Travel | v0.0.11b | Merged, tagged | GEO fold, 16-cell Chance reveal, staged room generation, retry and reduced motion. |
 | Navigation | v0.0.12b | Merged, tagged | Full GEO copy and native sharing, named local favorites, 64 recent rooms. Reload, concurrent tabs and storage failures tested. |
-| Performance | v0.0.13b | Next | Profile the complete prototype, GPU resources, memory and frame times. |
+| Performance | v0.0.13b | Merged, tagged | [Rendering, images, local relay and framed simulation](docs/perf/README.md). Physical GPU, mobile hardware and production networking remain open. |
 | Genesis | v0.1.0 | Planned | Stable installer and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
 
 After Fountain, each extra group floats on a separate basalt column. Chromium checks covered all six moving portals and stationary controls with reduced motion.
 
-Keep lightweight regression checks on every step. Reserve a full performance pass for the last step before each minor or major release. See [measurements](README.md) for the current prototype baseline.
+Keep lightweight regression checks on every step. Reserve a full performance pass for the last step before each minor or major release. On every performance branch, compare 1, 10, 32, 64 and 100 sessions together in Aleph, spread over four rooms and isolated. Repeat the same journeys before and after changes, with independent rendering and network reviews. Keep measured, simulated and projected costs separate. Extend the [baseline](docs/perf/README.md) with larger populations and real transports as they become available.
 
 ## Milestones
 

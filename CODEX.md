@@ -39,3 +39,5 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 ## Provenance
 
 Initial DESIGN, token, AGENTS and SKILL templates came from [design.dev](https://design.dev/ai/). Global styles, specifications and TOML profiles were adapted manually for [Codex](https://developers.openai.com/codex/subagents/). The original French DESIGN.md passed all 17 design.dev rules. That result applies to the original design file only.
+
+**Performance (v0.0.13b).** [Baseline and commands](docs/perf/README.md). Shared passage maps save 320 KiB of generated RGBA data. Active-prefix updates saved 8.1% of WebGL sub-upload bytes on the measured room pair. Vite gzip estimate 153.34 kB. Repeat the 15-case matrix on every performance branch. The instanced crowd, TCP relay and simulated WebSocket batches are test fixtures. Physical devices, production multiplayer and long-run memory remain open. Next, Genesis v0.1.0 packaging and hardware acceptance.
