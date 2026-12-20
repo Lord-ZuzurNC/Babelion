@@ -20,7 +20,7 @@ The latest validated tag is [v0.1.0-beta.1](https://github.com/Lord-ZuzurNC/Babe
 | Navigation | v0.0.12b | Merged, tagged | Full GEO copy and native sharing, named local favorites, 64 recent rooms. Reload, concurrent tabs and storage failures tested. |
 | Performance | v0.0.13b | Merged, tagged | [Rendering, images, local relay and framed simulation](docs/perf/README.md). Physical GPU, mobile hardware and production networking remain open. |
 | Genesis beta | v0.1.0-beta.1 | Prerelease | [Desktop, Linux server and Docker](docs/GENESIS.md). Test WebView compatibility and remote HTTPS before stable. |
-| Identity and languages | Unreleased | Client prototype | 01A, localized introduction and phone controls in six languages. Chromium layout checks passed. Validate the lettering and native WebViews before publishing. |
+| Identity and languages | Unreleased | Beta preparation | 01A arch and 02A lettering, transparent language transitions, six languages, keyboard navigation and a WebKit scene refresh fix. Verify installers, version alignment and release assets before tagging. |
 | Genesis | v0.1.0 | Planned | Stable installer and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.

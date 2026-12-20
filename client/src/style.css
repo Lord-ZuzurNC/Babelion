@@ -7,11 +7,12 @@ header, footer {
   pointer-events: none; text-shadow: 0 1px 4px black;
 }
 header { top: 0; background: linear-gradient(#111518bb, transparent); }
-header strong { display: flex; align-items: center; gap: 6px; filter: drop-shadow(0 1px 2px #091423); }
+header strong { display: flex; align-items: center; gap: 6px; }
 header strong img:first-child { width: clamp(26px, 6vw, 40px); }
 header strong img:last-child { width: clamp(94px, 27vw, 158px); }
-output { color: var(--primary); }
-output { font: var(--address); overflow-wrap: anywhere; text-align: right; margin-left: 16px; }
+/* Keep static SVGs out of repeated scene and phone repaints. */
+header strong, .phone h1 img { transform: translateZ(0); }
+output { color: var(--primary); font: var(--address); overflow-wrap: anywhere; text-align: right; margin-left: 16px; }
 footer { bottom: 0; text-align: center; gap: 8px; }
 button, input { background: var(--background); color: var(--on-surface); border: 1px solid var(--secondary); padding: 8px 12px; pointer-events: auto; }
 button:hover { border-color: var(--primary); }

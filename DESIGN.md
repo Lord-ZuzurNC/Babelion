@@ -48,7 +48,7 @@ components:
 
 ## Overview
 
-The :: logo forms four square dots. Aleph ℵ is the place at ::, outside time and space. Its solitary fountain stands on an island of basalt. Six arches float at different distances among fragments of stone and stairs. A midnight blue halo reveals their silhouettes. Reserve luminous accents for the gold of the portals and the turquoise water.
+The :: symbol consists of four square dots. Aleph ℵ is the place at ::, outside time and space. Its solitary fountain stands on an island of basalt. Six arches float at different distances among fragments of stone and stairs. A midnight blue halo reveals their silhouettes. Reserve luminous accents for the gold of the portals and the turquoise water.
 
 Libraries have their own visual language. Give the visitor a sense of smallness and a reason to explore. Materials, light and architectural motifs belong to the planet. Vary proportions, ornament placement and bindings by location. Keep every shelf accessible, even in ruins. Fog obscures distant floors. The phone rises from the lower right on a simple right forearm. Its basalt case has an amber-on-black home screen, a :: key below and two Cistercian presence counters down the side. Show network sessions above local sessions in the building or Aleph. On the back, arrange 29 and 40 above 80 and 410 as a square echoing ::. Other players will see the back when the owner raises the phone in Nexus. Raise the device to deploy the 4 × 4 hexadecimal keypad during entry. Light each pressed key briefly and stow the keypad on return to the home screen.
 
@@ -58,9 +58,9 @@ Use gold for actions and focus, ivory for reading and blue-gray for metadata. Pa
 
 ## Typography
 
-The 01A pixel arch encloses the four gold dots of Aleph. Keep the arch and honeycomb lettering as separate SVGs. Typeset “Every word. Every world.” in native monospace below them. The French line reads “Chaque mot. Chaque monde.”
+The 01A pixel arch encloses the four gold dots of Aleph. Pair the arch with the 02A wordmark in game and document headers. Each letter fits an invisible hexagon. The phone title uses the wordmark alone. Keep :: for addresses, the phone key and travel. Use plain text in sentences, accessible names and window titles. Typeset “Every word. Every world.” in native monospace below them. The French line reads “Chaque mot. Chaque monde.”
 
-Show the four dots, then the brand and English line. Suggest the system language and remember the player’s choice. Sweep random letters across the entire line from left to right, hold, then reveal in the same direction before entering Aleph. Use 1,300 / 400 / 1,300 ms on first choice and 400 / 200 / 400 ms on return. Language changes in the phone use the shorter timing over visible words, taking the wider of the two translations. Respect reduced motion.
+Show the four dots, then the brand and English line on first launch. Focus the system language when supported and fall back to English. On later launches, start directly in the saved language. Sweep random letters across the entire line from left to right, hold, then reveal in the same direction before entering Aleph. Use 500 / 1,000 / 500 ms with no background behind the letters. Hold the resolved line for 550 ms. Language changes in the phone use the same sweep over visible words, taking the wider of the two translations. Preserve the active input, GEO, and keyboard focus. Respect reduced motion.
 
 Use Georgia for headings and books, system-ui for controls and monospace for copyable coordinates. Keep text at native resolution. The phone coordinate line opens the full GEO for copying or sharing. Keep each favorite name and its complete address visible together. Distinguish temporary storage from persistence.
 
