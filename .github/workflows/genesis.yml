@@ -20,30 +20,36 @@ jobs:
           - os: windows-latest
             bundles: nsis
     runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        working-directory: client
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # The repository uses SHA-256. Initialize Git in the same object format.
+      - shell: bash
+        run: |
+          git init --object-format=sha256
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_REF"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@v6
         with:
           node-version: 26
       - if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev patchelf libayatana-appindicator3-dev
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: client/src-tauri/target/release/deps
           key: desktop-${{ runner.os }}-${{ hashFiles('client/src-tauri/Cargo.lock') }}
       - run: npm ci
+        working-directory: client
       - run: npm test
+        working-directory: client
       - run: npm exec -- tauri build --bundles ${{ matrix.bundles }} -- --locked
+        working-directory: client
         env:
           NO_STRIP: 'true'
       - if: runner.os == 'Linux'
         run: |
-          cd src-tauri/target/release/bundle
+          cd client/src-tauri/target/release/bundle
           test -s "$(ls appimage/*.AppImage)"
           test "$(dpkg-deb -f deb/*.deb Version)" = "$(node -p "require('../../../../package.json').version")"
       - uses: actions/upload-artifact@v4
@@ -61,8 +67,14 @@ jobs:
         os: [ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # The repository uses SHA-256. Initialize Git in the same object format.
+      - shell: bash
+        run: |
+          git init --object-format=sha256
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_REF"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-node@v6
         with:
           node-version: 26
       - run: sudo apt-get update && sudo apt-get install -y debhelper
@@ -98,7 +110,13 @@ jobs:
       contents: write
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      # The repository uses SHA-256. Initialize Git in the same object format.
+      - shell: bash
+        run: |
+          git init --object-format=sha256
+          git fetch --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_REF"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
@@ -121,5 +139,5 @@ jobs:
             docker push "$IMAGE:$version-$arch"
           done
           docker buildx imagetools create -t "$IMAGE:$version" "$IMAGE:$version-X64" "$IMAGE:$version-ARM64"
-          gh release create "$GITHUB_REF_NAME" assets/* --verify-tag --prerelease --latest=false \
+          gh release create --repo "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" assets/* --verify-tag --prerelease --latest=false \
             --title "Genesis · $GITHUB_REF_NAME" --notes-file docs/GENESIS.md
