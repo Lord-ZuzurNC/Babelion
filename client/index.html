@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,59 +8,68 @@
   <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
-  <canvas tabindex="-1" class="world" aria-label="Bibliothèque en 3D"></canvas>
+  <main id="intro">
+    <div id="brand">
+      <img class="arch" src="./src/aleph.svg" alt="">
+      <img class="word" src="./src/babelion.svg" alt="Babelion">
+      <div id="motto">Every word. Every world.</div>
+    </div>
+    <div id="languages" role="group" aria-label="Choose your language"></div>
+  </main>
+  <canvas tabindex="-1" class="world" data-aria="game"></canvas>
   <header><strong><span>::</span> Babelion</strong><output id="location"></output></header>
   <div id="shaft" hidden>
-    <button id="up">↑ Monter</button><button id="down">↓ Descendre</button>
-    <button id="panel">Choisir l’étage</button>
+    <button id="up" data-t="up"></button><button id="down" data-t="down"></button>
+    <button id="panel" data-t="choose"></button>
   </div>
   <button id="book" hidden></button>
   <footer>
-    <button id="lamp" aria-pressed="false">Lampe</button>
-    <button id="back">Retour</button>
+    <button id="lamp" aria-pressed="false" data-t="lamp"></button>
+    <button id="back" data-t="pBack"></button>
     <div><span id="status" role="status"></span><span id="counter"></span></div>
-    <button id="phone">Téléphone</button>
+    <button id="phone" data-t="phone"></button>
   </footer>
   <dialog class="phone" aria-labelledby="title">
     <div class="shell">
     <div id="engraving" aria-hidden="true"></div>
     <div class="display">
-    <h1 id="title">Babelion <small id="link">Jeu local</small></h1>
-    <button class="coordinates" id="coordinates" title="Coordonnées">P0 · <span id="here"></span> <b>›</b></button>
+    <h1 id="title">Babelion <small id="link"></small></h1>
+    <button class="coordinates" id="coordinates" data-title="pCoordinates">P0 · <span id="here"></span> <b>›</b></button>
     <form>
-      <input id="geo" class="address" aria-label="Adresse GEO" placeholder="Composer une GEO" inputmode="none" autocomplete="off" spellcheck="false" required>
-      <button>Voyager</button>
+      <input id="geo" class="address" data-aria="address" data-placeholder="dial" inputmode="none" autocomplete="off" spellcheck="false" required>
+      <button data-t="pTravel"></button>
     </form>
     <p id="message" role="alert"></p>
     <div id="apps">
     <nav>
       <button data-target="::" autofocus><b>ℵ</b>Aleph</button>
-      <button data-target="::1"><b>⌂</b>Origine</button>
-      <button data-target="*"><b>⚄</b>Hasard</button>
-      <button data-target="~"><b>↶</b>Réminiscence</button>
-      <button id="recent"><b>◷</b>Historique</button>
-      <button id="stars"><b>☆</b>Favoris</button>
+      <button data-target="::1"><b>⌂</b><span data-t="wOrigin"></span></button>
+      <button data-target="*"><b>⚄</b><span data-t="wRandom"></span></button>
+      <button data-target="~"><b>↶</b><span data-t="wRecall"></span></button>
+      <button id="recent"><b>◷</b><span data-t="pRecent"></span></button>
+      <button id="stars"><b>☆</b><span data-t="pStars"></span></button>
     </nav>
     <section>
+    <label class="locale"><span data-t="language"></span><select id="language"></select></label>
     <details id="server">
-      <summary>Serveur · Test HTTP</summary>
+      <summary data-t="server"></summary>
       <form>
-        <input type="url" aria-label="Adresse du serveur" placeholder="https://mon-serveur.fr" required autocomplete="off" spellcheck="false">
-        <button>Tester</button>
+        <input type="url" data-aria="url" placeholder="https://example.org" required autocomplete="off" spellcheck="false">
+        <button data-t="test"></button>
       </form>
-      <p role="status">Le jeu reste local.</p>
+      <p role="status"></p>
     </details>
     <details>
-      <summary>Fontaine · Simulation</summary>
-      <p>Sessions actives du réseau simulé · <span id="stamp"></span></p>
-      <label>Valeur <select id="sample">
+      <summary data-t="fountain"></summary>
+      <p><span data-t="active"></span> · <span id="stamp"></span></p>
+      <label><span data-t="value"></span> <select id="sample">
         <option value="auto">Auto · 5 s</option>
         <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>4321</option><option>9999</option><option>10000</option><option>12345678</option>
-        <option value="offline">Déconnexion</option>
+        <option value="offline" data-t="disconnect"></option>
       </select></label>
-      <label><input id="motion" type="checkbox"> Animer Aleph</label>
+      <label><input id="motion" type="checkbox"> <span data-t="motion"></span></label>
     </details>
-    <details id="keys"><summary>Touches</summary></details>
+    <details id="keys"><summary data-t="keys"></summary></details>
     </section>
     </div>
     <section id="notebook" hidden aria-label="Navigation"></section>
@@ -68,20 +77,20 @@
     <div id="pad" inert></div>
     <div class="rail">
       <button id="take">Livre</button>
-      <button id="home">Accueil</button>
-      <button id="mark" aria-label="Insérer le double deux-points">::</button>
-      <button id="close">Ranger</button>
+      <button id="home" data-t="home"></button>
+      <button id="mark" data-aria="colon">::</button>
+      <button id="close" data-t="close"></button>
     </div>
     </div>
   </dialog>
-  <dialog id="lift" aria-label="Choisir l’étage">
-    <div></div><button id="cancel">Annuler</button>
+  <dialog id="lift" data-aria="lift">
+    <div></div><button id="cancel" data-t="cancel"></button>
   </dialog>
   <dialog id="failure" aria-labelledby="problem">
     <p id="problem" role="alert"></p>
-    <button id="retry">Réessayer</button>
-    <button id="stay">Retour</button>
+    <button id="retry" data-t="retry"></button>
+    <button id="stay" data-t="pBack"></button>
   </dialog>
-  <script type="module" src="./src/main.ts"></script>
+  <script type="module" src="./src/start.ts"></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { t, language, onLanguage } from './i18n.ts'
 import * as THREE from 'three'
 import { groups, strokes } from './numerals.ts'
 
@@ -63,6 +64,13 @@ export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number,
   const sequence = [6, 9, 15, 32, 127, 4321, 9999, 10000, 5, 0]
   let index = 0, next = 0, frame = -1, changed = -Infinity
   let current: number | null = null, previous: number | null = null
+  let sampledAt: Date
+  function describe() {
+    counter.textContent = current === null ? t('wOffline') :
+      t(current === 1 ? 'wSession' : 'wSessions', { count: current })
+    stamp.textContent = current === null ? t('wDisconnected') : sampledAt.toLocaleTimeString(language)
+  }
+  onLanguage(describe)
   sample.onchange = () => { next = -1 }
   motion.onchange = () => { frame = -1 }
 
@@ -75,9 +83,8 @@ export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number,
       simulatedSessions = current
       changed = next !== 0 && current !== previous && current !== null ? now : -Infinity
       next = sample.value === 'auto' ? now + 5000 : Infinity
-      counter.textContent = current === null ? 'Simulation déconnectée' :
-        current + (current === 1 ? ' session simulée' : ' sessions simulées')
-      stamp.textContent = current === null ? 'Déconnecté' : new Date().toLocaleTimeString('fr-FR')
+      sampledAt = new Date()
+      describe()
       stamp.dispatchEvent(new Event('sample'))
       frame = -1
     }

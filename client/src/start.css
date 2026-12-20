@@ -1,0 +1,44 @@
+body:has(#intro) > :not(#intro) { display: none; }
+#intro {
+  position: fixed; inset: 0; overflow: auto; text-align: center;
+  display: grid; align-content: center; justify-items: center; gap: clamp(14px, 6dvh, 58px);
+  color: #ffca64; background: radial-gradient(ellipse at 50% 40%, #142e4e, #091423 65%);
+}
+#brand { width: 100%; }
+#brand img { display: block; margin-inline: auto; }
+.arch { height: min(28dvh, 40vw, 224px); }
+.word { width: min(78vw, 74dvh, 540px); margin-block: min(3dvh, 24px); }
+#motto { position: relative; font: clamp(14px, 4vw, 24px)/1.7 monospace; }
+#languages:not([hidden]) {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  width: min(92vw, 450px);
+}
+#languages button {
+  font: clamp(13px, 3.6vw, 16px) monospace; padding: 4px; background: #091423;
+  border-color: #38536a; color: #ffefb9;
+}
+#languages .suggested { border-color: #50dfcf; }
+#languages button:is(:hover,:focus-visible) { color: #091423; background: #ffca64; }
+.locale { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+#language { font: inherit; min-height: var(--target); }
+.noise {
+  position: fixed; overflow: hidden; white-space: nowrap; pointer-events: none; z-index: 20;
+  background: #091423; color: #ffca64; font-family: monospace; text-shadow: none;
+}
+.phone .noise { background: #090805; }
+#motto .noise { position: absolute; inset: 0; text-align: left; }
+@media (max-height: 420px) {
+  #languages:not([hidden]) { grid-template-columns: repeat(6, 1fr); width: min(96vw, 720px); }
+  #languages button { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #brand::before {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px;
+    box-shadow: -14px -14px, 14px -14px, -14px 14px, 14px 14px;
+    transform: translate(-50%,-50%); animation: signal .55s both;
+  }
+  #brand img, #motto { animation: appear .24s .55s both; }
+  #languages { animation: appear .22s .85s both; }
+  @keyframes signal { 0%, 100% { opacity: 0 } 25%, 80% { opacity: 1 } }
+  @keyframes appear { from { opacity: 0 } to { opacity: 1 } }
+}

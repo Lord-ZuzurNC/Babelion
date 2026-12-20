@@ -1,3 +1,4 @@
+import { t, onLanguage } from './i18n.ts'
 export function healthURL(address: string) {
   const url = new URL(address)
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password ||
@@ -23,9 +24,17 @@ export function setupServer() {
   const result = document.querySelector('#server p')!
   const link = document.querySelector('#link')!
   try { input.value = localStorage.getItem('babelion.server') ?? '' } catch { /* Optional storage. */ }
+  let state: 'pLocalInfo' | 'pInvalid' | 'pConnect' | 'pFailure' | 'pSuccess' = 'pLocalInfo'
+  let measurement = { version: '', ms: 0 }
+  function translate() {
+    result.textContent = t(state, measurement)
+    link.textContent = t(state === 'pConnect' ? 'pTesting' : state === 'pSuccess' ? 'pOk' : 'pLocal')
+  }
+  translate()
+  onLanguage(translate)
   input.oninput = () => {
-    result.textContent = 'Le jeu reste local.'
-    link.textContent = 'Jeu local'
+    state = 'pLocalInfo'
+    translate()
     if (!input.value) {
       try { localStorage.removeItem('babelion.server') } catch { /* Optional storage. */ }
     }
@@ -34,22 +43,23 @@ export function setupServer() {
     event.preventDefault()
     let url
     try { url = healthURL(input.value) } catch {
-      result.textContent = 'Indique une adresse HTTP ou HTTPS sans chemin ni identifiants.'
+      state = 'pInvalid'
+      translate()
       return
     }
     input.readOnly = button.disabled = true
-    link.textContent = 'Test…'
-    result.textContent = 'Connexion en cours…'
+    state = 'pConnect'
+    translate()
     const start = performance.now()
     try {
       const version = await probe(url)
-      result.textContent = 'Serveur ' + version + ' · ' + Math.round(performance.now() - start) + ' ms HTTP'
-      link.textContent = 'Test réussi'
+      measurement = { version, ms: Math.round(performance.now() - start) }
+      state = 'pSuccess'
       try { localStorage.setItem('babelion.server', url.origin) } catch { /* Optional storage. */ }
     } catch {
-      link.textContent = 'Jeu local'
-      result.textContent = 'Serveur inaccessible ou réponse invalide. Vérifie l’adresse et le protocole.'
+      state = 'pFailure'
     } finally {
+      translate()
       input.readOnly = button.disabled = false
     }
   }

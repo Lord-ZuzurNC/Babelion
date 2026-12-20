@@ -1,3 +1,4 @@
+import { t } from './i18n.ts'
 import { page } from './notebook.ts'
 import { type Pose, formatGeo } from './geo.ts'
 
@@ -25,7 +26,7 @@ export function setupNavigation(dialog: HTMLDialogElement, go: (address: string)
     dialog.classList.add('browsing')
     const heading = document.createElement('button')
     heading.textContent = '‹ ' + title
-    heading.ariaLabel = 'Retour · ' + title
+    heading.ariaLabel = t('pBack') + ' · ' + title
     heading.onclick = back
     panel.replaceChildren(heading)
     heading.focus()
@@ -49,18 +50,20 @@ export function setupNavigation(dialog: HTMLDialogElement, go: (address: string)
 
   async function list(key: 'recent' | 'stars') {
     const history = key === 'recent'
-    const id = show(history ? 'Historique' : 'Favoris', () => home.click())
+    const id = show(history ? t('pRecent') : t('pStars'), () => home.click())
     const { entries, temporary } = await page(key)
     if (id !== version) return
-    if (temporary) note('Stockage indisponible · session uniquement')
-    if (!entries.length) note(history ? 'Aucune salle visitée.' : 'Ouvrez vos coordonnées pour ajouter un favori.')
+    if (temporary) note(t('pTemporary'))
+    if (!entries.length) note(history ? t('pNoRooms') : t('pNoStars'))
     for (const { address, name } of entries) {
       action(name ? name + '\n' + address : address, () => details(address, () => list(key)))
     }
     if (history && entries.length) {
-      const clear = action('Effacer l’historique', async () => {
-        if (clear.textContent !== 'Confirmer l’effacement') {
-          clear.textContent = 'Confirmer l’effacement'
+      let confirming = false
+      const clear = action(t('pClear'), async () => {
+        if (!confirming) {
+          confirming = true
+          clear.textContent = t('pConfirm')
           return
         }
         await page(key, () => [])
@@ -70,36 +73,36 @@ export function setupNavigation(dialog: HTMLDialogElement, go: (address: string)
   }
 
   async function details(address: string, back: () => void) {
-    const id = show('Coordonnées', back)
+    const id = show(t('pCoordinates'), back)
     const geo = note(address)
     geo.className = 'address'
-    if (pose.zone || address !== formatGeo(pose.geo)) action('Voyager', () => go(address))
+    if (pose.zone || address !== formatGeo(pose.geo)) action(t('pTravel'), () => go(address))
     const feedback = note('')
     feedback.role = 'status'
-    action('Copier la GEO', async () => {
+    action(t('pCopy'), async () => {
       try {
         await navigator.clipboard.writeText(address)
-        feedback.textContent = 'Adresse copiée.'
+        feedback.textContent = t('pCopied')
       } catch {
         if (version !== id) return
         window.getSelection()?.selectAllChildren(geo)
-        feedback.textContent = 'Copiez manuellement le texte sélectionné.'
+        feedback.textContent = t('pManual')
       }
     })
-    if (navigator.share) action('Partager', async () => {
+    if (navigator.share) action(t('pShare'), async () => {
       try {
         await navigator.share({ text: address })
       } catch (error) {
-        if (!(error instanceof DOMException && error.name === 'AbortError')) feedback.textContent = 'Partage impossible. Utilisez Copier.'
+        if (!(error instanceof DOMException && error.name === 'AbortError')) feedback.textContent = t('pShareFail')
       }
     })
     if (address === '::') return
     const { entries, temporary } = await page('stars')
     if (id !== version) return
-    if (temporary) note('Stockage indisponible · session uniquement')
+    if (temporary) note(t('pTemporary'))
     const favorite = entries.find(item => item.address === address)
     const name = document.createElement('input')
-    name.placeholder = 'Nom du favori'
+    name.placeholder = t('pName')
     name.ariaLabel = name.placeholder
     name.maxLength = 64
     name.value = favorite?.name ?? ''
@@ -108,7 +111,7 @@ export function setupNavigation(dialog: HTMLDialogElement, go: (address: string)
       const label = name.value.trim()
       if (!remove && !label) {
         name.focus()
-        feedback.textContent = 'Donnez un nom au favori.'
+        feedback.textContent = t('pRequired')
         return
       }
       await page('stars', saved => {
@@ -117,20 +120,20 @@ export function setupNavigation(dialog: HTMLDialogElement, go: (address: string)
       })
       if (id === version) list('stars')
     }
-    const add = action(favorite ? 'Renommer' : '☆ Ajouter aux favoris', () => save(false))
+    const add = action(favorite ? t('pRename') : '☆ ' + t('pAdd'), () => save(false))
     name.onkeydown = event => {
       if (event.key === 'Enter' && !event.isComposing) {
         event.preventDefault()
         add.click()
       }
     }
-    if (favorite) action('Retirer des favoris', () => save(true))
+    if (favorite) action(t('pRemove'), () => save(true))
   }
 
   coordinates.onclick = () => {
     if (pose.zone) {
-      show('Coordonnées', () => home.click())
-      note('Ce passage n’a pas d’adresse GEO. Rejoignez une salle pour la partager.')
+      show(t('pCoordinates'), () => home.click())
+      note(t('pPassage'))
     } else details(formatGeo(pose.geo), () => home.click())
   }
   for (const key of ['recent', 'stars'] as const) {

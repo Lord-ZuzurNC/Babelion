@@ -1,3 +1,4 @@
+import { t, onLanguage } from './i18n.ts'
 import './touch.css'
 
 export function setupTouch(press: (key: string, down: boolean) => void) {
@@ -5,15 +6,20 @@ export function setupTouch(press: (key: string, down: boolean) => void) {
   const pad = document.createElement('div')
   pad.className = 'touch'
   pad.setAttribute('role', 'group')
-  pad.setAttribute('aria-label', 'Déplacements')
+  pad.ariaLabel = t('pMove')
+  onLanguage(() => { pad.ariaLabel = t('pMove') })
   for (const [key, label, symbol] of [
-    ['w', 'Avancer', '↑'], ['a', 'Pas à gauche', '←'],
-    ['s', 'Reculer', '↓'], ['d', 'Pas à droite', '→'], ['shift', 'Courir'],
-  ]) {
+    ['w', 'pForward', '↑'], ['a', 'pLeft', '←'],
+    ['s', 'pBackward', '↓'], ['d', 'pRight', '→'], ['shift', 'pRun'],
+  ] as const) {
     const button = document.createElement('button')
     button.dataset.key = key
-    button.textContent = symbol ?? label
-    button.setAttribute('aria-label', label)
+    function translate() {
+      button.textContent = symbol ?? t(label)
+      button.ariaLabel = t(label)
+    }
+    translate()
+    onLanguage(translate)
     const held = new Set<number>()
     button.onpointerdown = event => {
       if (event.button !== 0) return

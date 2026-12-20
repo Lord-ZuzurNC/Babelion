@@ -13,6 +13,7 @@ try {
       ? route.fulfill({ path: dist + (path === '/' ? '/index.html' : path) }) : route.abort()
   })
   await page.addInitScript(() => {
+    localStorage.setItem('babelion.language', 'fr')
     const proto = WebGL2RenderingContext.prototype
     const update = proto.bufferSubData
     window.uploads = 0

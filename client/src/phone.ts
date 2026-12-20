@@ -1,3 +1,4 @@
+import { t, onLanguage } from './i18n.ts'
 import { setupServer } from './server.ts'
 import { setupNavigation } from './navigation.ts'
 import type { Pose } from './geo.ts'
@@ -21,10 +22,10 @@ export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement, g
   function presence() {
     const total = simulatedSessions
     engraving.replaceChildren()
-    const scope = aleph ? 'Aleph' : 'Bâtiment'
+    const scope = aleph ? 'Aleph' : t('pBuilding')
     // shortcut: dummy local shares until Nexus supplies zone counts.
     const local = total === null ? null : Math.floor(total / (aleph ? 2 : 4))
-    const text = total === null ? 'Simulation déconnectée' : `Simulation · Réseau ${total} · ${scope} ${local}`
+    const text = total === null ? t('pOffline') : t('pCounts', { total, scope, local: local! })
     counts.textContent = ' · ' + text
     engraving.setAttribute('aria-label', text)
     for (const count of [total, local]) {
@@ -41,6 +42,7 @@ export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement, g
       engraving.append(slot)
     }
   }
+  onLanguage(presence)
   stamp.addEventListener('sample', () => { if (dialog.open) presence() })
 
   const navigation = setupNavigation(dialog, go)
@@ -81,7 +83,10 @@ export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement, g
   for (const value of keys) {
     const key = document.createElement('button')
     key.textContent = value
-    if (value === '⌫') key.ariaLabel = 'Effacer'
+    if (value === '⌫') {
+      key.ariaLabel = t('pErase')
+      onLanguage(() => { key.ariaLabel = t('pErase') })
+    }
     type(key, value)
     pad.append(key)
   }

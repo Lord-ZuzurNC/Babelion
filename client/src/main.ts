@@ -1,3 +1,4 @@
+import { t, onLanguage } from './i18n.ts'
 import { page } from './notebook.ts'
 import { recent, roomAddress } from './places.ts'
 import { setupJump } from './jump.ts'
@@ -13,9 +14,9 @@ import { formatGeo, parseGeo, randomGeo, travel, type Pose, type State } from '.
 import { createScene } from './scene.ts'
 import { controls } from './controls.ts'
 
-const canvas = document.querySelector('canvas')!
-const dialog = document.querySelector('dialog')!
-const input = document.querySelector('input')!
+const canvas = document.querySelector<HTMLCanvasElement>('canvas.world')!
+const dialog = document.querySelector<HTMLDialogElement>('dialog.phone')!
+const input = document.querySelector<HTMLInputElement>('#geo')!
 const status = document.querySelector('#status')!
 const message = document.querySelector('#message')!
 const location = document.querySelector('#location')!
@@ -76,6 +77,15 @@ panel.onclick = () => {
 up.onclick = () => ride(level(state.current.geo) + 1n)
 down.onclick = () => ride(level(state.current.geo) - 1n)
 
+const zones: Record<string, string> = {
+  Ascenseur: 'wLift', Escalier: 'wStairs', Atrium: 'wAtrium',
+  Couloir: 'wHall', Carrefour: 'wJunction', Vestibule: 'wVestibule',
+}
+function zoneName(zone: string) {
+  const [name, wing] = zone.split(' ')
+  return t(zones[name], { wing })
+}
+
 function describe() {
   const { geo, zone } = state.current
   const n = level(geo)
@@ -85,7 +95,7 @@ function describe() {
   up.disabled = n === 15n
   down.disabled = n === 0n
   if (!panel.hidden) keys.forEach((button, i) => { button.disabled = BigInt(i) === n })
-  location.textContent = zone ? zone + ' · Étage ' + n.toString(16).toUpperCase()
+  location.textContent = zone ? t('wFloor', { zone: zoneName(zone), floor: n.toString(16).toUpperCase() })
     : geo === 0n ? 'ℵ Aleph · ::' : formatGeo(geo)
   status.textContent = ''
   document.querySelector<HTMLElement>('#counter')!.hidden = scene !== lobby
@@ -97,8 +107,8 @@ function describe() {
       door.visible = next !== undefined
       door.layers.set(door.visible ? 0 : 1)
       if (next === undefined) continue
-      if (typeof next === 'string') label.textContent = next
-      else label.textContent = (zone ? 'Salle' : door.userData.label) + ' · ' + next.toString(16)
+      if (typeof next === 'string') label.textContent = zoneName(next)
+      else label.textContent = t(zone ? 'wRoom' : door.userData.label) + ' · ' + next.toString(16)
     }
   }
 }
@@ -109,17 +119,17 @@ function error(text: string) {
 
 function go(address: string) {
   const parsed = parseGeo(address)
-  if (parsed?.kind === 'path') return error('Chemin d’atlas. Ajoutez :: pour voyager.')
+  if (parsed?.kind === 'path') return error(t('wAtlas'))
   let target: bigint | '~' | undefined = address === '~' ? '~' : parsed?.geo
   if (address === '*') {
     try {
       target = randomGeo()
     } catch {
-      return failed('Tirage indisponible. Vous restez sur place.', () => go(address))
+      return failed(t('wDraw'), () => go(address))
     }
   }
-  if (target === undefined) return error('Adresse GEO invalide.')
-  if (target === '~' && !state.last) return error('Aucune salle mémorisée.')
+  if (target === undefined) return error(t('wInvalid'))
+  if (target === '~' && !state.last) return error(t('wNoRoom'))
   arrive(target, address === '*' ? 'chance' : 'geo')
 }
 
@@ -137,7 +147,7 @@ function ride(target: bigint) {
   const duration = stairs ? 3400 : 650 + Math.abs(delta) * 210
   const reduced = reducedMotion.matches
   shaft.hidden = true
-  status.textContent = 'Vers l’étage ' + target.toString(16).toUpperCase()
+  status.textContent = t('wToFloor', { floor: target.toString(16).toUpperCase() })
   for (const { label } of labels) label.hidden = true
   if (stairs) Object.assign(to, { x: 0, z: 5.5, yaw: 0, pitch: 0 })
   const side = delta * 2.5
@@ -195,7 +205,7 @@ function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect) {
     try {
       configure(geo, zone)
     } catch {
-      return failed('Impossible de préparer la destination. Position conservée.', () => arrive(target, effect))
+      return failed(t('wFailed'), () => arrive(target, effect))
     }
     displayedZone = zone
     displayed = geo
@@ -224,10 +234,16 @@ function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect) {
 const lampButton = document.querySelector<HTMLButtonElement>('#lamp')!
 const book = document.querySelector<HTMLButtonElement>('#book')!
 const take = document.querySelector<HTMLButtonElement>('#take')!
+let held: number | undefined
+function describeBook() {
+  take.textContent = t(held ? 'wPut' : 'wBook')
+  if (held) book.textContent = t('wHeld', { volume: held })
+}
 function putBack() {
   status.textContent = ''
   book.hidden = true
-  take.textContent = 'Livre'
+  held = undefined
+  describeBook()
   lampButton.disabled = false
   message.textContent = ''
 }
@@ -237,14 +253,14 @@ function hand(phone: boolean) {
 }
 function hold(volume?: number) {
   const side = hand(dialog.open)
-  if (!side) return error('Mains occupées. Rangez la lampe ou le téléphone.')
-  if (!volume) return error('Visez une reliure ou touchez un livre à gauche du téléphone.')
-  book.textContent = 'Volume ' + volume + ' · Reposer'
+  if (!side) return error(t('wBusy'))
+  if (!volume) return error(t('wAim'))
+  held = volume
+  describeBook()
   book.classList.toggle('left', side === 'left')
   book.hidden = false
   lampButton.disabled = dialog.open
-  take.textContent = 'Reposer'
-  if (dialog.open) message.textContent = 'Volume ' + volume + ' en main gauche.'
+  if (dialog.open) message.textContent = t('wLeft', { volume })
 }
 function reach(x: number, y: number) {
   ray.setFromCamera(screen.set(x, y), camera)
@@ -291,7 +307,7 @@ function interact(x: number, y: number) {
   }
   const target = ['::1', '*', null, null, null, '~'][door]
   if (target) go(target)
-  else error('Porte indisponible dans Genesis.')
+  else error(t('wClosed'))
 }
 
 function back() {
@@ -308,7 +324,7 @@ function openPhone() {
   stopJump()
   if (riding) return
   status.textContent = ''
-  if (!book.hidden && !hand(true)) return error('Reposez le livre ou rangez la lampe.')
+  if (!book.hidden && !hand(true)) return error(t('wFree'))
   take.hidden = scene === lobby || !!state.current.zone
   if (!book.hidden) {
     book.classList.add('left')
@@ -322,7 +338,7 @@ function openPhone() {
 document.querySelector('#back')!.addEventListener('click', back)
 document.querySelector('#phone')!.addEventListener('click', openPhone)
 document.querySelector('#close')!.addEventListener('click', () => dialog.close())
-document.querySelector('form')!.onsubmit = event => {
+input.form!.onsubmit = event => {
   event.preventDefault()
   go(input.value)
 }
@@ -347,11 +363,20 @@ window.addEventListener('keydown', event => {
 const labels = [...lobby.children, ...room.children].filter(object => object.userData.label).map(door => {
   const label = document.createElement('span')
   label.className = 'sign'
-  label.textContent = door.userData.label
   document.body.append(label)
   return { door, label }
 })
-describe()
+function refreshLanguage() {
+  for (const { door, label } of labels) {
+    if (door.parent === lobby) label.textContent = t(door.userData.label)
+  }
+  describe()
+  describeBook()
+  document.querySelector('#here')!.textContent = location.textContent
+  message.textContent = held && dialog.open ? t('wLeft', { volume: held }) : ''
+}
+onLanguage(refreshLanguage)
+refreshLanguage()
 const point = new Vector3()
 
 let previous = performance.now()

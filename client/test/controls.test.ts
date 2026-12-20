@@ -1,3 +1,4 @@
+import { setLanguage } from '../src/i18n.ts'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { controls } from '../src/controls.ts'
@@ -78,6 +79,7 @@ test('a second finger can look while walking, without stealing an active canvas 
 })
 
 test('the phone validates, saves and resets bindings independently of the touch pad and arrows', () => {
+  setLanguage('fr')
   const { key, press, step, pose } = player()
   let saved: string | null = null
   const storage = {

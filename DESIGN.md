@@ -58,6 +58,10 @@ Use gold for actions and focus, ivory for reading and blue-gray for metadata. Pa
 
 ## Typography
 
+The 01A pixel arch encloses the four gold dots of Aleph. Keep the arch and honeycomb lettering as separate SVGs. Typeset “Every word. Every world.” in native monospace below them. The French line reads “Chaque mot. Chaque monde.”
+
+Show the four dots, then the brand and English line. Suggest the system language and remember the player’s choice. Sweep random letters across the entire line from left to right, hold, then reveal in the same direction before entering Aleph. Use 1,300 / 400 / 1,300 ms on first choice and 400 / 200 / 400 ms on return. Language changes in the phone use the shorter timing over visible words, taking the wider of the two translations. Respect reduced motion.
+
 Use Georgia for headings and books, system-ui for controls and monospace for copyable coordinates. Keep text at native resolution. The phone coordinate line opens the full GEO for copying or sharing. Keep each favorite name and its complete address visible together. Distinguish temporary storage from persistence.
 
 ## Layout

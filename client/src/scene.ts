@@ -5,7 +5,7 @@ import { alephScale } from './aleph.ts'
 import { libraryStyle } from './style-seed.ts'
 import * as THREE from 'three'
 
-const doors = ['Origine', 'Hasard', 'Découvertes', 'Expéditions', 'Observatoire', 'Réminiscence']
+const doors = ['wOrigin', 'wRandom', 'wDiscover', 'wExpeditions', 'wObservatory', 'wRecall']
 const turn = Math.PI / 3
 const palettes = {
   warm: { stone: 0x945636, shadow: 0x311a1a, wood: 0x9e5936, trim: 0xffcb69, light: 0xffdbac, mist: 0x84472d,
@@ -209,7 +209,7 @@ export function createScene(lobby: boolean) {
     const closed = lobby && i >= 2 && i <= 4
     const door = new THREE.Mesh(plane, passageMaterial ?? portalMaterial(i, closed))
     door.userData.door = i
-    door.userData.label = lobby ? doors[i] + (closed ? ' · Fermé' : '') : i === 2 ? 'Suivante' : 'Précédente'
+    door.userData.label = lobby ? doors[i] : i === 2 ? 'wNext' : 'wPrev'
     door.position.set(0, 2.2, -7.94)
     door.applyMatrix4(pivot.matrix)
     scene.add(door)

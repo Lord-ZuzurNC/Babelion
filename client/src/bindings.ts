@@ -1,5 +1,6 @@
+import { t, onLanguage } from './i18n.ts'
 const actions = ['w', 'a', 's', 'd', 'shift']
-const labels = ['Avancer', 'Aller à gauche', 'Reculer', 'Aller à droite', 'Courir']
+const labels = ['pForward', 'pLeft', 'pBackward', 'pRight', 'pRun'] as const
 const defaults = ['z/w', 'q/a', 's', 'd', 'shift']
 const choices = [...'abcdefghijklmnopqrstuvwxyz', 'shift']
 const storage = 'babelion.keys'
@@ -28,23 +29,28 @@ export function actionFor(key: string) {
 export function setupBindings(container: HTMLElement) {
   const status = document.createElement('p')
   status.role = 'status'
+  let message: 'pUnavailable' | 'pUpdated' | 'pSession' | 'pTaken' | undefined
   let values = defaults
   try {
     const saved = window.localStorage.getItem(storage)?.split(',')
     if (saved && bindings(saved)) values = saved
   } catch {
-    status.textContent = 'Stockage local indisponible.'
+    message = 'pUnavailable'
   }
   active = bindings(values)!
   const selects = labels.map((text, i) => {
     const label = document.createElement('label')
     const select = document.createElement('select')
     for (const key of new Set([defaults[i], ...choices])) {
-      select.add(new window.Option(key === 'shift' ? 'Maj' : key.toUpperCase(), key))
+      select.add(new window.Option(key === 'shift' ? t('pShift') : key.toUpperCase(), key))
     }
     select.value = values[i]
     select.onchange = () => update(selects.map(input => input.value))
-    label.append(text, select)
+    label.append(t(text), select)
+    onLanguage(() => {
+      label.firstChild!.textContent = t(text)
+      select.querySelector('option[value=shift]')!.textContent = t('pShift')
+    })
     container.append(label)
     return select
   })
@@ -54,18 +60,24 @@ export function setupBindings(container: HTMLElement) {
     if (keys) {
       active = keys
       values = next
-      status.textContent = 'Touches mises à jour.'
+      message = 'pUpdated'
       try {
         window.localStorage.setItem(storage, values.join(','))
       } catch {
-        status.textContent = 'Touches modifiées pour cette session seulement.'
+        message = 'pSession'
       }
-    } else status.textContent = 'Touche déjà utilisée. Choisissez une autre touche.'
+    } else message = 'pTaken'
+    status.textContent = t(message)
     selects.forEach((select, i) => { select.value = values[i] })
   }
 
   const reset = document.createElement('button')
-  reset.textContent = 'Réinitialiser les touches'
+  function translate() {
+    reset.textContent = t('pReset')
+    if (message) status.textContent = t(message)
+  }
+  translate()
+  onLanguage(translate)
   reset.onclick = () => update(defaults)
   container.append(reset, status)
 }
