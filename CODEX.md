@@ -26,6 +26,8 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Aleph follow-up.** Separate upper basalt columns and floating architecture share the fountain clock. The walkable island stays fixed. The production gzip estimate is 143.78 kB.
 
+**Phone (v0.0.8b).** The phone and arms are screen overlays. The lamp adds one local point light to reading rooms. Volume numbers 1–640 identify shelf slots within a room for the hand prototype only. No page content yet. Chromium checked keyboard, simulated touch, landscape, invalid GEO, book handling, lamp and 100 round trips. Production gzip estimate 147.05 kB. Next, validate Genesis performance and check physical devices.
+
 ## Provenance
 
 Initial DESIGN, token, AGENTS and SKILL templates came from [design.dev](https://design.dev/ai/). Global styles, specifications and TOML profiles were adapted manually for [Codex](https://developers.openai.com/codex/subagents/). The original French DESIGN.md passed all 17 design.dev rules. That result applies to the original design file only.

@@ -45,6 +45,8 @@ The explorer shows, in order, multiverse, universe, supercluster, cluster, galax
 | `~` | Last destination outside the lobby |
 | `@username` | View a profile. Joining requires consent. |
 
+The player is right-handed. Draw the phone with the right arm and an optional oil lamp with the left. Use simple silhouettes without fingers. A book takes the right hand first, then the left if the phone is out. Refuse a book when both hands are occupied. Return it before travel.
+
 The retro monochrome phone opens on demand. Provide home, dialer, coordinates, book scanner, history, local favorites, contacts, messages, groups, atlas, discoveries, collections, routes, statistics, network and settings. Display the active depth. A bare GEO uses that depth except `::`, which always returns to the lobby. Remember depth when returning to the last destination. Copy long identifiers in full even when previews are abbreviated. Support `.babelion` import and export, then evaluate `babelion://` links. Show source and destination before following a received link. Invalid input leaves the player in place.
 
 During loading, distort the phone and then the scene, reveal the destination and restore control. Prepare the new scene separately. On failure keep the original position, explain the problem and offer a retry. With reduced motion, use a cut and a text status. Never delay arrival to complete an animation.

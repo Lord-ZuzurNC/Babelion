@@ -13,12 +13,6 @@ output { font: var(--address); overflow-wrap: anywhere; text-align: right; margi
 footer { bottom: 0; text-align: center; gap: 8px; }
 button, input { background: var(--background); color: var(--on-surface); border: 1px solid var(--secondary); padding: 8px 12px; pointer-events: auto; }
 button:hover { border-color: var(--primary); }
-dialog { width: min(360px, 94vw); border: 1px solid var(--primary); color: var(--on-surface); }
-dialog::backdrop { background: #0009; }
-h1 { margin: 0; }
-form, nav { display: grid; gap: 8px; }
-nav { margin-bottom: 16px; }
-input { min-width: 0; }
 @media (max-width: 600px) {
   strong { font-size: 1.3rem; }
   footer { font-size: .85rem; }
@@ -36,3 +30,86 @@ details select {
   color: var(--on-surface); background: var(--background); border: 1px solid var(--secondary);
 }
 #status:not(:empty) + #counter { display: none; }
+#lamp { position: fixed; top: 72px; left: 16px; }
+body:has(dialog[open]) footer > :not(#lamp) { visibility: hidden; }
+dialog.phone {
+  --primary: #ffbf5b;
+  position: fixed; inset: auto clamp(6px, 7vw, 132px) min(5vh, 60px) auto;
+  padding: 0; margin: 0; border: 0; background: none; overflow: visible;
+  width: min(346px, 91vw); color: var(--primary); font: 16px/1.35 monospace;
+}
+dialog::backdrop { background: #07070b40; }
+.phone::before {
+  content: ""; position: absolute; z-index: -1; right: -102px; bottom: -76px;
+  width: 235px; height: 245px; transform: rotate(-37deg);
+  background: linear-gradient(90deg,#141b29 25%,#39455b 25% 63%,#273248 63% 82%,#141b29 82%);
+  clip-path: polygon(20% 0,74% 0,74% 12%,82% 12%,82% 26%,92% 26%,92% 52%,100% 52%,100% 100%,0 100%,0 45%,12% 45%,12% 18%,20% 18%);
+  box-shadow: inset 0 80px #966549, inset 0 91px #171922, inset 0 101px #b17c42;
+}
+.shell {
+  max-height: 92dvh; overflow: auto; position: relative; padding: 22px 15px 12px 37px;
+  background: repeating-linear-gradient(117deg,transparent 0 11px,#ffffff03 11px 13px),linear-gradient(115deg,#43444a,#292a30 38%,#191a20 75%,#35363b);
+  border: 4px solid #101116; border-radius: 22px 12px 24px 12px;
+  box-shadow: inset 3px 4px #66666a,inset -4px -6px #101116,0 12px 24px #0009;
+}
+#engraving { position: absolute; top: 44px; left: 9px; display: grid; gap: 22px; }
+#engraving svg { width: 20px; stroke: var(--primary); stroke-width: .27; stroke-linecap: square; fill: none; }
+.display {
+  background: #090805; border: 3px solid #090909; padding: 12px;
+  box-shadow: 0 2px #565353,0 -3px #151517,inset 0 0 34px #ff910815;
+  text-shadow: 0 0 7px #ff98004a;
+}
+.phone h1, .rail, form { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.phone h1 { margin: 0; font: bold 18px monospace; text-transform: uppercase; letter-spacing: 2px; }
+.phone small { font: 12px monospace; letter-spacing: 0; }
+.coordinates { overflow-wrap: anywhere; margin: 8px 0; font-size: 15px; }
+.phone :is(button,input,select) { color: inherit; background: transparent; padding: 4px; border: 1px solid #715130; }
+.phone input { min-width: 0; width: 100%; }
+.phone input::placeholder { color: #daaa64; }
+.phone select { background: #100e0a; }
+.phone :focus-visible { outline-offset: -3px; }
+.phone button:hover { border-color: var(--primary); background: #ef981415; }
+#message { margin: 4px 0; background: transparent; }
+nav { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 10px 0; }
+nav button { font: 14px monospace; }
+nav b { display: block; font: 26px/30px monospace; }
+.phone #keys { margin: 0; }
+.phone details { font-size: 14px; border-top: 1px solid #715130; }
+.rail, #pad { margin-top: 12px; }
+.rail button, #pad button { background: #292a2e; border: 2px outset #444349; box-shadow: 0 3px #09090c; }
+.rail button { width: 32%; font-size: 14px; }
+#mark { font: bold 28px/1 monospace; letter-spacing: 3px; }
+#apps { overflow: hidden; max-height: 256px; }
+#apps:has(details[open]) { max-height: none; }
+.dial #apps, .dial #apps:has(details[open]) { max-height: 0; }
+#pad { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; overflow: hidden; max-height: 0; margin: 0; }
+#pad button:nth-last-child(-n+2) { grid-column: span 2; }
+.dial #pad { max-height: 260px; margin-top: 14px; padding-bottom: 4px; }
+.phone:not(.dial) form button { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .phone[open] { animation: lift .28s ease-out; }
+  #pad, #apps { transition: max-height .22s ease-out; }
+  .phone.dial { translate: 0 -2dvh; }
+  .phone { transition: translate .22s ease-out; }
+  @keyframes lift { from { transform: translate(20%,110%) rotate(9deg); } }
+}
+@media (max-width: 410px) {
+  dialog.phone { right: 3vw; width: 94vw; }
+  .shell { padding-right: 10px; padding-left: 32px; }
+  .display { padding: 7px; }
+  nav button { font-size: 12px; }
+}
+.phone form button { flex: none; }
+.dial #take { display: none; }
+.rail button[hidden] { display: none; }
+#take[hidden] ~ #mark { margin-left: 34%; }
+.dial #take[hidden] ~ #mark { margin: 0; }
+#book {
+  position: fixed; bottom: 18%; right: 4%; width: min(210px, 42vw); min-height: 23vh;
+  background: linear-gradient(90deg,#f3d9a8 47%,#b69a72 50%,#f3d9a8 53%);
+  color: #402414; font: bold 16px Georgia,serif; border: 6px solid #6c3627;
+  box-shadow: 0 5px #341e1c; transform: rotate(7deg);
+}
+#book.left { left: 3%; right: auto; transform: rotate(-7deg); }
+#back { position: relative; }
+.phone .address { flex: 1; }

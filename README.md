@@ -12,9 +12,13 @@
 
 Babelion is a 3D library where every book will have an address. Imagine finding a page, sending its address to a friend and reading the same words on two devices, even when the library's servers are offline.
 
-**Genesis is in development.** The 3D prototype is available from the Architecture beta onward. There is no installer yet. The books are decorative, the fountain count is simulated and multiplayer is planned for Nexus.
+**Genesis is in development.** The 3D prototype is available from the Architecture beta onward. There is no installer yet. Books can be held but have no readable pages yet, the fountain count is simulated and multiplayer is planned for Nexus.
 
 ### A first walk through the prototype
+
+Open **Téléphone** to see your coordinates and shortcuts. Select **Composer une GEO** or start typing to unfold the keypad. Use the bottom **::** key to insert both colons. **Accueil** folds the keypad without clearing your input. **Ranger** puts the phone away.
+
+Select **Lampe** to light the shelves with your left hand. Click a spine to hold a volume on the right. With the phone out, click a visible spine or use **Livre** to reach for the center of the view. You need a free hand. Select **Reposer** to put the volume back. Closing the phone moves the book to your right hand. Travel returns it to its shelf.
 
 Open **Téléphone → Fontaine · Simulation** to try a count, simulate a disconnect or turn animation off. Automatic mode changes the simulated number every five seconds. A single gold stem means zero. A blank face means disconnected. Read groups of four digits from top to bottom. For example, 10,000 shows a 1 on a floating basalt column above the zero. Turn off **Animer Aleph** to stop the water, raised strokes, arches and drifting fragments.
 

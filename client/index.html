@@ -10,26 +10,32 @@
 <body>
   <canvas tabindex="-1" class="world" aria-label="Bibliothèque en 3D"></canvas>
   <header><strong><span>::</span> Babelion</strong><output id="location"></output></header>
+  <button id="book" hidden></button>
   <footer>
+    <button id="lamp" aria-pressed="false">Lampe</button>
     <button id="back">Retour</button>
     <div><span id="status" role="status"></span><span id="counter"></span></div>
     <button id="phone">Téléphone</button>
   </footer>
   <dialog class="phone" aria-labelledby="title">
-    <h1 id="title">Téléphone</h1>
-    <p>Profondeur 0 · Hors ligne</p>
+    <div class="shell">
+    <div id="engraving" aria-hidden="true"></div>
+    <div class="display">
+    <h1 id="title">Babelion <small>Hors ligne</small></h1>
+    <div class="coordinates">P0 · <span id="here"></span></div>
     <form>
-      <label for="geo">Adresse GEO</label>
-      <input id="geo" class="address" placeholder="::1" autocomplete="off" autofocus required>
-      <button class="button-primary">Voyager</button>
+      <input id="geo" class="address" aria-label="Adresse GEO" placeholder="Composer une GEO" inputmode="none" autocomplete="off" spellcheck="false" required>
+      <button>Voyager</button>
     </form>
     <p id="message" role="alert"></p>
+    <div id="apps">
     <nav>
-      <button data-target="::">ℵ Aleph · ::</button>
-      <button data-target="::1">0 · Origine</button>
-      <button data-target="*">1 · Hasard</button>
-      <button data-target="~">5 · Réminiscence</button>
+      <button data-target="::" autofocus><b>ℵ</b>Aleph</button>
+      <button data-target="::1"><b>⌂</b>Origine</button>
+      <button data-target="*"><b>⚄</b>Hasard</button>
+      <button data-target="~"><b>↶</b>Réminiscence</button>
     </nav>
+    <section>
     <details>
       <summary>Fontaine · Simulation</summary>
       <p>Sessions actives du réseau simulé · <span id="stamp"></span></p>
@@ -41,7 +47,17 @@
       <label><input id="motion" type="checkbox"> Animer Aleph</label>
     </details>
     <details id="keys"><summary>Touches</summary></details>
-    <button id="close">Fermer</button>
+    </section>
+    </div>
+    </div>
+    <div id="pad" inert></div>
+    <div class="rail">
+      <button id="take">Livre</button>
+      <button id="home">Accueil</button>
+      <button id="mark" aria-label="Insérer le double deux-points">::</button>
+      <button id="close">Ranger</button>
+    </div>
+    </div>
   </dialog>
   <script type="module" src="./src/main.ts"></script>
 </body>

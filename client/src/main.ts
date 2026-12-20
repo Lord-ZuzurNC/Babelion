@@ -1,3 +1,6 @@
+import { bookHand } from './hands.ts'
+import { setupLamp } from './lamp.ts'
+import { setupPhone } from './phone.ts'
 import { alephScale } from './aleph.ts'
 import { setupTouch } from './touch.ts'
 import { setupBindings } from './bindings.ts'
@@ -15,7 +18,7 @@ const location = document.querySelector('#location')!
 const renderer = new WebGLRenderer({ canvas })
 const camera = new PerspectiveCamera(68, 1, 0.05, 32 * alephScale)
 const { scene: lobby, animate } = createScene(true)
-const { scene: room, configure } = createScene(false)
+const { scene: room, configure, bookAt } = createScene(false)
 let displayed = 0n
 const monolith = lobby.getObjectByName('monolith')!
 const arrival = { geo: 0n, x: -2.8 * alephScale, z: 6.4 * alephScale, yaw: -0.14, pitch: .14 }
@@ -23,6 +26,7 @@ let state: State = { current: { ...arrival }, last: null }
 let scene = lobby
 
 let dirty = true
+const lamp = setupLamp(room, () => { dirty = true })
 function resize() {
   dirty = true
   const aspect = canvas.clientWidth / canvas.clientHeight
@@ -61,6 +65,7 @@ function go(address: string) {
 }
 
 function arrive(target: bigint | '~') {
+  putBack()
   dirty = true
   state = travel(state, target)
   scene = state.current.geo === 0n ? lobby : room
@@ -75,6 +80,46 @@ function arrive(target: bigint | '~') {
   describe()
 }
 
+const lampButton = document.querySelector<HTMLButtonElement>('#lamp')!
+const book = document.querySelector<HTMLButtonElement>('#book')!
+const take = document.querySelector<HTMLButtonElement>('#take')!
+function putBack() {
+  status.textContent = ''
+  book.hidden = true
+  take.textContent = 'Livre'
+  lampButton.disabled = false
+  message.textContent = ''
+}
+book.onclick = putBack
+function hand(phone: boolean) {
+  return bookHand(phone, lampButton.ariaPressed === 'true')
+}
+function hold(volume?: number) {
+  const side = hand(dialog.open)
+  if (!side) return error('Mains occupées. Rangez la lampe ou le téléphone.')
+  if (!volume) return error('Visez une reliure ou touchez un livre à gauche du téléphone.')
+  book.textContent = 'Volume ' + volume + ' · Reposer'
+  book.classList.toggle('left', side === 'left')
+  book.hidden = false
+  lampButton.disabled = dialog.open
+  take.textContent = 'Reposer'
+  if (dialog.open) message.textContent = 'Volume ' + volume + ' en main gauche.'
+}
+function reach(x: number, y: number) {
+  ray.setFromCamera(screen.set(x, y), camera)
+  const hit = ray.intersectObjects(room.children)[0]
+  hold(hit && bookAt(hit))
+}
+take.onclick = () => book.hidden ? reach(0, 0) : putBack()
+dialog.onclick = event => {
+  if (event.target === dialog && scene === room && event.clientX < dialog.getBoundingClientRect().left) {
+    reach(2 * event.clientX / canvas.clientWidth - 1, 1 - 2 * event.clientY / canvas.clientHeight)
+  }
+}
+dialog.onclose = () => {
+  book.classList.remove('left')
+  lampButton.disabled = false
+}
 const ray = new Raycaster()
 const screen = new Vector2()
 function interact(x: number, y: number) {
@@ -83,7 +128,11 @@ function interact(x: number, y: number) {
   if (!hit) return
   const { door, floor } = hit.object.userData
   if (floor) return movement.walk(hit.point.x, hit.point.z)
-  if (door === undefined) return
+  if (door === undefined) {
+    const volume = bookAt(hit)
+    if (volume) hold(volume)
+    return
+  }
   if (scene === room) {
     const forward = door === 2
     arrive(adjacent(state.current.geo, forward))
@@ -108,11 +157,19 @@ const movement = controls(canvas, interact, back)
 setupBindings(document.querySelector('#keys')!)
 setupTouch(movement.press)
 
+const wake = setupPhone(dialog, input)
 function openPhone() {
+  status.textContent = ''
+  if (!book.hidden && !hand(true)) return error('Reposez le livre ou rangez la lampe.')
+  take.hidden = scene === lobby
+  if (!book.hidden) {
+    book.classList.add('left')
+    lampButton.disabled = true
+  }
   movement.reset()
   message.textContent = ''
   input.value = ''
-  dialog.showModal()
+  wake(location.textContent!)
 }
 document.querySelector('#back')!.addEventListener('click', back)
 document.querySelector('#phone')!.addEventListener('click', openPhone)
@@ -157,6 +214,7 @@ renderer.setAnimationLoop(now => {
   dirty = false
   camera.position.set(pose.x, 1.65, pose.z)
   camera.rotation.set(pose.pitch, pose.yaw, 0, 'YXZ')
+  if (scene === room) lamp(pose.x, pose.z)
   renderer.render(scene, camera)
   for (const { door, label } of labels) {
     if (door.parent !== scene) {

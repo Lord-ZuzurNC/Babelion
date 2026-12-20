@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.0.7b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.7b).
+The latest validated tag is [v0.0.8b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.8b).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -13,12 +13,13 @@ The latest validated tag is [v0.0.7b](https://github.com/Lord-ZuzurNC/Babelion/t
 | Atmosphere | v0.0.5b | Merged, tagged | Aleph ℵ, floating arches, planetary palettes and motifs, deterministic room details. Checked all six arches and identical rendering after revisiting a room. |
 | Atrium | v0.0.6b | Merged, tagged | Enlarged Aleph, raised gold numeral, suspended arches and 32 simulated standing positions. Online capacity tests belong to Nexus. |
 | Fountain | v0.0.7b | Merged, tagged | Animated streams and raised Cistercian strokes on six faces. Verified all digits, 9,999, 10,000, stacked groups and disconnection in Chromium. |
+| Phone | v0.0.8b | Merged, tagged | Amber phone, retractable keypad, oil lamp and hand occupancy. Book selection only. Page reading belongs to Codex. |
 
-Fountain passes 31 ordinary tests. Stryker scored 97.14% across GEO, controls, Aleph dimensions, bindings, style seeds and numerals (569 killed, eight timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
+Phone passes 32 ordinary tests. Stryker scored 97.17% across GEO, controls, Aleph dimensions, bindings, style seeds, hand occupancy and numerals (575 killed, eight timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
 
 After Fountain, each extra group floats on a separate basalt column. Chromium checks covered all six moving portals and stationary controls with reduced motion.
 
-The next steps are phone polish and performance validation. See [measurements](README.md) for the current prototype baseline.
+The next step is Genesis performance validation. See [measurements](README.md) for the current prototype baseline.
 
 ## Milestones
 

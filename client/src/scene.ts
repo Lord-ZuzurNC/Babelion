@@ -249,6 +249,7 @@ export function createScene(lobby: boolean) {
     })
   }
 
+  const shelves: number[] = []
   function configure(geo: bigint) {
     const { mood, motif, variant } = libraryStyle(geo)
     const palette = palettes[mood]
@@ -261,6 +262,7 @@ export function createScene(lobby: boolean) {
     fog.color.setHex(palette.mist)
     scene.background = fog.color
     count = 0
+    shelves.length = 0
     const height = 7 + (variant >>> 28) * .085
     for (let i = 0; i < 6; i++) {
       pivot.rotation.y = -i * turn
@@ -304,6 +306,7 @@ export function createScene(lobby: boolean) {
         const base = .35 + row * pitch
         box(0, base, -7.7, 7.8, .14, .4, palette.wood)
         if (row === 5) break
+        shelves.push(count)
         for (let col = 0; col < 32; col++) {
           const index = (col * 41 + row * 37 + i * 13 + (variant >>> (i * 3 + row))) % 104
           const h = pitch - .4 + index % 7 * .04
@@ -337,5 +340,12 @@ export function createScene(lobby: boolean) {
 
   masonry.count = count
   scene.add(masonry)
-  return { scene, configure, animate }
+  function bookAt(hit: THREE.Intersection) {
+    if (hit.object !== masonry || hit.instanceId === undefined) return
+    const id = hit.instanceId
+    const row = shelves.findIndex(start => id >= start && id < start + 64)
+    // Each spine and its gold trim share one book number.
+    if (row >= 0) return row * 32 + Math.floor((id - shelves[row]) / 2) + 1
+  }
+  return { scene, configure, animate, bookAt }
 }

@@ -50,7 +50,7 @@ components:
 
 The :: logo forms four square dots. Aleph ℵ is the place at ::, outside time and space. Its solitary fountain stands on an island of basalt. Six arches float at different distances among fragments of stone and stairs. A midnight blue halo reveals their silhouettes. Reserve luminous accents for the gold of the portals and the turquoise water.
 
-Libraries have their own visual language. Give the visitor a sense of smallness and a reason to explore. Materials, light and architectural motifs belong to the planet. Vary proportions, ornament placement and bindings by location. Keep every shelf accessible, even in ruins. Fog obscures distant floors. The phone appears on demand.
+Libraries have their own visual language. Give the visitor a sense of smallness and a reason to explore. Materials, light and architectural motifs belong to the planet. Vary proportions, ornament placement and bindings by location. Keep every shelf accessible, even in ruins. Fog obscures distant floors. The phone rises from the lower right on a simple right forearm. Its basalt case has an amber-on-black home screen, a :: key below and four Cistercian engravings down the side. Read 29, 40, 80 and 410 from top to bottom. Raise the device to deploy the 4 × 4 hexadecimal keypad during entry. Light each pressed key briefly and stow the keypad on return to the home screen.
 
 ## Colors
 
