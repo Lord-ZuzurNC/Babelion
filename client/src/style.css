@@ -52,7 +52,7 @@ dialog::backdrop { background: #07070b40; }
   border: 4px solid #101116; border-radius: 22px 12px 24px 12px;
   box-shadow: inset 3px 4px #66666a,inset -4px -6px #101116,0 12px 24px #0009;
 }
-#engraving { position: absolute; top: 44px; left: 9px; display: grid; gap: 22px; }
+#engraving { position: absolute; top: 44px; left: 9px; display: grid; gap: clamp(88px, 16dvh, 132px); }
 #engraving svg { width: 20px; stroke: var(--primary); stroke-width: .27; stroke-linecap: square; fill: none; }
 .display {
   background: #090805; border: 3px solid #090909; padding: 12px;
@@ -113,3 +113,11 @@ nav b { display: block; font: 26px/30px monospace; }
 #book.left { left: 3%; right: auto; transform: rotate(-7deg); }
 #back { position: relative; }
 .phone .address { flex: 1; }
+#shaft { position: fixed; top: 72px; right: 16px; z-index: 2; }
+#shaft button { font-size: 14px; padding: 6px; }
+#lift { background: #17181d; border: 2px solid var(--primary); }
+#lift div { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; }
+#lift button { font: var(--address); color: var(--primary); }
+#lift button:disabled { background: var(--primary); color: var(--background); }
+#cancel { margin-top: 8px; width: 100%; }
+body:has(dialog[open]) #shaft { visibility: hidden; }

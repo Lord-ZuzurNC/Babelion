@@ -1,4 +1,5 @@
-import { exits } from './circulation.ts'
+import { strokes } from './numerals.ts'
+import { exits, level } from './circulation.ts'
 import { fountain } from './fountain.ts'
 import { alephScale } from './aleph.ts'
 import { libraryStyle } from './style-seed.ts'
@@ -249,6 +250,95 @@ export function createScene(lobby: boolean) {
     })
   }
 
+  // Shift only the gallery batch during a lift ride. The slab stays under the camera.
+  const slab = new THREE.InstancedMesh(masonry.geometry, masonry.material, 80)
+  slab.visible = false
+  if (!lobby) scene.add(slab)
+  function shaft(geo: bigint, lift: boolean) {
+    const digit = Number(level(geo))
+    const bottom = -Math.min(3, digit)
+    const top = Math.min(3, 15 - digit)
+    fog.near = 7
+    fog.far = 24
+    for (let i = 0; i < 6; i++) {
+      pivot.rotation.y = -i * turn
+      pivot.updateMatrix()
+      for (let row = bottom; row <= top; row++) {
+        const y = row * 8
+        box(0, y + 4, -8.55, 10, 8, .9, shadow)
+        box(0, y - .25, -7.52, 9.5, .5, 1.6, stone)
+        box(0, y - .12, -6.68, 8, .09, .12, gold)
+        if (row === 0 && i === 3) {
+          arch(true)
+          continue
+        }
+        for (const x of [-3, 0, 3]) {
+          box(x, y + 2.4, -8, 2.3, 4.8, .22, stone)
+          box(x, y + 2, -7.82, 1.6, 4, .18, shadow)
+          for (const side of [-1, 1]) box(x + side * .53, y + 3.2, -7.68, .29, 1.28, .15, 0xffe39c)
+          box(x, y + 1.8, -6.99, .32, 4.8, .38, stone)
+          for (const side of [-1, 1]) box(x + side * .74, y + 4.92, -7, 2, .28, .4, stone, side * .68)
+        }
+        box(0, y + 1.1, -6.8, 8.6, .12, .14, gold)
+      }
+    }
+    pivot.rotation.y = 0
+    pivot.updateMatrix()
+    if (!lift) {
+      for (let row = bottom; row <= top; row++) {
+        const y = row * 8
+        box(0, y - .21, 5.85, 7.6, .42, 4.3, stone)
+        if (row === top) break
+        box(0, y + 3.8, -4.7, 7.4, .4, 2.2, stone)
+        for (let j = 0; j < 20; j++) {
+          const z = 3.6 - j * .38
+          for (const side of [-1, 1]) {
+            const h = y + 4 + side * (3.9 - j * .2)
+            box(side * 2.5, h, z, 2.28, .12, .34, j % 5 ? stone : gold)
+          }
+        }
+      }
+      return
+    }
+    const start = count
+    box(0, -.26, 4.8, 7.6, .5, 6.4, shadow)
+    box(0, -.06, 4.8, 7.62, .08, 6.42, gold)
+    box(0, -.01, 4.8, 7.4, .04, 6.22, stone)
+    for (const sign of [-1, 1]) {
+      box(sign * 1.04, .025, 3.95, .055, .025, 4.4, gold)
+      box(sign * 1.19, .025, 3.95, .055, .025, 4.4, shadow)
+      box(sign * 2.15, .85, 2, 1.1, 1.7, .45, shadow)
+      box(sign * 2.15, 1.73, 2, 1.18, .1, .52, gold)
+      for (const [a, b, c, d] of strokes(sign < 0 ? 16 : digit)) {
+        const dx = (c - a) * .31, dy = (d - b) * .29
+        box(sign * 2.15 + (a + c) * .155, .86 + (b + d) * .145, 2.24,
+          Math.hypot(dx, dy) + .05, .06, .04, gold, Math.atan2(dy, dx))
+      }
+    }
+    box(0, .025, 3.79, 2.08, .025, .055, gold)
+    box(0, .025, 1.75, 2.08, .025, .055, gold)
+    // Rotate the inscription plane onto the deck.
+    pivot.rotation.x = -Math.PI / 2
+    pivot.updateMatrix()
+    for (const [a, b, c, d] of strokes(digit)) {
+      const dx = (c - a) * .42, dy = (d - b) * .38
+      box((a + c) * .21, -2.72 + (b + d) * .19, .02,
+        Math.hypot(dx, dy) + .08, .11, .03, gold, Math.atan2(dy, dx))
+    }
+    pivot.rotation.x = 0
+    slab.count = count - start
+    for (let i = 0; i < slab.count; i++) {
+      masonry.getMatrixAt(start + i, block.matrix)
+      masonry.getColorAt(start + i, tint)
+      slab.setMatrixAt(i, block.matrix)
+      slab.setColorAt(i, tint)
+    }
+    count = start
+    slab.instanceMatrix.needsUpdate = true
+    slab.instanceColor!.needsUpdate = true
+    slab.computeBoundingSphere()
+  }
+
   const shelves: number[] = []
   function configure(geo: bigint, zone?: string) {
     const { mood, motif, variant } = libraryStyle(geo)
@@ -266,6 +356,15 @@ export function createScene(lobby: boolean) {
     const paths = exits(geo, zone)
     const atrium = zone === 'Atrium'
     const corridor = zone?.startsWith('Couloir')
+    const vertical = zone === 'Escalier' || zone === 'Ascenseur'
+    slab.visible = zone === 'Ascenseur'
+    slab.layers.set(slab.visible ? 0 : 1)
+    floor.visible = !vertical
+    floor.layers.set(vertical ? 1 : 0)
+    fog.near = 12
+    fog.far = 31
+    masonry.position.y = 0
+    if (vertical) shaft(geo, slab.visible)
     const height = atrium ? 14 : corridor ? 5 : 7 + (variant >>> 28) * .085
     if (corridor) {
       pivot.rotation.y = 0
@@ -281,10 +380,10 @@ export function createScene(lobby: boolean) {
       }
       box(0, 5, 0, 6, .25, 16, shadow)
     }
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; !vertical && i < 6; i++) {
       pivot.rotation.y = -i * turn
       pivot.updateMatrix()
-      const passage = paths.has(i) || atrium
+      const passage = paths.has(i)
       box(0, height / 2, -8.25, 9.3, height, .5, stone)
       box(0, .16, -7.92, 9.2, .32, .16, shadow)
       box(0, height - .35, -7.88, 9.2, .5, .45, shadow)
@@ -332,15 +431,10 @@ export function createScene(lobby: boolean) {
       if (atrium) {
         box(0, .018, -2.35, 2.75, .02, .09, gold)
         box(0, .018, -2, 2.32, .02, .07, stone)
-        if (paths.has(i)) {
-          for (const x of [-1.35, 1.35]) box(x, .018, -5.15, .06, .02, 5.6, gold)
-        } else {
-          for (let j = -2; j <= 2; j++) box(j * .55, 1.9, -7.6, .18, 3.8, .22, stone)
-          box(0, 1.9, -7.6, 3.3, .26, .26, shadow)
-        }
+        for (const x of [-1.35, 1.35]) box(x, .018, -5.15, .06, .02, 5.6, gold)
       }
       if (passage) {
-        arch(paths.has(i))
+        arch(true)
         continue
       }
       if (zone) continue
@@ -391,5 +485,5 @@ export function createScene(lobby: boolean) {
     // Each spine and its gold trim share one book number.
     if (row >= 0) return row * 32 + Math.floor((id - shelves[row]) / 2) + 1
   }
-  return { scene, configure, animate, bookAt }
+  return { scene, configure, animate, bookAt, masonry, slab }
 }

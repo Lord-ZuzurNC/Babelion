@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { destination, exits, threshold } from '../src/circulation.ts'
+import { level, changeFloor, destination, exits, threshold } from '../src/circulation.ts'
 import { travel, type Pose } from '../src/geo.ts'
 
 test('every passage is reciprocal and all rooms are reachable on each floor', () => {
@@ -12,7 +12,7 @@ test('every passage is reciprocal and all rooms are reachable on each floor', ()
       const geo = room ? floor + id : first
       const paths = exits(geo, room ? undefined : id)
       assert.equal(paths.size, room || id.startsWith('Couloir') ? 2 :
-        id === 'Atrium' || id.startsWith('Vestibule') ? 4 : 3)
+        id === 'Atrium' ? 6 : id.startsWith('Vestibule') ? 4 : id.startsWith('Carrefour') ? 3 : 1)
       for (const [side, path] of paths) {
         assert.ok(side >= 0 && side < 6)
         const pose: Pose = destination(geo, path)
@@ -27,7 +27,7 @@ test('every passage is reciprocal and all rooms are reachable on each floor', ()
         seen.add(path.to)
       }
     }
-    assert.equal(seen.size, floor ? 25 : 24)
+    assert.equal(seen.size, floor ? 27 : 26)
     for (let n = first; n < floor + 16n; n++) assert.ok(seen.has(n & 15n))
   }
 })
@@ -42,7 +42,7 @@ test('the first room enters vestibule A and recall preserves the passage', () =>
   assert.equal(travel(lobby, pose.geo).current.zone, undefined)
 })
 
-test('walk through the opening, never the wall or a closed shaft', () => {
+test('walk through the opening, never through the wall', () => {
   const pose = { x: 0, z: 7, geo: 1n, yaw: 0, pitch: 0 }
   assert.equal(threshold(pose)?.to, 'Vestibule A')
   assert.equal(threshold({ ...pose, z: 6.99 }), undefined)
@@ -62,4 +62,30 @@ test('the B wing opens diagonally only at its threshold', () => {
   assert.equal(threshold(pose), undefined)
   assert.equal(exits(1n, 'Atrium').get(1)!.to, 'Couloir B')
   assert.equal(threshold({ ...pose, x: 1.4, z: -7 }), undefined)
+})
+
+test('both shafts connect to their atrium and preserve the building at every level', () => {
+  for (const base of [0n, 0x100n, 0xffffffffffffffffn & ~255n]) {
+    const lift = destination(base || 1n, exits(base || 1n, 'Atrium').get(5)!)
+    const stairs = destination(base || 1n, exits(base || 1n, 'Atrium').get(2)!)
+    assert.equal(lift.zone, 'Ascenseur')
+    assert.equal(stairs.zone, 'Escalier')
+    for (let n = 0n; n < 16n; n++) {
+      const expected = base + 16n * n || 1n
+      const landing = changeFloor(lift, n)
+      assert.equal(level(expected + 7n), n)
+      assert.deepEqual(landing, { ...lift, geo: expected })
+      assert.deepEqual(changeFloor(landing, 0n), lift)
+      const step = { ...stairs, geo: expected }
+      for (const delta of [-2n, -1n, 0n, 1n, 2n]) {
+        const to = n + delta
+        const moved = changeFloor(step, to)
+        if (to < 0n || to > 15n || delta === 0n || delta ** 2n > 1n) assert.equal(moved, step)
+        else assert.deepEqual(moved, { ...step, geo: base + 16n * to || 1n })
+      }
+    }
+    for (const n of [-1n, 0n, 16n]) assert.equal(changeFloor(lift, n), lift)
+    const hall = { ...lift, zone: 'Atrium' }
+    assert.equal(changeFloor(hall, 1n), hall)
+  }
 })

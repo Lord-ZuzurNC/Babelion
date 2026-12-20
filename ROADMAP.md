@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.0.9b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.9b).
+The latest validated tag is [v0.0.10b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.10b).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -15,13 +15,13 @@ The latest validated tag is [v0.0.9b](https://github.com/Lord-ZuzurNC/Babelion/t
 | Fountain | v0.0.7b | Merged, tagged | Animated streams and raised Cistercian strokes on six faces. Verified all digits, 9,999, 10,000, stacked groups and disconnection in Chromium. |
 | Phone | v0.0.8b | Merged, tagged | Amber phone, retractable keypad, oil lamp and hand occupancy. Book selection only. Page reading belongs to Codex. |
 | Circulation | v0.0.9b | Merged, tagged | Four wings with corridors, junctions, vestibules and a central atrium. Walkable thresholds, reciprocal exits and passage recall. |
-| Verticality | v0.0.10b | Next | Stairs, lifts, shafts and glimpses of other floors through fog. |
-| Travel | v0.0.11b | Planned | GEO transitions, phone distortion and the Chance animation. |
+| Verticality | v0.0.10b | Merged, tagged | Suspended stairs, engraved lift and sixteen stops. Tested floor boundaries, touch controls and interrupted rides. |
+| Travel | v0.0.11b | Next | GEO transitions, phone distortion and the Chance animation. |
 | Navigation | v0.0.12b | Planned | Coordinate tools, history and local favorites. |
 | Performance | v0.0.13b | Planned | Profile the complete prototype, GPU resources, memory and frame times. |
 | Genesis | v0.1.0 | Planned | Stable installer and Docker Compose distribution. |
 
-Circulation passes 37 ordinary tests. Stryker scored 97.54% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy and numerals (665 killed, eight timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
+Verticality passes 39 ordinary tests. Stryker scored 97.74% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy and numerals (728 killed, eight timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
 
 After Fountain, each extra group floats on a separate basalt column. Chromium checks covered all six moving portals and stationary controls with reduced motion.
 

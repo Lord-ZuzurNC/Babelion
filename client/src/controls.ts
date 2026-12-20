@@ -10,6 +10,10 @@ type Point = { x: number, z: number }
 
 function constrain(point: Point, lobby: boolean, zone?: string) {
   if (zone?.startsWith('Couloir')) point.x = Math.max(-2.44, Math.min(2.44, point.x))
+  if (zone === 'Escalier' || zone === 'Ascenseur') {
+    point.x = Math.max(-3.2, Math.min(3.2, point.x))
+    point.z = Math.max(4.3, point.z)
+  }
   const wallLimit = lobby ? islandApothem - .3 : 7.2
   let nearest: Point | undefined
   let max = wallLimit

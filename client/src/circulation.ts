@@ -26,6 +26,8 @@ function layout(first: bigint) {
     }
     link(end, 2, fork, 1)
   }
+  link('Atrium', 2, 'Escalier', 3)
+  link('Atrium', 5, 'Ascenseur', 3)
   link('Vestibule A', 0, 'Vestibule C', 0)
   return graph
 }
@@ -53,4 +55,17 @@ export function threshold({ x, z, geo, zone }: Pose) {
     const [nx, nz] = normals[side]
     if (x * nx + z * nz >= 7 && Math.abs(x * nz - z * nx) < 1.4) return path
   }
+}
+
+export function level(geo: bigint) {
+  return (geo >> 4n) & 15n
+}
+
+export function changeFloor(pose: Pose, target: bigint): Pose {
+  if (target < 0n || target > 15n || target === level(pose.geo)) return pose
+  if (pose.zone !== 'Escalier' && pose.zone !== 'Ascenseur') return pose
+  const delta = target - level(pose.geo)
+  if (pose.zone === 'Escalier' && (delta < -1n || delta > 1n)) return pose
+  const geo = (pose.geo & ~255n) | (target << 4n)
+  return { ...pose, geo: geo || 1n }
 }

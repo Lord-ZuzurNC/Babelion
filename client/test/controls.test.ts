@@ -448,3 +448,19 @@ test('vestibules retain their full width', () => {
   for (let i = 0; i < 20; i++) step()
   assert.equal(pose.x, 5)
 })
+
+test('both shaft landings keep walkers on the slab and allow retreat', () => {
+  for (const zone of ['Escalier', 'Ascenseur']) {
+    const { pose, step, click } = player(1n, 5.5)
+    Object.assign(pose, { zone })
+    for (const x of [-7, 7]) {
+      click(x, -6)
+      for (let i = 0; i < 32; i++) step()
+      assert.equal(pose.x, Math.sign(x) * 3.2)
+      assert.equal(pose.z, 4.3)
+    }
+    click(0, 7)
+    for (let i = 0; i < 20; i++) step()
+    assert.equal(pose.z, 7)
+  }
+})

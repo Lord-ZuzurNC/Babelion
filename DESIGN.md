@@ -66,6 +66,8 @@ Use an 8 px grid with 16 px mobile margins and 24 px desktop margins. Limit read
 
 ## Elevation & Depth
 
+Use suspended steps without visible supports and a floating stone lift engraved with Cistercian numerals. Light the galleries around the shaft and fade them into mist. Keep the 16 lift controls legible from 0 to F. Leave a generous vertical gap between the two phone counters.
+
 Separate planes with light and fog. Overlay the phone on an opaque background. Avoid dynamic shadows.
 
 ## Shapes

@@ -5,8 +5,8 @@ import { alephScale } from './aleph.ts'
 import { setupTouch } from './touch.ts'
 import { setupBindings } from './bindings.ts'
 import { PerspectiveCamera, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
-import { destination, exits, threshold, type Exit } from './circulation.ts'
-import { formatGeo, parseGeo, randomGeo, travel, type State } from './geo.ts'
+import { changeFloor, level, destination, exits, threshold, type Exit } from './circulation.ts'
+import { formatGeo, parseGeo, randomGeo, travel, type Pose, type State } from './geo.ts'
 import { createScene } from './scene.ts'
 import { controls } from './controls.ts'
 
@@ -19,7 +19,7 @@ const location = document.querySelector('#location')!
 const renderer = new WebGLRenderer({ canvas })
 const camera = new PerspectiveCamera(68, 1, 0.05, 32 * alephScale)
 const { scene: lobby, animate } = createScene(true)
-const { scene: room, configure, bookAt } = createScene(false)
+const { scene: room, configure, bookAt, masonry, slab } = createScene(false)
 let displayed = 0n, displayedZone: string | undefined
 const monolith = lobby.getObjectByName('monolith')!
 const arrival = { geo: 0n, x: -2.8 * alephScale, z: 6.4 * alephScale, yaw: -0.14, pitch: .14 }
@@ -39,9 +39,36 @@ resize()
 window.addEventListener('resize', resize)
 canvas.addEventListener('webglcontextrestored', resize)
 
+const shaft = document.querySelector<HTMLElement>('#shaft')!
+const up = document.querySelector<HTMLButtonElement>('#up')!
+const down = document.querySelector<HTMLButtonElement>('#down')!
+const panel = document.querySelector<HTMLButtonElement>('#panel')!
+const lift = document.querySelector<HTMLDialogElement>('#lift')!
+const keys = Array.from('0123456789ABCDEF', digit => {
+  const button = document.createElement('button')
+  button.textContent = digit
+  button.onclick = () => ride(BigInt('0x' + digit))
+  lift.querySelector('div')!.append(button)
+  return button
+})
+document.querySelector<HTMLButtonElement>('#cancel')!.onclick = () => lift.close()
+panel.onclick = () => {
+  movement.reset()
+  lift.showModal()
+}
+up.onclick = () => ride(level(state.current.geo) + 1n)
+down.onclick = () => ride(level(state.current.geo) - 1n)
+
 function describe() {
   const { geo, zone } = state.current
-  location.textContent = zone ? zone + ' · Étage ' + (geo >> 4n & 15n).toString(16)
+  const n = level(geo)
+  shaft.hidden = zone !== 'Ascenseur' && zone !== 'Escalier'
+  panel.hidden = zone !== 'Ascenseur'
+  up.hidden = down.hidden = zone !== 'Escalier'
+  up.disabled = n === 15n
+  down.disabled = n === 0n
+  if (!panel.hidden) keys.forEach((button, i) => { button.disabled = BigInt(i) === n })
+  location.textContent = zone ? zone + ' · Étage ' + n.toString(16).toUpperCase()
     : geo === 0n ? 'ℵ Aleph · ::' : formatGeo(geo)
   status.textContent = ''
   document.querySelector<HTMLElement>('#counter')!.hidden = scene !== lobby
@@ -50,10 +77,10 @@ function describe() {
       if (door.parent !== room) continue
       const side = door.userData.door
       const next = exits(geo, zone).get(side)?.to
-      door.visible = next !== undefined || zone === 'Atrium'
+      door.visible = next !== undefined
       door.layers.set(door.visible ? 0 : 1)
-      if (next === undefined) label.textContent = 'Puits · Fermé'
-      else if (typeof next === 'string') label.textContent = next
+      if (next === undefined) continue
+      if (typeof next === 'string') label.textContent = next
       else label.textContent = (zone ? 'Salle' : door.userData.label) + ' · ' + next.toString(16)
     }
   }
@@ -72,11 +99,60 @@ function go(address: string) {
   arrive(target)
 }
 
-function arrive(target: bigint | '~' | Exit) {
+let riding: ((now: number) => void) | undefined
+function ride(target: bigint) {
+  const from = state.current
+  const to = changeFloor(from, target)
+  if (to === from || riding) return
+  lift.close()
+  movement.reset()
+  const stairs = from.zone === 'Escalier'
+  const start = performance.now()
+  const origin = level(from.geo)
+  const delta = Number(target - origin)
+  const duration = stairs ? 3400 : 650 + Math.abs(delta) * 210
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  shaft.hidden = true
+  status.textContent = 'Vers l’étage ' + target.toString(16).toUpperCase()
+  for (const { label } of labels) label.hidden = true
+  if (stairs) Object.assign(to, { x: 0, z: 5.5, yaw: 0, pitch: 0 })
+  const side = delta * 2.5
+  const points = [[from.x, 0, from.z], [-side, 0, 4], [-side, 4 * delta, -4.6],
+    [side, 4 * delta, -4.6], [side, 8 * delta, 4], [0, 8 * delta, 5.5]]
+  let offset = 0
+  riding = now => {
+    const t = reduced ? 1 : Math.max(0, (now - start) / duration)
+    if (t >= 1) {
+      riding = undefined
+      arrive(to)
+      return
+    }
+    const progress = t * t * (3 - 2 * t)
+    if (stairs) {
+      const p = progress * 5
+      const i = Math.min(4, Math.floor(p))
+      camera.position.fromArray(points[i]).lerp(point.fromArray(points[i + 1]), p - i)
+      camera.position.y += 1.65
+      camera.rotation.set(-.16, -Math.PI * delta * Math.max(0, Math.min(1, p - 2, 5 - p)), 0, 'YXZ')
+    } else {
+      const step = Math.round(progress * delta)
+      if (step !== offset) {
+        offset = step
+        configure(changeFloor(from, origin + BigInt(step)).geo, from.zone)
+      }
+      masonry.position.y = (offset - progress * delta) * 8
+    }
+    renderer.render(room, camera)
+  }
+}
+
+function arrive(target: Pose | bigint | '~' | Exit) {
+  if (riding) displayedZone = undefined
+  riding = undefined
   putBack()
   dirty = true
   if (typeof target === 'object') {
-    state = { current: destination(state.current.geo, target), last: { ...state.current } }
+    state = { current: 'geo' in target ? target : destination(state.current.geo, target), last: { ...state.current } }
   } else state = travel(state, target)
   scene = state.current.geo === 0n ? lobby : room
   if (scene === lobby) state.current = { ...arrival }
@@ -135,19 +211,27 @@ const ray = new Raycaster()
 const screen = new Vector2()
 function interact(x: number, y: number) {
   ray.setFromCamera(screen.set(2 * x / canvas.clientWidth - 1, 1 - 2 * y / canvas.clientHeight), camera)
-  const hits = ray.intersectObjects(scene.children)
-  const hit = state.current.zone === 'Atrium' ? hits.find(h => h.object.userData.door !== undefined) ?? hits[0] : hits[0]
+  if (riding) return
+  const hit = ray.intersectObjects(scene.children)[0]
   if (!hit) return
   const { door, floor } = hit.object.userData
   if (floor) return movement.walk(hit.point.x, hit.point.z)
   if (door === undefined) {
+    if (state.current.zone === 'Ascenseur') {
+      if (hit.object === slab) panel.click()
+      return
+    }
+    if (state.current.zone === 'Escalier') {
+      if (hit.point.z < 4 && Math.abs(hit.point.x) < 3.8) (hit.point.x < 0 ? up : down).click()
+      return
+    }
     const volume = bookAt(hit)
     if (volume) hold(volume)
     return
   }
   if (scene === room) {
     const path = exits(state.current.geo, state.current.zone).get(door)
-    if (!path) return error('Puits fermé. Accès vertical à venir.')
+    if (!path) return
     arrive(path)
     return
   }
@@ -167,6 +251,7 @@ setupTouch(movement.press)
 
 const wake = setupPhone(dialog, input)
 function openPhone() {
+  if (riding) return
   status.textContent = ''
   if (!book.hidden && !hand(true)) return error('Reposez le livre ou rangez la lampe.')
   take.hidden = scene === lobby || !!state.current.zone
@@ -190,8 +275,13 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-target]
   button.onclick = () => go(button.dataset.target!)
 }
 window.addEventListener('keydown', event => {
-  if (dialog.open || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
-  if (event.key === 'Tab' || event.key === 'Escape') {
+  if (dialog.open || lift.open || riding || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
+  if (!shaft.hidden && !up.hidden && event.key === 'PageUp') up.click()
+  else if (!shaft.hidden && !up.hidden && event.key === 'PageDown') down.click()
+  else if (!shaft.hidden && !panel.hidden && event.key === 'Enter' && document.activeElement === canvas && Math.cos(state.current.yaw) > 0) {
+    event.preventDefault()
+    panel.click()
+  } else if (event.key === 'Tab' || event.key === 'Escape') {
     event.preventDefault()
     openPhone()
   } else if (event.key === 'Enter' && (document.activeElement === document.body || document.activeElement === canvas)) {
@@ -211,6 +301,11 @@ const point = new Vector3()
 
 let previous = performance.now()
 renderer.setAnimationLoop(now => {
+  if (riding) {
+    previous = now
+    riding(now)
+    return
+  }
   let pose = state.current
   if (!dialog.open) movement.step(pose, Math.min(0.05, (now - previous) / 1000))
   previous = now

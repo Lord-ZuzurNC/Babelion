@@ -10,6 +10,10 @@
 <body>
   <canvas tabindex="-1" class="world" aria-label="Bibliothèque en 3D"></canvas>
   <header><strong><span>::</span> Babelion</strong><output id="location"></output></header>
+  <div id="shaft" hidden>
+    <button id="up">↑ Monter</button><button id="down">↓ Descendre</button>
+    <button id="panel">Choisir l’étage</button>
+  </div>
   <button id="book" hidden></button>
   <footer>
     <button id="lamp" aria-pressed="false">Lampe</button>
@@ -58,6 +62,9 @@
       <button id="close">Ranger</button>
     </div>
     </div>
+  </dialog>
+  <dialog id="lift" aria-label="Choisir l’étage">
+    <div></div><button id="cancel">Annuler</button>
   </dialog>
   <script type="module" src="./src/main.ts"></script>
 </body>
