@@ -14,7 +14,7 @@ const message = document.querySelector('#message')!
 const location = document.querySelector('#location')!
 const renderer = new WebGLRenderer({ canvas })
 const camera = new PerspectiveCamera(68, 1, 0.05, 32 * alephScale)
-const { scene: lobby } = createScene(true)
+const { scene: lobby, animate } = createScene(true)
 const { scene: room, configure } = createScene(false)
 let displayed = 0n
 const monolith = lobby.getObjectByName('monolith')!
@@ -36,7 +36,8 @@ canvas.addEventListener('webglcontextrestored', resize)
 
 function describe() {
   location.textContent = state.current.geo === 0n ? 'ℵ Aleph · ::' : formatGeo(state.current.geo)
-  status.textContent = scene === lobby ? '6 sessions simulées' : ''
+  status.textContent = ''
+  document.querySelector<HTMLElement>('#counter')!.hidden = scene !== lobby
   if (scene === room) {
     for (const { door, label } of labels) {
       if (door.parent !== room) continue
@@ -148,8 +149,12 @@ renderer.setAnimationLoop(now => {
   const pose = state.current
   if (!dialog.open) movement.step(pose, Math.min(0.05, (now - previous) / 1000))
   previous = now
+  const animated = scene === lobby && animate!(now)
   if (!dirty && camera.position.x === pose.x && camera.position.z === pose.z &&
-      camera.rotation.y === pose.yaw && camera.rotation.x === pose.pitch) return
+      camera.rotation.y === pose.yaw && camera.rotation.x === pose.pitch) {
+    if (animated) renderer.render(scene, camera)
+    return
+  }
   dirty = false
   camera.position.set(pose.x, 1.65, pose.z)
   camera.rotation.set(pose.pitch, pose.yaw, 0, 'YXZ')

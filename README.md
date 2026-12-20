@@ -16,6 +16,8 @@ Babelion is a 3D library where every book will have an address. Imagine finding 
 
 ### A first walk through the prototype
 
+Open **Téléphone → Fontaine · Simulation** to try a count, simulate a disconnect or turn animation off. Automatic mode changes the simulated number every five seconds. A single gold stem means zero. A blank face means disconnected. Read groups of four digits from top to bottom. For example, 10,000 shows a 1 above a zero.
+
 1. Start on **Aleph ℵ**, the floating island at `::`. This is the only place with a fountain. Click or tap **0 · Origine** to reach the first reading room, `::1`.
 2. Click the floor to walk towards a shelf. Drag to look around. Pick a book spine you can recognize.
 3. Go back with **Retour**. In the hall, take **5 · Réminiscence**. You should be facing the same book at the same distance.
@@ -106,6 +108,8 @@ One production build of the Movement prototype (tag `v0.0.4b`) ran in headless C
 | JavaScript heap after forced collection, before → after | 4.55 → 4.72 MB |
 
 These timings include the two frame waits. They do not measure raw frame cost or prove sustained 60 fps. A single heap comparison cannot establish leak freedom. Total process memory, GPU usage, physical phones and live network traffic remain unmeasured.
+
+Fountain adds 1.17 kB over Atrium (143.51 kB total gzip estimate). A Chromium software-rendered run of 100 round trips between Aleph and the previous room measured 33.3 ms median and 33.5 ms p95 per round trip. JavaScript heap after forced collection went from 4.84 to 4.95 MB. These trip timings include two animation frames.
 
 To compare builds, keep the same device, browser, viewport and cache state. Record the commit and the gzip sizes from `npm run build`. Repeat the same route 100 times, verify both destinations on each trip and report the timing distribution separately from memory. The initial budgets are [listed in PRODUCT.md](PRODUCT.md).
 

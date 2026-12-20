@@ -1,3 +1,4 @@
+import { fountain } from './fountain.ts'
 import { alephScale } from './aleph.ts'
 import { libraryStyle } from './style-seed.ts'
 import * as THREE from 'three'
@@ -194,6 +195,7 @@ export function createScene(lobby: boolean) {
     pivot.position.set(0, 0, 0)
   }
 
+  let animate
   if (lobby) {
     const water = texture(ctx => {
       ctx.fillStyle = '#15ced2'
@@ -207,7 +209,7 @@ export function createScene(lobby: boolean) {
     for (const [r, h, y, color] of [
       [1.4, .09, .045, shadow], [1.32, .15, .16, stone], [1.36, .04, .255, gold],
       [1.36, .06, .30, shadow], [1.25, .045, .34, 0xffffff], [.94, .24, .45, 0xffffff],
-      [.88, .04, .59, gold], [.67, 2.98, 2.1, shadow], [.7, .07, 3.625, gold],
+      [.88, .04, .59, gold], [.88, 2.98, 2.1, shadow], [.92, .07, 3.625, gold],
     ] as const) {
       const part = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 6, 1, false, Math.PI / 6),
         color === 0xffffff ? new THREE.MeshBasicMaterial({ map: water }) : new THREE.MeshLambertMaterial({ color }))
@@ -219,12 +221,9 @@ export function createScene(lobby: boolean) {
     for (let i = 0; i < 6; i++) {
       pivot.rotation.y = face + i * turn
       pivot.updateMatrix()
-      box(.335, 2.1, .58, .032, 2.98, .032, gold)
-      // Raised Cistercian six, repeated on each face so all groups can read it.
-      box(-.29, 2.1, .615, .105, 2.36, .105, gold)
-      box(.045, 3.22, .615, .76, .115, .105, gold)
-      box(.045, 2.88, .615, .115, .98, .105, gold, -Math.PI / 4)
+      box(.44, 2.1, .762, .032, 2.98, .032, gold)
     }
+    animate = fountain(scene, water, face, gold)
   }
 
   function configure(geo: bigint) {
@@ -315,5 +314,5 @@ export function createScene(lobby: boolean) {
 
   masonry.count = count
   scene.add(masonry)
-  return { scene, configure }
+  return { scene, configure, animate }
 }

@@ -12,7 +12,7 @@
   <header><strong><span>::</span> Babelion</strong><output id="location"></output></header>
   <footer>
     <button id="back">Retour</button>
-    <span id="status" role="status"></span>
+    <div><span id="status" role="status"></span><span id="counter"></span></div>
     <button id="phone">Téléphone</button>
   </footer>
   <dialog class="phone" aria-labelledby="title">
@@ -30,6 +30,16 @@
       <button data-target="*">1 · Hasard</button>
       <button data-target="~">5 · Réminiscence</button>
     </nav>
+    <details>
+      <summary>Fontaine · Simulation</summary>
+      <p>Sessions actives du réseau simulé · <span id="stamp"></span></p>
+      <label>Valeur <select id="sample">
+        <option value="auto">Auto · 5 s</option>
+        <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>4321</option><option>9999</option><option>10000</option><option>12345678</option>
+        <option value="offline">Déconnexion</option>
+      </select></label>
+      <label><input id="motion" type="checkbox"> Animer</label>
+    </details>
     <details id="keys"><summary>Touches</summary></details>
     <button id="close">Fermer</button>
   </dialog>

@@ -3,7 +3,7 @@
   "commandRunner": { "command": "node --test test/*.test.ts" },
   "coverageAnalysis": "off",
   "ignorePatterns": ["tsconfig.json", "dist"],
-  "mutate": ["src/geo.ts", "src/controls.ts", "src/bindings.ts", "src/style-seed.ts", "src/aleph.ts"],
+  "mutate": ["src/geo.ts", "src/controls.ts", "src/bindings.ts", "src/style-seed.ts", "src/aleph.ts", "src/numerals.ts"],
   "reporters": ["clear-text"],
   "thresholds": { "break": 95 },
   "concurrency": 4
