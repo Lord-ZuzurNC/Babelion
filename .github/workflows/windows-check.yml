@@ -1,7 +1,5 @@
 name: Windows installer check
 on:
-  push:
-    branches: ['codex/v0.1.0-beta.1-windows-check']
   workflow_dispatch:
     inputs:
       tag:
