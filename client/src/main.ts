@@ -150,9 +150,8 @@ renderer.setAnimationLoop(now => {
   if (!dialog.open) movement.step(pose, Math.min(0.05, (now - previous) / 1000))
   previous = now
   const animated = scene === lobby && animate!(now)
-  if (!dirty && camera.position.x === pose.x && camera.position.z === pose.z &&
+  if (!dirty && !animated && camera.position.x === pose.x && camera.position.z === pose.z &&
       camera.rotation.y === pose.yaw && camera.rotation.x === pose.pitch) {
-    if (animated) renderer.render(scene, camera)
     return
   }
   dirty = false

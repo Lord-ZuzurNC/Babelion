@@ -16,6 +16,8 @@ The latest validated tag is [v0.0.7b](https://github.com/Lord-ZuzurNC/Babelion/t
 
 Fountain passes 31 ordinary tests. Stryker scored 97.14% across GEO, controls, Aleph dimensions, bindings, style seeds and numerals (569 killed, eight timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
 
+After Fountain, each extra group floats on a separate basalt column. Chromium checks covered all six moving portals and stationary controls with reduced motion.
+
 The next steps are phone polish and performance validation. See [measurements](README.md) for the current prototype baseline.
 
 ## Milestones

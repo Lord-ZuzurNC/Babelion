@@ -16,7 +16,7 @@ Babelion is a 3D library where every book will have an address. Imagine finding 
 
 ### A first walk through the prototype
 
-Open **Téléphone → Fontaine · Simulation** to try a count, simulate a disconnect or turn animation off. Automatic mode changes the simulated number every five seconds. A single gold stem means zero. A blank face means disconnected. Read groups of four digits from top to bottom. For example, 10,000 shows a 1 above a zero.
+Open **Téléphone → Fontaine · Simulation** to try a count, simulate a disconnect or turn animation off. Automatic mode changes the simulated number every five seconds. A single gold stem means zero. A blank face means disconnected. Read groups of four digits from top to bottom. For example, 10,000 shows a 1 on a floating basalt column above the zero. Turn off **Animer Aleph** to stop the water, raised strokes, arches and drifting fragments.
 
 1. Start on **Aleph ℵ**, the floating island at `::`. This is the only place with a fountain. Click or tap **0 · Origine** to reach the first reading room, `::1`.
 2. Click the floor to walk towards a shelf. Drag to look around. Pick a book spine you can recognize.

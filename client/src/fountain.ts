@@ -1,12 +1,15 @@
 import * as THREE from 'three'
 import { groups, strokes } from './numerals.ts'
 
-export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number, gold: number) {
+export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number, gold: number, tower: THREE.Group, drift: (time: number) => void) {
   const cube = new THREE.BoxGeometry()
   const streams = new THREE.InstancedMesh(cube, new THREE.MeshBasicMaterial({ map: water }), 6)
-  // Four groups cover all safe integers. Each has one stem and up to twelve strokes.
-  const relief = new THREE.InstancedMesh(cube, new THREE.MeshBasicMaterial({ color: gold }), 6 * 4 * 13)
-  scene.add(streams, relief)
+  scene.add(streams)
+  const pool: THREE.Group[] = []
+  const columns = new THREE.Group()
+  columns.name = 'monolith'
+  scene.add(columns)
+  const material = new THREE.MeshBasicMaterial({ color: gold })
   water.wrapT = THREE.RepeatWrapping
   const local = new THREE.Matrix4()
   const faces = Array.from({ length: 6 }, (_, i) => {
@@ -17,22 +20,36 @@ export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number,
   })
 
   function draw(count: number | null, depth: number) {
-    relief.count = 0
-    if (count === null) return
-    const levels = groups(count)
-    const unit = .61 / levels.length
+    const levels = count === null ? [null] : groups(count).reverse()
+    const scale = levels.length === 1 ? 1 : .58
+    streams.scale.y = scale
+    streams.position.y = .38 * (1 - scale)
+    while (columns.children.length > levels.length) columns.remove(columns.children[levels.length])
     for (const [level, group] of levels.entries()) {
-      const center = 2.1 + (levels.length - 1 - 2 * level) * 2.38 * unit
+      if (!pool[level]) {
+        const column = tower.clone()
+        // Six faces, each with a stem and up to twelve strokes.
+        column.add(new THREE.InstancedMesh(cube, material, 6 * 13))
+        pool.push(column)
+      }
+      const column = pool[level]
+      if (!column.parent) columns.add(column)
+      column.scale.y = scale
+      if (!level) column.position.y = .61 + 1.49 * scale
+      const relief = column.children[2] as THREE.InstancedMesh
+      relief.count = 0
+      if (group === null) continue
+      const unit = .61
       for (const [x, y, u, v] of strokes(group)) {
         const dx = (u - x) * .32, dy = (v - y) * unit
         local.makeRotationZ(Math.atan2(dy, dx))
         local.scale(size.set(Math.hypot(dx, dy) + .065, .119, .06))
-        local.setPosition((u + x) * .16, center + (y + v) * unit / 2, .726 + depth * .09)
+        local.setPosition((u + x) * .16, (y + v) * unit / 2, .726 + depth * .09)
         for (const rotation of faces) relief.setMatrixAt(relief.count++, world.multiplyMatrices(rotation, local))
       }
+      relief.instanceMatrix.needsUpdate = true
+      relief.computeBoundingSphere()
     }
-    relief.instanceMatrix.needsUpdate = true
-    relief.computeBoundingSphere()
   }
 
   const size = new THREE.Vector3(), world = new THREE.Matrix4()
@@ -68,7 +85,12 @@ export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number,
       draw(phase < 1 ? previous : current, Math.min(1, Math.abs(phase - 1)))
       if (phase >= 2) changed = -Infinity
     }
-    water.offset.y = tick % 32 / 32
+    const time = motion.checked ? tick / 12 : 0
+    drift(time)
+    for (let i = 1; i < columns.children.length; i++) {
+      columns.children[i].position.y = .61 + 1.49 * .58 + i * 2.45 + .095 * Math.sin(time)
+    }
+    water.offset.y = motion.checked ? tick % 32 / 32 : 0
     return true
   }
 }

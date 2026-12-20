@@ -24,6 +24,8 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Fountain (v0.0.7b).** Six streams share the basin texture. Gold strokes retract and emerge over 1.6 seconds. Only Aleph redraws at rest during animation, at up to 10 Hz. The phone controls simulated counts and reduced motion. All 10,000 groups have distinct stroke sets. The next step is phone polish. Remove the scoped npm overrides once Stryker permits patched versions of minimatch and qs.
 
+**Aleph follow-up.** Separate upper basalt columns and floating architecture share the fountain clock. The walkable island stays fixed. The production gzip estimate is 143.78 kB.
+
 ## Provenance
 
 Initial DESIGN, token, AGENTS and SKILL templates came from [design.dev](https://design.dev/ai/). Global styles, specifications and TOML profiles were adapted manually for [Codex](https://developers.openai.com/codex/subagents/). The original French DESIGN.md passed all 17 design.dev rules. That result applies to the original design file only.

@@ -151,10 +151,23 @@ export function createScene(lobby: boolean) {
     }
   }
 
+  const floats: ((time: number) => void)[] = []
+  function suspend(start: number, door?: THREE.Object3D) {
+    const end = count
+    const base = door?.position.y ?? 0
+    const data = masonry.instanceMatrix.array
+    const heights = Array.from({ length: end - start }, (_, i) => data[(start + i) * 16 + 13])
+    floats.push(time => {
+      const dy = time ? .18 * Math.sin(time + start) : 0
+      if (door) door.position.y = base + dy
+      for (let i = start; i < end; i++) data[i * 16 + 13] = heights[i - start] + dy
+    })
+  }
   for (let i = 0; i < 6; i++) {
     if (!lobby && i !== 2 && i !== 3) continue
     pivot.rotation.y = -i * turn
     pivot.updateMatrix()
+    let base = count
     if (lobby) {
       // Each portal floats beyond the walkable hexagon on its own basalt outcrop.
       const gap = [3, 7, 9, 5, 11, 4][i]
@@ -163,7 +176,9 @@ export function createScene(lobby: boolean) {
       for (let j = 1; j < gap; j++) {
         box(0, rise * j / gap - .1, -8 - j, 2.2, .22, .68, stone)
       }
+      suspend(base + 1)
       for (let j = 0; j < 8; j++) {
+        base = count
         const k = i * 8 + j
         const x = (k % 2 ? 1 : -1) * (4 + k * 7 % 10)
         const y = (k * 17 % 23) - 8
@@ -174,11 +189,15 @@ export function createScene(lobby: boolean) {
         if (j % 2 === 0) {
           for (let n = 1; n <= 6; n++) box(x + size / 2 + n * .64, y + size / 4 + n * .32, z, .5, .17, 1, stone)
         }
+        suspend(base)
       }
+      base = count
       const altitude = 12 + i * 1.8
       box(-3, altitude, -8, 3.6, 1, 3, stone)
       box(-3, altitude - 1.2, -8, 2.4, 2, 1.8, shadow)
       for (let n = 0; n < 4; n++) box(-.5 + n, altitude + n * .5, -8, .8, .26, 1.6, stone)
+      suspend(base)
+      base = count
       pivot.translateZ(-gap)
       pivot.position.y = rise
       pivot.updateMatrix()
@@ -191,7 +210,10 @@ export function createScene(lobby: boolean) {
     const door = portal(i, lobby)
     door.applyMatrix4(pivot.matrix)
     scene.add(door)
-    if (lobby) arch(i < 2 || i === 5)
+    if (lobby) {
+      arch(i < 2 || i === 5)
+      suspend(base, door)
+    }
     pivot.position.set(0, 0, 0)
   }
 
@@ -206,6 +228,7 @@ export function createScene(lobby: boolean) {
       }
     })
     const face = -Math.PI / 8
+    const tower = new THREE.Group()
     for (const [r, h, y, color] of [
       [1.4, .09, .045, shadow], [1.32, .15, .16, stone], [1.36, .04, .255, gold],
       [1.36, .06, .30, shadow], [1.25, .045, .34, 0xffffff], [.94, .24, .45, 0xffffff],
@@ -215,15 +238,15 @@ export function createScene(lobby: boolean) {
         color === 0xffffff ? new THREE.MeshBasicMaterial({ map: water }) : new THREE.MeshLambertMaterial({ color }))
       part.position.y = y
       if (y >= .59) part.rotation.y = face
-      if (h > 1) part.name = 'monolith'
-      scene.add(part)
+      if (y > 1) {
+        part.position.y -= 2.1
+        tower.add(part)
+      } else scene.add(part)
     }
-    for (let i = 0; i < 6; i++) {
-      pivot.rotation.y = face + i * turn
-      pivot.updateMatrix()
-      box(.44, 2.1, .762, .032, 2.98, .032, gold)
-    }
-    animate = fountain(scene, water, face, gold)
+    animate = fountain(scene, water, face, gold, tower, time => {
+      for (const move of floats) move(time)
+      masonry.instanceMatrix.needsUpdate = true
+    })
   }
 
   function configure(geo: bigint) {
