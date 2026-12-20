@@ -1,9 +1,7 @@
 // Sweep both edges in the same direction with an interval of complete noise.
-export function sweep(ms: number, first: boolean) {
-  const edge = first ? 1300 : 400
-  const reveal = first ? 1700 : 600
+export function sweep(ms: number) {
   const clamp = (n: number) => Math.min(1, Math.max(0, n))
-  return { right: clamp(ms / edge), left: clamp((ms - reveal) / edge) }
+  return { right: clamp(ms / 500), left: clamp((ms - 1500) / 500) }
 }
 
 export function letters(count: number, tick: number) {

@@ -18,14 +18,12 @@ test('each translation preserves the English keys and named placeholders', () =>
   assert(t('pSuccess', { version: '1.2.3', ms: 14 }).includes('1.2.3 · 14 ms'))
 })
 
-test('noise advances left to right with a full-width hold on both schedules', () => {
-  for (const [first, edge, hold] of [[true, 1300, 400], [false, 400, 200]] as const) {
-    assert.deepEqual(sweep(0, first), { left: 0, right: 0 })
-    assert.deepEqual(sweep(edge / 2, first), { left: 0, right: .5 })
-    for (const ms of [edge, edge + hold]) assert.deepEqual(sweep(ms, first), { left: 0, right: 1 })
-    assert.deepEqual(sweep(edge * 1.5 + hold, first), { left: .5, right: 1 })
-    assert.deepEqual(sweep(edge * 2 + hold, first), { left: 1, right: 1 })
-  }
+test('noise advances left to right with a full-width hold for two seconds', () => {
+  assert.deepEqual(sweep(-1), { left: 0, right: 0 })
+  assert.deepEqual(sweep(250), { left: 0, right: .5 })
+  for (const ms of [500, 1500]) assert.deepEqual(sweep(ms), { left: 0, right: 1 })
+  assert.deepEqual(sweep(1750), { left: .5, right: 1 })
+  assert.deepEqual(sweep(2000), { left: 1, right: 1 })
   assert.match(letters(100, 4), /^[A-Z]{100}$/)
   assert.equal(letters(10, 4), 'XHSYUIOOLN')
   assert.notEqual(letters(100, 4), letters(100, 5))

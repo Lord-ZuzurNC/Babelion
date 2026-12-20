@@ -22,12 +22,21 @@ const message = document.querySelector('#message')!
 const location = document.querySelector('#location')!
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const jump = setupJump(canvas, dialog, reducedMotion)
+type Values = Parameters<typeof t>[1]
+// Keep each shown message's key so a language change retranslates it.
+const said = new Map<Element, { key: string, values: Values, text: string }>()
+function say(el: Element, key?: string, values?: Values) {
+  const text = key ? t(key, values) : ''
+  el.textContent = text
+  if (key) said.set(el, { key, values, text })
+  else said.delete(el)
+}
 const failure = document.querySelector<HTMLDialogElement>('#failure')!
 const retry = document.querySelector<HTMLButtonElement>('#retry')!
 document.querySelector<HTMLButtonElement>('#stay')!.onclick = () => failure.close()
-function failed(text: string, again: () => void) {
+function failed(key: string, again: () => void) {
   movement.reset()
-  document.querySelector('#problem')!.textContent = text
+  say(document.querySelector('#problem')!, key)
   retry.onclick = () => {
     failure.close()
     again()
@@ -44,10 +53,10 @@ const arrival = { geo: 0n, x: -2.8 * alephScale, z: 6.4 * alephScale, yaw: -0.14
 let state: State = { current: { ...arrival }, last: null }
 let scene = lobby
 
-let dirty = true
-const lamp = setupLamp(room, () => { dirty = true })
+let pendingFrames = 1
+const lamp = setupLamp(room, () => { pendingFrames ||= 1 })
 function resize() {
-  dirty = true
+  pendingFrames ||= 1
   const aspect = canvas.clientWidth / canvas.clientHeight
   camera.aspect = aspect
   camera.updateProjectionMatrix()
@@ -97,7 +106,6 @@ function describe() {
   if (!panel.hidden) keys.forEach((button, i) => { button.disabled = BigInt(i) === n })
   location.textContent = zone ? t('wFloor', { zone: zoneName(zone), floor: n.toString(16).toUpperCase() })
     : geo === 0n ? 'ℵ Aleph · ::' : formatGeo(geo)
-  status.textContent = ''
   document.querySelector<HTMLElement>('#counter')!.hidden = scene !== lobby
   if (scene === room) {
     for (const { door, label } of labels) {
@@ -113,23 +121,23 @@ function describe() {
   }
 }
 
-function error(text: string) {
-  (dialog.open ? message : status).textContent = text
+function error(key: string) {
+  say(dialog.open ? message : status, key)
 }
 
 function go(address: string) {
   const parsed = parseGeo(address)
-  if (parsed?.kind === 'path') return error(t('wAtlas'))
+  if (parsed?.kind === 'path') return error('wAtlas')
   let target: bigint | '~' | undefined = address === '~' ? '~' : parsed?.geo
   if (address === '*') {
     try {
       target = randomGeo()
     } catch {
-      return failed(t('wDraw'), () => go(address))
+      return failed('wDraw', () => go(address))
     }
   }
-  if (target === undefined) return error(t('wInvalid'))
-  if (target === '~' && !state.last) return error(t('wNoRoom'))
+  if (target === undefined) return error('wInvalid')
+  if (target === '~' && !state.last) return error('wNoRoom')
   arrive(target, address === '*' ? 'chance' : 'geo')
 }
 
@@ -147,7 +155,7 @@ function ride(target: bigint) {
   const duration = stairs ? 3400 : 650 + Math.abs(delta) * 210
   const reduced = reducedMotion.matches
   shaft.hidden = true
-  status.textContent = t('wToFloor', { floor: target.toString(16).toUpperCase() })
+  say(status, 'wToFloor', { floor: target.toString(16).toUpperCase() })
   for (const { label } of labels) label.hidden = true
   if (stairs) Object.assign(to, { x: 0, z: 5.5, yaw: 0, pitch: 0 })
   const side = delta * 2.5
@@ -205,7 +213,7 @@ function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect) {
     try {
       configure(geo, zone)
     } catch {
-      return failed(t('wFailed'), () => arrive(target, effect))
+      return failed('wFailed', () => arrive(target, effect))
     }
     displayedZone = zone
     displayed = geo
@@ -213,7 +221,8 @@ function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect) {
   if (riding) displayedZone = undefined
   riding = undefined
   putBack()
-  dirty = true
+  // WebKit can present the previous scene when drawing stops on the first new frame.
+  pendingFrames = 2
   state = next
   const address = roomAddress(state.current)
   if (address) void page('recent', entries => recent(entries, address))
@@ -240,12 +249,12 @@ function describeBook() {
   if (held) book.textContent = t('wHeld', { volume: held })
 }
 function putBack() {
-  status.textContent = ''
+  say(status)
   book.hidden = true
   held = undefined
   describeBook()
   lampButton.disabled = false
-  message.textContent = ''
+  say(message)
 }
 book.onclick = putBack
 function hand(phone: boolean) {
@@ -253,14 +262,14 @@ function hand(phone: boolean) {
 }
 function hold(volume?: number) {
   const side = hand(dialog.open)
-  if (!side) return error(t('wBusy'))
-  if (!volume) return error(t('wAim'))
+  if (!side) return error('wBusy')
+  if (!volume) return error('wAim')
   held = volume
   describeBook()
   book.classList.toggle('left', side === 'left')
   book.hidden = false
   lampButton.disabled = dialog.open
-  if (dialog.open) message.textContent = t('wLeft', { volume })
+  if (dialog.open) say(message, 'wLeft', { volume })
 }
 function reach(x: number, y: number) {
   ray.setFromCamera(screen.set(x, y), camera)
@@ -307,7 +316,7 @@ function interact(x: number, y: number) {
   }
   const target = ['::1', '*', null, null, null, '~'][door]
   if (target) go(target)
-  else error(t('wClosed'))
+  else error('wClosed')
 }
 
 function back() {
@@ -323,20 +332,21 @@ const wake = setupPhone(dialog, input, go)
 function openPhone() {
   stopJump()
   if (riding) return
-  status.textContent = ''
-  if (!book.hidden && !hand(true)) return error(t('wFree'))
+  say(status)
+  if (!book.hidden && !hand(true)) return error('wFree')
   take.hidden = scene === lobby || !!state.current.zone
   if (!book.hidden) {
     book.classList.add('left')
     lampButton.disabled = true
   }
   movement.reset()
-  message.textContent = ''
+  say(message)
   input.value = ''
   wake(location.textContent!, state.current)
 }
 document.querySelector('#back')!.addEventListener('click', back)
-document.querySelector('#phone')!.addEventListener('click', openPhone)
+const phoneButton = document.querySelector<HTMLButtonElement>('#phone')!
+phoneButton.addEventListener('click', openPhone)
 document.querySelector('#close')!.addEventListener('click', () => dialog.close())
 input.form!.onsubmit = event => {
   event.preventDefault()
@@ -347,15 +357,19 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-target]
 }
 window.addEventListener('keydown', event => {
   if (failure.open || dialog.open || lift.open || riding || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
+  const world = document.activeElement === document.body || document.activeElement === canvas
   if (!shaft.hidden && !up.hidden && event.key === 'PageUp') up.click()
   else if (!shaft.hidden && !up.hidden && event.key === 'PageDown') down.click()
   else if (!shaft.hidden && !panel.hidden && event.key === 'Enter' && document.activeElement === canvas && Math.cos(state.current.yaw) > 0) {
     event.preventDefault()
     panel.click()
-  } else if (event.key === 'Tab' || event.key === 'Escape') {
+  } else if (world && event.key === 'Tab' && event.shiftKey) {
+    event.preventDefault()
+    phoneButton.focus()
+  } else if (event.key === 'Escape' || (event.key === 'Tab' && world)) {
     event.preventDefault()
     openPhone()
-  } else if (event.key === 'Enter' && (document.activeElement === document.body || document.activeElement === canvas)) {
+  } else if (event.key === 'Enter' && world) {
     interact(canvas.clientWidth / 2, canvas.clientHeight / 2)
   }
 })
@@ -373,7 +387,11 @@ function refreshLanguage() {
   describe()
   describeBook()
   document.querySelector('#here')!.textContent = location.textContent
-  message.textContent = held && dialog.open ? t('wLeft', { volume: held }) : ''
+  for (const [el, { key, values, text }] of said) {
+    // Text cleared or replaced elsewhere (e.g. the phone's dial) is no longer ours to restore.
+    if (el.textContent === text) say(el, key, values)
+    else said.delete(el)
+  }
 }
 onLanguage(refreshLanguage)
 refreshLanguage()
@@ -398,11 +416,11 @@ renderer.setAnimationLoop(now => {
     }
   }
   const animated = scene === lobby && animate!(now)
-  if (!dirty && !animated && camera.position.x === pose.x && camera.position.z === pose.z &&
+  if (!pendingFrames && !animated && camera.position.x === pose.x && camera.position.z === pose.z &&
       camera.rotation.y === pose.yaw && camera.rotation.x === pose.pitch) {
     return
   }
-  dirty = false
+  if (pendingFrames) pendingFrames--
   camera.position.set(pose.x, 1.65, pose.z)
   camera.rotation.set(pose.pitch, pose.yaw, 0, 'YXZ')
   if (scene === room) lamp(pose.x, pose.z)

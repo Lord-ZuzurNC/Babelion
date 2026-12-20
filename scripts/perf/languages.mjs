@@ -35,11 +35,11 @@ function layout() {
   return problems
 }
 
-const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 try {
   for (const [width, height] of [[960, 540], [390, 844], [844, 390], [320, 568], [360, 800]]) {
-    const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 960, reducedMotion: 'reduce', offline: true })
-    page.setDefaultTimeout(5000)
+    const page = await browser.newPage({ viewport: { width, height }, locale: 'fr-FR', hasTouch: width < 960, reducedMotion: 'reduce', offline: true })
+    page.setDefaultTimeout(12000)
     page.on('pageerror', error => issues.add(error.message))
     await page.route('**/*', route => {
       const url = new URL(route.request().url())
@@ -47,6 +47,7 @@ try {
       return route.fulfill({ path: dist + (url.pathname === '/' ? '/index.html' : url.pathname) })
     })
     const check = async lang => {
+      await page.evaluate(() => Promise.all([...document.images].map(img => img.decode())))
       for (const problem of await page.evaluate(layout)) issues.add(width + ' ' + lang + ' ' + problem)
     }
     await page.goto('http://localhost/')
@@ -93,16 +94,31 @@ try {
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       await page.evaluate(() => localStorage.removeItem('babelion.language'))
       await page.reload()
-      await page.click('[data-lang=fr]')
+      await page.waitForSelector('[data-lang=fr]:focus')
+      await page.keyboard.press('Enter')
       await page.waitForSelector('#motto .noise')
       assert.equal(await page.locator('#motto .noise').evaluate(el => el.clientWidth), width)
       await page.waitForSelector('#location:not(:empty)')
+      for (const id of ['phone', 'back', 'lamp']) {
+        await page.keyboard.press('Shift+Tab')
+        assert.equal(await page.evaluate(() => document.activeElement.id), id)
+      }
+      await page.keyboard.press('Enter')
+      assert.equal(await page.getAttribute('#lamp', 'aria-pressed'), 'true')
       await page.click('#phone')
-      await page.selectOption('#language', 'de')
+      await page.click('[data-target="~"]')
+      assert.equal(await page.innerText('#message'), messages.fr.wNoRoom)
+      await page.focus('#language')
+      await page.keyboard.press('ArrowDown')
       await page.waitForSelector('dialog .noise')
+      assert(await page.locator('.noise').evaluateAll(nodes => nodes.every(el => getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)')))
       await page.waitForSelector('.noise', { state: 'detached' })
+      assert.equal(await page.innerText('#message'), messages.de.wNoRoom)
+      assert(await page.locator('#language').evaluate(el => el === document.activeElement))
       assert.equal(await page.getAttribute('html', 'lang'), 'de')
       await page.reload()
+      await page.waitForSelector('#motto')
+      assert.equal(await page.innerText('#motto'), messages.de.motto)
       await page.waitForSelector('#motto .noise')
       await page.waitForSelector('#location:not(:empty)')
       assert.equal(await page.getAttribute('html', 'lang'), 'de')

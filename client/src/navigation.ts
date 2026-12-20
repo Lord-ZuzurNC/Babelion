@@ -22,6 +22,7 @@ export function setupNavigation(dialog: HTMLDialogElement, go: (address: string)
   function show(title: string, back: () => void) {
     previous = back
     panel.hidden = home.hidden = false
+    panel.ariaLabel = title
     dialog.classList.remove('dial')
     dialog.classList.add('browsing')
     const heading = document.createElement('button')

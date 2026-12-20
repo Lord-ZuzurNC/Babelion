@@ -67,7 +67,8 @@ export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number,
   let sampledAt: Date
   function describe() {
     counter.textContent = current === null ? t('wOffline') :
-      t(current === 1 ? 'wSession' : 'wSessions', { count: current })
+      // French counts zero as singular.
+      t(current === 1 || language === 'fr' && current === 0 ? 'wSession' : 'wSessions', { count: current })
     stamp.textContent = current === null ? t('wDisconnected') : sampledAt.toLocaleTimeString(language)
   }
   onLanguage(describe)

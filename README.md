@@ -1,4 +1,4 @@
-# :: Babelion
+# <img src="client/src/aleph.svg" width="48" alt=""> <img src="client/src/babelion.svg" width="220" alt="Babelion">
 
 English · [Français](README_fr.md)
 

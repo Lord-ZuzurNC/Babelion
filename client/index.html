@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Babelion · Genesis</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%23F6CB72' d='M0 0h1v1H0zM2 0h1v1H2zM0 2h1v1H0zM2 2h1v1H2z'/%3E%3C/svg%3E">
+  <link rel="icon" href="./src/aleph.svg">
   <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
   <main id="intro">
     <div id="brand">
-      <img class="arch" src="./src/aleph.svg" alt="">
+      <img class="arch" src="./src/aleph.svg?no-inline" alt="">
       <img class="word" src="./src/babelion.svg" alt="Babelion">
       <div id="motto">Every word. Every world.</div>
     </div>
     <div id="languages" role="group" aria-label="Choose your language"></div>
   </main>
   <canvas tabindex="-1" class="world" data-aria="game"></canvas>
-  <header><strong><span>::</span> Babelion</strong><output id="location"></output></header>
+  <header><strong><img src="./src/aleph.svg?no-inline" alt=""><img src="./src/babelion.svg" alt="Babelion"></strong><output id="location"></output></header>
   <div id="shaft" hidden>
     <button id="up" data-t="up"></button><button id="down" data-t="down"></button>
     <button id="panel" data-t="choose"></button>
@@ -33,8 +33,8 @@
     <div class="shell">
     <div id="engraving" aria-hidden="true"></div>
     <div class="display">
-    <h1 id="title">Babelion <small id="link"></small></h1>
-    <button class="coordinates" id="coordinates" data-title="pCoordinates">P0 · <span id="here"></span> <b>›</b></button>
+    <h1 id="title"><img src="./src/babelion.svg" alt="Babelion"><small id="link"></small></h1>
+    <button class="coordinates" id="coordinates" data-title="pCoordinates">P0 · <span id="here"></span> <b aria-hidden="true">›</b></button>
     <form>
       <input id="geo" class="address" data-aria="address" data-placeholder="dial" inputmode="none" autocomplete="off" spellcheck="false" required>
       <button data-t="pTravel"></button>
@@ -42,12 +42,12 @@
     <p id="message" role="alert"></p>
     <div id="apps">
     <nav>
-      <button data-target="::" autofocus><b>ℵ</b>Aleph</button>
-      <button data-target="::1"><b>⌂</b><span data-t="wOrigin"></span></button>
-      <button data-target="*"><b>⚄</b><span data-t="wRandom"></span></button>
-      <button data-target="~"><b>↶</b><span data-t="wRecall"></span></button>
-      <button id="recent"><b>◷</b><span data-t="pRecent"></span></button>
-      <button id="stars"><b>☆</b><span data-t="pStars"></span></button>
+      <button data-target="::" autofocus><b aria-hidden="true">ℵ</b>Aleph</button>
+      <button data-target="::1"><b aria-hidden="true">⌂</b><span data-t="wOrigin"></span></button>
+      <button data-target="*"><b aria-hidden="true">⚄</b><span data-t="wRandom"></span></button>
+      <button data-target="~"><b aria-hidden="true">↶</b><span data-t="wRecall"></span></button>
+      <button id="recent"><b aria-hidden="true">◷</b><span data-t="pRecent"></span></button>
+      <button id="stars"><b aria-hidden="true">☆</b><span data-t="pStars"></span></button>
     </nav>
     <section>
     <label class="locale"><span data-t="language"></span><select id="language"></select></label>
@@ -72,7 +72,7 @@
     <details id="keys"><summary data-t="keys"></summary></details>
     </section>
     </div>
-    <section id="notebook" hidden aria-label="Navigation"></section>
+    <section id="notebook" hidden></section>
     </div>
     <div id="pad" inert></div>
     <div class="rail">

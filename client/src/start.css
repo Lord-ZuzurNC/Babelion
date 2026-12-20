@@ -23,9 +23,12 @@ body:has(#intro) > :not(#intro) { display: none; }
 #language { font: inherit; min-height: var(--target); }
 .noise {
   position: fixed; overflow: hidden; white-space: nowrap; pointer-events: none; z-index: 20;
-  background: #091423; color: #ffca64; font-family: monospace; text-shadow: none;
+  color: #ffca64; font-family: monospace; text-shadow: none;
 }
-.phone .noise { background: #090805; }
+.muted-word, .muted-word::placeholder { -webkit-text-fill-color: transparent; text-shadow: none; }
+.muted-word > * { -webkit-text-fill-color: currentColor; }
+#motto > span:first-child { display: block; }
+.noise:not(#motto *) { line-height: 1; text-align: center; }
 #motto .noise { position: absolute; inset: 0; text-align: left; }
 @media (max-height: 420px) {
   #languages:not([hidden]) { grid-template-columns: repeat(6, 1fr); width: min(96vw, 720px); }

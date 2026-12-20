@@ -1,5 +1,6 @@
 name: Windows installer check
 on:
+  workflow_call:
   workflow_dispatch:
     inputs:
       tag:
@@ -13,14 +14,23 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/download-artifact@v8
+        if: github.event_name == 'push'
+        with:
+          name: desktop-Windows
       - name: Fetch Genesis beta installer
+        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag || 'v0.1.0-beta.1' }}
+          TAG: ${{ inputs.tag || 'build' }}
         run: gh release download "$env:TAG" -R $env:GITHUB_REPOSITORY -p '*x64-setup.exe'
       - name: Install and open the embedded WebView2 game
         shell: pwsh
+        env:
+          TAG: ${{ inputs.tag || 'build' }}
         run: |
+          # beta.2 and later open on the language picker with the suggested language focused.
+          $picker = $env:TAG -ne 'v0.1.0-beta.1'
           $setup = Get-ChildItem -Recurse -Filter '*x64-setup.exe' | Select-Object -First 1
           $installer = Start-Process $setup.FullName -ArgumentList '/S' -PassThru -Wait
           if ($installer.ExitCode) { throw "Setup failed $($installer.ExitCode)" }
@@ -62,18 +72,23 @@ jobs:
                 Save-Window $name
                 $shot = [System.Drawing.Bitmap]::new("$pwd\$name.png")
                 $matchesScene = 0
+                $gold = 0
+                $needGold = $picker -and $name -eq 'aleph'
                 for ($y=100; $y -lt 430; $y+=20) {
                   for ($x=100; $x -lt 860; $x+=20) {
                     $pixel = $shot.GetPixel($x,$y)
                     $blue = $pixel.B - $pixel.R
                     if (($name -eq 'aleph' -and $blue -gt 20) -or ($name -eq 'origin' -and $blue -lt -20)) { $matchesScene++ }
+                    # The intro's navy is blue too; its gold brand and picker stay in the central column.
+                    if ($needGold -and ($x -lt 240 -or $x -gt 720) -and $pixel.R -gt 150 -and $pixel.G -gt 90 -and ($pixel.R - $pixel.B) -gt 60) { $gold++ }
                   }
                 }
                 $shot.Dispose()
-                if ($matchesScene -gt 100) { return }
+                if ($matchesScene -gt 100 -and (!$needGold -or $gold -ge 3)) { return }
               }
               throw "No rendered scene for $name"
             }
+            if ($picker) { [System.Windows.Forms.SendKeys]::SendWait('{ENTER}') }
             Wait-Scene 'aleph'
             [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
             Wait-Scene 'origin'

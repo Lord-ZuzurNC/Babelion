@@ -47,6 +47,13 @@ jobs:
         working-directory: client
         env:
           NO_STRIP: 'true'
+      - name: Check startup and six languages offline
+        if: runner.os == 'Linux'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund playwright-core@1.65.1
+          export PLAYWRIGHT_PATH="$RUNNER_TEMP/ui/node_modules/playwright-core"
+          export CHROMIUM="$(command -v google-chrome)"
+          node scripts/perf/languages.mjs
       - if: runner.os == 'Linux'
         run: |
           cd client/src-tauri/target/release/bundle
@@ -102,8 +109,12 @@ jobs:
             *.deb
             *.tar.gz
 
+  windows-check:
+    needs: desktop
+    uses: ./.github/workflows/windows-check.yml
+
   publish:
-    needs: [desktop, server]
+    needs: [desktop, server, windows-check]
     if: github.ref_type == 'tag'
     runs-on: ubuntu-24.04
     permissions:
@@ -119,6 +130,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/download-artifact@v8
         with:
+          pattern: '{desktop,server}-*'
           path: artifacts
           merge-multiple: true
       - env:
