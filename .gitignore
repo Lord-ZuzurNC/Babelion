@@ -27,3 +27,4 @@ rustc-ice-*.txt
 /client/dist/
 
 /client/.stryker-tmp/
+/*.deb

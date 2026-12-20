@@ -1,0 +1,9 @@
+services:
+  babelion:
+    image: ghcr.io/lord-zuzurnc/babelion-server:0.1.0-beta.1
+    ports:
+      - "${BABELION_LISTEN:-127.0.0.1:8080}:8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped

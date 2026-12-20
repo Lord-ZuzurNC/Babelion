@@ -1,3 +1,4 @@
+import { setupServer } from './server.ts'
 import { setupNavigation } from './navigation.ts'
 import type { Pose } from './geo.ts'
 import './presence.css'
@@ -5,6 +6,7 @@ import { simulatedSessions } from './fountain.ts'
 import { groups, strokes } from './numerals.ts'
 
 export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement, go: (address: string) => void) {
+  setupServer()
   const keys = '0123456789ABCDEF.⌫'
   const pad = document.querySelector<HTMLElement>('#pad')!
   const home = document.querySelector<HTMLButtonElement>('#home')!
@@ -84,6 +86,7 @@ export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement, g
     pad.append(key)
   }
   dialog.onkeydown = event => {
+    if (event.target instanceof HTMLInputElement && event.target !== input) return
     if (dialog.classList.contains('browsing') || event.ctrlKey || event.metaKey || event.altKey || event.target instanceof HTMLSelectElement) return
     const key = event.key
     if (!/^[0-9a-f.:*~]$/i.test(key) && key !== 'Backspace') return

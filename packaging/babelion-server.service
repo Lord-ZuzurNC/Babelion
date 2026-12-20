@@ -1,0 +1,16 @@
+[Unit]
+Description=Babelion server
+After=network.target
+
+[Service]
+DynamicUser=yes
+ExecStart=/usr/bin/babelion-server
+EnvironmentFile=-/etc/default/babelion-server
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

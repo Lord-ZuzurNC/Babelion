@@ -1,0 +1,21 @@
+[package]
+name = "babelion"
+version = "0.1.0-beta.1"
+description = "Explore the Babelion library offline"
+authors = ["Babelion contributors"]
+license = "MIT"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+tauri = "2"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+strip = true
+lto = "thin"

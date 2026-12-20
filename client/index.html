@@ -25,7 +25,7 @@
     <div class="shell">
     <div id="engraving" aria-hidden="true"></div>
     <div class="display">
-    <h1 id="title">Babelion <small>Hors ligne</small></h1>
+    <h1 id="title">Babelion <small id="link">Jeu local</small></h1>
     <button class="coordinates" id="coordinates" title="Coordonnées">P0 · <span id="here"></span> <b>›</b></button>
     <form>
       <input id="geo" class="address" aria-label="Adresse GEO" placeholder="Composer une GEO" inputmode="none" autocomplete="off" spellcheck="false" required>
@@ -42,6 +42,14 @@
       <button id="stars"><b>☆</b>Favoris</button>
     </nav>
     <section>
+    <details id="server">
+      <summary>Serveur · Test HTTP</summary>
+      <form>
+        <input type="url" aria-label="Adresse du serveur" placeholder="https://mon-serveur.fr" required autocomplete="off" spellcheck="false">
+        <button>Tester</button>
+      </form>
+      <p role="status">Le jeu reste local.</p>
+    </details>
     <details>
       <summary>Fontaine · Simulation</summary>
       <p>Sessions actives du réseau simulé · <span id="stamp"></span></p>

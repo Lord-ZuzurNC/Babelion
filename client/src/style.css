@@ -85,7 +85,7 @@ nav b { display: block; font: 26px/30px monospace; }
 #pad { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; overflow: hidden; max-height: 0; margin: 0; }
 #pad button:nth-last-child(-n+2) { grid-column: span 2; }
 .dial #pad { max-height: 260px; margin-top: 14px; padding-bottom: 4px; }
-.phone:not(.dial) form button { display: none; }
+.phone:not(.dial) .display > form button { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .phone[open] { animation: lift .28s ease-out; }
   #pad, #apps { transition: max-height .22s ease-out; }
