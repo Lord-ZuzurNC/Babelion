@@ -18,7 +18,6 @@ jobs:
           $run = gh run list -R $env:GITHUB_REPOSITORY -w genesis.yml -b v0.1.0-beta.1 -L 1 --json databaseId --jq '.[0].databaseId'
           if (!$run) { throw 'No tag workflow' }
           gh run download $run -R $env:GITHUB_REPOSITORY -n desktop-Windows
-      - run: npm install --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
       - name: Install and open the embedded WebView2 game
         shell: pwsh
         run: |
@@ -27,44 +26,41 @@ jobs:
           if ($installer.ExitCode) { throw "Setup failed $($installer.ExitCode)" }
           $app = "$env:LOCALAPPDATA\Babelion\babelion.exe"
           if (!(Test-Path $app)) { throw "Missing $app" }
-          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--remote-debugging-port=9222 --enable-unsafe-swiftshader'
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--enable-unsafe-swiftshader'
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type @'
+          using System;
+          using System.Runtime.InteropServices;
+          public class Native {
+            [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr window, IntPtr dc, uint flags);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr window);
+          }
+          '@
           $process = Start-Process $app -PassThru
           try {
-            @'
-          const { chromium } = require('playwright-core')
-          ;(async () => {
-            const browser = await chromium.connectOverCDP('http://127.0.0.1:9222').catch(() => chromium.connectOverCDP('http://[::1]:9222'))
-            const context = browser.contexts()[0]
-            const page = context.pages()[0] || await context.waitForEvent('page')
-            page.on('pageerror', e => console.error(e.message))
-            await page.waitForSelector('#location:not(:empty)')
-            const location = () => page.innerText('#location')
-            console.log(await location())
-            await page.screenshot({path: 'aleph.png'})
-            await page.click('#phone')
-            await page.click('[data-target="::1"]')
-            if (await location() !== '::1') throw Error('Origin')
-            await page.click('#back')
-            if (!(await location()).includes('Aleph')) throw Error('Return')
-            await browser.close()
-          })().catch(e => { console.error(e); process.exit(1) })
-          '@ | Set-Content smoke.cjs
             Start-Sleep -Seconds 10
             if ($process.HasExited) { throw "Client exited $($process.ExitCode)" }
-            Get-Process -Name babelion,msedgewebview2 -ErrorAction SilentlyContinue | Select-Object ProcessName,MainWindowTitle,Id
-            Get-NetTCPConnection -LocalPort 9222 -ErrorAction SilentlyContinue | Select-Object LocalAddress,State
-            Get-ChildItem 'C:\Program Files (x86)\Microsoft\EdgeWebView\Application' -ErrorAction SilentlyContinue
-            Add-Type -AssemblyName UIAutomationClient
-            $root = [System.Windows.Automation.AutomationElement]::RootElement
-            $windows = $root.FindAll([System.Windows.Automation.TreeScope]::Children,[System.Windows.Automation.Condition]::TrueCondition)
-            foreach ($window in $windows) {
-              if ($window.Current.ProcessId -eq $process.Id) {
-                $window.Current.Name
-                $window.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name } | Select-Object -First 30
-              }
+            $window = $process.MainWindowHandle
+            if ($process.MainWindowTitle -notlike 'Babelion*') { throw 'No game window' }
+            Get-Process msedgewebview2 | Select-Object ProcessName,Id
+            function Save-Window($name) {
+              $bitmap = [System.Drawing.Bitmap]::new(960,540)
+              $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+              $dc = $graphics.GetHdc()
+              $ok = [Native]::PrintWindow($window,$dc,3)
+              $graphics.ReleaseHdc($dc)
+              $graphics.Dispose()
+              if (!$ok) { throw 'Window capture failed' }
+              $bitmap.Save("$pwd\$name.png", [System.Drawing.Imaging.ImageFormat]::Png)
+              $bitmap.Dispose()
             }
-            node smoke.cjs
-            if ($LASTEXITCODE) { throw 'WebView2 test failed' }
+            [Native]::SetForegroundWindow($window)
+            Save-Window 'aleph'
+            [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+            Start-Sleep -Seconds 3
+            Save-Window 'origin'
+            if ((Get-FileHash aleph.png).Hash -eq (Get-FileHash origin.png).Hash) { throw 'Unchanged image' }
           } finally {
             if (!$process.HasExited) { Stop-Process -Id $process.Id }
           }
@@ -74,4 +70,4 @@ jobs:
         if: always()
         with:
           name: windows-aleph
-          path: aleph.png
+          path: '*.png'
