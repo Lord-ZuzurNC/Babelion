@@ -27,6 +27,7 @@ try {
   }
   await page.goto('http://localhost/')
   await click('[data-lang=fr]')
+  await click('#continue')
   await ready()
   await click('#talk')
   await click('#guideDecline')

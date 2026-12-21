@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.1.0-beta.3](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.3).
+The latest validated tag is [v0.1.0-beta.4](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.4).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -22,6 +22,7 @@ The latest validated tag is [v0.1.0-beta.3](https://github.com/Lord-ZuzurNC/Babe
 | Genesis beta | v0.1.0-beta.1 | Prerelease | [Desktop, Linux server and Docker](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.1). Test WebView compatibility and remote HTTPS before stable. |
 | Identity and languages | v0.1.0-beta.2 | Prerelease | 01A arch and 02A lettering, transparent language transitions, six languages, keyboard navigation and a WebKit scene refresh fix. The AppImage defaults to sharp pixel rendering and respects WebKit overrides. |
 | First visit | v0.1.0-beta.3 | Prerelease | Optional fountain guide, offline phone tasks, route hints, GEO and favorites. [Packages](docs/GENESIS.md) |
+| Comfort | v0.1.0-beta.4 | Prerelease | Automatic ultrawide framing, motion, look controls, reticles and adaptive resolution. [Packages](docs/GENESIS.md) |
 | Genesis | v0.1.0 | Planned | Stable installer and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
@@ -29,6 +30,16 @@ Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulati
 After Fountain, each extra group floats on a separate basalt column. Chromium checks covered all six moving portals and stationary controls with reduced motion.
 
 Keep lightweight regression checks on every step. Reserve a full performance pass for the last step before each minor or major release. On every performance branch, compare 1, 10, 32, 64 and 100 sessions together in Aleph, spread over four rooms and isolated. Repeat the same journeys before and after changes, with independent rendering and network reviews. Keep measured, simulated and projected costs separate. Extend the [baseline](docs/perf/README.md) with larger populations and real transports as they become available.
+
+### Comfort · v0.1.0-beta.4
+
+A beta 3 tester reported smooth gameplay but discomfort during movement, fast turns and prolonged stationary views of the fountain or background on a 21:9 display. Check these separately before stable Genesis. Compare 16:9 and ultrawide framing at the same turn speed, then compare sensitivity settings. For idle views, compare animated Aleph with a fixed session count and animation disabled. Verify that any comfort setting keeps guide cues and click targets aligned. Confirm comfort with player feedback independently of frame timing.
+
+- Adapt field of view to the viewport and allow manual adjustment.
+- Offer normal, gentle (default) and disabled ambient animation.
+- After language selection, preview no marker, a dot, the four dots of `::` and a cross. Offer ten colors and an optional contrasting edge. Keep these settings editable.
+- Adjust horizontal and vertical sensitivity independently. The optional rotation limit starts disabled and discards excess input without inertia.
+- Default to automatic 180p, with 135p or 90p for short windows. All three are also selectable. Keep display scaling separate from world generation and network traffic.
 
 ## Milestones
 
@@ -58,7 +69,7 @@ Version 1.0 targets the first public demonstration of the complete text experien
 
 ## Optional first visit
 
-Genesis beta 3 includes steps 1–5. A first-time playtest remains open. Extend it in Codex when the reader is available. The goal is for a new visitor to understand what they can explore, how to get home and how to find a place again without consulting the README.
+Genesis beta 3 includes steps 1–5. A returning beta tester who previously got lost completed the tour in a few minutes. A first-time playtest remains open. Extend it in Codex when the reader is available. The goal is for a new visitor to understand what they can explore, how to get home and how to find a place again without consulting the README.
 
 The only being who witnessed the creation of Babelion sits on the rim of the fountain. They created Aleph, outside time and space, to guide visitors. Make the seated figure visible from the arrival point and offer a short invitation to talk. Visitors can walk straight past. Only accepting the invitation starts the tour.
 

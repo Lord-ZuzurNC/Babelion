@@ -63,6 +63,7 @@
     </nav>
     <section>
     <label class="locale"><span data-t="language"></span><select id="language"></select></label>
+    <button id="settings" data-t="comfort"></button>
     <details id="server">
       <summary data-t="server"></summary>
       <form>
@@ -79,7 +80,6 @@
         <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>4321</option><option>9999</option><option>10000</option><option>12345678</option>
         <option value="offline" data-t="disconnect"></option>
       </select></label>
-      <label><input id="motion" type="checkbox"> <span data-t="motion"></span></label>
     </details>
     <details id="keys"><summary data-t="keys"></summary></details>
     </section>
@@ -102,6 +102,17 @@
     <p id="problem" role="alert"></p>
     <button id="retry" data-t="retry"></button>
     <button id="stay" data-t="pBack"></button>
+  </dialog>
+  <i id="sight" aria-hidden="true"></i>
+  <dialog id="comfort" aria-labelledby="aimTitle">
+    <h2 id="aimTitle" data-t="cAim"></h2>
+    <div id="shapes" role="group" data-aria="cAim"></div>
+    <h3 data-t="cColor"></h3>
+    <div id="colors" role="group" data-aria="cColor"></div>
+    <label><input id="outline" type="checkbox" checked><span data-t="cOutline"></span></label>
+    <p data-t="cHelp"></p>
+    <section id="tuning"></section>
+    <button id="continue" autofocus data-t="cGo"></button>
   </dialog>
   <script type="module" src="./src/start.ts"></script>
 </body>

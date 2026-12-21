@@ -59,6 +59,8 @@ try {
       await check(lang)
     }
     await page.click('#intro button[data-lang="fr"]')
+    await check('fr')
+    await page.click('#continue')
     await page.waitForSelector('#location:not(:empty)')
     assert.equal(await page.getAttribute('html', 'lang'), 'fr')
     for (const lang of languages) {
@@ -66,6 +68,10 @@ try {
       await page.selectOption('#language', lang)
       await page.waitForFunction(lang => document.documentElement.lang === lang && localStorage.getItem('babelion.language') === lang, lang)
       await check(lang)
+      await page.click('#settings')
+      await check(lang)
+      assert.equal(await page.inputValue('#motion'), 'off')
+      await page.click('#continue')
       const label = await page.innerText('nav')
       const strings = await page.locator('[data-t]').evaluateAll(nodes => nodes.map(n => [n.dataset.t, n.textContent]))
       for (const [key, text] of strings) assert.equal(text, messages[lang][key], lang + ' ' + key)

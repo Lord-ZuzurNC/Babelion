@@ -4,24 +4,24 @@ English · [Français](README_fr.md)
 
 Explore a vast 3D library in pixel art. Walk between shelves, take a door to a random room and save your favorite places on your in-game phone.
 
-## Play Genesis · v0.1.0-beta.3
+## Play Genesis · v0.1.0-beta.4
 
 **First visit?** At the fountain in Aleph, choose **Talk to the guide** then **Show me**. Follow the messages on your phone. You can pause, resume or leave the tour at any time.
 
 **1. Download the game for your PC.** You can play offline without an account or a server.
 
-[Windows 64-bit (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/Babelion_0.1.0-beta.3_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/Babelion_0.1.0-beta.3_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/Babelion_0.1.0-beta.3_amd64.AppImage)
+[Windows 64-bit (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/Babelion_0.1.0-beta.4_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/Babelion_0.1.0-beta.4_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/Babelion_0.1.0-beta.4_amd64.AppImage)
 
 On Windows, run the `.exe`. On Linux, open the `.deb` in your software installer or allow the AppImage to run in its file properties.
 
-**2. Choose English on first launch, then click Origin.** Click the floor to walk and drag to look around. Try **Phone → Random** to discover another library.
+**2. Choose your language and reticle, then click Origin.** Click the floor to walk and drag to look around. Try **Phone → Random** to discover another library.
 
 **3. Want to try a server?** Open **Phone → Server · HTTP test**.
 
 - **Existing server** — Enter the address your host gave you, such as `https://library.example.org`, then click **Test**.
 - **Your own server** — On a Linux PC, install the AMD64 server package alongside the game. Enter `http://127.0.0.1:8080` and click **Test**.
 
-Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/babelion-server_0.1.0-beta.3_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/babelion-server_0.1.0-beta.3_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/docker-compose.yml)
+Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/babelion-server_0.1.0-beta.4_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/babelion-server_0.1.0-beta.4_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/docker-compose.yml)
 
 **What works in this beta?** The test shows the server version and response time. You still play solo. You can pick up books, but reading and multiplayer are coming later.
 
@@ -38,9 +38,11 @@ For a Raspberry Pi running 64-bit Linux, choose the ARM64 server. By default, th
 
 ## Explore
 
+**Phone → Comfort** lets you change the reticle, its color and outline. If quick turns feel uncomfortable, try a rotation limit of 180°/s or lower the horizontal and vertical sensitivities. Gentle animations are on by default. Choose Off to freeze Aleph and skip travel effects. Automatic framing limits the horizontal field of view on wide screens. Manual angles are vertical. Automatic resolution uses 180p at window heights of 540 pixels and above, 135p from 405 to 539 and 90p below that.
+
 Change the language under **Phone → Language**. The game remembers it on this device.
 
-**Linux AppImage.** Pixel art stays sharp by default with the WebKit DMA-BUF renderer disabled. If you see graphics issues or reduced performance, try `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.3_amd64.AppImage`. The DEB keeps the system default.
+**Linux AppImage.** Pixel art stays sharp by default with the WebKit DMA-BUF renderer disabled. If you see graphics issues or reduced performance, try `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.4_amd64.AppImage`. The DEB keeps the system default.
 
 > Everything that can be written has already been written.<br>
 > Everything that can be seen already exists.<br>
@@ -54,7 +56,7 @@ Open **Phone** to see your coordinates and shortcuts. Select **Dial a GEO** or s
 
 Select **Lamp** to light the shelves with your left hand. Click a spine to hold a volume on the right. With the phone out, click a visible spine or use **Book** to reach for the center of the view. You need a free hand. Select **Put back** to put the volume back. Closing the phone moves the book to your right hand. Travel returns it to its shelf.
 
-Open **Phone → Fountain · Simulation** to try a count, simulate a disconnect or turn animation off. Automatic mode changes the simulated number every five seconds. A single gold stem means zero. A blank face means disconnected. Read groups of four digits from top to bottom. For example, 10,000 shows a 1 on a floating basalt column above the zero. Turn off **Animate Aleph** to stop the water, raised strokes, arches and drifting fragments.
+Open **Phone → Fountain · Simulation** to try a count or simulate a disconnect. With animations enabled, automatic mode changes the simulated number every five seconds. A single gold stem means zero. A blank face means disconnected. Read groups of four digits from top to bottom. For example, 10,000 shows a 1 on a floating basalt column above the zero.
 
 1. Start on **Aleph ℵ**, the floating island at `::`. This is the only place with a fountain. Click or tap **0 · Origin** to reach the first reading room, `::1`.
 2. Click the floor to walk towards a shelf. Drag to look around. Pick a book spine you can recognize.
@@ -75,7 +77,7 @@ The phone edge shows the last simulated network total above the local count. Try
 
 Use **Phone → Controls** to change the four walking keys and the run key. Each key can serve only one action. The arrow keys stay available. Changes are saved on this device when browser storage is available. Use **Reset keys** to restore the defaults. On touchscreens, hold a direction with one finger and drag the scene with another to look around.
 
-A jump folds the scene into **::** and opens onto the destination. **Random** reveals all 16 hexadecimal digits in four rows, including leading zeroes. A key press or tap dismisses the effect. With reduced motion, check the address at the top of the screen. If a room cannot be prepared, **Retry** retries the same destination and **Back** keeps your current view.
+With normal animations, a jump folds the scene into **::** and opens onto the destination. **Random** reveals all 16 hexadecimal digits in four rows, including leading zeroes. A key press or tap dismisses the effect. With reduced motion, check the address at the top of the screen. If a room cannot be prepared, **Retry** retries the same destination and **Back** keeps your current view.
 
 The phone accepts `::` for the hall, `::1` for the first room, `*` for a random destination and `~` for the last saved location. A partial path like `1.0.a` selects a region in the planned atlas. Add `::` to turn it into a room address. An invalid address leaves you in place. Recall remembers your exact position for the open session.
 

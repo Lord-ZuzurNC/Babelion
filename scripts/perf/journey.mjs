@@ -23,6 +23,8 @@ try {
     }
   })
   await page.goto('http://localhost/')
+  await page.click('#continue')
+  await page.waitForSelector('.sign:visible')
   await page.waitForSelector('#location:not(:empty)')
   const session = await page.context().newCDPSession(page)
   async function heap() {
@@ -47,6 +49,7 @@ try {
     return samples
   }, count)
   await page.keyboard.press('Enter')
+  assert.equal(await page.innerText('#location'), '::1')
   await trip(10)
   const before = await heap()
   const samples = await trip(100)

@@ -1,5 +1,6 @@
 import { islandApothem, basinRadius } from './aleph.ts'
 import type { Pose } from './geo.ts'
+import { turnScale } from './view.ts'
 import { actionFor } from './bindings.ts'
 
 const walls = Array.from({ length: 6 }, (_, i) => ({
@@ -40,7 +41,8 @@ function constrain(point: Point, lobby: boolean, zone?: string) {
   }
 }
 
-export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: number) => void, back: () => void) {
+export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: number) => void, back: () => void,
+  settings = { x: 100, y: 100, limit: 0 }) {
   const keys = new Map<string, string>()
   function held(action: string) {
     for (const key of keys.values()) if (key === action) return 1
@@ -107,8 +109,11 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
     if (!keys.size && !target && !dx && !dy && !pointer) return
     if (paused()) return reset()
     dt = Math.min(dt, 0.1)
-    pose.yaw += (held('arrowleft') - held('arrowright')) * dt * 2 - dx * 0.006
-    pose.pitch = Math.max(-1.45, Math.min(1.45, pose.pitch - dy * 0.006))
+    const yaw = (held('arrowleft') - held('arrowright')) * dt * 2 - dx * 0.006 * (settings.x / 100)
+    const pitch = -dy * 0.006 * (settings.y / 100)
+    const scale = turnScale(yaw, pitch, settings.limit, dt)
+    pose.yaw += yaw * scale
+    pose.pitch = Math.max(-1.45, Math.min(1.45, pose.pitch + pitch * scale))
     dx = dy = 0
 
     const forward = held('w') - held('s')

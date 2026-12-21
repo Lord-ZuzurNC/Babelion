@@ -4,24 +4,24 @@
 
 Explore une immense bibliothèque en 3D et en pixel art. Promène-toi entre les étagères, franchis une porte au hasard et garde tes salles préférées dans le téléphone du jeu.
 
-## Jouer à Genesis · v0.1.0-beta.3
+## Jouer à Genesis · v0.1.0-beta.4
 
 **Première visite ?** À la fontaine d’Aleph, choisis **Parler au guide** puis **Guide-moi**. Suis ses messages sur ton téléphone. Tu peux interrompre, reprendre ou quitter la visite à tout moment.
 
 **1. Télécharge le jeu pour ton PC.** Tu peux jouer hors ligne, sans compte ni serveur.
 
-[Windows 64 bits (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/Babelion_0.1.0-beta.3_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/Babelion_0.1.0-beta.3_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/Babelion_0.1.0-beta.3_amd64.AppImage)
+[Windows 64 bits (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/Babelion_0.1.0-beta.4_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/Babelion_0.1.0-beta.4_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/Babelion_0.1.0-beta.4_amd64.AppImage)
 
 Sous Windows, lance le fichier `.exe`. Sous Linux, ouvre le `.deb` avec la logithèque ou autorise l’exécution de l’AppImage dans ses propriétés.
 
-**2. Choisis le français au premier lancement, puis clique sur Origine.** Clique au sol pour marcher et fais glisser la souris pour regarder autour de toi. Pour découvrir une autre bibliothèque, ouvre **Téléphone → Hasard**.
+**2. Choisis ta langue et ton réticule, puis clique sur Origine.** Clique au sol pour marcher et fais glisser la souris pour regarder autour de toi. Pour découvrir une autre bibliothèque, ouvre **Téléphone → Hasard**.
 
 **3. Envie de tester un serveur ?** Ouvre **Téléphone → Serveur · Test HTTP**.
 
 - **Serveur existant** — Saisis l’adresse fournie par la personne qui l’héberge, par exemple `https://bibliotheque.example.org`, puis clique sur **Tester**.
 - **Ton propre serveur** — Sur un PC Linux, installe aussi le paquet serveur AMD64. Saisis ensuite `http://127.0.0.1:8080` et clique sur **Tester**.
 
-Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/babelion-server_0.1.0-beta.3_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/babelion-server_0.1.0-beta.3_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/docker-compose.yml)
+Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/babelion-server_0.1.0-beta.4_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/babelion-server_0.1.0-beta.4_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/docker-compose.yml)
 
 **Que permet cette bêta ?** Le test affiche la version du serveur et son temps de réponse. Tu joues encore en solo. Tu peux prendre un livre en main. La lecture et le multijoueur arriveront plus tard.
 
@@ -38,9 +38,11 @@ Sur un Raspberry Pi sous Linux 64 bits, choisis le serveur ARM64. Par défaut, l
 
 ## Explorer
 
+Dans **Téléphone → Confort**, tu peux changer le réticule, sa couleur et son contour. Si les rotations rapides te gênent, essaie une limite de 180°/s ou réduis la sensibilité de chaque axe. Les animations sont douces par défaut. Choisis **Désactivées** pour figer Aleph et passer les effets de voyage. Le cadrage automatique limite le champ de vision horizontal sur les écrans larges. Les angles manuels sont verticaux. La résolution automatique utilise 180p dès 540 pixels de hauteur de fenêtre, 135p entre 405 et 539 et 90p en dessous.
+
 Pour changer de langue, ouvre **Téléphone → Langue**. Le jeu mémorise ton choix sur cet appareil.
 
-**AppImage Linux.** Pour garder les pixels nets, le jeu désactive par défaut le rendu DMA-BUF de WebKit. En cas de problème graphique ou de baisse de performances, essaie `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.3_amd64.AppImage`. Le paquet DEB conserve le réglage du système.
+**AppImage Linux.** Pour garder les pixels nets, le jeu désactive par défaut le rendu DMA-BUF de WebKit. En cas de problème graphique ou de baisse de performances, essaie `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.4_amd64.AppImage`. Le paquet DEB conserve le réglage du système.
 
 > Tout ce qui peut être écrit a déjà été écrit.<br>
 > Tout ce qui peut être vu a déjà été vu.<br>
@@ -77,7 +79,7 @@ Ouvre le **Téléphone** pour voir tes coordonnées et tes raccourcis. Sélectio
 
 Compose `::` pour Aleph, `::1` pour la première salle, `*` pour une destination aléatoire et `~` pour revenir au dernier lieu mémorisé. Un chemin partiel comme `1.0.a` désigne une région du futur atlas. Ajoute `::` pour obtenir l’adresse d’une salle. Une adresse incorrecte te laisse sur place. **Réminiscence** conserve ta position exacte pendant la session.
 
-Lors d’un saut, le décor se replie vers **::** puis s’ouvre sur ta destination. **Hasard** révèle les 16 chiffres hexadécimaux sur quatre rangées, zéros initiaux compris. Appuie sur une touche ou touche l’écran pour interrompre l’effet. Si tu as réduit les animations, retrouve l’adresse en haut de l’écran. En cas d’échec, **Réessayer** relance le voyage et **Retour** conserve ta vue actuelle.
+Avec les animations normales, lors d’un saut, le décor se replie vers **::** puis s’ouvre sur ta destination. **Hasard** révèle les 16 chiffres hexadécimaux sur quatre rangées, zéros initiaux compris. Appuie sur une touche ou touche l’écran pour interrompre l’effet. Si tu as réduit les animations, retrouve l’adresse en haut de l’écran. En cas d’échec, **Réessayer** relance le voyage et **Retour** conserve ta vue actuelle.
 
 ### Retrouver et partager une salle
 
@@ -89,7 +91,7 @@ Les deux listes restent sur cet appareil, dans l’application ou le navigateur 
 
 ### Fontaine et présence simulée
 
-Ouvre **Téléphone → Fontaine · Simulation** pour essayer un nombre, simuler une déconnexion ou arrêter les animations. En mode automatique, le nombre change toutes les cinq secondes. Une tige dorée seule représente zéro. Une face vide indique une déconnexion. Lis les groupes de quatre chiffres de haut en bas. Pour 10 000, un 1 flotte sur une colonne de basalte au-dessus du zéro. Décoche **Animer Aleph** pour immobiliser l’eau, les reliefs, les arches et les fragments flottants.
+Ouvre **Téléphone → Fontaine · Simulation** pour essayer un nombre ou simuler une déconnexion. Si les animations sont actives, le nombre change toutes les cinq secondes en mode automatique. Une tige dorée seule représente zéro. Une face vide indique une déconnexion. Lis les groupes de quatre chiffres de haut en bas. Pour 10 000, un 1 flotte sur une colonne de basalte au-dessus du zéro.
 
 Sur la tranche du téléphone, le total simulé du réseau apparaît au-dessus du nombre local. **Fontaine · Simulation** affiche leur équivalent décimal. En attendant les présences réelles prévues pour Nexus, la simulation attribue la moitié du total à Aleph et un quart à un bâtiment.
 

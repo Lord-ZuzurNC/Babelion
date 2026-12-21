@@ -1,3 +1,4 @@
+import { comfort } from './comfort.ts'
 import { hexAddress } from './geo.ts'
 
 export function setupJump(game: HTMLCanvasElement, phone: HTMLDialogElement, reduced: MediaQueryList) {
@@ -35,6 +36,7 @@ export function setupJump(game: HTMLCanvasElement, phone: HTMLDialogElement, red
     ctx.textBaseline = 'middle'
     ctx.font = 'bold 12px monospace'
     const digits = chance === undefined ? '' : hexAddress(chance).toUpperCase()
+    const soft = comfort.motion === 'soft'
     const start = performance.now()
     view.hidden = false
     let previous = -1
@@ -47,14 +49,17 @@ export function setupJump(game: HTMLCanvasElement, phone: HTMLDialogElement, red
       previous = tick
       ctx.fillStyle = '#0c1019'
       ctx.fillRect(0, 0, w, h)
-      if (digits) {
+      if (soft && !digits) {
+        ctx.drawImage(source, 0, 0)
+        view.style.opacity = String(1 - t)
+      } else if (digits) {
         const width = w / 4, height = h / 4
         for (let i = 0; i < 16; i++) {
           const x = (i % 4) * width, y = Math.floor(i / 4) * height
           const locked = t >= .06 + i * .043
           const noise = (i * 13 + tick * 7) % 17
           ctx.drawImage(locked ? destination : source, x, y, width, height, x, y, width, height)
-          if (!locked) {
+          if (!locked && !soft) {
             for (let j = 0; j < 5; j++) {
               const line = y + (noise + j * 7) % 20
               ctx.drawImage(source, x + noise - 8, line, width, 2, x, line, width, 2)

@@ -8,10 +8,12 @@ const picker = document.querySelector<HTMLElement>('#languages')!
 const motto = document.querySelector<HTMLElement>('#motto')!
 const select = document.querySelector<HTMLSelectElement>('#language')!
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const skipMotion = () => reduced.matches || document.body.dataset.motion === 'off'
 let saved: Language | undefined
 try {
   const value = localStorage.getItem(key)
   if (value && Object.hasOwn(names, value)) saved = value as Language
+  if (JSON.parse(localStorage.getItem('babelion.comfort') || 'null')?.motion === 'off') document.body.dataset.motion = 'off'
 } catch { /* The picker also works without storage. */ }
 
 function translate(lang: Language) {
@@ -53,7 +55,7 @@ function scramble(bands: Band[], change: () => void, finish: () => void, interru
   }
   interrupted?.addEventListener('abort', interrupt)
   function frame(now: number) {
-    const ms = reduced.matches ? 2000 : now - start
+    const ms = skipMotion() ? 2000 : now - start
     const { left, right } = sweep(ms)
     if (!changed && right === 1) {
       if (interrupted) clear()
@@ -93,7 +95,7 @@ function enter(lang: Language) {
       intro.remove()
       void import('./main.ts')
     }
-    if (reduced.matches) arrive()
+    if (skipMotion()) arrive()
     else setTimeout(arrive, 550)
   })
 }
@@ -114,7 +116,7 @@ if (saved) {
   document.documentElement.lang = saved
   setLanguage(saved)
   motto.textContent = t('motto')
-  if (reduced.matches) enter(saved)
+  if (skipMotion()) enter(saved)
   else setTimeout(enter, 850, saved)
 } else {
   const choice = picker.querySelector<HTMLButtonElement>('.suggested') ?? picker.querySelector('button')

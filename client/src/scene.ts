@@ -149,14 +149,14 @@ export function createScene(lobby: boolean) {
     }
   }
 
-  const floats: ((time: number) => void)[] = []
+  const floats: ((time: number, amplitude: number) => void)[] = []
   function suspend(start: number, door?: THREE.Object3D) {
     const end = count
     const base = door?.position.y ?? 0
     const data = masonry.instanceMatrix.array
     const heights = Array.from({ length: end - start }, (_, i) => data[(start + i) * 16 + 13])
-    floats.push(time => {
-      const dy = time ? .18 * Math.sin(time + start) : 0
+    floats.push((time, amplitude) => {
+      const dy = .18 * amplitude * Math.sin(time + start)
       if (door) door.position.y = base + dy
       for (let i = start; i < end; i++) data[i * 16 + 13] = heights[i - start] + dy
     })
@@ -246,8 +246,8 @@ export function createScene(lobby: boolean) {
         tower.add(part)
       } else scene.add(part)
     }
-    animate = fountain(scene, water, face, gold, tower, time => {
-      for (const move of floats) move(time)
+    animate = fountain(scene, water, face, gold, tower, (time, amplitude) => {
+      for (const move of floats) move(time, amplitude)
       upload(masonry.instanceMatrix, masonry.count)
     })
   }

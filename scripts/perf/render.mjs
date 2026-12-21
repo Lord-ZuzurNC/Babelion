@@ -17,7 +17,7 @@ try {
   for (const layout of ['Aleph', 'spread', 'isolated']) {
     for (const users of [1, 10, 32, 64, 100]) {
       const page = await browser.newPage()
-      await page.setContent('<input id="motion"><input id="sample" value="' + users + '"><span id="counter"></span><span id="stamp"></span>')
+      await page.setContent('<input id="sample" value="' + users + '"><span id="counter"></span><span id="stamp"></span>')
       await page.addScriptTag({ content: bundle[0].output[0].code })
       const peers = layout === 'Aleph' ? users - 1 : layout === 'spread' ? Math.floor((users - 1) / 4) : 0
       const result = await page.evaluate(args => window.bench.run(...args), [layout === 'Aleph', peers, mode === 'batch', Number(height)])

@@ -1,3 +1,6 @@
+import { comfort, setupComfort } from './comfort.ts'
+import { verticalFov, renderHeight } from './view.ts'
+import './comfort.css'
 import { guardian } from './guardian.ts'
 import { setupGuide } from './guide.ts'
 import { guidedExit, type Action } from './tour.ts'
@@ -63,9 +66,12 @@ function resize() {
   pendingFrames ||= 1
   const aspect = canvas.clientWidth / canvas.clientHeight
   camera.aspect = aspect
+  camera.fov = verticalFov(aspect, comfort.fov)
   camera.updateProjectionMatrix()
-  renderer.setSize(Math.round(90 * aspect), 90, false)
+  const height = renderHeight(canvas.clientWidth, canvas.clientHeight, comfort.pixels)
+  renderer.setSize(Math.round(height * aspect), height, false)
 }
+const settings = setupComfort(resize)
 resize()
 window.addEventListener('resize', resize)
 canvas.addEventListener('webglcontextrestored', resize)
@@ -158,7 +164,7 @@ function ride(target: bigint) {
   const origin = level(from.geo)
   const delta = Number(target - origin)
   const duration = stairs ? 3400 : 650 + Math.abs(delta) * 210
-  const reduced = reducedMotion.matches
+  const reduced = reducedMotion.matches || comfort.motion === 'off'
   shaft.hidden = true
   say(status, 'wToFloor', { floor: target.toString(16).toUpperCase() })
   for (const { label } of labels) label.hidden = true
@@ -208,7 +214,7 @@ function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect, source: Act
     ? { current: 'geo' in target ? target : destination(state.current.geo, target), last: { ...state.current } }
     : travel(state, target)
   const { geo, zone } = next.current
-  const animateJump = effect && !reducedMotion.matches
+  const animateJump = effect && !reducedMotion.matches && comfort.motion !== 'off'
   if (animateJump) {
     renderer.render(scene, camera)
     jump.capture()
@@ -334,7 +340,7 @@ function back() {
   else if (scene === room) go('::')
   else openPhone()
 }
-const movement = controls(canvas, interact, back)
+const movement = controls(canvas, interact, back, comfort)
 setupBindings(document.querySelector('#keys')!)
 setupTouch(movement.press)
 
@@ -374,7 +380,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-target]
   button.onclick = () => go(button.dataset.target!)
 }
 window.addEventListener('keydown', event => {
-  if (failure.open || dialog.open || lift.open || riding || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
+  if (settings.open || failure.open || dialog.open || lift.open || riding || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
   const world = document.activeElement === document.body || document.activeElement === canvas
   if (!shaft.hidden && !up.hidden && event.key === 'PageUp') up.click()
   else if (!shaft.hidden && !up.hidden && event.key === 'PageDown') down.click()

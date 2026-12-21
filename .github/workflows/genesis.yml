@@ -55,6 +55,7 @@ jobs:
           export CHROMIUM="$(command -v google-chrome)"
           node scripts/perf/languages.mjs
           node scripts/perf/guide.mjs
+          node scripts/perf/comfort.mjs
       - if: runner.os == 'Linux'
         run: |
           cd client/src-tauri/target/release/bundle

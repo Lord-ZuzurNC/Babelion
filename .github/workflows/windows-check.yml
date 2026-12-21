@@ -5,7 +5,7 @@ on:
     inputs:
       tag:
         description: Published release to test
-        default: v0.1.0-beta.3
+        default: v0.1.0-beta.4
         required: true
 permissions:
   contents: read
@@ -90,6 +90,11 @@ jobs:
             }
             if ($picker) { [System.Windows.Forms.SendKeys]::SendWait('{ENTER}') }
             Wait-Scene 'aleph'
+            if ($env:TAG -notin @('v0.1.0-beta.1','v0.1.0-beta.2','v0.1.0-beta.3')) {
+              [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+              Start-Sleep -Seconds 1
+              Wait-Scene 'aleph'
+            }
             [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
             Wait-Scene 'origin'
           } finally {

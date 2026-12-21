@@ -1,10 +1,11 @@
+import { comfort } from './comfort.ts'
 import { t, language, onLanguage } from './i18n.ts'
 import * as THREE from 'three'
 import { groups, strokes } from './numerals.ts'
 
 export let simulatedSessions: number | null = null
 
-export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number, gold: number, tower: THREE.Group, drift: (time: number) => void) {
+export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number, gold: number, tower: THREE.Group, drift: (time: number, amplitude: number) => void) {
   const cube = new THREE.BoxGeometry()
   const streams = new THREE.InstancedMesh(cube, new THREE.MeshBasicMaterial({ map: water }), 6)
   scene.add(streams)
@@ -56,8 +57,7 @@ export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number,
   }
 
   const size = new THREE.Vector3(), world = new THREE.Matrix4()
-  const motion = document.querySelector<HTMLInputElement>('#motion')!
-  motion.checked = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  let motion = comfort.motion
   const sample = document.querySelector<HTMLSelectElement>('#sample')!
   const stamp = document.querySelector('#stamp')!
   const counter = document.querySelector('#counter')!
@@ -73,9 +73,16 @@ export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number,
   }
   onLanguage(describe)
   sample.onchange = () => { next = -1 }
-  motion.onchange = () => { frame = -1 }
 
   return (now: number) => {
+    const mode = comfort.motion
+    const off = mode === 'off', soft = mode === 'soft'
+    if (mode !== motion) {
+      if (motion === 'off' && next > 0 && sample.value === 'auto') next = now + 5000
+      if (off && next > 0) next = Infinity
+      motion = mode
+      frame = -1
+    }
     const tick = Math.floor(now / 100)
     if (now >= next) {
       previous = current
@@ -83,26 +90,29 @@ export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number,
         : sample.value === 'offline' ? null : Number(sample.value)
       simulatedSessions = current
       changed = next !== 0 && current !== previous && current !== null ? now : -Infinity
-      next = sample.value === 'auto' ? now + 5000 : Infinity
+      next = !off && sample.value === 'auto' ? now + 5000 : Infinity
       sampledAt = new Date()
       describe()
       stamp.dispatchEvent(new Event('sample'))
       frame = -1
     }
-    if (frame !== -1 && (!motion.checked || tick === frame)) return false
+    if (frame !== -1 && (off || tick === frame)) return false
     const refresh = frame === -1
     frame = tick
-    const phase = motion.checked ? (now - changed) / 800 : Infinity
+    const phase = off ? Infinity : (now - changed) / (soft ? 1200 : 800)
     if (refresh || changed !== -Infinity) {
       draw(phase < 1 ? previous : current, Math.min(1, Math.abs(phase - 1)))
       if (phase >= 2) changed = -Infinity
     }
-    const time = motion.checked ? tick / 12 : 0
-    drift(time)
+    // Keep the 10 Hz redraw cap. Smaller increments soften the motion at the same cost.
+    const amplitude = off ? 0 : soft ? .35 : 1
+    const step = off ? 0 : soft ? tick / 2 : tick
+    const time = step / 12
+    drift(time, amplitude)
     for (let i = 1; i < columns.children.length; i++) {
-      columns.children[i].position.y = .61 + 1.49 * .58 + i * 2.45 + .095 * Math.sin(time)
+      columns.children[i].position.y = .61 + 1.49 * .58 + i * 2.45 + .095 * amplitude * Math.sin(time)
     }
-    water.offset.y = motion.checked ? tick % 32 / 32 : 0
+    water.offset.y = step % 32 / 32
     return true
   }
 }
