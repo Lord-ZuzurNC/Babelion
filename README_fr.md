@@ -4,22 +4,22 @@
 
 Explore une immense bibliothèque en 3D et en pixel art. Promène-toi entre les étagères, franchis une porte au hasard et garde tes salles préférées dans le téléphone du jeu.
 
-## Jouer à Genesis · v0.1.0-beta.1
+## Jouer à Genesis · v0.1.0-beta.2
 
 **1. Télécharge le jeu pour ton PC.** Tu peux jouer hors ligne, sans compte ni serveur.
 
-[Windows 64 bits (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/Babelion_0.1.0-beta.1_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/Babelion_0.1.0-beta.1_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/Babelion_0.1.0-beta.1_amd64.AppImage)
+[Windows 64 bits (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/Babelion_0.1.0-beta.2_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/Babelion_0.1.0-beta.2_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/Babelion_0.1.0-beta.2_amd64.AppImage)
 
 Sous Windows, lance le fichier `.exe`. Sous Linux, ouvre le `.deb` avec la logithèque ou autorise l’exécution de l’AppImage dans ses propriétés.
 
-**2. Lance Babelion et clique sur Origine.** Clique au sol pour marcher et fais glisser la souris pour regarder autour de toi. Pour découvrir une autre bibliothèque, ouvre **Téléphone → Hasard**.
+**2. Choisis le français au premier lancement, puis clique sur Origine.** Clique au sol pour marcher et fais glisser la souris pour regarder autour de toi. Pour découvrir une autre bibliothèque, ouvre **Téléphone → Hasard**.
 
 **3. Envie de tester un serveur ?** Ouvre **Téléphone → Serveur · Test HTTP**.
 
 - **Serveur existant** — Saisis l’adresse fournie par la personne qui l’héberge, par exemple `https://bibliotheque.example.org`, puis clique sur **Tester**.
 - **Ton propre serveur** — Sur un PC Linux, installe aussi le paquet serveur AMD64. Saisis ensuite `http://127.0.0.1:8080` et clique sur **Tester**.
 
-Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/babelion-server_0.1.0-beta.1_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/babelion-server_0.1.0-beta.1_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/docker-compose.yml)
+Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/babelion-server_0.1.0-beta.2_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/babelion-server_0.1.0-beta.2_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/docker-compose.yml)
 
 **Que permet cette bêta ?** Le test affiche la version du serveur et son temps de réponse. Tu joues encore en solo. Tu peux prendre un livre en main. La lecture et le multijoueur arriveront plus tard.
 
@@ -35,6 +35,10 @@ Sur un Raspberry Pi sous Linux 64 bits, choisis le serveur ARM64. Par défaut, l
 [Guide de jeu](#explorer) · [Contribuer](#contribuer) · [Architecture](#architecture) · [Mesures](#mesures) · [Feuille de route en anglais](ROADMAP.md)
 
 ## Explorer
+
+Pour changer de langue, ouvre **Téléphone → Langue**. Le jeu mémorise ton choix sur cet appareil.
+
+**AppImage Linux.** Pour garder les pixels nets, le jeu désactive par défaut le rendu DMA-BUF de WebKit. En cas de problème graphique ou de baisse de performances, essaie `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.2_amd64.AppImage`. Le paquet DEB conserve le réglage du système.
 
 > Tout ce qui peut être écrit a déjà été écrit.<br>
 > Tout ce qui peut être vu a déjà été vu.<br>
@@ -100,7 +104,7 @@ npm ci
 npm run dev
 ```
 
-Ouvre l’adresse locale affichée par Vite. Aucun compte ni serveur de jeu n’est nécessaire. L’interface est en français.
+Ouvre l’adresse locale affichée par Vite. Aucun compte ni serveur de jeu n’est nécessaire. Le jeu propose six langues, dont le français.
 
 ### Vérifier une modification
 

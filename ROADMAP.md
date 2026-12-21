@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.1.0-beta.1](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.1).
+The latest validated tag is [v0.1.0-beta.2](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.2).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -19,8 +19,8 @@ The latest validated tag is [v0.1.0-beta.1](https://github.com/Lord-ZuzurNC/Babe
 | Travel | v0.0.11b | Merged, tagged | GEO fold, 16-cell Chance reveal, staged room generation, retry and reduced motion. |
 | Navigation | v0.0.12b | Merged, tagged | Full GEO copy and native sharing, named local favorites, 64 recent rooms. Reload, concurrent tabs and storage failures tested. |
 | Performance | v0.0.13b | Merged, tagged | [Rendering, images, local relay and framed simulation](docs/perf/README.md). Physical GPU, mobile hardware and production networking remain open. |
-| Genesis beta | v0.1.0-beta.1 | Prerelease | [Desktop, Linux server and Docker](docs/GENESIS.md). Test WebView compatibility and remote HTTPS before stable. |
-| Identity and languages | Unreleased | Beta preparation | 01A arch and 02A lettering, transparent language transitions, six languages, keyboard navigation and a WebKit scene refresh fix. Verify installers, version alignment and release assets before tagging. |
+| Genesis beta | v0.1.0-beta.1 | Prerelease | [Desktop, Linux server and Docker](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.1). Test WebView compatibility and remote HTTPS before stable. |
+| Identity and languages | v0.1.0-beta.2 | Prerelease | 01A arch and 02A lettering, transparent language transitions, six languages, keyboard navigation and a WebKit scene refresh fix. The AppImage defaults to sharp pixel rendering and respects WebKit overrides. |
 | Genesis | v0.1.0 | Planned | Stable installer and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.

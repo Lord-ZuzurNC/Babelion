@@ -1,17 +1,24 @@
-# Genesis · 0.1.0-beta.1
+# Genesis · 0.1.0-beta.2
 
 Explore Aleph and the library offline. The server is optional. This beta tests deployment and HTTP connectivity. Multiplayer and readable pages are still in development.
 
+## Changes since beta 1
+
+- Choose English, French, German, Spanish, Italian or Portuguese at first launch. Change it from the phone. Babelion remembers your choice locally.
+- The arch and hexagonal lettering accompany a new opening sequence. The transparent letter scramble respects reduced motion.
+- Use Shift+Tab from the world to reach the footer controls. Language changes keep the current message and keyboard focus.
+- Linux WebKit refreshes the scene on arrival. The AppImage now uses the sharp pixel setting automatically.
+
 ## Desktop
 
-Download one client from [the release](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.1). Check the file against `SHA256SUMS`. These test packages are unsigned.
+Download one client from [the release](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.2). Check the file against `SHA256SUMS`. These test packages are unsigned.
 
 - **Windows x64** — run the setup EXE. The installer may need internet access to install WebView2.
 - **Linux x86-64** — open the client DEB in your software installer or make the AppImage executable and launch it. Use a recent WebKitGTK 4.1 system with WebGL 2 support. Ubuntu 24.04 is the Linux build baseline.
 
-If the AppImage smooths the pixel art, try `WEBKIT_DISABLE_DMABUF_RENDERER=1 ./Babelion_0.1.0-beta.1_amd64.AppImage`. This restored sharp pixels in the software-rendered Linux test. Hardware acceleration varies by device.
+The AppImage sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` unless you already set it. To try the other renderer on your GPU, launch `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.2_amd64.AppImage`. This setting does not affect the DEB or other applications.
 
-Launch Babelion and open **Téléphone → Serveur · Test HTTP**. Enter the server origin, for example `https://library.example.org`, and choose **Tester**. This sends one request to `/health`. The time includes connection setup and reading the response. A success shows the remote version and saves the origin locally when storage is available. Clear the field to forget it. The result describes the last test. The game never loads remote executable code or needs a persistent connection. Fountain counts remain simulated.
+Launch Babelion and open **Phone → Server · HTTP test**. Enter the server origin, for example `https://library.example.org`, and choose **Test**. This sends one request to `/health`. The time includes connection setup and reading the response. A success shows the remote version and saves the origin locally when storage is available. Clear the field to forget it. The result describes the last test. The game never loads remote executable code or needs a persistent connection. Fountain counts remain simulated.
 
 ## Linux server
 
@@ -22,7 +29,7 @@ Choose either the native CLI or Docker. Both serve a browser copy at `/` and ret
 Use amd64 for x86-64 and arm64 for a 64-bit ARM system, including compatible Raspberry Pi installations. Check package dependencies on your distribution. The server has no desktop component.
 
 ```sh
-sudo apt install "./babelion-server_0.1.0-beta.1_$(dpkg --print-architecture).deb"
+sudo apt install "./babelion-server_0.1.0-beta.2_$(dpkg --print-architecture).deb"
 systemctl status babelion-server
 curl -fsS http://127.0.0.1:8080/health
 journalctl -u babelion-server -n 20
@@ -41,6 +48,6 @@ curl -fsS http://127.0.0.1:8080/health
 docker compose down
 ```
 
-If the registry requires authentication, download the matching Linux Docker archive from the release. Load it with `docker load -i babelion-server-0.1.0-beta.1-linux-amd64.tar.gz` (replace amd64 with arm64 on ARM) and run `docker compose up -d --pull never`.
+If the registry requires authentication, download the matching Linux Docker archive from the release. Load it with `docker load -i babelion-server-0.1.0-beta.2-linux-amd64.tar.gz` (replace amd64 with arm64 on ARM) and run `docker compose up -d --pull never`.
 
-The versioned image is `ghcr.io/lord-zuzurnc/babelion-server:0.1.0-beta.1`. This beta leaves `latest` untouched.
+The versioned image is `ghcr.io/lord-zuzurnc/babelion-server:0.1.0-beta.2`. This beta leaves `latest` untouched.

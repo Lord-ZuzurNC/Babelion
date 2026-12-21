@@ -4,22 +4,22 @@ English · [Français](README_fr.md)
 
 Explore a vast 3D library in pixel art. Walk between shelves, take a door to a random room and save your favorite places on your in-game phone.
 
-## Play Genesis · v0.1.0-beta.1
+## Play Genesis · v0.1.0-beta.2
 
 **1. Download the game for your PC.** You can play offline without an account or a server.
 
-[Windows 64-bit (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/Babelion_0.1.0-beta.1_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/Babelion_0.1.0-beta.1_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/Babelion_0.1.0-beta.1_amd64.AppImage)
+[Windows 64-bit (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/Babelion_0.1.0-beta.2_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/Babelion_0.1.0-beta.2_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/Babelion_0.1.0-beta.2_amd64.AppImage)
 
 On Windows, run the `.exe`. On Linux, open the `.deb` in your software installer or allow the AppImage to run in its file properties.
 
-**2. Open Babelion and click Origine.** Click the floor to walk and drag to look around. Try **Téléphone → Hasard** to discover another library.
+**2. Choose English on first launch, then click Origin.** Click the floor to walk and drag to look around. Try **Phone → Random** to discover another library.
 
-**3. Want to try a server?** Open **Téléphone → Serveur · Test HTTP**.
+**3. Want to try a server?** Open **Phone → Server · HTTP test**.
 
-- **Existing server** — Enter the address your host gave you, such as `https://library.example.org`, then click **Tester**.
-- **Your own server** — On a Linux PC, install the AMD64 server package alongside the game. Enter `http://127.0.0.1:8080` and click **Tester**.
+- **Existing server** — Enter the address your host gave you, such as `https://library.example.org`, then click **Test**.
+- **Your own server** — On a Linux PC, install the AMD64 server package alongside the game. Enter `http://127.0.0.1:8080` and click **Test**.
 
-Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/babelion-server_0.1.0-beta.1_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/babelion-server_0.1.0-beta.1_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.1/docker-compose.yml)
+Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/babelion-server_0.1.0-beta.2_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/babelion-server_0.1.0-beta.2_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/docker-compose.yml)
 
 **What works in this beta?** The test shows the server version and response time. You still play solo. You can pick up books, but reading and multiplayer are coming later.
 
@@ -36,6 +36,10 @@ For a Raspberry Pi running 64-bit Linux, choose the ARM64 server. By default, th
 
 ## Explore
 
+Change the language under **Phone → Language**. The game remembers it on this device.
+
+**Linux AppImage.** Pixel art stays sharp by default with the WebKit DMA-BUF renderer disabled. If you see graphics issues or reduced performance, try `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.2_amd64.AppImage`. The DEB keeps the system default.
+
 > Everything that can be written has already been written.<br>
 > Everything that can be seen already exists.<br>
 > Everything that can be heard echoes somewhere.<br>
@@ -44,40 +48,40 @@ For a Raspberry Pi running 64-bit Linux, choose the ARM64 server. By default, th
 
 ### A first walk through the prototype
 
-Open **Téléphone** to see your coordinates and shortcuts. Select **Composer une GEO** or start typing to unfold the keypad. Use the bottom **::** key to insert both colons. **Accueil** folds the keypad without clearing your input. **Ranger** puts the phone away.
+Open **Phone** to see your coordinates and shortcuts. Select **Dial a GEO** or start typing to unfold the keypad. Use the bottom **::** key to insert both colons. **Home** folds the keypad without clearing your input. **Close** puts the phone away.
 
-Select **Lampe** to light the shelves with your left hand. Click a spine to hold a volume on the right. With the phone out, click a visible spine or use **Livre** to reach for the center of the view. You need a free hand. Select **Reposer** to put the volume back. Closing the phone moves the book to your right hand. Travel returns it to its shelf.
+Select **Lamp** to light the shelves with your left hand. Click a spine to hold a volume on the right. With the phone out, click a visible spine or use **Book** to reach for the center of the view. You need a free hand. Select **Put back** to put the volume back. Closing the phone moves the book to your right hand. Travel returns it to its shelf.
 
-Open **Téléphone → Fontaine · Simulation** to try a count, simulate a disconnect or turn animation off. Automatic mode changes the simulated number every five seconds. A single gold stem means zero. A blank face means disconnected. Read groups of four digits from top to bottom. For example, 10,000 shows a 1 on a floating basalt column above the zero. Turn off **Animer Aleph** to stop the water, raised strokes, arches and drifting fragments.
+Open **Phone → Fountain · Simulation** to try a count, simulate a disconnect or turn animation off. Automatic mode changes the simulated number every five seconds. A single gold stem means zero. A blank face means disconnected. Read groups of four digits from top to bottom. For example, 10,000 shows a 1 on a floating basalt column above the zero. Turn off **Animate Aleph** to stop the water, raised strokes, arches and drifting fragments.
 
-1. Start on **Aleph ℵ**, the floating island at `::`. This is the only place with a fountain. Click or tap **0 · Origine** to reach the first reading room, `::1`.
+1. Start on **Aleph ℵ**, the floating island at `::`. This is the only place with a fountain. Click or tap **0 · Origin** to reach the first reading room, `::1`.
 2. Click the floor to walk towards a shelf. Drag to look around. Pick a book spine you can recognize.
-3. Go back with **Retour**. In the hall, take **5 · Réminiscence**. You should be facing the same book at the same distance.
-4. Look for the two arches and take **Suivante** to the next room. Turn around again and take **Précédente** to come back. Walk through an opening or select its arch. From `::1`, take **Vestibule A**, then **Couloir A** to **Atrium**. Follow the gold lines to the four wings. **Retour** takes you to Aleph and **Réminiscence** can return you to a passage.
-5. Enter **Escalier** in the atrium. Select **Monter** or **Descendre** (Page Up or Page Down) to follow the floating steps one floor at a time. Turn around for the arch back to the atrium.
-6. In **Ascenseur**, select **Choisir l’étage** or click a tablet on the slab. The left numeral stands for 16 floors and the right one shows the current floor. Choose a stop from 0 to F. Reduced motion skips the ride. **Retour** during a ride leaves for Aleph and preserves the departure landing for recall.
-7. Back in the hall, try **1 · Hasard** for a random room address. Try `::1` and `::2` for two rooms on the same planet. Dial `8::` for a cold library, `3::` for gilded shelves or `b::` for ruins.
+3. Go back with **Back**. In the hall, take **5 · Recall**. You should be facing the same book at the same distance.
+4. Look for the two arches and take **Next** to the next room. Turn around again and take **Previous** to come back. Walk through an opening or select its arch. From `::1`, take **Foyer A**, then **Hall A** to **Atrium**. Follow the gold lines to the four wings. **Back** takes you to Aleph and **Recall** can return you to a passage.
+5. Enter **Stairs** in the atrium. Select **↑ Up** or **↓ Down** (Page Up or Page Down) to follow the floating steps one floor at a time. Turn around for the arch back to the atrium.
+6. In **Lift**, select **Choose floor** or click a tablet on the slab. The left numeral stands for 16 floors and the right one shows the current floor. Choose a stop from 0 to F. Reduced motion skips the ride. **Back** during a ride leaves for Aleph and preserves the departure landing for recall.
+7. Back in the hall, try **1 · Random** for a random room address. Try `::1` and `::2` for two rooms on the same planet. Dial `8::` for a cold library, `3::` for gilded shelves or `b::` for ruins.
 
-The phone edge shows the last simulated network total above the local count. Try **Fontaine · Simulation** for decimal equivalents. Until Nexus supplies real presence, the demo uses half the total on Aleph and a quarter in a building.
+The phone edge shows the last simulated network total above the local count. Try **Fountain · Simulation** for decimal equivalents. Until Nexus supplies real presence, the demo uses half the total on Aleph and a quarter in a building.
 
 | To… | Use |
 |---|---|
-| Walk or run | WASD or ZQSD, hold Shift to run. On touchscreens, hold an arrow and **Courir** |
+| Walk or run | WASD or ZQSD, hold Shift to run. On touchscreens, hold an arrow and **Run** |
 | Look around | Drag, or use the left and right arrows to turn |
-| Travel | Click a door, face it and press Enter, or open **Téléphone** with Tab |
-| Return | Right-click or choose **Retour** |
+| Travel | Click a door, face it and press Enter, or open **Phone** with Tab |
+| Return | Right-click or choose **Back** |
 
-Use **Téléphone → Touches** to change the four walking keys and the run key. Each key can serve only one action. The arrow keys stay available. Changes are saved on this device when browser storage is available. Use **Réinitialiser les touches** to restore the defaults. On touchscreens, hold a direction with one finger and drag the scene with another to look around.
+Use **Phone → Controls** to change the four walking keys and the run key. Each key can serve only one action. The arrow keys stay available. Changes are saved on this device when browser storage is available. Use **Reset keys** to restore the defaults. On touchscreens, hold a direction with one finger and drag the scene with another to look around.
 
-A jump folds the scene into **::** and opens onto the destination. **Hasard** reveals all 16 hexadecimal digits in four rows, including leading zeroes. A key press or tap dismisses the effect. With reduced motion, check the address at the top of the screen. If a room cannot be prepared, **Réessayer** retries the same destination and **Retour** keeps your current view.
+A jump folds the scene into **::** and opens onto the destination. **Random** reveals all 16 hexadecimal digits in four rows, including leading zeroes. A key press or tap dismisses the effect. With reduced motion, check the address at the top of the screen. If a room cannot be prepared, **Retry** retries the same destination and **Back** keeps your current view.
 
-The phone accepts `::` for the hall, `::1` for the first room, `*` for a random destination and `~` for the last saved location. A partial path like `1.0.a` selects a region in the planned atlas. Add `::` to turn it into a room address. An invalid address leaves you in place. Réminiscence remembers your exact position for the open session.
+The phone accepts `::` for the hall, `::1` for the first room, `*` for a random destination and `~` for the last saved location. A partial path like `1.0.a` selects a region in the planned atlas. Add `::` to turn it into a room address. An invalid address leaves you in place. Recall remembers your exact position for the open session.
 
 ### Finding and sharing rooms
 
-Tap the coordinate line just below **Babelion**. **Copier la GEO** copies the full room address. **Partager** opens the system share sheet where supported. Only the address is shared. Your favorite name stays private. Passages have no room address.
+Tap the coordinate line just below **Babelion**. **Copy GEO** copies the full room address. **Share** opens the system share sheet where supported. Only the address is shared. Your favorite name stays private. Passages have no room address.
 
-Enter a name and select **Ajouter aux favoris**. Open **Favoris** to travel, rename or remove a saved room. **Historique** keeps the last 64 distinct rooms, most recent first. Aleph and passages are excluded. Clearing history takes two taps and leaves favorites intact.
+Enter a name and select **Add to favorites**. Open **Favorites** to travel, rename or remove a saved room. **History** keeps the last 64 distinct rooms, most recent first. Aleph and passages are excluded. Clearing history takes two taps and leaves favorites intact.
 
 Both lists stay in this browser on this device. Clearing site data removes them. If storage is unavailable, the affected list works for this session only and the phone shows a warning.
 
@@ -94,7 +98,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. No game server or account is required. The interface is currently in French.
+Open the local URL printed by Vite. No game server or account is required. The game supports English, French, German, Spanish, Italian and Portuguese.
 
 ### Verify a change
 
