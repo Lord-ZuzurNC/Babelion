@@ -66,11 +66,15 @@ Start with a short message from the guide. “Every possible book has a place he
 1. **Find a shelf.** Take door 0, Origin, to `::1`. Approach a shelf and pick any book. In Genesis, put it back. In Codex, open and read a page before returning the book.
 2. **Find home.** Use Back to return to the fountain. Explain that `::` always means Aleph and that door 5, Recall, leads back to the last place visited.
 3. **Explore freely.** Take door 1, Random. Let the visitor choose a direction, follow a corridor into an atrium and leave by another wing. If they wander off, offer a hint from their current location and keep the way home visible.
-4. **Find the place again.** In a reading room, open the phone, inspect the GEO address and save a favorite. Return to Aleph and reopen that room from Favorites. Point out History and address sharing, then leave the next destination to the visitor.
+4. **Dial a place (GEO, Genesis).** Ask the visitor to type `b::` on the phone and travel. Explain that GEO locates a room. Point out the double-colon key if needed. Confirm arrival on the ruined planet by comparing the parsed destination, accepting equivalent spellings. A typo leaves the visitor in place with a chance to retry.
+5. **Find the place again.** Inspect the room’s coordinates and save a favorite. Return to Aleph and reopen the room from Favorites. Point out History and address sharing.
+6. **Follow a page (FULL, Codex).** The guide sends a clickable full address with a short readable label. Explain that FULL identifies a particular book and page. Following it takes the visitor to the shelf and opens a mysterious account of Babelion and the creation of Aleph. Confirm the step when the correct page opens, then leave the next destination to the visitor.
+
+**The story already exists in the library.** Prepare one rendering of the story per supported language using the [catalog alphabet and inverse](docs/CORE.md). Derive and verify each versioned FULL address through the normal text engine. The page must be reproducible offline from its address alone. Keep the long address behind the link and let the visitor inspect or copy it. Changing the interface language updates the guide’s link to the corresponding edition. A page already open or bookmarked keeps its address and text.
 
 Keep the guide’s messages local and translated. They work offline before Nexus chat exists. Allow visitors to pause, resume or leave at any step without locking doors or losing their place. Keep the current task available on the phone without repeating completed steps.
 
-**Acceptance.** Watch a first-time player complete the route without outside instructions, then return to Aleph unaided. Verify that ignoring the guide leaves free exploration unchanged and that a detour or an early return never strands an active tour. Test the reading step only once Codex can display a page.
+**Acceptance.** Watch a first-time player complete the route without outside instructions, then return to Aleph unaided. Verify that ignoring the guide leaves free exploration unchanged and that a detour or an early return never strands an active tour. Check that `b::` still leads to ruins. In Codex, follow each localized link and reopen its address offline in a different interface language. Verify the same book, page and text.
 
 ## Planetary identities before 1.0.0
 
