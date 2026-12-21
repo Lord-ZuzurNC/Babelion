@@ -35,8 +35,8 @@ Version 1.0 targets the first public demonstration of the complete text experien
 
 | Version | Deliverable | Exit criteria |
 |---|---|---|
-| 0.1 Genesis | Local scene, lobby, six labeled arches, fountain, walking, basic phone, GEO and doors 0/1/5 | Complete mouse-only, keyboard and touch journeys. Restore the exact last location outside the lobby. Preserve position on error. Keep memory stable over 100 trips. Label unavailable social doors. |
-| 0.2 Codex | Rust/WASM text engine, reader, FULL, import, export and inverse search | Exhaustive collision-free miniature, rank boundaries, isolated page 203, offline bookmark reopening and native/browser parity. |
+| 0.1 Genesis | Local scene, lobby, six labeled arches, fountain, walking, basic phone, GEO, doors 0/1/5 and an [optional first visit](#optional-first-visit) | Complete mouse-only, keyboard and touch journeys. Restore the exact last location outside the lobby. Preserve position on error. Keep memory stable over 100 trips. Label unavailable social doors. |
+| 0.2 Codex | Rust/WASM text engine, reader and guided first page, FULL, import, export and inverse search | Exhaustive collision-free miniature, rank boundaries, isolated page 203, offline bookmark reopening and native/browser parity. |
 | 0.3 Nexus | Tokio node, sessions, presence, groups, chat, door 3 and identity | Two clients meet and separate. Reading survives outages. Verify chat cleanup, disconnection, zone changes and load up to 1,000 simulated clients. |
 | 0.4 Vestigia | Door 2, posts, likes, tags, annotations, routes, collections and visits | Demonstrate signing, hiding, ranking, deduplication and pagination of 3,200 traces concentrated on one page and then dispersed. |
 | 0.5 Constellation | Door 4, full atlas, federation, Docker and recovery | Two participating nodes share a discovery, disconnect and converge without duplicates. Test density and 10,000 sessions where possible. |
@@ -54,6 +54,23 @@ Version 1.0 targets the first public demonstration of the complete text experien
 3. Build a graybox scene with camera, collisions, an adjacent room and a reciprocal doorway. Check orientation, keys, ground clicks and mobile resizing.
 4. Add the fountain, signs, phone and fog. Check 0, 5, 6, 9,999 and 10,000 on the counter with clearly labeled simulated data.
 5. Measure compressed size, frame time and resources after 100 round trips. Record results, limitations and the next task in CODEX.md.
+
+## Optional first visit
+
+Plan the first playable tour for the next Genesis beta. Extend it in Codex when the reader is available. The goal is for a new visitor to understand what they can explore, how to get home and how to find a place again without consulting the README.
+
+The only being who witnessed the creation of Babelion sits on the rim of the fountain. They created Aleph, outside time and space, to guide visitors. Make the seated figure visible from the arrival point and offer a short invitation to talk. Visitors can walk straight past. Only accepting the invitation starts the tour.
+
+Start with a short message from the guide. “Every possible book has a place here. Even a story you haven’t written yet. Shall we find one?” Send one small task at a time through the phone. Let the player put the phone away. Completing the action in the world triggers the guide’s acknowledgment and next message.
+
+1. **Find a shelf.** Take door 0, Origin, to `::1`. Approach a shelf and pick any book. In Genesis, put it back. In Codex, open and read a page before returning the book.
+2. **Find home.** Use Back to return to the fountain. Explain that `::` always means Aleph and that door 5, Recall, leads back to the last place visited.
+3. **Explore freely.** Take door 1, Random. Let the visitor choose a direction, follow a corridor into an atrium and leave by another wing. If they wander off, offer a hint from their current location and keep the way home visible.
+4. **Find the place again.** In a reading room, open the phone, inspect the GEO address and save a favorite. Return to Aleph and reopen that room from Favorites. Point out History and address sharing, then leave the next destination to the visitor.
+
+Keep the guide’s messages local and translated. They work offline before Nexus chat exists. Allow visitors to pause, resume or leave at any step without locking doors or losing their place. Keep the current task available on the phone without repeating completed steps.
+
+**Acceptance.** Watch a first-time player complete the route without outside instructions, then return to Aleph unaided. Verify that ignoring the guide leaves free exploration unchanged and that a detour or an early return never strands an active tour. Test the reading step only once Codex can display a page.
 
 ## Planetary identities before 1.0.0
 
