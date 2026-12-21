@@ -6,7 +6,7 @@ import './presence.css'
 import { simulatedSessions } from './fountain.ts'
 import { groups, strokes } from './numerals.ts'
 
-export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement, go: (address: string) => void) {
+export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement, go: (address: string, source?: 'favorite') => void, favorite: (address: string, removed: boolean) => void) {
   setupServer()
   const keys = '0123456789ABCDEF.⌫'
   const pad = document.querySelector<HTMLElement>('#pad')!
@@ -45,7 +45,7 @@ export function setupPhone(dialog: HTMLDialogElement, input: HTMLInputElement, g
   onLanguage(presence)
   stamp.addEventListener('sample', () => { if (dialog.open) presence() })
 
-  const navigation = setupNavigation(dialog, go)
+  const navigation = setupNavigation(dialog, go, favorite)
   function dial(open: boolean) {
     dialog.classList.toggle('dial', open)
     pad.inert = !open

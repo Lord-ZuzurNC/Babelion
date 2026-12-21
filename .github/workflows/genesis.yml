@@ -54,6 +54,7 @@ jobs:
           export PLAYWRIGHT_PATH="$RUNNER_TEMP/ui/node_modules/playwright-core"
           export CHROMIUM="$(command -v google-chrome)"
           node scripts/perf/languages.mjs
+          node scripts/perf/guide.mjs
       - if: runner.os == 'Linux'
         run: |
           cd client/src-tauri/target/release/bundle

@@ -23,6 +23,8 @@
     <button id="panel" data-t="choose"></button>
   </div>
   <button id="book" hidden></button>
+  <button id="talk" data-t="gTalk" hidden></button>
+  <button id="hint" aria-live="polite" hidden></button>
   <footer>
     <button id="lamp" aria-pressed="false" data-t="lamp"></button>
     <button id="back" data-t="pBack"></button>
@@ -34,6 +36,16 @@
     <div id="engraving" aria-hidden="true"></div>
     <div class="display">
     <h1 id="title"><img src="./src/babelion.svg" alt="Babelion"><small id="link"></small></h1>
+    <section id="guide" hidden>
+      <b data-t="gTitle"></b>
+      <p id="guideTask" aria-live="polite"></p>
+      <button id="guideStart" data-t="gStart" hidden></button>
+      <button id="guideDecline" data-t="gDecline" hidden></button>
+      <button id="guidePause" data-t="gPause" hidden></button>
+      <button id="guideResume" data-t="gResume" hidden></button>
+      <button id="guideLeave" data-t="gLeave" hidden></button>
+      <button id="guideDone" data-t="gDone" hidden></button>
+    </section>
     <button class="coordinates" id="coordinates" data-title="pCoordinates">P0 · <span id="here"></span> <b aria-hidden="true">›</b></button>
     <form>
       <input id="geo" class="address" data-aria="address" data-placeholder="dial" inputmode="none" autocomplete="off" spellcheck="false" required>

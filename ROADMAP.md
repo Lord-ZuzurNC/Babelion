@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.1.0-beta.2](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.2).
+The latest validated tag is [v0.1.0-beta.3](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.3).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -21,6 +21,7 @@ The latest validated tag is [v0.1.0-beta.2](https://github.com/Lord-ZuzurNC/Babe
 | Performance | v0.0.13b | Merged, tagged | [Rendering, images, local relay and framed simulation](docs/perf/README.md). Physical GPU, mobile hardware and production networking remain open. |
 | Genesis beta | v0.1.0-beta.1 | Prerelease | [Desktop, Linux server and Docker](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.1). Test WebView compatibility and remote HTTPS before stable. |
 | Identity and languages | v0.1.0-beta.2 | Prerelease | 01A arch and 02A lettering, transparent language transitions, six languages, keyboard navigation and a WebKit scene refresh fix. The AppImage defaults to sharp pixel rendering and respects WebKit overrides. |
+| First visit | v0.1.0-beta.3 | Prerelease | Optional fountain guide, offline phone tasks, route hints, GEO and favorites. [Packages](docs/GENESIS.md) |
 | Genesis | v0.1.0 | Planned | Stable installer and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
@@ -57,7 +58,7 @@ Version 1.0 targets the first public demonstration of the complete text experien
 
 ## Optional first visit
 
-Plan the first playable tour for the next Genesis beta. Extend it in Codex when the reader is available. The goal is for a new visitor to understand what they can explore, how to get home and how to find a place again without consulting the README.
+Genesis beta 3 includes steps 1–5. A first-time playtest remains open. Extend it in Codex when the reader is available. The goal is for a new visitor to understand what they can explore, how to get home and how to find a place again without consulting the README.
 
 The only being who witnessed the creation of Babelion sits on the rim of the fountain. They created Aleph, outside time and space, to guide visitors. Make the seated figure visible from the arrival point and offer a short invitation to talk. Visitors can walk straight past. Only accepting the invitation starts the tour.
 

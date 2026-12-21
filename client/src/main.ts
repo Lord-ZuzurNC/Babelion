@@ -1,3 +1,6 @@
+import { guardian } from './guardian.ts'
+import { setupGuide } from './guide.ts'
+import { guidedExit, type Action } from './tour.ts'
 import { t, onLanguage } from './i18n.ts'
 import { page } from './notebook.ts'
 import { recent, roomAddress } from './places.ts'
@@ -46,6 +49,7 @@ function failed(key: string, again: () => void) {
 const renderer = new WebGLRenderer({ canvas })
 const camera = new PerspectiveCamera(68, 1, 0.05, 32 * alephScale)
 const { scene: lobby, animate } = createScene(true)
+const keeper = guardian(lobby)
 const { scene: room, configure, bookAt, masonry, slab } = createScene(false)
 let displayed = 0n, displayedZone: string | undefined
 const monolith = lobby.getObjectByName('monolith')!
@@ -125,8 +129,9 @@ function error(key: string) {
   say(dialog.open ? message : status, key)
 }
 
-function go(address: string) {
+function go(address: string, source: Action = 'arrive') {
   const parsed = parseGeo(address)
+  if (source === 'dial' && guide.active === 'dial' && parsed?.kind !== 'geo' && address !== '*' && address !== '~') return error('gTip')
   if (parsed?.kind === 'path') return error('wAtlas')
   let target: bigint | '~' | undefined = address === '~' ? '~' : parsed?.geo
   if (address === '*') {
@@ -138,7 +143,7 @@ function go(address: string) {
   }
   if (target === undefined) return error('wInvalid')
   if (target === '~' && !state.last) return error('wNoRoom')
-  arrive(target, address === '*' ? 'chance' : 'geo')
+  arrive(target, address === '*' ? 'chance' : 'geo', address === '*' ? 'random' : source)
 }
 
 let riding: ((now: number) => void) | undefined
@@ -197,7 +202,7 @@ function stopJump() {
 window.addEventListener('pointerdown', stopJump, true)
 window.addEventListener('keydown', stopJump, true)
 reducedMotion.addEventListener('change', stopJump)
-function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect) {
+function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect, source: Action = 'arrive') {
   stopJump()
   const next = typeof target === 'object'
     ? { current: 'geo' in target ? target : destination(state.current.geo, target), last: { ...state.current } }
@@ -213,7 +218,7 @@ function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect) {
     try {
       configure(geo, zone)
     } catch {
-      return failed('wFailed', () => arrive(target, effect))
+      return failed('wFailed', () => arrive(target, effect, source))
     }
     displayedZone = zone
     displayed = geo
@@ -223,6 +228,7 @@ function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect) {
   putBack()
   // WebKit can present the previous scene when drawing stops on the first new frame.
   pendingFrames = 2
+  const previous = state.current.zone
   state = next
   const address = roomAddress(state.current)
   if (address) void page('recent', entries => recent(entries, address))
@@ -238,6 +244,7 @@ function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect) {
   dialog.close()
   canvas.focus()
   describe()
+  guide.act(source, previous)
 }
 
 const lampButton = document.querySelector<HTMLButtonElement>('#lamp')!
@@ -249,6 +256,7 @@ function describeBook() {
   if (held) book.textContent = t('wHeld', { volume: held })
 }
 function putBack() {
+  if (held) guide.act('put')
   say(status)
   book.hidden = true
   held = undefined
@@ -265,6 +273,7 @@ function hold(volume?: number) {
   if (!side) return error('wBusy')
   if (!volume) return error('wAim')
   held = volume
+  guide.act('take')
   describeBook()
   book.classList.toggle('left', side === 'left')
   book.hidden = false
@@ -293,6 +302,7 @@ function interact(x: number, y: number) {
   if (riding) return
   const hit = ray.intersectObjects(scene.children)[0]
   if (!hit) return
+  if (hit.object === keeper) return guide.talkToGuide()
   const { door, floor } = hit.object.userData
   if (floor) return movement.walk(hit.point.x, hit.point.z)
   if (door === undefined) {
@@ -328,7 +338,14 @@ const movement = controls(canvas, interact, back)
 setupBindings(document.querySelector('#keys')!)
 setupTouch(movement.press)
 
-const wake = setupPhone(dialog, input, go)
+let updateRoute = true
+const guide = setupGuide(() => state.current, openPhone, () => {
+  updateRoute = true
+  pendingFrames ||= 1
+})
+const wake = setupPhone(dialog, input, go, (address, removed) => {
+  if (address === 'b::') guide.act(removed ? 'remove' : 'save')
+})
 function openPhone() {
   stopJump()
   if (riding) return
@@ -343,6 +360,7 @@ function openPhone() {
   say(message)
   input.value = ''
   wake(location.textContent!, state.current)
+  void guide.checkFavorite()
 }
 document.querySelector('#back')!.addEventListener('click', back)
 const phoneButton = document.querySelector<HTMLButtonElement>('#phone')!
@@ -350,7 +368,7 @@ phoneButton.addEventListener('click', openPhone)
 document.querySelector('#close')!.addEventListener('click', () => dialog.close())
 input.form!.onsubmit = event => {
   event.preventDefault()
-  go(input.value)
+  go(input.value, 'dial')
 }
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-target]')) {
   button.onclick = () => go(button.dataset.target!)
@@ -429,6 +447,24 @@ renderer.setAnimationLoop(now => {
     jump.play(reveal === 'chance' ? pose.geo : undefined)
     reveal = undefined
   }
+  if (updateRoute) {
+    updateRoute = false
+    const routes = scene === room && guide.active ? exits(pose.geo, pose.zone) : undefined
+    const fork = routes && typeof routes.get(3)?.to === 'string'
+    for (const { door, label } of labels) {
+      const side = door.userData.door
+      const next = routes?.get(side)?.to
+      label.classList.toggle('guided', door.parent === scene &&
+        guidedExit(guide.active, pose.zone, side, next, guide.entry, fork || typeof routes?.get(2)?.to === 'string'))
+    }
+  }
+  let direction = ''
+  if (scene === lobby && !guide.talk.hidden) {
+    keeper.getWorldPosition(point)
+    point.project(camera)
+    guide.talk.style.visibility = Math.abs(point.x) <= 1 && Math.abs(point.z) <= 1 ? '' : 'hidden'
+    guide.talk.style.left = `clamp(106px, ${(point.x + 1) * 50}%, 100% - 106px)`
+  }
   for (const { door, label } of labels) {
     if (door.parent !== scene || !door.visible) {
       label.hidden = true
@@ -442,9 +478,15 @@ renderer.setAnimationLoop(now => {
       ray.setFromCamera(screen.set(point.x, point.y), camera)
       label.hidden = ray.intersectObject(monolith).length > 0
     }
+    if (guide.active && label.classList.contains('guided')) {
+      if (!label.hidden) direction = 'visible'
+      else if (!direction) direction = (point.z > 1 ? -point.x : point.x) < 0 ? '←' : '→'
+    }
     if (!label.hidden) {
       label.style.left = (point.x + 1) * 50 + '%'
       label.style.top = (1 - point.y) * 50 + '%'
     }
   }
+  if (direction === 'visible') direction = ''
+  if (guide.hint.dataset.direction !== direction) guide.hint.dataset.direction = direction
 })

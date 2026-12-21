@@ -4,11 +4,13 @@
 
 Explore une immense bibliothèque en 3D et en pixel art. Promène-toi entre les étagères, franchis une porte au hasard et garde tes salles préférées dans le téléphone du jeu.
 
-## Jouer à Genesis · v0.1.0-beta.2
+## Jouer à Genesis · v0.1.0-beta.3
+
+**Première visite ?** À la fontaine d’Aleph, choisis **Parler au guide** puis **Guide-moi**. Suis ses messages sur ton téléphone. Tu peux interrompre, reprendre ou quitter la visite à tout moment.
 
 **1. Télécharge le jeu pour ton PC.** Tu peux jouer hors ligne, sans compte ni serveur.
 
-[Windows 64 bits (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/Babelion_0.1.0-beta.2_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/Babelion_0.1.0-beta.2_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/Babelion_0.1.0-beta.2_amd64.AppImage)
+[Windows 64 bits (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/Babelion_0.1.0-beta.3_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/Babelion_0.1.0-beta.3_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/Babelion_0.1.0-beta.3_amd64.AppImage)
 
 Sous Windows, lance le fichier `.exe`. Sous Linux, ouvre le `.deb` avec la logithèque ou autorise l’exécution de l’AppImage dans ses propriétés.
 
@@ -19,7 +21,7 @@ Sous Windows, lance le fichier `.exe`. Sous Linux, ouvre le `.deb` avec la logit
 - **Serveur existant** — Saisis l’adresse fournie par la personne qui l’héberge, par exemple `https://bibliotheque.example.org`, puis clique sur **Tester**.
 - **Ton propre serveur** — Sur un PC Linux, installe aussi le paquet serveur AMD64. Saisis ensuite `http://127.0.0.1:8080` et clique sur **Tester**.
 
-Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/babelion-server_0.1.0-beta.2_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/babelion-server_0.1.0-beta.2_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.2/docker-compose.yml)
+Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/babelion-server_0.1.0-beta.3_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/babelion-server_0.1.0-beta.3_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.3/docker-compose.yml)
 
 **Que permet cette bêta ?** Le test affiche la version du serveur et son temps de réponse. Tu joues encore en solo. Tu peux prendre un livre en main. La lecture et le multijoueur arriveront plus tard.
 
@@ -38,7 +40,7 @@ Sur un Raspberry Pi sous Linux 64 bits, choisis le serveur ARM64. Par défaut, l
 
 Pour changer de langue, ouvre **Téléphone → Langue**. Le jeu mémorise ton choix sur cet appareil.
 
-**AppImage Linux.** Pour garder les pixels nets, le jeu désactive par défaut le rendu DMA-BUF de WebKit. En cas de problème graphique ou de baisse de performances, essaie `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.2_amd64.AppImage`. Le paquet DEB conserve le réglage du système.
+**AppImage Linux.** Pour garder les pixels nets, le jeu désactive par défaut le rendu DMA-BUF de WebKit. En cas de problème graphique ou de baisse de performances, essaie `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.3_amd64.AppImage`. Le paquet DEB conserve le réglage du système.
 
 > Tout ce qui peut être écrit a déjà été écrit.<br>
 > Tout ce qui peut être vu a déjà été vu.<br>

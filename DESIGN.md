@@ -82,6 +82,8 @@ Use hexagons for architecture and 2 px corners for controls. Keep the four dots 
 
 Make the primary button at least 44 px tall with a visible focus outline. Show travel progress and a back action on failure.
 
+The seated guide wears an ivory hood at the edge of the fountain. Offer the invitation without opening the phone automatically. During a visit, repeat one phone message above the scene. Mark useful exits with a turquoise outline and show a turn arrow when they are out of view. Pause hides both cues.
+
 ## Do's and Don'ts
 
 During a GEO jump, fold the phone and four quarters of the old view into the amber :: mark. Open onto the destination. Chance resolves the drawn address from left to right in a 4 × 4 grid of noisy fragments. Keep both effects near one second and let input dismiss them immediately.

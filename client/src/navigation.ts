@@ -2,7 +2,7 @@ import { t } from './i18n.ts'
 import { page } from './notebook.ts'
 import { type Pose, formatGeo } from './geo.ts'
 
-export function setupNavigation(dialog: HTMLDialogElement, go: (address: string) => void) {
+export function setupNavigation(dialog: HTMLDialogElement, go: (address: string, source?: 'favorite') => void, onFavorite: (address: string, removed: boolean) => void) {
   const panel = document.querySelector<HTMLElement>('#notebook')!
   const home = document.querySelector<HTMLButtonElement>('#home')!
   const coordinates = document.querySelector<HTMLButtonElement>('#coordinates')!
@@ -57,7 +57,7 @@ export function setupNavigation(dialog: HTMLDialogElement, go: (address: string)
     if (temporary) note(t('pTemporary'))
     if (!entries.length) note(history ? t('pNoRooms') : t('pNoStars'))
     for (const { address, name } of entries) {
-      action(name ? name + '\n' + address : address, () => details(address, () => list(key)))
+      action(name ? name + '\n' + address : address, () => details(address, () => list(key), !history))
     }
     if (history && entries.length) {
       let confirming = false
@@ -73,11 +73,11 @@ export function setupNavigation(dialog: HTMLDialogElement, go: (address: string)
     }
   }
 
-  async function details(address: string, back: () => void) {
+  async function details(address: string, back: () => void, fromStars = false) {
     const id = show(t('pCoordinates'), back)
     const geo = note(address)
     geo.className = 'address'
-    if (pose.zone || address !== formatGeo(pose.geo)) action(t('pTravel'), () => go(address))
+    if (pose.zone || address !== formatGeo(pose.geo)) action(t('pTravel'), () => go(address, fromStars ? 'favorite' : undefined))
     const feedback = note('')
     feedback.role = 'status'
     action(t('pCopy'), async () => {
@@ -102,6 +102,7 @@ export function setupNavigation(dialog: HTMLDialogElement, go: (address: string)
     if (id !== version) return
     if (temporary) note(t('pTemporary'))
     const favorite = entries.find(item => item.address === address)
+    if (favorite && !fromStars) onFavorite(address, false)
     const name = document.createElement('input')
     name.placeholder = t('pName')
     name.ariaLabel = name.placeholder
@@ -119,6 +120,7 @@ export function setupNavigation(dialog: HTMLDialogElement, go: (address: string)
         const rest = saved.filter(item => item.address !== address)
         return remove ? rest : [{ address, name: label }, ...rest]
       })
+      onFavorite(address, remove)
       if (id === version) list('stars')
     }
     const add = action(favorite ? t('pRename') : '☆ ' + t('pAdd'), () => save(false))

@@ -1,0 +1,27 @@
+#talk, #hint {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 1;
+  background: #091423f5; color: #ffefb9; border: 1px solid #50dfcf;
+  font: 14px/1.35 monospace; padding: 6px 12px;
+}
+#talk { white-space: nowrap; top: 71%; }
+#talk::before { content: '✦ '; color: #50dfcf; }
+#hint { top: 64px; width: min(460px, 60vw); text-align: left; }
+#talk:hover, #hint:hover { background: #142e4e; }
+body:has(dialog[open]) :is(#talk,#hint), .phone:is(.browsing,.dial) #guide { display: none; }
+#guide { margin-block: 8px; padding: 8px; background: #20170c; border-left: 2px solid #ffbf5b; font-size: 14px; }
+#guideTask { color: #ffefb9; margin: 4px 0 8px; }
+#guide button { margin: 2px; font-size: 13px; padding-inline: 8px; }
+#guideStart, #guideResume, #guideDone { background: #ffbf5b; color: #090805; }
+.sign.guided { color: #50dfcf; outline: 1px solid currentColor; }
+@media (max-width: 600px) {
+  #talk { top: min(71%, calc(100% - 184px)); }
+  #hint { left: 95px; transform: none; width: calc(100vw - 106px); font-size: 12px; }
+}
+@media (max-height: 480px) {
+  #hint { top: 46px; font-size: 12px; padding: 4px 8px; }
+  #talk { top: 16%; }
+}
+#hint::before { content: attr(data-direction); float: right; color: #50dfcf; font: bold 24px monospace; }
+@media (max-width: 600px) and (max-height: 600px) {
+  #talk { top: 24%; }
+}
