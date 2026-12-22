@@ -7,20 +7,28 @@
 #exitAsk button:focus-visible { outline-offset: 2px; }
 #exitAsk::backdrop { background: #0008; }
 body.exiting :is(.sign, header, footer, #talk, #hint, #book, #shaft) { visibility: hidden; }
-#exit { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+#exit { position: fixed; inset: 0; z-index: 100; pointer-events: none; overflow: hidden; }
 #exit[hidden] { display: none; }
 #exit > * { position: absolute; }
-#exit canvas { inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0; }
-#exit.room canvas { display: none; }
+#exit canvas { inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 #exit .dark { inset: 0; background: #000; opacity: 0; }
-/* The real phone, closed by begin(), drawn again above the overlay while its screen dies. */
-dialog.phone.exitView:not([open]) { display: block; z-index: 101; pointer-events: none; animation: none; }
+/* The two arms (drawn by style.css); the left one is the right one mirrored. */
+#exit i { inset: 0 auto auto 0; }
+#exit i:first-of-type { transform: scaleX(-1) rotate(-37deg); }
+/* The real phone, closed by begin(), drawn again above the overlay: it leaves its hand, which #exit redraws. */
+dialog.phone.exitView:not([open]) { display: block; z-index: 101; pointer-events: none; animation: none; transition: none; }
+.exitView::before { content: none; }
+#exit :is(i, canvas)[hidden] { display: none; }
+/* No keypad, no scroll, no sliding: the phone is measured once, as it will fly. */
+.exitView .shell { overflow: hidden; }
+.exitView :is(#pad, #apps) { transition: none; }
 .exitView .display { position: relative; }
 .exitView.blank .display { background: #000; box-shadow: none; text-shadow: none; }
 .exitView.blank .display > * { visibility: hidden; }
 .exitView .display::after {
-  content: "Ø"; position: absolute; inset: 0; display: grid; place-items: center; opacity: 0;
-  font: bold min(160px, 40vw)/1 monospace; color: #ffca68;
+  /* Centred in the part of the screen the shell shows (it clips at 92dvh), not in the whole display. */
+  content: "Ø"; position: absolute; inset: 0 0 auto; height: min(100%, 92dvh); display: grid; place-items: center; opacity: 0;
+  font: bold min(160px, 40vw, 40dvh)/1 monospace; color: #ffca68;
 }
 .exitView.blank:not(.off) .display::after { opacity: 1; }
 #exitEnd {

@@ -182,8 +182,6 @@ export function createScene(lobby: boolean, mips = true) {
   }
   const plane = new THREE.PlaneGeometry(3.2, 4.4)
   const passageMaterial = lobby ? null : portalMaterial()
-  // Instance range and mesh of each lobby portal, for the exit collapse.
-  const portals: { door: THREE.Mesh, start: number, end: number }[] = []
   for (let i = 0; i < 6; i++) {
     pivot.rotation.y = -i * turn
     pivot.updateMatrix()
@@ -237,15 +235,12 @@ export function createScene(lobby: boolean, mips = true) {
     if (lobby) {
       arch(i < 2 || i === 5)
       suspend(base, door)
-      portals.push({ door, start: base, end: count })
     }
     pivot.position.set(0, 0, 0)
   }
 
   let animate: ReturnType<typeof fountain> | undefined
-  let collapse: ((progress: number) => void) | undefined
   if (lobby) {
-    const pools: THREE.MeshBasicMaterial[] = []
     const water = texture(ctx => {
       ctx.fillStyle = '#15ced2'
       ctx.fillRect(0, 0, 128, 128)
@@ -263,7 +258,6 @@ export function createScene(lobby: boolean, mips = true) {
     ] as const) {
       const part = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 6, 1, false, Math.PI / 6),
         color === 0xffffff ? new THREE.MeshBasicMaterial({ map: water }) : new THREE.MeshLambertMaterial({ color }))
-      if (color === 0xffffff) pools.push(part.material as THREE.MeshBasicMaterial)
       part.position.y = y
       if (y >= .59) part.rotation.y = face
       if (y > 1) {
@@ -271,11 +265,10 @@ export function createScene(lobby: boolean, mips = true) {
         tower.add(part)
       } else scene.add(part)
     }
-    const stream = fountain(scene, water, face, gold, tower, (time, amplitude) => {
+    animate = fountain(scene, water, face, gold, tower, (time, amplitude) => {
       for (const move of floats) move(time, amplitude)
       upload(masonry.instanceMatrix, masonry.count)
     })
-    animate = stream
 
     // Quit medallion, an upright basalt disc with a gold rim and a big gold Ø, one draw, facing the arrival.
     // The raycast reads userData.quit.
@@ -303,38 +296,6 @@ export function createScene(lobby: boolean, mips = true) {
     quit.rotation.y = -.44
     quit.userData.quit = true
     scene.add(quit)
-
-    // Exit collapse, a pure function of progress (0..1): portals go dark then fall one after another
-    // (0-.45), the water darkens and the jets stop (.45-.55), the monolith stone falls (.55-.75).
-    const rest = new Float32Array(portals.reduce((n, p) => n + p.end - p.start + 1, 0))
-    let taken = false
-    const clamp = (x: number) => Math.min(1, Math.max(0, x))
-    collapse = progress => {
-      const data = masonry.instanceMatrix.array
-      let n = 0
-      // Resting heights include the last drift, captured once, so nothing jumps.
-      if (!taken) {
-        taken = true
-        for (const { door, start, end } of portals) {
-          rest[n++] = door.position.y
-          for (let k = start; k < end; k++) rest[n++] = data[k * 16 + 13]
-        }
-        n = 0
-      }
-      for (let i = 0; i < portals.length; i++) {
-        const { door, start, end } = portals[i]
-        const t = progress - i * .05
-        const drop = clamp((t - .07) / .13)
-        const dy = -80 * drop * drop
-        ;(door.material as THREE.MeshBasicMaterial).color.setScalar(1 - clamp(t / .07))
-        door.position.y = rest[n++] + dy
-        for (let k = start; k < end; k++) data[k * 16 + 13] = rest[n++] + dy
-      }
-      const dim = clamp((progress - .45) / .1)
-      for (const pool of pools) pool.color.setScalar(1 - .85 * dim)
-      stream.collapse(dim, clamp((progress - .55) / .2))
-      upload(masonry.instanceMatrix, masonry.count)
-    }
   }
 
   // Shift only the gallery batch during a lift ride. The slab stays under the camera.
@@ -579,5 +540,5 @@ export function createScene(lobby: boolean, mips = true) {
     // Each spine and its gold trim share one book number.
     if (row >= 0) return row * 32 + Math.floor((id - shelves[row]) / 2) + 1
   }
-  return { scene, configure, animate, collapse, bookAt, masonry, slab }
+  return { scene, configure, animate, bookAt, masonry, slab }
 }

@@ -74,13 +74,7 @@ export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number,
   onLanguage(describe)
   sample.onchange = () => { next = -1 }
 
-  // Exit only: no per-frame allocation. `stop` hides the jets, `fall` drops the monolith stone (0..1).
-  const collapse = (stop: number, fall: number) => {
-    streams.visible = stop <= 0
-    columns.position.y = -fall * fall * 60
-  }
-
-  return Object.assign((now: number) => {
+  return (now: number) => {
     const mode = comfort.motion
     const off = mode === 'off', soft = mode === 'soft'
     if (mode !== motion) {
@@ -120,5 +114,5 @@ export function fountain(scene: THREE.Scene, water: THREE.Texture, face: number,
     }
     water.offset.y = step % 32 / 32
     return true
-  }, { collapse })
+  }
 }

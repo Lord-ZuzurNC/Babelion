@@ -53,7 +53,7 @@ The retro monochrome phone opens on demand. Provide home, dialer, coordinates, b
 
 During loading, distort the phone and then the scene, reveal the destination and restore control. Prepare the new scene separately. On failure keep the original position, explain the problem and offer a retry. With reduced motion, use a cut and a text status. Never delay arrival to complete an animation.
 
-Leave the game from the phone **Ø** button, from the medallion on the fountain or by typing `Ø::` on a physical keyboard. Always ask for confirmation first. Keep the exit animation short, or cut it when animations are off. The desktop app closes its window. The web client shows an end screen.
+Leave the game from the phone **Ø** button, from the medallion on the fountain or by typing `Ø::` on a physical keyboard. Always ask for confirmation first. The real phone floats, the fingerless arms come apart into letters (turquoise on Aleph, amber in the library), the screen shows Ø and then goes black. The world stays intact. Keep it short, or cut it when animations are off. The desktop app closes its window. The web client shows an end screen.
 
 ## 4. Aleph ℵ and the fountain
 

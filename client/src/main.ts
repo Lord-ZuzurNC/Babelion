@@ -54,7 +54,7 @@ function failed(key: string, again: () => void) {
 }
 const renderer = new WebGLRenderer({ canvas })
 const camera = new PerspectiveCamera(68, 1, 0.05, 32 * alephScale)
-const { scene: lobby, animate, collapse } = createScene(true)
+const { scene: lobby, animate } = createScene(true)
 const keeper = guardian(lobby)
 const { scene: room, configure, bookAt, masonry, slab } = createScene(false)
 let displayed = 0n, displayedZone: string | undefined
@@ -448,11 +448,13 @@ renderer.setAnimationLoop(now => {
     return
   }
   if (exit.active) {
-    const p = exit.tick(now)
     previous = now
-    if (scene === lobby && p < 1) {
-      collapse!(Math.min(1, p / .75))
-      renderer.render(lobby, camera)
+    // Once ended (or in a room, already repainted dark by begin) nothing is left to draw.
+    if (exit.tick(now) === 1 || scene !== lobby) return
+    const animated = animate!(now)
+    if (animated || pendingFrames) {
+      if (pendingFrames) pendingFrames--
+      renderer.render(scene, camera)
     }
     return
   }

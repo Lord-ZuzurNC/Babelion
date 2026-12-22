@@ -41,13 +41,17 @@ dialog.phone {
   width: min(346px, 91vw); color: var(--primary); font: 16px/1.35 monospace;
 }
 dialog::backdrop { background: #07070b40; }
-.phone::before {
-  content: ""; position: absolute; z-index: -1; right: -102px; bottom: -76px;
-  width: 235px; height: 245px; transform: rotate(-37deg);
+/* One arm, shared with the exit scene (#exit i). The steps are in px and the pivot is fixed, so the
+   sleeve lengthens past the screen edge without moving or stretching the wrist. --cut erodes it from the hand. */
+.phone::before, #exit i {
+  --cut: 0px;
+  content: ""; position: absolute; width: 235px; height: 645px;
+  transform-origin: 117.5px 122.5px; transform: rotate(-37deg);
   background: linear-gradient(90deg,#141b29 25%,#39455b 25% 63%,#273248 63% 82%,#141b29 82%);
-  clip-path: polygon(20% 0,74% 0,74% 12%,82% 12%,82% 26%,92% 26%,92% 52%,100% 52%,100% 100%,0 100%,0 45%,12% 45%,12% 18%,20% 18%);
+  clip-path: polygon(20% var(--cut),74% var(--cut),74% max(29.4px,var(--cut)),82% max(29.4px,var(--cut)),82% max(63.7px,var(--cut)),92% max(63.7px,var(--cut)),92% max(127.4px,var(--cut)),100% max(127.4px,var(--cut)),100% 100%,0 100%,0 max(110.25px,var(--cut)),12% max(110.25px,var(--cut)),12% max(44.1px,var(--cut)),20% max(44.1px,var(--cut)));
   box-shadow: inset 0 80px #966549, inset 0 91px #171922, inset 0 101px #b17c42;
 }
+.phone::before { z-index: -1; right: -102px; top: calc(100% - 169px); }
 .shell {
   max-height: 92dvh; overflow: auto; position: relative; padding: 22px 15px 12px 37px;
   background: repeating-linear-gradient(117deg,transparent 0 11px,#ffffff03 11px 13px),linear-gradient(115deg,#43444a,#292a30 38%,#191a20 75%,#35363b);

@@ -49,11 +49,11 @@ Beta 4 remains the latest published prerelease. This step is in progress and has
 - Lead four corridors from the atrium to four equal junctions. Each has five accesses (hall and four rooms) and one wall.
 - Pair rooms 0–1, 2–3 and so on without losing shelves. `::1` has no `::0` partner. Wings A and C are not linked.
 - Add a local phone plan, a foldable tablet plan, two facing panels at the atrium center, a prepared offline group palette and a tutorial reminder.
-- Exit with the phone Ø button, the fountain medallion or `Ø::` on a physical keyboard. Confirm first. Use short animations, or none when animations are off. The web client shows an end screen.
+- Exit with the phone Ø button, the fountain medallion or `Ø::` on a physical keyboard. Confirm first. The three routes are unchanged. Exit A is validated: the real phone floats, the fingerless arms come apart into letters (turquoise on Aleph, amber in the library), the screen shows Ø and then goes black. The world stays intact. With animations off, cut straight to the end. The web client shows an end screen.
 - In progress (A+C): draw the Aleph floor with discrete levels of detail (nearest mipmaps) and upscale the game image by whole-number factors only, with no smoothing.
 - Fix Ranger, held movement and moss.
 - Treat `scripts/perf/shimmer.mjs` as an experimental comparison outside production.
-- Check the layout, pairs, exit paths and the three fixes on touch and keyboard before publication.
+- Check the layout, pairs, exit paths and the three fixes on touch and keyboard before publication. `scripts/perf/orientation.mjs` covers cancelling, the immediate cut with animations off and the full exit sequence in normal motion.
 
 ### Codex reader · v0.2.0
 
