@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.1.0-beta.4](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.4).
+The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.5).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -23,7 +23,7 @@ The latest validated tag is [v0.1.0-beta.4](https://github.com/Lord-ZuzurNC/Babe
 | Identity and languages | v0.1.0-beta.2 | Prerelease | 01A arch and 02A lettering, transparent language transitions, six languages, keyboard navigation and a WebKit scene refresh fix. The AppImage defaults to sharp pixel rendering and respects WebKit overrides. |
 | First visit | v0.1.0-beta.3 | Prerelease | Optional fountain guide, offline phone tasks, route hints, GEO and favorites. [Packages](docs/GENESIS.md) |
 | Comfort | v0.1.0-beta.4 | Prerelease | Automatic ultrawide framing, motion, look controls, reticles and adaptive resolution. [Packages](docs/GENESIS.md) |
-| Orientation | v0.1.0-beta.5 | In progress | Four corridors and four equal junctions, paired rooms, local plan, exit and fixes. Not published. |
+| Orientation | v0.1.0-beta.5 | Prerelease | Four corridors and four equal junctions, paired rooms, local plan, exit, automatic rendering and fixes. [Packages](docs/GENESIS.md) |
 | Genesis | v0.1.0 | Planned | Stable installer and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
@@ -44,16 +44,14 @@ A beta 3 tester reported smooth gameplay but discomfort during movement, fast tu
 
 ### Orientation · v0.1.0-beta.5
 
-Beta 4 remains the latest published prerelease. This step is in progress and has no tag.
-
 - Lead four corridors from the atrium to four equal junctions. Each has five accesses (hall and four rooms) and one wall.
 - Pair rooms 0–1, 2–3 and so on without losing shelves. `::1` has no `::0` partner. Wings A and C are not linked.
-- Add a local phone plan, a foldable tablet plan, two facing panels at the atrium center, a prepared offline group palette and a tutorial reminder.
+- Add a local phone plan, a tablet plan that unfolds from the phone at any screen size, two facing panels at the atrium center, a prepared offline group palette and a guide step that asks the visitor to consult the map.
 - Exit with the phone Ø button, the fountain medallion or `Ø::` on a physical keyboard. Confirm first. The three routes are unchanged. Exit A is validated: the real phone floats, the fingerless arms come apart into letters (turquoise on Aleph, amber in the library), the screen shows Ø and then goes black. The world stays intact. With animations off, cut straight to the end. The web client shows an end screen.
-- In progress (A+C): draw the Aleph floor with discrete levels of detail (nearest mipmaps) and upscale the game image by whole-number factors only, with no smoothing.
+- Draw the Aleph floor with discrete levels of detail (nearest mipmaps) and, in Auto resolution only, upscale the game image by whole-number factors.
 - Fix Ranger, held movement and moss.
 - Treat `scripts/perf/shimmer.mjs` as an experimental comparison outside production.
-- Check the layout, pairs, exit paths and the three fixes on touch and keyboard before publication. `scripts/perf/orientation.mjs` covers cancelling, the immediate cut with animations off and the full exit sequence in normal motion.
+- Check the layout, pairs, exit paths and the three fixes on touch and keyboard. `scripts/perf/orientation.mjs` covers cancelling, the immediate cut with animations off and the full exit sequence in normal motion.
 
 ### Codex reader · v0.2.0
 

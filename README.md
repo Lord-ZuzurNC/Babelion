@@ -4,13 +4,13 @@ English · [Français](README_fr.md)
 
 Explore a vast 3D library in pixel art. Walk between shelves, take a door to a random room and save your favorite places on your in-game phone.
 
-## Play Genesis · v0.1.0-beta.4
+## Play Genesis · v0.1.0-beta.5
 
 **First visit?** At the fountain in Aleph, choose **Talk to the guide** then **Show me**. Follow the messages on your phone. You can pause, resume or leave the tour at any time.
 
 **1. Download the game for your PC.** You can play offline without an account or a server.
 
-[Windows 64-bit (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/Babelion_0.1.0-beta.4_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/Babelion_0.1.0-beta.4_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/Babelion_0.1.0-beta.4_amd64.AppImage)
+[Windows 64-bit (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/Babelion_0.1.0-beta.5_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/Babelion_0.1.0-beta.5_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/Babelion_0.1.0-beta.5_amd64.AppImage)
 
 On Windows, run the `.exe`. On Linux, open the `.deb` in your software installer or allow the AppImage to run in its file properties.
 
@@ -21,7 +21,7 @@ On Windows, run the `.exe`. On Linux, open the `.deb` in your software installer
 - **Existing server** — Enter the address your host gave you, such as `https://library.example.org`, then click **Test**.
 - **Your own server** — On a Linux PC, install the AMD64 server package alongside the game. Enter `http://127.0.0.1:8080` and click **Test**.
 
-Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/babelion-server_0.1.0-beta.4_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/babelion-server_0.1.0-beta.4_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.4/docker-compose.yml)
+Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/babelion-server_0.1.0-beta.5_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/babelion-server_0.1.0-beta.5_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/docker-compose.yml)
 
 **What works in this beta?** The test shows the server version and response time. You still play solo. You can pick up books, but reading and multiplayer are coming later.
 
@@ -42,7 +42,7 @@ For a Raspberry Pi running 64-bit Linux, choose the ARM64 server. By default, th
 
 Change the language under **Phone → Language**. The game remembers it on this device.
 
-**Linux AppImage.** Pixel art stays sharp by default with the WebKit DMA-BUF renderer disabled. If you see graphics issues or reduced performance, try `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.4_amd64.AppImage`. The DEB keeps the system default.
+**Linux AppImage.** Pixel art stays sharp by default with the WebKit DMA-BUF renderer disabled. If you see graphics issues or reduced performance, try `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.5_amd64.AppImage`. The DEB keeps the system default.
 
 > Everything that can be written has already been written.<br>
 > Everything that can be seen already exists.<br>
