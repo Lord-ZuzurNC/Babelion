@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { createScene } from 'game/scene.ts'
 import { guardian } from 'game/guardian.ts'
-import { verticalFov } from 'game/view.ts'
+import { verticalFov, renderSize } from 'game/view.ts'
 import { alephScale } from 'game/aleph.ts'
 
 const FPS = 30, FRAMES = 240, POS_STEP = 1 / 32
@@ -15,37 +15,19 @@ const progress = i => {
 }
 const snap = (v, q) => Math.round(v / q) * q
 
-// Mip chain by pure texel decimation (smoothing off): no averaging, no new colours.
-function nearestMips(texture) {
-  const levels = [texture.image]
-  for (let size = texture.image.width >> 1; size >= 1; size >>= 1) {
-    const canvas = document.createElement('canvas')
-    canvas.width = canvas.height = size
-    const ctx = canvas.getContext('2d')
-    ctx.imageSmoothingEnabled = false
-    ctx.drawImage(levels.at(-1), 0, 0, size, size)
-    levels.push(canvas)
-  }
-  texture.mipmaps = levels
-  texture.generateMipmaps = false
-  texture.minFilter = THREE.NearestMipmapNearestFilter
-  texture.needsUpdate = true
-}
-
 export function open(variant) {
-  const [w, h] = variant === 'integer' ? [384, 160] : [432, 180]
+  const lod = variant === 'lod' || variant === 'combo', whole = variant === 'integer' || variant === 'combo'
+  // Same sizing as the game for a 1536x640 CSS box at dpr 1: auto (pixels 0) = whole factor, else fixed 180 rows.
+  const { width: w, height: h } = renderSize(1536, 640, 1, whole ? 0 : 180)
   const renderer = new THREE.WebGLRenderer({ antialias: false })
   renderer.setPixelRatio(1)
   renderer.setSize(w, h, false)
   const gl = renderer.getContext()
-  const { scene, animate } = createScene(true)
+  const { scene, animate } = createScene(true, lod) // the game's own nearest mip chain, or none
   guardian(scene)
-  if (variant === 'lod') {
-    const floors = []
-    scene.traverse(o => { if (o.userData.floor) floors.push(o) })
-    if (!floors.length || floors.some(f => !f.material.map)) throw Error('floor map not found')
-    floors.forEach(f => nearestMips(f.material.map))
-  }
+  const floors = []
+  scene.traverse(o => { if (o.userData.floor) floors.push(o) })
+  if (!floors.length || floors.some(f => !f.material.map)) throw Error('floor map not found')
   const camera = new THREE.PerspectiveCamera(verticalFov(w / h, 0), w / h, .05, 32 * alephScale)
   const pixel = camera.fov * Math.PI / 180 / h // angle of one render pixel at screen centre
   const sync = new Uint8Array(4) // preallocated: readPixels forces the GPU to finish
@@ -64,6 +46,15 @@ export function open(variant) {
   const percentile = (v, p) => v[Math.ceil(v.length * p) - 1]
   return {
     width: w, height: h,
+    // Effective sizes after one real render: canvas, GL drawing buffer, floor mip chain as the scene built it.
+    proof() {
+      draw(0)
+      const el = renderer.domElement
+      if (!renderer.info.memory.textures) throw Error('no texture uploaded')
+      const mips = floors.map(f => f.material.map.mipmaps.map(m => m.width).join('/') || 'none')
+      return { canvas: `${el.width}x${el.height}`, buffer: `${gl.drawingBufferWidth}x${gl.drawingBufferHeight}`,
+        filter: [...new Set(floors.map(f => f.material.map.minFilter))].join('/'), mips: [...new Set(mips)].join('|') }
+    },
     shot(i) {
       draw(i)
       return renderer.domElement.toDataURL('image/png') // same task as render: buffer still valid

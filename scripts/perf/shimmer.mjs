@@ -1,4 +1,4 @@
-// Shimmer demo + bench of the real Aleph scene (createScene(true) + guardian). Page code: shimmer.js.
+// Shimmer demo + bench of the real Aleph scene (createScene(true, lod) + guardian). Page code: shimmer.js.
 //   PLAYWRIGHT_PATH=... node scripts/perf/shimmer.mjs [outDir=/tmp/babel6]
 // Pass 1: 240 native-size PNGs per variant. Pass 2: separate hot bench per variant (CSV on stdout).
 // Scale with nearest in ffmpeg (see end of file). Run from the repo root.
@@ -10,7 +10,8 @@ import assert from 'node:assert/strict'
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 const out = process.argv[2] || '/tmp/babel6'
-const variants = ['base', 'lod', 'stable', 'integer']
+const variants = ['base', 'lod', 'stable', 'integer', 'combo']
+const declared = v => (v === 'integer' || v === 'combo' ? '384x160' : '432x180')
 
 const bundle = await build({
   configFile: false, logLevel: 'error',
@@ -38,12 +39,23 @@ try {
     }
     await p.close()
   }
-  console.log('variant,size,calls,triangles,p50ms,p95ms,p99ms,totalMs')
+  console.log('variant,size,canvas,buffer,minFilter,floorMips,calls,triangles,p50ms,p95ms,p99ms,totalMs')
   for (const variant of variants) { // pass 2: bench, fresh page per variant
     const p = await fresh(variant)
+    const proof = await p.evaluate(() => window.view.proof())
+    const size = declared(variant)
+    assert.equal(proof.canvas, size) // declared == real canvas
+    assert.equal(proof.buffer, size) // == GL drawing buffer
+    if (variant === 'lod' || variant === 'combo') { // 1004 = NearestMipmapNearest, full chain down to 1
+      assert.equal(proof.filter, '1004')
+      assert.match(proof.mips, /^(\d+\/)+1$/)
+    } else { // 1003 = Nearest: createScene(true, false) really built no chain
+      assert.equal(proof.filter, '1003')
+      assert.equal(proof.mips, 'none')
+    }
     const [calls, triangles, ...ms] = await p.evaluate(() => window.view.bench())
-    assert([calls, triangles, ...ms].every(Number.isFinite))
-    console.log([variant, variant === 'integer' ? '384x160' : '432x180', calls, triangles,
+    assert([calls, triangles, ...ms].every(n => Number.isFinite(n) && n > 0)) // a blank or skipped render fails here
+    console.log([variant, size, proof.canvas, proof.buffer, proof.filter, proof.mips, calls, triangles,
       ...ms.map(n => n.toFixed(2))].join(','))
     await p.close()
   }
@@ -53,5 +65,5 @@ try {
 // ffmpeg (nearest, 1680x720 screen; 432x180 and 384x160 both land on 1536x640):
 //   base/lod/stable (x3.5556 non-integer):
 //     ffmpeg -framerate 30 -i /tmp/babel6/base/%04d.png -vf scale=1536:640:flags=neighbor,pad=1680:720:72:40 -pix_fmt yuv420p base.mp4
-//   integer (x4 exact):
+//   integer and combo (x4 exact):
 //     ffmpeg -framerate 30 -i /tmp/babel6/integer/%04d.png -vf scale=1536:640:flags=neighbor,pad=1680:720:72:40 -pix_fmt yuv420p integer.mp4

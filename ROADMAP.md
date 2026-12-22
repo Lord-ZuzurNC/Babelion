@@ -50,9 +50,21 @@ Beta 4 remains the latest published prerelease. This step is in progress and has
 - Pair rooms 0–1, 2–3 and so on without losing shelves. `::1` has no `::0` partner. Wings A and C are not linked.
 - Add a local phone plan, a foldable tablet plan, two facing panels at the atrium center, a prepared offline group palette and a tutorial reminder.
 - Exit with the phone Ø button, the fountain medallion or `Ø::` on a physical keyboard. Confirm first. Use short animations, or none when animations are off. The web client shows an end screen.
+- In progress (A+C): draw the Aleph floor with discrete levels of detail (nearest mipmaps) and upscale the game image by whole-number factors only, with no smoothing.
 - Fix Ranger, held movement and moss.
 - Treat `scripts/perf/shimmer.mjs` as an experimental comparison outside production.
 - Check the layout, pairs, exit paths and the three fixes on touch and keyboard before publication.
+
+### Codex reader · v0.2.0
+
+Documentation only for now. Page numbering and the mathematics in [CORE](docs/CORE.md) do not change. Present the book as spreads:
+
+- **Outer cover.** Covers 1 and 4 are each plain, with no pattern or text.
+- **Inside front cover.** The book title.
+- **Page 1.** Alone, with Next or Choose.
+- **Pages 2–3, then 3–4, up to 408–409.** Sliding double pages with Previous, Next and Choose.
+- **Page 410.** Alone, with Previous or Choose.
+- **Inside back cover.** The immutable pseudonym of the book's first reader, the discoverer. Network authority arrives later with Nexus.
 
 ## Milestones
 
@@ -62,8 +74,8 @@ Version 1.0 targets the first public demonstration of the complete text experien
 |---|---|---|
 | 0.1 Genesis | Local scene, lobby, six labeled arches, fountain, walking, basic phone, GEO, doors 0/1/5 and an [optional first visit](#optional-first-visit) | Complete mouse-only, keyboard and touch journeys. Restore the exact last location outside the lobby. Preserve position on error. Keep memory stable over 100 trips. Label unavailable social doors. |
 | 0.2 Codex | Rust/WASM text engine, reader and guided first page, FULL, import, export and inverse search | Exhaustive collision-free miniature, rank boundaries, isolated page 203, offline bookmark reopening and native/browser parity. |
-| 0.3 Nexus | Tokio node, sessions, presence, groups, chat, door 3 and identity | Two clients meet and separate. Reading survives outages. Verify chat cleanup, disconnection, zone changes and load up to 1,000 simulated clients. |
-| 0.4 Vestigia | Door 2, posts, likes, tags, annotations, routes, collections and visits | Demonstrate signing, hiding, ranking, deduplication and pagination of 3,200 traces concentrated on one page and then dispersed. |
+| 0.3 Nexus | Tokio node, sessions, presence, groups, chat, door 3 and identity | Two clients meet and separate. Reading survives outages. Verify chat cleanup, disconnection, zone changes and load up to 1,000 simulated clients. Animate only the avatar of a player who leaves voluntarily. Scramble the silhouette of one who disconnects by accident into pixels, with no blur. |
+| 0.4 Vestigia | Door 2, posts, likes, routes, collections and visits | Demonstrate signing, hiding, ranking, deduplication and pagination of 3,200 traces concentrated on one page and then dispersed. |
 | 0.5 Constellation | Door 4, full atlas, federation, Docker and recovery | Two participating nodes share a discovery, disconnect and converge without duplicates. Test density and 10,000 sessions where possible. |
 | Before 1.0.0 · Planetary identities | Publish the visual generator and its mathematical specification alongside the atlas | Verify deterministic reconstruction, compatibility of asset families, distribution and collision measurements, versioning and reference vectors. |
 | 1.0 Logos | Stable text world, all doors, PWA, published formats and protocol | Complete PRODUCT acceptance tests, save compatibility, documented hardware benchmarks and standalone reconstruction instructions. Publish deviations. |

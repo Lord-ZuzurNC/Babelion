@@ -87,7 +87,7 @@ Refresh every few seconds. Show what the counter covers, active sessions on the 
 
 Manual movement cancels automatic walking. Prioritize UI controls, then objects, then the floor. While typing, suppress world shortcuts, release the pointer and preserve Tab navigation. Provide explicit touch controls and a back button. The entire reference journey must work with a mouse alone.
 
-Each wall has five shelves of 32 books. Raycast against the shelf face and convert local coordinates to row and column. Test edges and gaps. Animate only the selected volume. Read, turn pages, jump to a page, copy the bookmark and put the book back. Other players retain access to the book.
+Each wall has five shelves of 32 books. Raycast against the shelf face and convert local coordinates to row and column. Test edges and gaps. Animate only the selected volume. Read, turn pages, jump to a page, copy the bookmark and put the book back. Other players retain access to the book. See the [Codex reader](ROADMAP.md#codex-reader--v020) for spreads and covers.
 
 Aim for quiet, brutalist PS1 architecture. Use simulated light, 32–128 px textures and nearest filtering. Disable antialiasing, dynamic shadows and computed reflections. Render internally at 160 × 90 at 16:9, adapting the width to the viewport, upscale with visible pixels and keep the interface and reading view at native resolution. Start with a 20–40 m view distance. See [DESIGN.md](DESIGN.md) for color and typography.
 
@@ -111,7 +111,7 @@ Support offline solo play after PWA installation, connected clients and voluntar
 | 15 | State flags | 1 |
 | 16 | Wrapping sequence number | 2 |
 
-Send at 10 Hz while moving and interpolate on the client. Validate sessions, local bounds, sequence rollover, speed and zone transitions. Replace stale positions before sending under congestion. Preserve reliable group and arrival events. Route by BLAKE3 of the versioned canonical location and verify the reference on conflict. Avoid repeatedly sending long coordinates.
+Send at 10 Hz while moving and interpolate on the client. Validate sessions, local bounds, sequence rollover, speed and zone transitions. Animate only the avatar when a player leaves voluntarily. Scramble the silhouette into pixels, with no blur, after an accidental disconnection. Replace stale positions before sending under congestion. Preserve reliable group and arrival events. Route by BLAKE3 of the versioned canonical location and verify the reference on conflict. Avoid repeatedly sending long coordinates.
 
 Start with the current room and reachable rooms ahead, behind, above and below. Adapt to junction connectivity. On the client, filter by distance, view, portals and remaining occlusion. Distant group members may share coarse indicators with consent. Favor one logical lobby. Test 16 priority neighbors at 10 Hz, the next 16 at 5 Hz, 64 at 1 Hz and aggregate silhouettes farther away. Never present these silhouettes as exact positions. Add instances only if measurements require them and keep friends together.
 
@@ -137,8 +137,6 @@ Recognize only validated destinations. Display plain text without interpreting H
 | Collection | `@username/&&name` | Read items in `+` order or visit the originals |
 
 Store structured lists, escape separators on export and bind objects to author keys. A community collection has an owner and authorized contributors. Show unavailable stops and allow skipping. Personal favorites stay local until explicitly published. Deduplicate likes by identity and object and allow withdrawal. Filter the atlas by popularity, dates, visits, comments, distance from origin or friends. Define distance before enabling that ranking.
-
-A margin annotation contains one word with a proposed 24-byte UTF-8 budget. Display eight annotations and open the full list on the phone. A tag has two rows of three words from a versioned dictionary of 4,096 entries, requiring 72 bits. Store surface, coordinates and rotation. Allow floors, walls and shelf supports. Exclude books, doors and controls. Limit tags per surface and load nearby tags only.
 
 Estimate 192 raw bytes per trace including compact reference and signature. 3,200 traces require 614,400 bytes regardless of distribution. Measure indexes, replication and deduplicated full addresses separately. Paginate dense areas. A digest alone cannot recover a destination.
 

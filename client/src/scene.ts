@@ -54,7 +54,25 @@ function portalMaterial(i?: number, closed = false) {
   return new THREE.MeshBasicMaterial({ map, alphaTest: .5, fog: false })
 }
 
-export function createScene(lobby: boolean) {
+// Mip chain by pure texel decimation (smoothing off): distant floor picks a coarser level, no averaging, no new colours.
+function nearestMips(map: THREE.CanvasTexture) {
+  const canvas = map.image as HTMLCanvasElement
+  const levels = [canvas]
+  for (let size = canvas.width >> 1; size >= 1; size >>= 1) {
+    const level = document.createElement('canvas')
+    level.width = level.height = size
+    const ctx = level.getContext('2d')!
+    ctx.imageSmoothingEnabled = false
+    ctx.drawImage(levels.at(-1)!, 0, 0, size, size)
+    levels.push(level)
+  }
+  map.mipmaps = levels
+  map.minFilter = THREE.NearestMipmapNearestFilter
+  map.needsUpdate = true
+}
+
+// `mips` only affects the Aleph floor; pass false to bench it without LOD.
+export function createScene(lobby: boolean, mips = true) {
   const scene = new THREE.Scene()
   let gold = 0xffcc69, stone = 0x385174, shadow = 0x101931
   if (lobby) scene.scale.setScalar(alephScale)
@@ -111,6 +129,7 @@ export function createScene(lobby: boolean) {
   })
   paving.wrapS = paving.wrapT = THREE.RepeatWrapping
   if (!lobby) paving.repeat.set(2, 2)
+  else if (mips) nearestMips(paving)
   const floor = new THREE.Mesh(new THREE.CircleGeometry(16 / Math.sqrt(3), 6),
     new THREE.MeshBasicMaterial({ map: paving, color: 0xb6d6ff }))
   floor.rotation.x = -Math.PI / 2

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { controls } from '../src/controls.ts'
-import { renderHeight, turnScale, verticalFov } from '../src/view.ts'
+import { renderHeight, renderSize, turnScale, verticalFov } from '../src/view.ts'
 
 test('auto preserves 68 degrees through 16:9 and bounds ultrawide horizontal FOV', () => {
   for (const aspect of [9 / 16, 1, 16 / 9]) assert.equal(verticalFov(aspect, 0), 68)
@@ -20,6 +20,28 @@ test('height tiers and explicit resolution are independent of aspect', () => {
       assert.equal(renderHeight(width, height, 0), expected)
       for (const manual of [90, 135, 180]) assert.equal(renderHeight(width, height, manual), manual)
     }
+  }
+})
+
+test('auto resolution is a whole divisor of the physical pixels, nearest to the tier', () => {
+  const key = ({ width, height, scale }: { width: number, height: number, scale: number }) => [width, height, scale]
+  assert.deepEqual(key(renderSize(1680, 720, 1, 0)), [420, 180, 4])
+  assert.deepEqual(key(renderSize(1536, 640, 1, 0)), [384, 160, 4])
+  assert.deepEqual(key(renderSize(840, 360, 1, 0)), [210, 90, 4]) // small box keeps the 90p tier
+  assert.deepEqual(key(renderSize(1536, 640, 2, 0)), [438, 182, 3.5]) // DPR 2: 3072×1280 physical, factor 7
+  assert.deepEqual(key(renderSize(1000, 600, 1.5, 0)), [300, 180, 5 / 1.5]) // 1500×900 physical, factor 5
+  for (const [w, h, dpr] of [[1920, 1080, 1], [1366, 768, 1], [390, 844, 3], [915, 412, 2.625], [3440, 1440, 1.25]]) {
+    const { width, height, scale } = renderSize(w, h, dpr, 0)
+    const factor = scale * dpr
+    assert(Math.abs(factor - Math.round(factor)) < 1e-9 && factor >= 1)
+    assert(width * scale <= w + 1e-9 && height * scale <= h + 1e-9) // fits the box
+    assert(w - width * scale < 2 * scale + 1e-9 && h - height * scale < 2 * scale + 1e-9) // margin under one step per side
+  }
+})
+
+test('an explicit resolution keeps its exact height and the box aspect', () => {
+  for (const pixels of [90, 135, 180]) {
+    assert.deepEqual(renderSize(1680, 720, 2, pixels), { width: pixels * 7 / 3, height: pixels, scale: 0 })
   }
 })
 

@@ -1,5 +1,5 @@
 import { comfort, setupComfort } from './comfort.ts'
-import { verticalFov, renderHeight } from './view.ts'
+import { verticalFov, renderSize } from './view.ts'
 import './comfort.css'
 import { guardian } from './guardian.ts'
 import { setupGuide } from './guide.ts'
@@ -67,12 +67,14 @@ let pendingFrames = 1
 const lamp = setupLamp(room, () => { pendingFrames ||= 1 })
 function resize() {
   pendingFrames ||= 1
-  const aspect = canvas.clientWidth / canvas.clientHeight
-  camera.aspect = aspect
-  camera.fov = verticalFov(aspect, comfort.fov)
+  const { clientWidth, clientHeight } = canvas // the box follows the viewport; only its padding changes below
+  const { width, height, scale } = renderSize(clientWidth, clientHeight, devicePixelRatio, comfort.pixels)
+  camera.aspect = width / height
+  camera.fov = verticalFov(camera.aspect, comfort.fov)
   camera.updateProjectionMatrix()
-  const height = renderHeight(canvas.clientWidth, canvas.clientHeight, comfort.pixels)
-  renderer.setSize(Math.round(height * aspect), height, false)
+  renderer.setSize(width, height, false)
+  // Centre the buffer on whole device pixels; the leftover is a margin of under one pixel step per side.
+  canvas.style.padding = scale ? `${(clientHeight - height * scale) / 2}px ${(clientWidth - width * scale) / 2}px` : ''
 }
 const settings = setupComfort(resize)
 resize()
