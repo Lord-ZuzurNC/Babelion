@@ -82,7 +82,9 @@ nav b { display: block; font: 26px/30px monospace; }
 .rail button, #pad button { background: #292a2e; border: 2px outset #444349; box-shadow: 0 3px #09090c; }
 .rail button { flex: 1; min-width: 0; font-size: clamp(12px, 3.45vw, 14px); }
 #mark { font: bold 28px/1 monospace; letter-spacing: 3px; }
-#apps { overflow: hidden; max-height: 480px; }
+#apps { overflow: hidden; max-height: 640px; }
+nav button[hidden] { display: none; }
+#quit { font: bold 26px/30px monospace; }
 #apps:has(details[open]) { max-height: none; }
 .dial #apps, .dial #apps:has(details[open]) { max-height: 0; }
 #pad { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; overflow: hidden; max-height: 0; margin: 0; }

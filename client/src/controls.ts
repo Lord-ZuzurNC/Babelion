@@ -9,8 +9,24 @@ const walls = Array.from({ length: 6 }, (_, i) => ({
 const radius = basinRadius + .3
 type Point = { x: number, z: number }
 
-function constrain(point: Point, lobby: boolean, zone?: string) {
+// Atrium map walls: x=±2 (.30 deep), z in ±1.2, grown by the avatar radius .3.
+const atriumHalfX = .15 + .3, atriumHalfZ = 1.2 + .3
+
+// Push a point out of the nearest side, choosing the side `prev` came from so fast steps never tunnel.
+function atriumWalls(point: Point, prev: Point) {
+  for (const cx of [-2, 2]) {
+    if (Math.abs(point.x - cx) >= atriumHalfX || Math.abs(point.z) >= atriumHalfZ) continue
+    const outX = Math.abs(prev.x - cx) >= atriumHalfX, outZ = Math.abs(prev.z) >= atriumHalfZ
+    const sx = (outX ? prev.x : point.x) < cx ? -1 : 1, sz = (outZ ? prev.z : point.z) < 0 ? -1 : 1
+    const mx = cx + sx * atriumHalfX - point.x, mz = sz * atriumHalfZ - point.z
+    if (outX !== outZ ? outX : Math.abs(mx) <= Math.abs(mz)) point.x += mx
+    else point.z += mz
+  }
+}
+
+function constrain(point: Point, lobby: boolean, zone: string | undefined, prev: Point) {
   if (zone?.startsWith('Couloir')) point.x = Math.max(-2.44, Math.min(2.44, point.x))
+  if (zone === 'Atrium') atriumWalls(point, prev)
   if (zone === 'Escalier' || zone === 'Ascenseur') {
     point.x = Math.max(-3.2, Math.min(3.2, point.x))
     point.z = Math.max(4.3, point.z)
@@ -54,8 +70,8 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
   let dragging = false
   let dx = 0, dy = 0
 
-  function reset() {
-    keys.clear()
+  function reset(preserveKeys = false) {
+    if (!preserveKeys) keys.clear()
     pointer = target = undefined
     dx = dy = 0
   }
@@ -66,7 +82,7 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
     if (key !== 'shift') target = undefined
   }
 
-  window.addEventListener('blur', reset)
+  window.addEventListener('blur', () => reset())
   window.addEventListener('keydown', event => {
     if (paused() || event.ctrlKey || event.altKey || event.metaKey) return
     const key = actionFor(event.key.toLowerCase())
@@ -120,6 +136,7 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
     const right = held('d') - held('a')
     const lobby = pose.geo === 0n
     const speed = held('shift') ? 6 : 3
+    const before = { x: pose.x, z: pose.z }
     if (forward || right) {
       target = undefined
       const sin = Math.sin(pose.yaw), cos = Math.cos(pose.yaw)
@@ -135,7 +152,7 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
         pose.z += z * correction
       }
     } else if (target) {
-      constrain(target, lobby, pose.zone)
+      constrain(target, lobby, pose.zone, pose)
       const x = target.x - pose.x, z = target.z - pose.z
       const distance = Math.hypot(x, z)
       if (distance <= speed * dt) {
@@ -157,7 +174,9 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
         }
       }
     } else return
-    constrain(pose, lobby, pose.zone)
+    constrain(pose, lobby, pose.zone, before)
+    // A click target behind a map wall would push forever: stop once the wall absorbs the stride.
+    if (target && pose.zone === 'Atrium' && Math.hypot(pose.x - before.x, pose.z - before.z) < .05 * speed * dt) target = undefined
   }
 
   return { step, walk(x: number, z: number) { target = { x, z } }, reset, press }

@@ -163,6 +163,8 @@ export function createScene(lobby: boolean) {
   }
   const plane = new THREE.PlaneGeometry(3.2, 4.4)
   const passageMaterial = lobby ? null : portalMaterial()
+  // Instance range and mesh of each lobby portal, for the exit collapse.
+  const portals: { door: THREE.Mesh, start: number, end: number }[] = []
   for (let i = 0; i < 6; i++) {
     pivot.rotation.y = -i * turn
     pivot.updateMatrix()
@@ -216,12 +218,15 @@ export function createScene(lobby: boolean) {
     if (lobby) {
       arch(i < 2 || i === 5)
       suspend(base, door)
+      portals.push({ door, start: base, end: count })
     }
     pivot.position.set(0, 0, 0)
   }
 
-  let animate
+  let animate: ReturnType<typeof fountain> | undefined
+  let collapse: ((progress: number) => void) | undefined
   if (lobby) {
+    const pools: THREE.MeshBasicMaterial[] = []
     const water = texture(ctx => {
       ctx.fillStyle = '#15ced2'
       ctx.fillRect(0, 0, 128, 128)
@@ -239,6 +244,7 @@ export function createScene(lobby: boolean) {
     ] as const) {
       const part = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 6, 1, false, Math.PI / 6),
         color === 0xffffff ? new THREE.MeshBasicMaterial({ map: water }) : new THREE.MeshLambertMaterial({ color }))
+      if (color === 0xffffff) pools.push(part.material as THREE.MeshBasicMaterial)
       part.position.y = y
       if (y >= .59) part.rotation.y = face
       if (y > 1) {
@@ -246,10 +252,70 @@ export function createScene(lobby: boolean) {
         tower.add(part)
       } else scene.add(part)
     }
-    animate = fountain(scene, water, face, gold, tower, (time, amplitude) => {
+    const stream = fountain(scene, water, face, gold, tower, (time, amplitude) => {
       for (const move of floats) move(time, amplitude)
       upload(masonry.instanceMatrix, masonry.count)
     })
+    animate = stream
+
+    // Quit medallion, an upright basalt disc with a gold rim and a big gold Ø, one draw, facing the arrival.
+    // The raycast reads userData.quit.
+    const sign = texture(ctx => {
+      ctx.fillStyle = '#101931'
+      ctx.beginPath()
+      ctx.arc(64, 64, 64, 0, 2 * Math.PI)
+      ctx.fill()
+      ctx.strokeStyle = '#ffcc69'
+      ctx.lineWidth = 8
+      ctx.beginPath()
+      ctx.arc(64, 64, 58, 0, 2 * Math.PI)
+      ctx.stroke()
+      ctx.lineWidth = 12
+      ctx.beginPath()
+      ctx.arc(64, 64, 34, 0, 2 * Math.PI)
+      ctx.stroke()
+      ctx.beginPath()
+      ctx.moveTo(32, 96)
+      ctx.lineTo(96, 32)
+      ctx.stroke()
+    })
+    const quit = new THREE.Mesh(new THREE.CircleGeometry(.3, 32), new THREE.MeshBasicMaterial({ map: sign }))
+    quit.position.set(-.22, .65, 1.42)
+    quit.rotation.y = -.44
+    quit.userData.quit = true
+    scene.add(quit)
+
+    // Exit collapse, a pure function of progress (0..1): portals go dark then fall one after another
+    // (0-.45), the water darkens and the jets stop (.45-.55), the monolith stone falls (.55-.75).
+    const rest = new Float32Array(portals.reduce((n, p) => n + p.end - p.start + 1, 0))
+    let taken = false
+    const clamp = (x: number) => Math.min(1, Math.max(0, x))
+    collapse = progress => {
+      const data = masonry.instanceMatrix.array
+      let n = 0
+      // Resting heights include the last drift, captured once, so nothing jumps.
+      if (!taken) {
+        taken = true
+        for (const { door, start, end } of portals) {
+          rest[n++] = door.position.y
+          for (let k = start; k < end; k++) rest[n++] = data[k * 16 + 13]
+        }
+        n = 0
+      }
+      for (let i = 0; i < portals.length; i++) {
+        const { door, start, end } = portals[i]
+        const t = progress - i * .05
+        const drop = clamp((t - .07) / .13)
+        const dy = -80 * drop * drop
+        ;(door.material as THREE.MeshBasicMaterial).color.setScalar(1 - clamp(t / .07))
+        door.position.y = rest[n++] + dy
+        for (let k = start; k < end; k++) data[k * 16 + 13] = rest[n++] + dy
+      }
+      const dim = clamp((progress - .45) / .1)
+      for (const pool of pools) pool.color.setScalar(1 - .85 * dim)
+      stream.collapse(dim, clamp((progress - .55) / .2))
+      upload(masonry.instanceMatrix, masonry.count)
+    }
   }
 
   // Shift only the gallery batch during a lift ride. The slab stays under the camera.
@@ -402,12 +468,6 @@ export function createScene(lobby: boolean) {
           box(side * 4.2, y, -7.7, .56, .13, .5, gold)
         }
       }
-      if (mood === 'ruin') {
-        for (let n = 0; n < 8; n++) {
-          const wear = (variant >>> (n * 3 + i)) % 9
-          box(-3.5 + n, height - 1 - wear * .13, -7.43, .14 + wear * .06, .8 + wear * .26, .12, 0x455433)
-        }
-      }
       if (zone) {
         for (const side of [-1, 1]) {
           box(side * 3.3, height / 2, -7.62, .55, height, .5, stone)
@@ -434,6 +494,11 @@ export function createScene(lobby: boolean) {
         continue
       }
       if (zone) continue
+      // ::1 has no partner on side 2: a plain sealed wall, no shelves (keeps 640 books).
+      if (geo === 1n && i === 2) {
+        box(0, height / 2, -7.93, 7.8, height - .4, .16, shadow)
+        continue
+      }
       const pitch = (height - 1.1) / 5
       box(0, height / 2, -7.93, 7.8, height - .4, .16, shadow)
       for (let row = 0; row <= 5; row++) {
@@ -450,19 +515,20 @@ export function createScene(lobby: boolean) {
           box(x, base + h - .12, z + .16, .17, .08, .025, gold)
         }
       }
+      // Edge ornaments stay outside the shelf span (|x| > 3.83) so no book is hidden.
       for (const side of [-1, 1]) {
-        const x = side * 3.74
+        const x = side * 4.05
         if (motif === 'arcade') {
           for (let j = 0; j < 5; j++) {
             const a = j * Math.PI / 10
-            box(side * (2.55 + 1.2 * Math.cos(a)), height - 2 + 1.2 * Math.sin(a), -7.48, .24, .42, .22, palette.wood, side * a)
+            box(side * (4.3 + .25 * Math.cos(a)), height - 2 + 1.2 * Math.sin(a), -7.62, .24, .42, .22, palette.wood, side * a)
           }
         } else if (motif === 'spire') {
-          box(x, height / 2, -7.55, .24, height, .24, gold)
-          box(x, height - .7, -7.5, .6, .6, .3, gold, Math.PI / 4)
+          box(x, height / 2, -7.7, .24, height, .24, gold)
+          box(side * 4.15, height - .7, -7.65, .4, .4, .3, gold, Math.PI / 4)
         } else {
-          box(x, height / 2, -7.55, .3, height, .25, stone)
-          box(x, height - 1, -7.48, .84, .34, .23, gold)
+          box(x, height / 2, -7.7, .3, height, .25, stone)
+          box(side * 4.22, height - 1, -7.62, .7, .34, .23, gold)
         }
       }
     }
@@ -494,5 +560,5 @@ export function createScene(lobby: boolean) {
     // Each spine and its gold trim share one book number.
     if (row >= 0) return row * 32 + Math.floor((id - shelves[row]) / 2) + 1
   }
-  return { scene, configure, animate, bookAt, masonry, slab }
+  return { scene, configure, animate, collapse, bookAt, masonry, slab }
 }

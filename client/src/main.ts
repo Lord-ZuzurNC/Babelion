@@ -19,6 +19,9 @@ import { changeFloor, level, destination, exits, threshold, type Exit } from './
 import { formatGeo, parseGeo, randomGeo, travel, type Pose, type State } from './geo.ts'
 import { createScene } from './scene.ts'
 import { controls } from './controls.ts'
+import { setupAtlas } from './atlas.ts'
+import './atlas.css'
+import { setupExit } from './exit.ts'
 
 const canvas = document.querySelector<HTMLCanvasElement>('canvas.world')!
 const dialog = document.querySelector<HTMLDialogElement>('dialog.phone')!
@@ -51,7 +54,7 @@ function failed(key: string, again: () => void) {
 }
 const renderer = new WebGLRenderer({ canvas })
 const camera = new PerspectiveCamera(68, 1, 0.05, 32 * alephScale)
-const { scene: lobby, animate } = createScene(true)
+const { scene: lobby, animate, collapse } = createScene(true)
 const keeper = guardian(lobby)
 const { scene: room, configure, bookAt, masonry, slab } = createScene(false)
 let displayed = 0n, displayedZone: string | undefined
@@ -98,7 +101,7 @@ down.onclick = () => ride(level(state.current.geo) - 1n)
 
 const zones: Record<string, string> = {
   Ascenseur: 'wLift', Escalier: 'wStairs', Atrium: 'wAtrium',
-  Couloir: 'wHall', Carrefour: 'wJunction', Vestibule: 'wVestibule',
+  Couloir: 'wHall', Carrefour: 'wJunction',
 }
 function zoneName(zone: string) {
   const [name, wing] = zone.split(' ')
@@ -116,7 +119,6 @@ function describe() {
   if (!panel.hidden) keys.forEach((button, i) => { button.disabled = BigInt(i) === n })
   location.textContent = zone ? t('wFloor', { zone: zoneName(zone), floor: n.toString(16).toUpperCase() })
     : geo === 0n ? 'ℵ Aleph · ::' : formatGeo(geo)
-  document.querySelector<HTMLElement>('#counter')!.hidden = scene !== lobby
   if (scene === room) {
     for (const { door, label } of labels) {
       if (door.parent !== room) continue
@@ -129,6 +131,7 @@ function describe() {
       else label.textContent = t(zone ? 'wRoom' : door.userData.label) + ' · ' + next.toString(16)
     }
   }
+  atlas.sync()
 }
 
 function error(key: string) {
@@ -136,6 +139,8 @@ function error(key: string) {
 }
 
 function go(address: string, source: Action = 'arrive') {
+  if (exit.active) return
+  if (source === 'dial' && /^[Øø]::$/.test(address)) return document.querySelector('dialog[open]:not(.phone)') ? undefined : exit.ask()
   const parsed = parseGeo(address)
   if (source === 'dial' && guide.active === 'dial' && parsed?.kind !== 'geo' && address !== '*' && address !== '~') return error('gTip')
   if (parsed?.kind === 'path') return error('wAtlas')
@@ -208,7 +213,7 @@ function stopJump() {
 window.addEventListener('pointerdown', stopJump, true)
 window.addEventListener('keydown', stopJump, true)
 reducedMotion.addEventListener('change', stopJump)
-function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect, source: Action = 'arrive') {
+function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect, source: Action = 'arrive', walking = false) {
   stopJump()
   const next = typeof target === 'object'
     ? { current: 'geo' in target ? target : destination(state.current.geo, target), last: { ...state.current } }
@@ -246,7 +251,7 @@ function arrive(target: Pose | bigint | '~' | Exit, effect?: Effect, source: Act
       dialog.inert = true
     }
   }
-  movement.reset()
+  movement.reset(walking)
   dialog.close()
   canvas.focus()
   describe()
@@ -305,10 +310,12 @@ const ray = new Raycaster()
 const screen = new Vector2()
 function interact(x: number, y: number) {
   ray.setFromCamera(screen.set(2 * x / canvas.clientWidth - 1, 1 - 2 * y / canvas.clientHeight), camera)
-  if (riding) return
+  if (riding || exit.active) return
   const hit = ray.intersectObjects(scene.children)[0]
   if (!hit) return
   if (hit.object === keeper) return guide.talkToGuide()
+  if (hit.object.userData.quit) return exit.ask()
+  if (atlas.boards.some(board => board === hit.object)) return atlas.openFull()
   const { door, floor } = hit.object.userData
   if (floor) return movement.walk(hit.point.x, hit.point.z)
   if (door === undefined) {
@@ -341,6 +348,13 @@ function back() {
   else openPhone()
 }
 const movement = controls(canvas, interact, back, comfort)
+const exit = setupExit(() => scene === lobby, () => {
+  stopJump()
+  movement.reset()
+  dialog.close()
+  // The lamp is already off: draw the room once more so the dark frame is not stale.
+  if (scene === room) renderer.render(room, camera)
+})
 setupBindings(document.querySelector('#keys')!)
 setupTouch(movement.press)
 
@@ -354,7 +368,7 @@ const wake = setupPhone(dialog, input, go, (address, removed) => {
 })
 function openPhone() {
   stopJump()
-  if (riding) return
+  if (riding || exit.active) return
   say(status)
   if (!book.hidden && !hand(true)) return error('wFree')
   take.hidden = scene === lobby || !!state.current.zone
@@ -370,6 +384,7 @@ function openPhone() {
 }
 document.querySelector('#back')!.addEventListener('click', back)
 const phoneButton = document.querySelector<HTMLButtonElement>('#phone')!
+document.querySelector('#quit')!.addEventListener('click', exit.ask)
 phoneButton.addEventListener('click', openPhone)
 document.querySelector('#close')!.addEventListener('click', () => dialog.close())
 input.form!.onsubmit = event => {
@@ -380,7 +395,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-target]
   button.onclick = () => go(button.dataset.target!)
 }
 window.addEventListener('keydown', event => {
-  if (settings.open || failure.open || dialog.open || lift.open || riding || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
+  if (settings.open || document.querySelector('dialog[open]') || riding || exit.active || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return
   const world = document.activeElement === document.body || document.activeElement === canvas
   if (!shaft.hidden && !up.hidden && event.key === 'PageUp') up.click()
   else if (!shaft.hidden && !up.hidden && event.key === 'PageDown') down.click()
@@ -404,6 +419,8 @@ const labels = [...lobby.children, ...room.children].filter(object => object.use
   document.body.append(label)
   return { door, label }
 })
+const atlas = setupAtlas(() => state.current, () => guide.act('map'), zoneName)
+room.add(...atlas.boards)
 function refreshLanguage() {
   for (const { door, label } of labels) {
     if (door.parent === lobby) label.textContent = t(door.userData.label)
@@ -428,6 +445,15 @@ renderer.setAnimationLoop(now => {
     riding(now)
     return
   }
+  if (exit.active) {
+    const p = exit.tick(now)
+    previous = now
+    if (scene === lobby && p < 1) {
+      collapse!(Math.min(1, p / .75))
+      renderer.render(lobby, camera)
+    }
+    return
+  }
   let pose = state.current
   const { x, z } = pose
   if (!dialog.open) movement.step(pose, Math.min(0.05, (now - previous) / 1000))
@@ -435,7 +461,7 @@ renderer.setAnimationLoop(now => {
   if (scene === room && (pose.x !== x || pose.z !== z) && pose.x ** 2 + pose.z ** 2 >= 49) {
     const path = threshold(pose)
     if (path) {
-      arrive(path)
+      arrive(path, undefined, 'arrive', true)
       pose = state.current
     }
   }
@@ -456,12 +482,11 @@ renderer.setAnimationLoop(now => {
   if (updateRoute) {
     updateRoute = false
     const routes = scene === room && guide.active ? exits(pose.geo, pose.zone) : undefined
-    const fork = routes && typeof routes.get(3)?.to === 'string'
     for (const { door, label } of labels) {
       const side = door.userData.door
       const next = routes?.get(side)?.to
       label.classList.toggle('guided', door.parent === scene &&
-        guidedExit(guide.active, pose.zone, side, next, guide.entry, fork || typeof routes?.get(2)?.to === 'string'))
+        guidedExit(guide.active, pose.zone, side, next, guide.entry))
     }
   }
   let direction = ''

@@ -23,6 +23,7 @@ The latest validated tag is [v0.1.0-beta.4](https://github.com/Lord-ZuzurNC/Babe
 | Identity and languages | v0.1.0-beta.2 | Prerelease | 01A arch and 02A lettering, transparent language transitions, six languages, keyboard navigation and a WebKit scene refresh fix. The AppImage defaults to sharp pixel rendering and respects WebKit overrides. |
 | First visit | v0.1.0-beta.3 | Prerelease | Optional fountain guide, offline phone tasks, route hints, GEO and favorites. [Packages](docs/GENESIS.md) |
 | Comfort | v0.1.0-beta.4 | Prerelease | Automatic ultrawide framing, motion, look controls, reticles and adaptive resolution. [Packages](docs/GENESIS.md) |
+| Orientation | v0.1.0-beta.5 | In progress | Four corridors and four equal junctions, paired rooms, local plan, exit and fixes. Not published. |
 | Genesis | v0.1.0 | Planned | Stable installer and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
@@ -40,6 +41,18 @@ A beta 3 tester reported smooth gameplay but discomfort during movement, fast tu
 - After language selection, preview no marker, a dot, the four dots of `::` and a cross. Offer ten colors and an optional contrasting edge. Keep these settings editable.
 - Adjust horizontal and vertical sensitivity independently. The optional rotation limit starts disabled and discards excess input without inertia.
 - Default to automatic 180p, with 135p or 90p for short windows. All three are also selectable. Keep display scaling separate from world generation and network traffic.
+
+### Orientation · v0.1.0-beta.5
+
+Beta 4 remains the latest published prerelease. This step is in progress and has no tag.
+
+- Lead four corridors from the atrium to four equal junctions. Each has five accesses (hall and four rooms) and one wall.
+- Pair rooms 0–1, 2–3 and so on without losing shelves. `::1` has no `::0` partner. Wings A and C are not linked.
+- Add a local phone plan, a foldable tablet plan, two facing panels at the atrium center, a prepared offline group palette and a tutorial reminder.
+- Exit with the phone Ø button, the fountain medallion or `Ø::` on a physical keyboard. Confirm first. Use short animations, or none when animations are off. The web client shows an end screen.
+- Fix Ranger, held movement and moss.
+- Treat `scripts/perf/shimmer.mjs` as an experimental comparison outside production.
+- Check the layout, pairs, exit paths and the three fixes on touch and keyboard before publication.
 
 ## Milestones
 

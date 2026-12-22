@@ -11,8 +11,8 @@ test('every passage is reciprocal and all rooms are reachable on each floor', ()
       const room = typeof id === 'bigint'
       const geo = room ? floor + id : first
       const paths = exits(geo, room ? undefined : id)
-      assert.equal(paths.size, room || id.startsWith('Couloir') ? 2 :
-        id === 'Atrium' ? 6 : id.startsWith('Vestibule') ? 4 : id.startsWith('Carrefour') ? 3 : 1)
+      assert.equal(paths.size, room ? (geo === 1n ? 1 : 2) : id.startsWith('Couloir') ? 2 :
+        id === 'Atrium' ? 6 : id.startsWith('Carrefour') ? (id === 'Carrefour A' && !floor ? 4 : 5) : 1)
       for (const [side, path] of paths) {
         assert.ok(side >= 0 && side < 6)
         const pose: Pose = destination(geo, path)
@@ -32,11 +32,12 @@ test('every passage is reciprocal and all rooms are reachable on each floor', ()
   }
 })
 
-test('the first room enters vestibule A and recall preserves the passage', () => {
+test('the first room enters carrefour A and recall preserves the passage', () => {
   const pose = destination(1n, exits(1n).get(3)!)
-  assert.equal(pose.zone, 'Vestibule A')
-  assert.equal(exits(15n).get(2)!.to, 'Carrefour D')
-  assert.equal(exits(16n).get(3)!.to, 'Vestibule A')
+  assert.equal(pose.zone, 'Carrefour A')
+  assert.equal(exits(1n).get(2), undefined)
+  assert.equal(exits(15n).get(2)!.to, 14n)
+  assert.equal(exits(16n).get(3)!.to, 'Carrefour A')
   const lobby = travel({ current: pose, last: null }, 0n)
   assert.deepEqual(travel(lobby, '~').current, pose)
   assert.equal(travel(lobby, pose.geo).current.zone, undefined)
@@ -44,11 +45,11 @@ test('the first room enters vestibule A and recall preserves the passage', () =>
 
 test('walk through the opening, never through the wall', () => {
   const pose = { x: 0, z: 7, geo: 1n, yaw: 0, pitch: 0 }
-  assert.equal(threshold(pose)?.to, 'Vestibule A')
+  assert.equal(threshold(pose)?.to, 'Carrefour A')
   assert.equal(threshold({ ...pose, z: 6.99 }), undefined)
   assert.equal(threshold({ ...pose, x: -1.4 }), undefined)
-  assert.equal(threshold({ ...pose, x: 1.39 })?.to, 'Vestibule A')
-  assert.equal(threshold({ ...pose, z: -7, zone: 'Couloir A' })?.to, 'Vestibule A')
+  assert.equal(threshold({ ...pose, x: 1.39 })?.to, 'Carrefour A')
+  assert.equal(threshold({ ...pose, z: -7, zone: 'Couloir A' })?.to, 'Carrefour A')
   for (const side of [0, 1, 2, 3, 4, 5]) {
     const angle = side * Math.PI / 3
     const x = 7.15 * Math.sin(angle), z = -7.15 * Math.cos(angle)

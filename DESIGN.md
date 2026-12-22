@@ -86,7 +86,10 @@ The seated guide wears an ivory hood at the edge of the fountain. Offer the invi
 
 After language selection, preview a dot, four points, a cross or no reticle against Aleph. Use the same shapes and contrasting outlines during play. Keep the game marker centered and transparent to input. The first screen directs visitors to Phone → Comfort for rotation limits. Default to gentle movement, respect system reduced motion and keep the settings available offline.
 
+Place two panels face to face at the center of the atrium, with the local plan on the phone and a foldable tablet on larger screens. Keep the group palette ready on the phone without implying a connection. Offer the tutorial reminder from the phone. Engrave a Ø medallion on the fountain and a Ø key on the phone for leaving. Both ask for confirmation.
 ## Do's and Don'ts
+
+Keep the exit transition to a short fade. With animations off, cut directly to the confirmation result. The web client ends on a plain screen.
 
 During a GEO jump, fold the phone and four quarters of the old view into the amber :: mark. Open onto the destination. Chance resolves the drawn address from left to right in a 4 × 4 grid of noisy fragments. Keep both effects near one second and let input dismiss them immediately.
 

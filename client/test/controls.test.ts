@@ -443,12 +443,64 @@ test('corridor walls stop movement and ground targets on both sides', () => {
   }
 })
 
-test('vestibules retain their full width', () => {
+test('crossroads retain their full width', () => {
   const { pose, step, click } = player()
-  Object.assign(pose, { zone: 'Vestibule A' })
+  Object.assign(pose, { zone: 'Carrefour A' })
   click(5, 0)
   for (let i = 0; i < 20; i++) step()
   assert.equal(pose.x, 5)
+})
+
+test('atrium map walls block a running avatar at dt=.1 from both sides and never tunnel', () => {
+  for (const sign of [-1, 1]) {
+    const { pose, step, press } = player()
+    Object.assign(pose, { zone: 'Atrium' })
+    press('shift', true)
+    press(sign > 0 ? 'd' : 'a', true)
+    for (let i = 0; i < 30; i++) step()
+    assert.ok(Math.abs(pose.x - sign * 1.55) < 1e-9)
+    Object.assign(pose, { x: sign * 3.5 })
+    press(sign > 0 ? 'd' : 'a', false)
+    press(sign > 0 ? 'a' : 'd', true)
+    for (let i = 0; i < 30; i++) step()
+    assert.ok(Math.abs(pose.x - sign * 2.45) < 1e-9)
+  }
+})
+
+test('atrium map walls let the avatar slide along them and keep the central axis free', () => {
+  const slide = player()
+  Object.assign(slide.pose, { zone: 'Atrium', x: 1.4 })
+  slide.press('w', true)
+  slide.press('d', true)
+  for (let i = 0; i < 5; i++) slide.step()
+  assert.ok(Math.abs(slide.pose.x - 1.55) < 1e-9)
+  assert.ok(slide.pose.z < -.5 && slide.pose.z > -1.5)
+  const axis = player(1n, 6)
+  Object.assign(axis.pose, { zone: 'Atrium' })
+  axis.press('shift', true)
+  axis.press('w', true)
+  for (let i = 0; i < 20; i++) axis.step()
+  assert.equal(axis.pose.x, 0)
+  assert.ok(Math.abs(axis.pose.z + 6) < 1e-9)
+  const door = player()
+  Object.assign(door.pose, { zone: 'Atrium' })
+  door.click(0, 3)
+  for (let i = 0; i < 20; i++) door.step()
+  assert.deepEqual([door.pose.x, door.pose.z], [0, 3])
+})
+
+test('atrium clicks behind or inside a map wall stop at its face without sticking', () => {
+  for (const x of [3, 2]) {
+    const { pose, step, click } = player()
+    Object.assign(pose, { zone: 'Atrium' })
+    click(x, 0)
+    for (let i = 0; i < 30; i++) step()
+    assert.ok(Math.abs(pose.x - 1.55) < 1e-9)
+    assert.equal(pose.z, 0)
+    click(-0.5, 2)
+    for (let i = 0; i < 30; i++) step()
+    assert.deepEqual([pose.x, pose.z], [-0.5, 2])
+  }
 })
 
 test('both shaft landings keep walkers on the slab and allow retreat', () => {
@@ -465,4 +517,32 @@ test('both shaft landings keep walkers on the slab and allow retreat', () => {
     for (let i = 0; i < 20; i++) step()
     assert.equal(pose.z, 7)
   }
+})
+
+test('reset(true) cancels target, pointer and deltas but keeps held keys until release or blur', () => {
+  const { key, press, pointer, click, reset, step, pose, keyboard } = player()
+  click(5, 0)
+  key('w')
+  pointer('pointerdown', 0, 0)
+  pointer('pointermove', 10, 0)
+  reset(true)
+  step()
+  assert.equal(pose.yaw, 0)
+  assert.ok(Math.abs(pose.z + 0.3) < 1e-9)
+  pointer('pointermove', 20, 0)
+  pointer('pointerup', 20, 0)
+  step()
+  assert.equal(pose.yaw, 0)
+  assert.ok(Math.abs(pose.z + 0.6) < 1e-9)
+  press('d', true)
+  reset(true)
+  key('w', false)
+  press('d', false)
+  step()
+  assert.ok(Math.abs(pose.z + 0.6) < 1e-9)
+  key('w')
+  reset(true)
+  keyboard.dispatchEvent(new Event('blur'))
+  step()
+  assert.ok(Math.abs(pose.z + 0.6) < 1e-9)
 })

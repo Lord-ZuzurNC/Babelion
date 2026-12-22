@@ -1,5 +1,17 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+// Only the bundled local page may close the app.
+#[tauri::command]
+fn quit_app(webview: tauri::Webview, app: tauri::AppHandle) -> Result<(), String> {
+    let url = webview.url().map_err(|e| e.to_string())?;
+    let local = url.scheme() == "tauri" || url.host_str() == Some("tauri.localhost");
+    if webview.label() != "main" || !local {
+        return Err("quit refused".into());
+    }
+    app.exit(0);
+    Ok(())
+}
+
 fn main() {
     // Set the WebKit default before starting any threads. AppRun sets APPDIR
     // both for a mounted AppImage and for its extracted directory.
@@ -13,6 +25,7 @@ fn main() {
     }
 
     tauri::Builder::default()
+        .invoke_handler(tauri::generate_handler![quit_app])
         .run(tauri::generate_context!())
         .expect("Babelion failed to start");
 }

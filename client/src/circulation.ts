@@ -14,21 +14,21 @@ function layout(first: bigint) {
   }
   for (const [i, wing] of ['A', 'B', 'C', 'D'].entries()) {
     const hall = 'Couloir ' + wing
-    const fork = (i % 2 ? 'Carrefour ' : 'Vestibule ') + wing
+    const fork = 'Carrefour ' + wing
     const start = BigInt(i * 4)
-    const end = start + 3n
     const head = start || first
     link('Atrium', [0, 1, 3, 4][i], hall, 3)
     link(hall, 0, fork, 3)
-    link(fork, 5, head, 3)
-    for (const n of [start, start + 1n, start + 2n]) {
-      if (n >= head) link(n, 2, n + 1n, 3)
+    for (let k = 0; k < 4; k++) {
+      if (start + BigInt(k) >= head) link(fork, [4, 5, 1, 2][k], start + BigInt(k), 3)
     }
-    link(end, 2, fork, 1)
+    // Rooms pair up on side 2; ::1 has no partner and is sealed by the renderer.
+    for (const n of [start, start + 2n]) {
+      if (n >= head) link(n, 2, n + 1n, 2)
+    }
   }
   link('Atrium', 2, 'Escalier', 3)
   link('Atrium', 5, 'Ascenseur', 3)
-  link('Vestibule A', 0, 'Vestibule C', 0)
   return graph
 }
 
