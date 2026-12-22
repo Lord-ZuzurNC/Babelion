@@ -147,6 +147,7 @@ function words() {
   }
   const context = document.createElement('canvas').getContext('2d')!
   for (const field of document.querySelectorAll<HTMLInputElement | HTMLSelectElement>('#geo:placeholder-shown, .shell select')) {
+    if (field.closest('details:not([open])')) continue
     const rect = field.getBoundingClientRect()
     const clip = field.closest('.shell')!.getBoundingClientRect()
     if (rect.width && rect.top >= clip.top && rect.bottom <= clip.bottom) {

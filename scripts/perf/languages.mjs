@@ -114,6 +114,8 @@ try {
       await page.click('#phone')
       await page.click('[data-target="~"]')
       assert.equal(await page.innerText('#message'), messages.fr.wNoRoom)
+      // At 960x540 #close can sit below .shell; a large window keeps it inside for the mask checks.
+      await page.setViewportSize({ width: 1920, height: 1080 })
       // Let focus-induced scrolling finish before testing the effect, which cancels on scroll.
       await page.focus('#language')
       await page.locator('#language').scrollIntoViewIfNeeded()
@@ -121,6 +123,26 @@ try {
       await page.keyboard.press('ArrowDown')
       assert.equal(await page.inputValue('#language'), 'de')
       await page.waitForSelector('dialog .noise:visible')
+      const masks = await page.evaluate(() => {
+        const close = document.querySelector('#close')
+        const node = [...close.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim())
+        const range = document.createRange()
+        range.selectNodeContents(node)
+        const text = range.getBoundingClientRect()
+        const copies = [...document.querySelectorAll('dialog > .noise')].filter(el => el.textContent === node.textContent.trim())
+        const box = copies[0]?.getBoundingClientRect()
+        const closed = [...document.querySelectorAll('details:not([open]) select')]
+        const noise = [...document.querySelectorAll('.noise')]
+        return {
+          muted: close.classList.contains('muted-word'),
+          copies: copies.length,
+          delta: box ? [box.left - text.left, box.top - text.top, box.width - text.width, box.height - text.height].map(Math.abs) : [],
+          closedMuted: closed.filter(el => el.classList.contains('muted-word')).length,
+          closedCopies: closed.filter(el => noise.some(n => n.textContent === el.selectedOptions[0]?.text)).length,
+        }
+      })
+      assert(masks.muted && masks.copies === 1 && masks.delta.length === 4 && masks.delta.every(d => d <= 1), JSON.stringify(masks))
+      assert(masks.closedMuted === 0 && masks.closedCopies === 0, JSON.stringify(masks))
       assert(await page.locator('.noise').evaluateAll(nodes => nodes.length > 0 && nodes.every(el => getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)')))
       await page.waitForSelector('.noise', { state: 'detached' })
       assert.equal(await page.innerText('#message'), messages.de.wNoRoom)
@@ -130,6 +152,7 @@ try {
       await page.waitForSelector('#motto')
       assert.equal(await page.innerText('#motto'), messages.de.motto)
       await page.waitForSelector('#motto .noise')
+      assert.equal(await page.locator('#motto .noise').evaluate(el => el.clientWidth), 1920)
       await page.waitForSelector('#location:not(:empty)')
       assert.equal(await page.getAttribute('html', 'lang'), 'de')
     }
