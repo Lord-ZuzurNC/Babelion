@@ -148,6 +148,7 @@
   "cFull": "Normal",
   "cOff": "Off",
   "cPixels": "Resolution",
+  "cDirectX": "Touch: drag right to look right",
   "cDirect": "Touch: drag down to look down",
   "cBlack": "Black",
   "cWhite": "White",
