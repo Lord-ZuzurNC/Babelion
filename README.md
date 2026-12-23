@@ -4,6 +4,9 @@ English · [Français](README_fr.md)
 
 Explore a vast 3D library in pixel art. Walk between shelves, take a door to a random room and save your favorite places on your in-game phone.
 
+<sub>Try it in your browser, no install: [latest stable](https://lord-zuzurnc.github.io/Babelion/) (beta 5 until the first stable release) · [beta preview](https://lord-zuzurnc.github.io/Babelion/beta/) (beta 6 preview until it ships, then the latest beta).</sub><br>
+<sub>Demo game data is temporary: reloading or closing the tab erases it. These demos cannot be installed as an app. The usual installs below are unchanged.</sub>
+
 ## Play Genesis · v0.1.0-beta.5
 
 **First visit?** At the fountain in Aleph, choose **Talk to the guide** then **Show me**. Follow the messages on your phone. You can pause, resume or leave the tour at any time.

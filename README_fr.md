@@ -4,6 +4,9 @@
 
 Explore une immense bibliothèque en 3D et en pixel art. Promène-toi entre les étagères, franchis une porte au hasard et garde tes salles préférées dans le téléphone du jeu.
 
+<sub>Essaie dans ton navigateur, sans installation : [dernière version stable](https://lord-zuzurnc.github.io/Babelion/) (bêta 5 en attendant la première version stable) · [aperçu bêta](https://lord-zuzurnc.github.io/Babelion/beta/) (aperçu de la bêta 6 jusqu’à sa publication, puis dernière bêta).</sub><br>
+<sub>Les données de jeu des démos sont temporaires : recharger ou fermer l’onglet les efface. Ces démos ne s’installent pas comme application. Les installations habituelles ci-dessous ne changent pas.</sub>
+
 ## Jouer à Genesis · v0.1.0-beta.5
 
 **Première visite ?** À la fontaine d’Aleph, choisis **Parler au guide** puis **Guide-moi**. Suis ses messages sur ton téléphone. Tu peux interrompre, reprendre ou quitter la visite à tout moment.

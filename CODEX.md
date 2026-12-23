@@ -36,6 +36,8 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Navigation (v0.0.12b).** Store 64 recent distinct canonical room GEO strings and named favorites in IndexedDB (babelion-navigation v1). Record only committed arrivals in reading rooms. Each list falls back to memory separately. Tested 70 rapid arrivals, two tabs, reload, denied storage, aborted writes and clipboard fallback. Native sharing was stubbed. All 35 places mutants were killed. Vite gzip estimate 153.27 kB. In Chromium software rendering, 100 warm round trips on a 390 × 844 touch viewport took 3.34 s (p50 33.3 ms, p95 35.7 ms, p99 36.8 ms). Forced-GC heap rose from 5.23 to 5.43 MB. Next, Performance (v0.0.13b).
 
+**GitHub Pages demos.** The Pages build artifact is `/site/` (git-ignored, never commit it). The root `https://lord-zuzurnc.github.io/Babelion/` serves the latest stable release, beta 5 until one exists. `/beta/` serves the beta 6 preview until it is published, then the latest beta. Demo game data is temporary (reload or close erases it) and the demos offer no PWA install. Regular installs are unaffected.
+
 ## Provenance
 
 Initial DESIGN, token, AGENTS and SKILL templates came from [design.dev](https://design.dev/ai/). Global styles, specifications and TOML profiles were adapted manually for [Codex](https://developers.openai.com/codex/subagents/). The original French DESIGN.md passed all 17 design.dev rules. That result applies to the original design file only.
