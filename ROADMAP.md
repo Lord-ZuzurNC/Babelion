@@ -85,7 +85,9 @@ Local results, not published. Measured on one machine, not guaranteed.
 
 - 65 client tests pass. The language check covers six languages at five sizes.
 - Chromium with SwiftShader and a persistent profile on `localhost`: with the Rust server stopped, a new browser process opened Aleph offline and reached `::1`. The CDP installability check returned no error. `/health` is not cached.
-- Still open: a real OS installation and every browser other than Chromium.
+- Installation passed in isolation on Chromium for Linux under Xvfb, with a temporary profile and temporary XDG directories: the phone's **Install Babelion** button, confirmation in the native dialog, shortcuts created, standalone window, standalone relaunch with the server stopped, uninstallation and shortcuts removed.
+- Pending update passed: with a tab open, the update stayed waiting and the tab reached `::1`. The new content appeared at the next start.
+- Still open: other operating systems, other browsers and physical devices.
 - Size, `gzip -9cn` per file over `dist`, HTTP excluded: 179,889 B before, 183,882 B after.
 - Journey, 100 trips at 960 × 540, before → after: median 46.7 → 46.7 ms, p95 52.7 → 52.9 ms, p99 170.9 → 158.8 ms, total 4,992 → 5,030 ms, JS heap delta +273,032 vs +274,244 B, frame p50 16.7 ms.
 
