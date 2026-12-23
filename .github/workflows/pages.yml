@@ -1,0 +1,55 @@
+name: Pages
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  # Genesis publishes with the workflow token, which fires no release event.
+  workflow_run:
+    workflows: [Genesis]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Only a successful Genesis run on a v* tag of this repository, or a manual run from main.
+    if: >-
+      (github.event_name != 'workflow_run' || (
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        startsWith(github.event.workflow_run.head_branch, 'v') &&
+        github.event.workflow_run.head_repository.full_name == github.repository)) &&
+      (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    steps:
+      # The repository uses SHA-256. Always main and the tags, never the triggering ref.
+      - shell: bash
+        run: |
+          git init --object-format=sha256
+          git fetch "https://github.com/$GITHUB_REPOSITORY.git" '+refs/heads/main:refs/remotes/origin/main' '+refs/tags/*:refs/tags/*'
+          git checkout --detach origin/main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 26
+      - run: bash scripts/build-pages.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
