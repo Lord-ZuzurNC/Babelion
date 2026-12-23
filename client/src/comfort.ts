@@ -1,7 +1,7 @@
 import { onLanguage, t } from './i18n.ts'
 
 const key = 'babelion.comfort'
-export const comfort = { x: 100, y: 100, limit: 0, fov: 0, pixels: 0, motion: 'soft', direct: false, directX: false }
+export const comfort = { x: 100, y: 100, limit: 0, fov: 0, pixels: 0, motion: 'soft', invertX: false, invertY: false }
 const shapes = ['None', 'Dot', 'Four', 'Cross']
 const colors = { White: '#fff', Black: '#000', Green: '#40ff60', Red: '#ff3535', Blue: '#367aff',
   Yellow: '#ffef36', Pink: '#ff77ba', Orange: '#ff932e', Purple: '#b376ff', Cyan: '#28ffff' }
@@ -52,8 +52,8 @@ export function setupComfort(resize: () => void) {
   choices('shapes', shapes, name => { shape = name })
   choices('colors', Object.keys(colors), name => { color = name })
   outline.onchange = update
-  // `direct` stays the vertical axis so earlier saves keep their meaning.
-  for (const name of ['direct', 'directX'] as const) {
+  // New keys on purpose: the earlier `direct` and `directX` saves are ignored, so a stored false cannot invert.
+  for (const name of ['invertX', 'invertY'] as const) {
     const box = document.querySelector<HTMLInputElement>('#' + name)!
     box.checked = comfort[name] = saved[name] === true
     box.onchange = () => { comfort[name] = box.checked }

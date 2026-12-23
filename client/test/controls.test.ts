@@ -74,7 +74,7 @@ test('a second finger can look while walking, without stealing an active canvas 
   pointer('pointermove', 10, 0, finger)
   pointer('pointerup', 10, 0, finger)
   step()
-  assert.equal(pose.yaw, 0.06)
+  assert.equal(pose.yaw, -0.06)
   assert.ok(pose.z < 0)
 })
 
@@ -270,16 +270,16 @@ test('drag starts at five pixels, accumulates motion and clamps pitch without wa
   assert.equal(pose.pitch, 1.45)
 })
 
-test('a finger drags the view on each axis unless its direct option is on, leaving mouse and pen alone', () => {
-  for (const pointerType of ['touch', 'mouse', 'pen']) for (const direct of [false, true]) for (const directX of [false, true]) {
-    const { pointer, step, pose } = player(1n, 0, { x: 100, y: 100, limit: 0, direct, directX })
+test('a finger looks the way it moves unless its invert option is on, leaving mouse and pen alone', () => {
+  for (const pointerType of ['touch', 'mouse', 'pen']) for (const invertX of [false, true]) for (const invertY of [false, true]) {
+    const { pointer, step, pose } = player(1n, 0, { x: 100, y: 100, limit: 0, invertX, invertY })
     pointer('pointerdown', 0, 0, { pointerType })
     pointer('pointermove', 10, 10, { pointerType })
     pointer('pointerup', 10, 10, { pointerType })
     step()
-    const touch = pointerType === 'touch', label = `${pointerType} ${direct} ${directX}`
-    assert.equal(pose.pitch, touch && !direct ? 0.06 : -0.06, label)
-    assert.equal(pose.yaw, touch && !directX ? 0.06 : -0.06, label)
+    const touch = pointerType === 'touch', label = `${pointerType} ${invertX} ${invertY}`
+    assert.equal(pose.yaw, touch && invertX ? 0.06 : -0.06, label)
+    assert.equal(pose.pitch, touch && invertY ? 0.06 : -0.06, label)
   }
 })
 

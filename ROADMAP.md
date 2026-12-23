@@ -79,7 +79,7 @@ In progress.
 - **Update without interruption.** A new version downloads in the background. The running session keeps its version, position and settings. The new version takes over at the next launch or after the visitor accepts.
 - **Static ZIP archive.** The release attaches `client/dist` as a ZIP. Unpacked behind any static HTTPS host, or served on `localhost`, it meets the contracts above with no Babelion server.
 - **Servers.** The Linux packages and Docker image still serve the client and health JSON. The HTTP test from the phone still works. Solo play never depends on it.
-- **Mobile adjustment.** The phone overlay is compact on touch screens. A touch drag moves the view like a page on both axes by default (right looks left, down looks up) and Comfort offers the former direction for each axis independently. Mouse look is unchanged.
+- **Mobile adjustment.** The phone overlay is compact on touch screens. A touch drag looks the way the finger moves by default (right looks right, down looks down) and Comfort offers two independent options, off by default, to invert the touch X and Y axes. Mouse and pen look are unchanged.
 - **Check.** `node scripts/perf/pwa.mjs` covers registration, the offline reload and the update path against a production build.
 
 Local results, not published. Measured on one machine, not guaranteed.
