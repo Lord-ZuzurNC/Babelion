@@ -58,7 +58,7 @@ function constrain(point: Point, lobby: boolean, zone: string | undefined, prev:
 }
 
 export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: number) => void, back: () => void,
-  settings = { x: 100, y: 100, limit: 0 }) {
+  settings: { x: number, y: number, limit: number, direct?: boolean } = { x: 100, y: 100, limit: 0 }) {
   const keys = new Map<string, string>()
   function held(action: string) {
     for (const key of keys.values()) if (key === action) return 1
@@ -105,7 +105,8 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
     if (!dragging && Math.hypot(x, y) < 5) return
     dragging = true
     dx += x
-    dy += y
+    // A finger drags the view like a page (down looks up) unless the visitor keeps the mouse direction.
+    dy += event.pointerType === 'touch' && !settings.direct ? -y : y
     pointer = event
   })
   canvas.addEventListener('pointerup', event => {

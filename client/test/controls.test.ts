@@ -4,7 +4,7 @@ import test from 'node:test'
 import { controls } from '../src/controls.ts'
 import { setupBindings } from '../src/bindings.ts'
 
-function player(geo = 1n, z = 0) {
+function player(geo = 1n, z = 0, settings?: Parameters<typeof controls>[3]) {
   const keyboard = new EventTarget()
   const ui = { open: false, returns: 0, captured: 0 }
   Object.assign(globalThis, { window: keyboard, document: { querySelector: (selector: string) => {
@@ -14,7 +14,7 @@ function player(geo = 1n, z = 0) {
   const canvas = new EventTarget() as HTMLCanvasElement
   Object.assign(canvas, { style: {}, setPointerCapture(id: number) { ui.captured = id } })
   const pose = { geo, x: 0, z, yaw: 0, pitch: 0 }
-  const movement = controls(canvas, (x, y) => movement.walk(x, y), () => ui.returns++)
+  const movement = controls(canvas, (x, y) => movement.walk(x, y), () => ui.returns++, settings)
   function pointer(type: string, clientX = 0, clientY = 0, options = {}) {
     return canvas.dispatchEvent(Object.assign(new Event(type, { cancelable: true }),
       { clientX, clientY, button: 0, pointerId: 1, isPrimary: true }, options))
@@ -268,6 +268,18 @@ test('drag starts at five pixels, accumulates motion and clamps pitch without wa
   pointer('pointerup')
   step()
   assert.equal(pose.pitch, 1.45)
+})
+
+test('a finger dragged down looks up unless the direct option is on, leaving mouse, pen and yaw alone', () => {
+  for (const [pointerType, direct, sign] of [['touch', false, 1], ['touch', true, -1], ['mouse', false, -1], ['pen', false, -1]] as const) {
+    const { pointer, step, pose } = player(1n, 0, { x: 100, y: 100, limit: 0, direct })
+    pointer('pointerdown', 0, 0, { pointerType })
+    pointer('pointermove', 10, 10, { pointerType })
+    pointer('pointerup', 10, 10, { pointerType })
+    step()
+    assert.equal(pose.pitch, sign * 0.06, pointerType)
+    assert.equal(pose.yaw, -0.06, pointerType)
+  }
 })
 
 test('secondary pointers and cancelled gestures cannot move the player', () => {
