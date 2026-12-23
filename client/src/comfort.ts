@@ -1,7 +1,7 @@
 import { onLanguage, t } from './i18n.ts'
 
 const key = 'babelion.comfort'
-export const comfort = { x: 100, y: 100, limit: 0, fov: 0, pixels: 0, motion: 'soft' }
+export const comfort = { x: 100, y: 100, limit: 0, fov: 0, pixels: 0, motion: 'soft', direct: false }
 const shapes = ['None', 'Dot', 'Four', 'Cross']
 const colors = { White: '#fff', Black: '#000', Green: '#40ff60', Red: '#ff3535', Blue: '#367aff',
   Yellow: '#ffef36', Pink: '#ff77ba', Orange: '#ff932e', Purple: '#b376ff', Cyan: '#28ffff' }
@@ -52,6 +52,9 @@ export function setupComfort(resize: () => void) {
   choices('shapes', shapes, name => { shape = name })
   choices('colors', Object.keys(colors), name => { color = name })
   outline.onchange = update
+  const direct = document.querySelector<HTMLInputElement>('#direct')!
+  direct.checked = comfort.direct = saved.direct === true
+  direct.onchange = () => { comfort.direct = direct.checked }
   update()
 
   const units = { x: '%', y: '%', limit: '°/s', fov: '°', pixels: 'p' }

@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 # Builds the GitHub Pages demos into site/ (stable) and site/beta/ (latest beta)
-# from official release tags only. Run from a checkout of main with all tags.
+# from official release tags, plus HEAD as the beta.6 preview until it is
+# published. Run from a checkout of main with all tags.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 FALLBACK=v0.1.0-beta.5
-# Until beta.6 is published, this commit of main stands in as its preview.
-PREVIEW=4103a4e9859a5240ee0bd6f40e5ca8815d30a4d4b691d468be85a0a035d68992
 
 # One line per published release: "<prerelease> <tag>".
 releases=$(gh api --paginate "repos/${GITHUB_REPOSITORY:-Lord-ZuzurNC/Babelion}/releases" \
@@ -47,8 +46,8 @@ else
   build "refs/tags/$FALLBACK^{commit}" "$FALLBACK" fallback site
 fi
 if [ "$beta" = "$FALLBACK" ]; then
-  git merge-base --is-ancestor "$PREVIEW" HEAD
-  build "$PREVIEW" 'v0.1.0-beta.6 preview' beta site/beta
+  # Until beta.6 is published, the checked-out main stands in as its preview.
+  build HEAD 'v0.1.0-beta.6 preview' beta site/beta
 else
   build "refs/tags/$beta^{commit}" "$beta" beta site/beta
 fi
