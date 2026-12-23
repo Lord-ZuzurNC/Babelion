@@ -170,5 +170,7 @@
   "qYes": "Quitter",
   "qEnded": "Session terminée. Tu peux fermer cet onglet.",
   "qAgain": "Rejouer",
-  "gMap": "Ouvre Téléphone → Plan pour voir où tu es. L’atrium abrite le plan complet."
+  "gMap": "Ouvre Téléphone → Plan pour voir où tu es. L’atrium abrite le plan complet.",
+  "install": "Installer Babelion",
+  "offlineReady": "Prêt hors ligne."
 }

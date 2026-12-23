@@ -1,6 +1,7 @@
 import { language, names, onLanguage, setLanguage, t, type Language } from './i18n.ts'
 import { letters, sweep } from './scramble.ts'
 import './start.css'
+import './pwa.ts'
 
 const key = 'babelion.language'
 const intro = document.querySelector<HTMLElement>('#intro')!

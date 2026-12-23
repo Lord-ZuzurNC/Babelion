@@ -24,7 +24,11 @@ The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babe
 | First visit | v0.1.0-beta.3 | Prerelease | Optional fountain guide, offline phone tasks, route hints, GEO and favorites. [Packages](docs/GENESIS.md) |
 | Comfort | v0.1.0-beta.4 | Prerelease | Automatic ultrawide framing, motion, look controls, reticles and adaptive resolution. [Packages](docs/GENESIS.md) |
 | Orientation | v0.1.0-beta.5 | Prerelease | Four corridors and four equal junctions, paired rooms, local plan, exit, automatic rendering and fixes. [Packages](docs/GENESIS.md) |
-| Genesis | v0.1.0 | Planned | Stable installer and Docker Compose distribution. |
+| Universality | v0.1.0-beta.6 | In progress | Installable PWA, offline app shell, non-interrupting updates and a static ZIP archive. [Contracts](#universality--v010-beta6) |
+| Portability | v0.1.0-beta.7 | Planned | Save export and import, migration from the Tauri desktop, persistent storage. [Contracts](#portability--v010-beta7) |
+| Compatibility | v0.1.0-beta.8 | Planned | Browser, mobile and touch QA. [Contracts](#compatibility--v010-beta8) |
+| Candidate | v0.1.0-rc.1 | Planned | Performance pass and final validation. [Contracts](#candidate--v010-rc1) |
+| Genesis | v0.1.0 | Planned | Stable PWA, static archive, Linux server packages and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
 
@@ -52,6 +56,56 @@ A beta 3 tester reported smooth gameplay but discomfort during movement, fast tu
 - Fix Ranger, held movement and moss.
 - Treat `scripts/perf/shimmer.mjs` as an experimental comparison outside production.
 - Check the layout, pairs, exit paths and the three fixes on touch and keyboard. `scripts/perf/orientation.mjs` covers cancelling, the immediate cut with animations off and the full exit sequence in normal motion.
+
+### Client transition · beta 6 to stable
+
+Accepted decision: the progressive web app (PWA) is the single official target client. The transition runs from beta 6 to stable Genesis. Until the PWA passes rc.1 validation:
+
+- v0.1.0-beta.5 stays published and every existing release, download link and tag keeps working.
+- The Tauri desktop sources and builds stay in the repository. No Tauri package is withdrawn.
+- The Linux server packages and Docker images are kept. The game server stays independent of the client: the PWA plays solo with no server, and a server can serve the client without being required by it.
+
+Each step below lists contracts that a check can pass or fail. An unchecked contract is not a feature.
+
+### Universality · v0.1.0-beta.6
+
+In progress.
+
+- **Build.** `npm run build` in `client/` writes the complete client to `client/dist`, including the web manifest and the service worker.
+- **Secure context.** The service worker registers only over HTTPS or on `localhost`. On plain HTTP elsewhere the game still loads and plays online, with no installation and no offline cache.
+- **Installation.** A browser that supports installation offers Babelion from its own menu or prompt. The installed app opens in its own window on the same origin and the same data.
+- **Offline app shell.** After one successful load that completes the cache, reloading with the network off opens the game and reaches a room. Nothing is promised before that first load.
+- **Per-origin limits.** Cache, settings, favorites and history belong to one origin (scheme, host and port). Another address starts empty. The browser can evict the data unless storage is persistent, which belongs to beta 7.
+- **Update without interruption.** A new version downloads in the background. The running session keeps its version, position and settings. The new version takes over at the next launch or after the visitor accepts.
+- **Static ZIP archive.** The release attaches `client/dist` as a ZIP. Unpacked behind any static HTTPS host, or served on `localhost`, it meets the contracts above with no Babelion server.
+- **Servers.** The Linux packages and Docker image still serve the client and health JSON. The HTTP test from the phone still works. Solo play never depends on it.
+- **Check.** `node scripts/perf/pwa.mjs` covers registration, the offline reload and the update path against a production build.
+
+Local results, not published. Measured on one machine, not guaranteed.
+
+- 65 client tests pass. The language check covers six languages at five sizes.
+- Chromium with SwiftShader and a persistent profile on `localhost`: with the Rust server stopped, a new browser process opened Aleph offline and reached `::1`. The CDP installability check returned no error. `/health` is not cached.
+- Still open: a real OS installation and every browser other than Chromium.
+- Size, `gzip -9cn` per file over `dist`, HTTP excluded: 179,889 B before, 183,882 B after.
+- Journey, 100 trips at 960 × 540, before → after: median 46.7 → 46.7 ms, p95 52.7 → 52.9 ms, p99 170.9 → 158.8 ms, total 4,992 → 5,030 ms, JS heap delta +273,032 vs +274,244 B, frame p50 16.7 ms.
+
+### Portability · v0.1.0-beta.7
+
+- **Export and import.** The visitor exports settings, favorites, recent rooms and last location to one versioned file and imports it on another origin or device. A malformed or newer file is refused and existing data stays untouched.
+- **Tauri migration.** A save exported from the desktop app imports into the PWA with the same favorites, settings and last location.
+- **Persistent storage.** The app requests persistent storage and shows whether the browser granted it. A refusal changes nothing else.
+
+### Compatibility · v0.1.0-beta.8
+
+- Run the mouse-only, keyboard and touch journeys on current Chromium, Firefox and Safari, desktop and mobile, and on physical phones and tablets.
+- Record per browser whether installation, offline reload, update and persistent storage work. Publish the table, including failures.
+- A browser without service workers or installation still plays online.
+
+### Candidate · v0.1.0-rc.1
+
+- Run the full performance pass described above against the PWA and compare it with beta 5.
+- Repeat every contract from beta 6 to beta 8 on the candidate build.
+- Publish stable v0.1.0 only after these pass. The retirement of Tauri packages is decided after that validation, not before.
 
 ### Codex reader · v0.2.0
 
@@ -132,6 +186,6 @@ Use full SemVer for new tags and preserve v0.0.1b through v0.0.13b. Prefix Git t
 | Development | `v0.2.0-alpha.1` | Tag only. Use `v0.2.0-alpha.1.1` for a correction to step one. |
 | Beta | `v0.1.0-beta.1` | GitHub prerelease, installers, Compose and versioned Docker. |
 | Candidate | `v0.1.0-rc.1` | Same as beta. |
-| Stable | `v0.1.0` | GitHub release, installers, Compose and versioned Docker. Update latest only on the newest stable line. |
+| Stable | `v0.1.0` | GitHub release, PWA client as a static ZIP with no client installers, Linux server packages, Compose and versioned Docker. Update latest only on the newest stable line. |
 
 For a blocking or security fix to Genesis, test `v0.1.1-beta.1` and publish `v0.1.1` as Genesis after approval. Keep Codex development on `v0.2.0-alpha.N`. Debian uses the literal beta version. For stable packaging use `0.1.0-stable.1` because dpkg sorts plain `0.1.0` below `0.1.0-beta.1`. Check the upgrade path before publication.

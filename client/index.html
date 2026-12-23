@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Babelion · Genesis</title>
+  <meta name="theme-color" content="#100e0a">
   <link rel="icon" href="./src/aleph.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
@@ -66,6 +69,8 @@
     <section>
     <label class="locale"><span data-t="language"></span><select id="language"></select></label>
     <button id="settings" data-t="comfort"></button>
+    <button id="install" data-t="install" hidden></button>
+    <p id="offline" data-t="offlineReady" role="status" hidden></p>
     <details id="server">
       <summary data-t="server"></summary>
       <form>

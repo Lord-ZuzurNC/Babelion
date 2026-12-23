@@ -1,7 +1,7 @@
 name: Genesis
 on:
   push:
-    branches: ['codex/v0.1.0-beta.*-genesis']
+    branches: ['codex/v0.1.0-beta.*-genesis', 'codex/v0.1.0-beta.6-universality']
     tags: ['v0.1.0-beta.*']
 permissions:
   contents: read
@@ -56,6 +56,16 @@ jobs:
           node scripts/perf/languages.mjs
           node scripts/perf/guide.mjs
           node scripts/perf/comfort.mjs
+          node scripts/perf/pwa.mjs
+          # Kept under bundle/ so the artifact root stays the same as before.
+          web="$PWD/client/src-tauri/target/release/bundle/web/babelion-web-$(node -p "require('./client/package.json').version").zip"
+          mkdir -p "$(dirname "$web")"
+          (cd client/dist && zip -X -r "$web" .)
+          unzip -Z1 "$web" > "$RUNNER_TEMP/web.txt"
+          for f in index.html sw.js manifest.webmanifest icon-192.png icon-512.png; do
+            grep -Fxq "$f" "$RUNNER_TEMP/web.txt"
+          done
+          grep -q '^assets/.' "$RUNNER_TEMP/web.txt"
       - if: runner.os == 'Linux'
         run: |
           cd client/src-tauri/target/release/bundle
@@ -69,6 +79,7 @@ jobs:
             client/src-tauri/target/release/bundle/deb/*.deb
             client/src-tauri/target/release/bundle/appimage/*.AppImage
             client/src-tauri/target/release/bundle/nsis/*.exe
+            client/src-tauri/target/release/bundle/web/*.zip
 
   server:
     strategy:
@@ -143,7 +154,8 @@ jobs:
           grep -F "$IMAGE:$version" docker-compose.yml
           mkdir assets
           find artifacts -type f ! -name '*.tar.gz' -exec cp {} assets/ \;
-          test "$(ls assets | wc -l)" = 5
+          test "$(ls assets | wc -l)" = 6
+          test -s "assets/babelion-web-$version.zip"
           cp docker-compose.yml assets/
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           for arch in X64 ARM64; do

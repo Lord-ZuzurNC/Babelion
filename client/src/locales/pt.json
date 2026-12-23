@@ -170,5 +170,7 @@
   "qYes": "Sair",
   "qEnded": "Sessão terminada. Podes fechar este separador.",
   "qAgain": "Jogar de novo",
-  "gMap": "Abre Telefone → Mapa para veres onde estás. O átrio guarda o mapa completo."
+  "gMap": "Abre Telefone → Mapa para veres onde estás. O átrio guarda o mapa completo.",
+  "install": "Instalar Babelion",
+  "offlineReady": "Pronto offline."
 }

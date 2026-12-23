@@ -170,5 +170,7 @@
   "qYes": "Leave",
   "qEnded": "Session ended. You can close this tab.",
   "qAgain": "Play again",
-  "gMap": "Open Phone → Map to see where you are. The Atrium holds the full map."
+  "gMap": "Open Phone → Map to see where you are. The Atrium holds the full map.",
+  "install": "Install Babelion",
+  "offlineReady": "Ready offline."
 }

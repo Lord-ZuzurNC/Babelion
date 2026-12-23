@@ -1,4 +1,6 @@
 #settings { width: 100%; margin: 4px 0 8px; }
+#install { width: 100%; margin: 0 0 8px; }
+#offline { margin: 0 0 8px; font-size: 12px; opacity: .7; }
 #comfort {
   margin: auto 3vw auto auto; width: min(374px, 94vw); max-height: 94dvh;
   background: #0c111cf7; color: #ffefce; border: 1px solid #aa8047;

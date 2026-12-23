@@ -156,6 +156,21 @@ Pour accéder directement à la page 203, le décodeur proposé utilise le premi
 
 Pour `P` joueurs en mouvement à 10 mises à jour par seconde et au plus `K` destinataires par joueur, le débit sortant estimé est de `180 × P × min(P − 1, K)` octets/s. Pour 1 000 joueurs et 32 destinataires, cela donne 5,76 Mo/s avant encapsulation. Cette estimation concerne le futur serveur multijoueur. Voir la [proposition de protocole](PRODUCT.md).
 
+### Compiler et tester l’application Web (v0.1.0-beta.6, en cours)
+
+L’application Web progressive (PWA) devient le seul client officiel. Voir la [transition et ses contrats](ROADMAP.md#client-transition--beta-6-to-stable). Les téléchargements de la bêta 5 ci-dessus restent publiés et la version de bureau ci-dessous reste disponible jusqu’à la validation de l’application Web.
+
+- **Compiler.** Dans `client/`, lance `npm ci` puis `npm run build`. Le client complet est écrit dans `client/dist`.
+- **Servir.** Héberge `client/dist` sur n’importe quel serveur statique. Le service worker exige HTTPS ou `localhost`. En HTTP simple ailleurs, le jeu se charge mais ne peut être ni installé ni mis en cache.
+- **Hors ligne.** Après un premier chargement réussi, le navigateur rouvre le jeu sans réseau. Avant ce premier chargement, rien n’est en cache.
+- **Installer.** Attends le statut **Prêt hors ligne.** dans le téléphone. Si le navigateur propose l’installation, le téléphone affiche un bouton **Installer Babelion**. Sinon, installe depuis le navigateur (barre d’adresse ou menu, **Ajouter à l’écran d’accueil** sur mobile). Il n’y a pas d’installateur à télécharger.
+- **Mettre à jour.** Une nouvelle version prend le relais après la fermeture de tous les onglets et fenêtres de Babelion.
+- **Archive ZIP.** Extrais-la et sers le dossier en HTTP sur `localhost` (ou en HTTPS ailleurs). Ouvrir `index.html` en `file://` ne fonctionne pas.
+- **Limites par origine.** Le cache, les réglages et les favoris appartiennent à une seule origine (schéma, hôte et port). `http://localhost:8080` et `https://library.example.org` ne les partagent pas, et le navigateur peut les effacer.
+- **Tester.** Lance `node scripts/perf/pwa.mjs` sur la version compilée pour vérifier l’enregistrement, le rechargement hors ligne et le chemin de mise à jour.
+
+La bêta 6 n’est pas publiée. Résultats locaux sur une seule machine, non garantis : 65 tests client, six langues en cinq tailles. Dans Chromium (SwiftShader, profil persistant, `localhost`), serveur Rust arrêté, un nouveau processus du navigateur a ouvert Aleph hors ligne et rejoint `::1`, le contrôle d’installabilité CDP n’a renvoyé aucune erreur et `/health` n’est pas mis en cache. L’installation réelle dans un système et les autres navigateurs restent à contrôler. `gzip -9cn` par fichier sur `dist`, hors HTTP : 179 889 o avant, 183 882 o après. Sur 100 voyages en 960 × 540, avant → après : médiane 46,7 → 46,7 ms, p95 52,7 → 52,9 ms, p99 170,9 → 158,8 ms, total 4 992 → 5 030 ms, delta du tas JS +273 032 contre +274 244 o, image p50 16,7 ms.
+
 ### Construire les paquets
 
 Installe les [prérequis de Tauri 2](https://v2.tauri.app/start/prerequisites/). Dans `client/`, lance `npm ci`, puis `npm exec -- tauri build --bundles deb,appimage -- --locked` sous Linux. Sous Windows, remplace `deb,appimage` par `nsis`. L’application embarque la version Web compilée.

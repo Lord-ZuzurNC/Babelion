@@ -98,7 +98,7 @@ Aim for quiet, brutalist PS1 architecture. Use simulated light, 32–128 px text
 
 ## 6. Network and presence
 
-Support offline solo play after PWA installation, connected clients and voluntary servers. The minimal server manages sessions, groups, subscriptions and social events. Clients compute books, scenery and pages locally. A closed browser never acts as a node. No full peer mesh is required.
+The PWA is the single official target client ([transition](ROADMAP.md#client-transition--beta-6-to-stable)). Support offline solo play after one successful load over HTTPS or on `localhost`, connected clients and voluntary servers. Installation is optional and offered by the browser. The game server is independent of the client and never required for solo play. The minimal server manages sessions, groups, subscriptions and social events. Clients compute books, scenery and pages locally. A closed browser never acts as a node. No full peer mesh is required.
 
 **Proposed movement packet**, 18 payload bytes before framing. Use big-endian integers, pending shared test vectors. Include the zone and its generation in the batch envelope. Reject batches from a previous zone after travel.
 
@@ -152,7 +152,7 @@ Store sparse sets per depth. Compare sorted lists with Roaring 64. One million r
 
 | Layer | Decision and rationale |
 |---|---|
-| Client | TypeScript, Three.js and WebGL 2 for control over instancing and resolution. PWA for offline use. |
+| Client | TypeScript, Three.js and WebGL 2 for control over instancing and resolution. One PWA as the official target client: installable from the browser, offline app shell after a successful load, updates that do not interrupt a session. Data is per origin. Tauri stays available until the PWA is validated. |
 | Engine | Shared native and WebAssembly Rust, big integers or bounded blocks. Compare cost and size against JS BigInt. Run long computations in a Worker. |
 | Local storage | IndexedDB for history, favorites, visits, imported files and settings. Version the app cache and recover after updates. |
 | Node | Rust, Tokio for asynchronous I/O, Axum for HTTP and secure WebSockets. Bound queues and keep heavy computation off the network runtime. |

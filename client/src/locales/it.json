@@ -170,5 +170,7 @@
   "qYes": "Esci",
   "qEnded": "Sessione terminata. Puoi chiudere questa scheda.",
   "qAgain": "Rigioca",
-  "gMap": "Apri Telefono → Mappa per vedere dove sei. L’atrio ospita la mappa completa."
+  "gMap": "Apri Telefono → Mappa per vedere dove sei. L’atrio ospita la mappa completa.",
+  "install": "Installa Babelion",
+  "offlineReady": "Pronto offline."
 }

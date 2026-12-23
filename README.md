@@ -150,6 +150,21 @@ For direct access to page 203, the proposed decoder needs the first block and bl
 
 For `P` moving players at 10 updates per second and at most `K` recipients per player, the estimated outgoing payload is `180 × P × min(P − 1, K)` bytes/s. With 1,000 players and 32 recipients that is 5.76 MB/s before framing. This is a calculation for a future server. See [the protocol proposal](PRODUCT.md).
 
+### Build and test the web app (v0.1.0-beta.6, in progress)
+
+The progressive web app is becoming the single official client. See the [transition and its contracts](ROADMAP.md#client-transition--beta-6-to-stable). The beta 5 downloads above stay published and the desktop build below stays available until the web app is validated.
+
+- **Build.** Run `npm ci` then `npm run build` in `client/`. The complete client is written to `client/dist`.
+- **Serve.** Host `client/dist` on any static server. The service worker needs HTTPS or `localhost`. On plain HTTP elsewhere the game loads but cannot be installed or cached.
+- **Offline.** After one successful load, the browser reopens the game without a network. Before that first load nothing is cached.
+- **Install.** Wait for the **Ready offline.** status in the phone. If the browser offers installation, the phone shows an **Install Babelion** button. Otherwise install from the browser itself (address bar or menu, **Add to Home Screen** on mobile). There is no installer to download.
+- **Update.** A new version takes over after every Babelion tab and window is closed.
+- **ZIP archive.** Extract it and serve the folder over HTTP on `localhost` (or HTTPS elsewhere). Opening `index.html` through `file://` does not work.
+- **Per-origin limits.** Cache, settings and favorites belong to one origin (scheme, host and port). `http://localhost:8080` and `https://library.example.org` do not share them, and the browser can evict them.
+- **Test.** Run `node scripts/perf/pwa.mjs` against the production build to check registration, the offline reload and the update path.
+
+Beta 6 is not published. Local results on one machine, not guaranteed: 65 client tests, six languages at five sizes. In Chromium (SwiftShader, persistent profile, `localhost`), with the Rust server stopped, a new browser process opened Aleph offline and reached `::1`, the CDP installability check returned no error and `/health` is not cached. A real OS installation and other browsers are still to be checked. `gzip -9cn` per file over `dist`, HTTP excluded: 179,889 B before, 183,882 B after. Over 100 trips at 960 × 540, before → after: median 46.7 → 46.7 ms, p95 52.7 → 52.9 ms, p99 170.9 → 158.8 ms, total 4,992 → 5,030 ms, JS heap delta +273,032 vs +274,244 B, frame p50 16.7 ms.
+
 ### Build the distributions
 
 With the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) installed, run `npm ci` in `client/`, then `npm exec -- tauri build --bundles deb,appimage -- --locked` on Linux or replace `deb,appimage` with `nsis` on Windows. The desktop embeds the web build.

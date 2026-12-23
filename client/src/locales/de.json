@@ -170,5 +170,7 @@
   "qYes": "Verlassen",
   "qEnded": "Sitzung beendet. Du kannst diesen Tab schließen.",
   "qAgain": "Nochmal spielen",
-  "gMap": "Öffne Telefon → Plan, um zu sehen, wo du bist. Das Atrium zeigt den ganzen Plan."
+  "gMap": "Öffne Telefon → Plan, um zu sehen, wo du bist. Das Atrium zeigt den ganzen Plan.",
+  "install": "Babelion installieren",
+  "offlineReady": "Offline bereit."
 }
