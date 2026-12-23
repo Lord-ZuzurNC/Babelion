@@ -19,6 +19,10 @@ try {
     if (process.env.SHOTS) await page.screenshot({path: resolve(process.env.SHOTS, name + '.png')})
   }
   const size = () => page.locator('canvas.world').evaluate(c => [c.width, c.height])
+  // A save from before the invert options: its false `direct` fields must not invert. Only when absent, so the reload keeps what the page saved.
+  await page.addInitScript(() => {
+    if (localStorage.getItem('babelion.comfort') === null) localStorage.setItem('babelion.comfort', '{"direct":false,"directX":false}')
+  })
   await page.goto('http://localhost/')
   await click('[data-lang=fr]')
   await page.waitForSelector('#continue:focus')
@@ -46,11 +50,11 @@ try {
   await page.selectOption('#motion', 'off')
   await page.uncheck('#outline')
   const touch = page.locator('#tuning input[type=checkbox]')
-  const horizontal = page.locator('#tuning input[type=checkbox]:not(#direct)')
+  const horizontal = page.locator('#invertX')
   assert.equal(await touch.count(), 2)
   assert.deepEqual(await touch.evaluateAll(all => all.map(input => input.checked)), [false, false])
   await horizontal.check()
-  assert(!await page.isChecked('#direct'))
+  assert(!await page.isChecked('#invertY'))
   for (const height of [90, 135, 180]) {
     await page.selectOption('#pixels', String(height))
     assert.deepEqual(await size(), [height * 7 / 3, height])
@@ -67,7 +71,7 @@ try {
   assert.equal(await page.inputValue('#motion'), 'off')
   assert(!await page.isChecked('#outline'))
   assert(await horizontal.isChecked())
-  assert(!await page.isChecked('#direct'))
+  assert(!await page.isChecked('#invertY'))
   await page.waitForTimeout(300)
   const still = await page.screenshot()
   await page.waitForTimeout(5100)
