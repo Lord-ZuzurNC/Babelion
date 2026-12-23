@@ -112,7 +112,7 @@ jobs:
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8080/health
           docker build -t genesis .
           docker run -d -p 127.0.0.1:8081:8080 genesis
-          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8081/ | grep Babelion
+          curl --retry 5 --retry-all-errors -fsS http://127.0.0.1:8081/ | grep Babelion
           test "$(curl -fsS http://127.0.0.1:8081/health | jq -r .version)" = "$(node -p "require('./client/package.json').version")"
           docker save genesis | gzip > ${{ runner.arch }}.tar.gz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
