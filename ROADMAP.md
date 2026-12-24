@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.5). Beta 6 and beta 7 exist only as [GitHub Pages previews](#github-pages-previews), with no new official release.
+The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.5). Beta 6 and beta 7 are [previews](#github-pages-previews), with no new official release. The beta 7 Portability preview is implemented and not published.
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -25,7 +25,7 @@ The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babe
 | Comfort | v0.1.0-beta.4 | Prerelease | Automatic ultrawide framing, motion, look controls, reticles and adaptive resolution. [Packages](docs/GENESIS.md) |
 | Orientation | v0.1.0-beta.5 | Prerelease | Four corridors and four equal junctions, paired rooms, local plan, exit, automatic rendering and fixes. [Packages](docs/GENESIS.md) |
 | Universality | v0.1.0-beta.6 | Archived as demo, not released | Installable PWA, offline app shell, non-interrupting updates and a static ZIP archive. [Contracts](#universality--v010-beta6) |
-| Portability | v0.1.0-beta.7 | In progress | Save export and import, migration from the Tauri desktop, persistent storage. [Contracts](#portability--v010-beta7) |
+| Portability | v0.1.0-beta.7 | Preview implemented, not published | Save export and import, migration from the Tauri desktop, persistent storage. Other hardware still to test. [Contracts](#portability--v010-beta7) |
 | Compatibility | v0.1.0-beta.8 | Planned | Browser, mobile and touch QA. [Contracts](#compatibility--v010-beta8) |
 | Candidate | v0.1.0-rc.1 | Planned | Performance pass and final validation. [Contracts](#candidate--v010-rc1) |
 | Genesis | v0.1.0 | Planned | Stable PWA, static archive, Linux server packages and Docker Compose distribution. |
@@ -100,7 +100,16 @@ Local results, not published. Measured on one machine, not guaranteed.
 
 ### Portability · v0.1.0-beta.7
 
-In progress. No results recorded yet.
+Preview implemented, not published. Local results:
+
+- 79 tests pass.
+- Real migration passed: Tauri on Linux (WebKitGTK, temporary profile) to Chromium. French, the Tauri test favorite and the place `::1` arrived intact.
+- Export and import passed between 2 distinct Chromium origins.
+- Cancelling an import changes nothing. Invalid, oversized and future-version files are refused.
+- Persistent storage permission: granted and refused, both simulated.
+- Limits: the JSON file is at most 4 MiB, history keeps 64 recent places, favorites have no arbitrary limit.
+- After an import, the last location is resumed once, at a safe spot. Later launches start at Aleph.
+- Still open: other hardware.
 
 - **Export and import.** In a regular PWA, the **Save** section of Comfort exports language, settings, favorites, history and last location to one versioned JSON file and imports it on another origin or device. Import replaces the existing data, only after confirmation. A malformed or newer file is refused and existing data stays untouched.
 - **Tauri migration.** A desktop build compatible with beta 7 exports the save to the Downloads folder. Imported into the PWA, it gives the same favorites, settings and last location. The published beta 5 has no export. As a precaution, the visitor keeps the desktop app and its profile until the import is confirmed.

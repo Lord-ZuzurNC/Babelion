@@ -203,7 +203,8 @@ body:has(dialog[open]) #shaft { visibility: hidden; }
   #apps section { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
   #apps section > * { flex: 1 1 100%; }
   #apps section > :is(#settings, #install, #keys:not([open])) { flex: 1 1 auto; }
-  #apps section > :is(#settings, #install) { order: 1; }
+  /* width: auto beats comfort.css's #settings { width: 100% }, which forced a row of its own. */
+  #apps section > :is(#settings, #install) { order: 1; width: auto; margin: 0; }
   #apps summary { line-height: 1.3; min-height: var(--target); align-content: center; }
   #offline { margin: 0; }
   .locale { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: var(--target); }
