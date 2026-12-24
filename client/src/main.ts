@@ -14,7 +14,7 @@ import { setupPhone } from './phone.ts'
 import { alephScale } from './aleph.ts'
 import { setupTouch } from './touch.ts'
 import { setupBindings } from './bindings.ts'
-import { PerspectiveCamera, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
+import { type Intersection, PerspectiveCamera, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
 import { changeFloor, level, destination, exits, threshold, type Exit } from './circulation.ts'
 import { formatGeo, parseGeo, randomGeo, travel, type Pose, type State } from './geo.ts'
 import { createScene } from './scene.ts'
@@ -312,6 +312,7 @@ dialog.onclose = () => {
 }
 const ray = new Raycaster()
 const screen = new Vector2()
+const hits: Intersection[] = []
 function interact(x: number, y: number) {
   ray.setFromCamera(screen.set(2 * x / canvas.clientWidth - 1, 1 - 2 * y / canvas.clientHeight), camera)
   if (riding || exit.active) return
@@ -511,22 +512,24 @@ renderer.setAnimationLoop(now => {
   }
   for (const { door, label } of labels) {
     if (door.parent !== scene || !door.visible) {
-      label.hidden = true
+      if (!label.hidden) label.hidden = true
       continue
     }
     door.getWorldPosition(point)
     point.y -= .95 * scene.scale.y
     point.project(camera)
-    label.hidden = Math.abs(point.z) > 1 || Math.abs(point.x) > .95 || Math.abs(point.y) > .9
-    if (!label.hidden && scene === lobby) {
+    let hidden = Math.abs(point.z) > 1 || Math.abs(point.x) > .95 || Math.abs(point.y) > .9
+    if (!hidden && scene === lobby) {
       ray.setFromCamera(screen.set(point.x, point.y), camera)
-      label.hidden = ray.intersectObject(monolith).length > 0
+      hidden = ray.intersectObject(monolith, true, hits).length > 0
+      hits.length = 0
     }
+    if (label.hidden !== hidden) label.hidden = hidden
     if (guide.active && label.classList.contains('guided')) {
-      if (!label.hidden) direction = 'visible'
+      if (!hidden) direction = 'visible'
       else if (!direction) direction = (point.z > 1 ? -point.x : point.x) < 0 ? '←' : '→'
     }
-    if (!label.hidden) {
+    if (!hidden) {
       label.style.left = (point.x + 1) * 50 + '%'
       label.style.top = (1 - point.y) * 50 + '%'
     }

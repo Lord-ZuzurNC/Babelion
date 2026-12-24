@@ -58,8 +58,8 @@ try {
   await blank.evaluate(seed => { for (const [key, value] of seed) localStorage.setItem(key, value) }, seed)
   await blank.close()
 
-  // Exact labels while both are previews: update them when beta.7, beta.8 or a stable is published.
-  for (const [path, label] of [['', 'Démo bêta · v0.1.0-beta.7 preview'], ['beta/', 'Démo bêta · v0.1.0-beta.8 preview']]) {
+  // Exact labels while both are previews: update them when beta.8, beta.9 or a stable is published.
+  for (const [path, label] of [['', 'Démo bêta · v0.1.0-beta.8 preview'], ['beta/', 'Démo bêta · v0.1.0-beta.9 preview']]) {
     const url = new URL(path, base), where = path || 'root'
     let page = await visit(url)
     await intro(page, label)
