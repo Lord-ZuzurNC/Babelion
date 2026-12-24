@@ -87,6 +87,32 @@ try {
   })
   await page.keyboard.up('z')
   console.log({ before, after, trips: summarize(samples), uploads, walk: summarize(intervals) })
+  // Regression probe: standing still in Aleph, door signs should not keep flipping `hidden`.
+  // No threshold on purpose, so the same script can be compared against older builds.
+  assert.match(await page.innerText('#location'), /^::[12]$/)
+  const signs = await page.evaluate(async () => {
+    const frame = () => new Promise(requestAnimationFrame)
+    document.querySelector('#back').click()
+    await frame()
+    if (document.querySelector('#location').textContent !== 'ℵ Aleph · ::') throw Error('Aleph')
+    // Pin the fountain value so its auto sequence cannot vary between runs; absent on older builds.
+    const sample = document.querySelector('#sample')
+    if (sample) {
+      sample.value = '0'
+      sample.dispatchEvent(new Event('change'))
+    }
+    for (let i = 0; i < 30; i++) await frame()
+    let mutations = 0
+    const count = records => { mutations += records.filter(record => record.target.matches('.sign')).length }
+    const observer = new MutationObserver(count)
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden'] })
+    for (let i = 0; i < 120; i++) await frame()
+    count(observer.takeRecords())
+    observer.disconnect()
+    return { mutations, visible: document.querySelectorAll('.sign:not([hidden])').length }
+  })
+  console.log({ signs })
+  assert(signs.visible > 0)
 } finally {
   await browser.close()
 }

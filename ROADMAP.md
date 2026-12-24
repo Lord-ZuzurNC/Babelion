@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.5). Beta 7 and beta 8 are [previews](#github-pages-previews), with no new official release. The beta 7 Portability preview is frozen. Beta 8 Compatibility is in progress.
+The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.5). Beta 8 and beta 9 are [previews](#github-pages-previews), with no new official release. The beta 8 Compatibility preview is frozen. Beta 9 Performance is in progress.
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -25,9 +25,10 @@ The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babe
 | Comfort | v0.1.0-beta.4 | Prerelease | Automatic ultrawide framing, motion, look controls, reticles and adaptive resolution. [Packages](docs/GENESIS.md) |
 | Orientation | v0.1.0-beta.5 | Prerelease | Four corridors and four equal junctions, paired rooms, local plan, exit, automatic rendering and fixes. [Packages](docs/GENESIS.md) |
 | Universality | v0.1.0-beta.6 | Archived, not released | Installable PWA, offline app shell, non-interrupting updates and a static ZIP archive. [Contracts](#universality--v010-beta6) |
-| Portability | v0.1.0-beta.7 | Frozen preview, not released | Save export and import, migration from the Tauri desktop, persistent storage. Other hardware still to test. [Contracts](#portability--v010-beta7) |
-| Compatibility | v0.1.0-beta.8 | In progress, not released | Browser, mobile and touch QA. Results in [docs/compatibility.md](docs/compatibility.md) once the tests are run. [Contracts](#compatibility--v010-beta8) |
-| Candidate | v0.1.0-rc.1 | Planned | Performance pass and final validation. [Contracts](#candidate--v010-rc1) |
+| Portability | v0.1.0-beta.7 | Archived, not released | Save export and import, migration from the Tauri desktop, persistent storage. Other hardware still to test. [Contracts](#portability--v010-beta7) |
+| Compatibility | v0.1.0-beta.8 | Frozen preview, not released | Browser, mobile and touch QA. [Automated results](docs/compatibility.md) on Chromium, Firefox and Playwright WebKit. Safari and physical devices still open. [Contracts](#compatibility--v010-beta8) |
+| Performance | v0.1.0-beta.9 | In progress, not released | Optimize and measure the PWA before the candidate. Measurements in [docs/perf/beta9.md](docs/perf/beta9.md). Real hardware and Safari still open. [Contracts](#performance--v010-beta9) |
+| Candidate | v0.1.0-rc.1 | Planned | Final validation, including the full performance pass. [Contracts](#candidate--v010-rc1) |
 | Genesis | v0.1.0 | Planned | Stable PWA, static archive, Linux server packages and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
@@ -69,9 +70,9 @@ Each step below lists contracts that a check can pass or fail. An unchecked cont
 
 ### GitHub Pages previews
 
-- The root `https://lord-zuzurnc.github.io/Babelion/` serves the frozen beta 7 preview (Portability). `/beta/` serves the beta 8 preview (Compatibility, in progress). Beta 6 is archived and no longer served.
+- The root `https://lord-zuzurnc.github.io/Babelion/` serves the frozen beta 8 preview (Compatibility). `/beta/` serves the beta 9 preview (Performance, in progress). Beta 6 and beta 7 are archived and no longer served.
 - Both are ephemeral: reloading or closing the tab erases game data, and neither can be installed. Save export, import and persistent storage are therefore disabled on both.
-- Neither is an official release. No tag, package or download is added for beta 6, beta 7 or beta 8.
+- Neither is an official release. No tag, package or download is added for beta 6, beta 7, beta 8 or beta 9.
 
 ### Universality · v0.1.0-beta.6
 
@@ -100,7 +101,7 @@ Local results, not published. Measured on one machine, not guaranteed.
 
 ### Portability · v0.1.0-beta.7
 
-Frozen preview at the Pages root. Not released. Local results:
+Archived, no longer served on Pages. Not released. Local results:
 
 - 79 tests pass.
 - Real migration passed: Tauri on Linux (WebKitGTK, temporary profile) to Chromium. French, the Tauri test favorite and the place `::1` arrived intact.
@@ -118,16 +119,25 @@ Frozen preview at the Pages root. Not released. Local results:
 
 ### Compatibility · v0.1.0-beta.8
 
-In progress on the Pages `/beta/` preview. Not released. Results are recorded in [docs/compatibility.md](docs/compatibility.md) after the tests are run, and nowhere before.
+Frozen preview at the Pages root. Not released. The automated results on Chromium, Firefox and Playwright WebKit are in [docs/compatibility.md](docs/compatibility.md). Safari and physical phones and tablets are still open.
 
 - Run the mouse-only, keyboard and touch journeys on current Chromium, Firefox and Safari, desktop and mobile, and on physical phones and tablets.
 - Record per browser whether installation, offline reload, update and persistent storage work. Publish the table, including failures.
 - A browser without service workers or installation still plays online.
 
+### Performance · v0.1.0-beta.9
+
+In progress on the Pages `/beta/` preview. Not released. An intermediate step before rc.1, to optimize and measure early. It replaces none of the final validations of the candidate. Measurements are recorded in [docs/perf/beta9.md](docs/perf/beta9.md) after the runs, and nowhere before.
+
+- Measure before and after every optimization, on the same journeys and the same machine. Keep measured, simulated and projected costs separate.
+- Keep an optimization only if every contract from beta 6 to beta 8 still passes.
+- Record the machine, browser and renderer with each figure. A software-rendered run is not a hardware result.
+- Still open: real hardware (physical GPUs, phones and tablets) and Safari.
+
 ### Candidate · v0.1.0-rc.1
 
-- Run the full performance pass described above against the PWA and compare it with beta 5.
-- Repeat every contract from beta 6 to beta 8 on the candidate build.
+- Run the full performance pass described above against the PWA and compare it with beta 5. The beta 9 measurements do not stand in for it.
+- Repeat every contract from beta 6 to beta 9 on the candidate build.
 - Publish stable v0.1.0 only after these pass. The retirement of Tauri packages is decided after that validation, not before.
 
 ### Codex reader · v0.2.0
