@@ -158,9 +158,10 @@ Documentation only, no implementation. Requirements are in [PRODUCT](PRODUCT.md#
 - The guide offers the card only after the completed tutorial, the phone later. Declining keeps local anonymous play intact.
 - Opt-in sync to a chosen home node is end-to-end encrypted on the client. The node stores no keys and offers no reset. Local device settings never sync. Offline edits on two devices converge without silent loss.
 - A second online session takes over only by explicit transfer. Device linking uses a confirmed ephemeral QR; revoking a device ends its access.
-- Offline identity recovery (QR PNG scan or import, or generated words) is separate from linking. Words carry at least 128 bits of random entropy from a maintained library; eight words stays provisional. Restoring the identity without a save snapshot restores no saves, and the player is told so.
-- Measure real save sizes before choosing a QR format; the 10 KB target is unmeasured and already exceeds QR capacity.
-- Keep the smartphone companion for the PC in-game phone and Constellation home-node migration in scope.
+- Offline recovery is separate from linking. Front PNG: encrypted identity QR. Back PNG, dated with the export node and a privacy warning: independent ordered QR fragments of an encrypted, authenticated snapshot, read left to right. Scanning in any order or importing the image works; mixed, missing or corrupted sets are rejected. No QR holds a raw key.
+- Size limits and a file fallback are set after a benchmark of real saves; the 10 KB target is unmeasured.
+- Recovery words: 12 random mnemonic words (128 bits) from a maintained library, generated once on the client, downloadable as a library-receipt PNG. No cache, persistence or telemetry; temporary resources are released after download or close; no claim of erasing downloads. Restoring the identity alone restores no saves, and the player is told so.
+- The smartphone companion for the PC in-game phone can be switched on or off at any time. Constellation home-node migration stays in scope.
 
 ## Milestones
 
