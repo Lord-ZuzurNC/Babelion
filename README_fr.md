@@ -4,7 +4,7 @@
 
 Explore une immense bibliothèque en 3D et en pixel art. Promène-toi entre les étagères, franchis une porte au hasard et garde tes salles préférées dans le téléphone du jeu.
 
-<sub>Essaie dans ton navigateur, sans installation : [aperçu de la bêta 6](https://lord-zuzurnc.github.io/Babelion/) (Universality, archivée en démo) · [aperçu de la bêta 7](https://lord-zuzurnc.github.io/Babelion/beta/) (Portability, en cours).</sub><br>
+<sub>Essaie dans ton navigateur, sans installation : [aperçu de la bêta 7](https://lord-zuzurnc.github.io/Babelion/) (Portability, figée) · [aperçu de la bêta 8](https://lord-zuzurnc.github.io/Babelion/beta/) (Compatibility, en cours).</sub><br>
 <sub>Les données de jeu des démos sont temporaires : recharger ou fermer l’onglet les efface. Ces démos ne s’installent pas comme application, et l’export, l’import de sauvegarde et le stockage persistant y sont désactivés. Aucune n’est une version officielle : les installations habituelles ci-dessous ne changent pas.</sub>
 
 ## Jouer à Genesis · v0.1.0-beta.5
@@ -159,7 +159,7 @@ Pour accéder directement à la page 203, le décodeur proposé utilise le premi
 
 Pour `P` joueurs en mouvement à 10 mises à jour par seconde et au plus `K` destinataires par joueur, le débit sortant estimé est de `180 × P × min(P − 1, K)` octets/s. Pour 1 000 joueurs et 32 destinataires, cela donne 5,76 Mo/s avant encapsulation. Cette estimation concerne le futur serveur multijoueur. Voir la [proposition de protocole](PRODUCT.md).
 
-### Compiler et tester l’application Web (bêta 6 archivée, bêta 7 en cours)
+### Compiler et tester l’application Web (bêta 7 figée, bêta 8 en cours)
 
 L’application Web progressive (PWA) devient le seul client officiel. Voir la [transition et ses contrats](ROADMAP.md#client-transition--beta-6-to-stable). Les téléchargements de la bêta 5 ci-dessus restent publiés et la version de bureau ci-dessous reste disponible jusqu’à la validation de l’application Web.
 
@@ -174,7 +174,7 @@ L’application Web progressive (PWA) devient le seul client officiel. Voir la [
 - **Venir de l’application de bureau.** Utilise une version de bureau compatible avec la bêta 7 : exporte la sauvegarde, qui arrive dans ton dossier Téléchargements, puis importe-la dans l’application Web. La bêta 5 publiée n’a pas d’export. Tant que tu n’as pas importé, ne désinstalle pas l’application de bureau et ne supprime pas son profil.
 - **Tester.** Lance `node scripts/perf/pwa.mjs` sur la version compilée pour vérifier l’enregistrement, le rechargement hors ligne et le chemin de mise à jour.
 
-La bêta 6 (Universality) est archivée dans la démo ci-dessus et n’est pas une version publiée. La bêta 7 (Portability) est en cours, sans résultat enregistré pour l’instant. Résultats locaux de la bêta 6 sur une seule machine, non garantis : 65 tests client, six langues en cinq tailles. Dans Chromium (SwiftShader, profil persistant, `localhost`), serveur Rust arrêté, un nouveau processus du navigateur a ouvert Aleph hors ligne et rejoint `::1`, le contrôle d’installabilité CDP n’a renvoyé aucune erreur et `/health` n’est pas mis en cache. L’installation réelle dans un système et les autres navigateurs restent à contrôler. `gzip -9cn` par fichier sur `dist`, hors HTTP : 179 889 o avant, 183 882 o après. Sur 100 voyages en 960 × 540, avant → après : médiane 46,7 → 46,7 ms, p95 52,7 → 52,9 ms, p99 170,9 → 158,8 ms, total 4 992 → 5 030 ms, delta du tas JS +273 032 contre +274 244 o, image p50 16,7 ms.
+La bêta 6 (Universality) est archivée. La bêta 7 (Portability) est figée dans la première démo ci-dessus, avec ses résultats locaux dans la [feuille de route](ROADMAP.md#portability--v010-beta7). La bêta 8 (Compatibility) est en cours dans la seconde démo. Ses résultats par navigateur et par appareil seront dans [docs/compatibility.md](docs/compatibility.md) une fois les tests faits. Aucune des trois n’est une version publiée. Résultats locaux de la bêta 6 sur une seule machine, non garantis : 65 tests client, six langues en cinq tailles. Dans Chromium (SwiftShader, profil persistant, `localhost`), serveur Rust arrêté, un nouveau processus du navigateur a ouvert Aleph hors ligne et rejoint `::1`, le contrôle d’installabilité CDP n’a renvoyé aucune erreur et `/health` n’est pas mis en cache. L’installation réelle dans un système et les autres navigateurs restent à contrôler. `gzip -9cn` par fichier sur `dist`, hors HTTP : 179 889 o avant, 183 882 o après. Sur 100 voyages en 960 × 540, avant → après : médiane 46,7 → 46,7 ms, p95 52,7 → 52,9 ms, p99 170,9 → 158,8 ms, total 4 992 → 5 030 ms, delta du tas JS +273 032 contre +274 244 o, image p50 16,7 ms.
 
 ### Construire les paquets
 

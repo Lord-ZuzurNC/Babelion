@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Builds the GitHub Pages demos from official release tags into site/ (stable,
-# else beta.6) and site/beta/ (latest beta). Until beta.6 and beta.7 are
+# else beta.7) and site/beta/ (latest beta). Until beta.7 and beta.8 are
 # published, a frozen commit and HEAD stand in as their previews. Creates no
 # release. Run from a checkout of main with all tags.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-BETA6=v0.1.0-beta.6
-# Root preview, frozen on the last main commit before the beta.7 work (SHA-256 repository).
-BETA6_PREVIEW=bbc6e64dbd24f3044a774ef212ba1161870c4b208eed233f5c616642d745b019
 BETA7=v0.1.0-beta.7
+# Root preview, frozen on the last main commit before the beta.8 work (SHA-256 repository).
+BETA7_PREVIEW=e861776b7969e0d857d677b79ba33f2cf5a79d51b02c1425a6f8fefdf3fafe09
+BETA8=v0.1.0-beta.8
 
 # One line per published release: "<prerelease> <tag>".
 releases=$(gh api --paginate "repos/${GITHUB_REPOSITORY:-Lord-ZuzurNC/Babelion}/releases" \
@@ -46,14 +46,14 @@ build() {
 rm -rf site
 if [ -n "$stable" ]; then
   build "refs/tags/$stable^{commit}" "$stable" stable site
-elif grep -qxF "true $BETA6" <<<"$releases"; then
-  build "refs/tags/$BETA6^{commit}" "$BETA6" fallback site
+elif grep -qxF "true $BETA7" <<<"$releases"; then
+  build "refs/tags/$BETA7^{commit}" "$BETA7" fallback site
 else
-  build "$BETA6_PREVIEW" "$BETA6 preview" fallback site
+  build "$BETA7_PREVIEW" "$BETA7 preview" fallback site
 fi
-# The latest beta once it is beta.7 or newer; until then HEAD is the beta.7 preview.
-if [ "$(printf '%s\n' "$BETA7" "$beta" | sort -V | tail -n1)" = "$beta" ]; then
+# The latest beta once it is beta.8 or newer; until then HEAD is the beta.8 preview.
+if [ "$(printf '%s\n' "$BETA8" "$beta" | sort -V | tail -n1)" = "$beta" ]; then
   build "refs/tags/$beta^{commit}" "$beta" beta site/beta
 else
-  build HEAD "$BETA7 preview" beta site/beta
+  build HEAD "$BETA8 preview" beta site/beta
 fi

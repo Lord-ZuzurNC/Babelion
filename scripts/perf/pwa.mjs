@@ -7,7 +7,15 @@ import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { extname, join, resolve, sep } from 'node:path'
 
-const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
+const name = process.env.BROWSER || 'chromium'
+const options = {
+  chromium: { executablePath: process.env.CHROMIUM || '/usr/bin/chromium', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
+  // Headed whenever a display exists (Xvfb on Linux): headless Firefox gets no WebGL there.
+  firefox: { headless: !process.env.DISPLAY, firefoxUserPrefs: { 'webgl.force-enabled': true } },
+  webkit: {}
+}[name]
+assert(options, 'BROWSER must be chromium, firefox or webkit, not ' + name)
+const browser = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')[name]
 const dist = resolve(process.argv[2] || 'client/dist')
 for (const file of ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'sw.js']) {
   await readFile(join(dist, file)).catch(() => assert.fail(`${file} missing from ${dist}: build the client first`))
@@ -80,17 +88,17 @@ const errors = []
 let context
 // Same profile directory every time: closing and launching again is a real browser restart.
 const launch = async () => {
-  context = await chromium.launchPersistentContext(profile, {
-    executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
-    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
-    viewport: { width: 960, height: 540 }
-  })
+  context = await browser.launchPersistentContext(profile, { ...options, viewport: { width: 960, height: 540 } })
   context.setDefaultTimeout(12000)
   // French, no reticle (so no first-visit comfort panel), no motion.
   await context.addInitScript(() => {
     localStorage.setItem('babelion.language', 'fr')
     localStorage.setItem('babelion.comfort', JSON.stringify({ shape: 'None', motion: 'off' }))
   })
+}
+const restart = async () => {
+  await context.close()
+  await launch()
 }
 const open = async () => {
   const page = await context.newPage()
@@ -138,6 +146,7 @@ try {
   // First visit, online: manifest, icons, installation.
   await launch()
   let page = await aleph(await open(), origin + '/')
+  console.log(name, context.browser()?.version() ?? '(version: see user agent)', await evaluate(page, 'user agent', () => navigator.userAgent))
   const manifestURL = new URL(await page.getAttribute('link[rel="manifest"]', 'href'), origin + '/')
   assert.equal(manifestURL.pathname, '/manifest.webmanifest')
   const manifest = await evaluate(page, 'manifest', async url => {
@@ -162,15 +171,21 @@ try {
     assert(png.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])), pathname + ' is not a PNG')
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [size, size], pathname + ' dimensions')
   }
-  // What the browser itself makes of the manifest, beyond our own reading of the JSON.
-  const cdp = await context.newCDPSession(page)
-  const parsed = await within(cdp.send('Page.getAppManifest'), 'Page.getAppManifest')
-  assert.equal(parsed.url, manifestURL.href)
-  assert.deepEqual(parsed.errors, [], 'manifest parse errors')
   assert.deepEqual(await evaluate(page, 'serviceWorker.ready', activated), { script: '/sw.js', scope: origin + '/', pending: false })
-  const { installabilityErrors } = await within(cdp.send('Page.getInstallabilityErrors'), 'Page.getInstallabilityErrors')
-  assert.deepEqual(installabilityErrors, [], 'not installable')
-  await cdp.detach()
+  // What the browser itself makes of the manifest, beyond our own reading of the JSON: CDP, so Chromium only.
+  if (name === 'chromium') {
+    const cdp = await context.newCDPSession(page)
+    const parsed = await within(cdp.send('Page.getAppManifest'), 'Page.getAppManifest')
+    assert.equal(parsed.url, manifestURL.href)
+    assert.deepEqual(parsed.errors, [], 'manifest parse errors')
+    const { installabilityErrors } = await within(cdp.send('Page.getInstallabilityErrors'), 'Page.getInstallabilityErrors')
+    assert.deepEqual(installabilityErrors, [], 'not installable')
+    await cdp.detach()
+  }
+  // The real request, whatever the browser answers: a permission prompt nobody clicks ends as 'timeout'.
+  console.log(name, 'navigator.storage.persist():', await evaluate(page, 'storage.persist', () => navigator.storage?.persist
+    ? Promise.race([navigator.storage.persist(), new Promise(done => setTimeout(done, 5000, 'timeout'))]).catch(String)
+    : 'unsupported'))
   // The offline status sits in the closed phone: attached and no longer [hidden], not necessarily visible.
   await page.waitForSelector('#offline:not([hidden])', { state: 'attached' })
   assert.deepEqual(await shellCaches(page), [cacheOf(shell.build)])
@@ -179,9 +194,11 @@ try {
 
   // Server really stopped, browser restarted: the installed start_url, then a second tab of the same profile.
   await stop()
-  await context.close()
-  await launch()
+  await restart()
   page = await aleph(await open(), startURL.href, true)
+  await page.reload()
+  await page.waitForSelector('#location:not(:empty)')
+  assert(await page.evaluate(() => !!navigator.serviceWorker.controller), 'offline reload not served by the service worker')
   await travel(page)
   await travel(await aleph(await open(), origin + '/', true))
   assert.equal((await health(page))?.version, undefined, '/health answered while the server is down')
@@ -211,9 +228,8 @@ try {
   assert(!(await evaluate(page, 'old index', () => fetch('./').then(reply => reply.text()))).includes('test-version'), 'old worker served the next index.html')
   assert.deepEqual((await shellCaches(page)).sort(), [shell.build, nextBuild].map(cacheOf).sort())
 
-  // Every tab closed, then reopened: the new worker is in charge and left the cache it does not own alone.
-  await context.close()
-  await launch()
+  // Browser restarted: the new worker is in charge and left the cache it does not own alone.
+  await restart()
   page = await aleph(await open(), origin + '/', true)
   assert.equal(await version(page), 'next', 'restart did not bring the next index.html')
   assert.deepEqual(await shellCaches(page), [cacheOf(nextBuild)])
@@ -228,7 +244,7 @@ try {
   await travel(offline)
   assert.deepEqual(await healthCaches(page), [], '/health stored in a cache')
   assert.deepEqual(errors.map(String), [])
-  console.log('PWA manifest, installability, offline status, offline restart, second tab, /health uncached, waiting update, next content after restart and foreign cache OK')
+  console.log(name + ': PWA manifest, ' + (name === 'chromium' ? 'installability, ' : '') + 'offline restart, offline status, offline reload, second tab, /health uncached, waiting update, next content after restart and foreign cache OK')
 } finally {
   await context?.close().catch(() => {})
   if (server.listening) {

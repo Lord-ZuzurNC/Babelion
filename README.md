@@ -4,7 +4,7 @@ English · [Français](README_fr.md)
 
 Explore a vast 3D library in pixel art. Walk between shelves, take a door to a random room and save your favorite places on your in-game phone.
 
-<sub>Try it in your browser, no install: [beta 6 preview](https://lord-zuzurnc.github.io/Babelion/) (Universality, archived as a demo) · [beta 7 preview](https://lord-zuzurnc.github.io/Babelion/beta/) (Portability, in progress).</sub><br>
+<sub>Try it in your browser, no install: [beta 7 preview](https://lord-zuzurnc.github.io/Babelion/) (Portability, frozen) · [beta 8 preview](https://lord-zuzurnc.github.io/Babelion/beta/) (Compatibility, in progress).</sub><br>
 <sub>Demo game data is temporary: reloading or closing the tab erases it. These demos cannot be installed as an app, and save export, import and persistent storage are disabled on both. Neither is an official release: the usual installs below are unchanged.</sub>
 
 ## Play Genesis · v0.1.0-beta.5
@@ -153,7 +153,7 @@ For direct access to page 203, the proposed decoder needs the first block and bl
 
 For `P` moving players at 10 updates per second and at most `K` recipients per player, the estimated outgoing payload is `180 × P × min(P − 1, K)` bytes/s. With 1,000 players and 32 recipients that is 5.76 MB/s before framing. This is a calculation for a future server. See [the protocol proposal](PRODUCT.md).
 
-### Build and test the web app (beta 6 archived, beta 7 in progress)
+### Build and test the web app (beta 7 frozen, beta 8 in progress)
 
 The progressive web app is becoming the single official client. See the [transition and its contracts](ROADMAP.md#client-transition--beta-6-to-stable). The beta 5 downloads above stay published and the desktop build below stays available until the web app is validated.
 
@@ -168,7 +168,7 @@ The progressive web app is becoming the single official client. See the [transit
 - **Move from the desktop app.** Use a desktop build compatible with beta 7: export the save, which goes to your Downloads folder, then import it in the web app. The published beta 5 has no export. Until you have imported, do not uninstall the desktop app or delete its profile.
 - **Test.** Run `node scripts/perf/pwa.mjs` against the production build to check registration, the offline reload and the update path.
 
-Beta 6 (Universality) is archived as the demo above and is not a release. Beta 7 (Portability) is in progress, with no results recorded yet. Beta 6 local results on one machine, not guaranteed: 65 client tests, six languages at five sizes. In Chromium (SwiftShader, persistent profile, `localhost`), with the Rust server stopped, a new browser process opened Aleph offline and reached `::1`, the CDP installability check returned no error and `/health` is not cached. A real OS installation and other browsers are still to be checked. `gzip -9cn` per file over `dist`, HTTP excluded: 179,889 B before, 183,882 B after. Over 100 trips at 960 × 540, before → after: median 46.7 → 46.7 ms, p95 52.7 → 52.9 ms, p99 170.9 → 158.8 ms, total 4,992 → 5,030 ms, JS heap delta +273,032 vs +274,244 B, frame p50 16.7 ms.
+Beta 6 (Universality) is archived. Beta 7 (Portability) is frozen as the first demo above, with its local results in the [roadmap](ROADMAP.md#portability--v010-beta7). Beta 8 (Compatibility) is in progress as the second demo. Its browser and device results will be in [docs/compatibility.md](docs/compatibility.md) once the tests are run. None of the three is a release. Beta 6 local results on one machine, not guaranteed: 65 client tests, six languages at five sizes. In Chromium (SwiftShader, persistent profile, `localhost`), with the Rust server stopped, a new browser process opened Aleph offline and reached `::1`, the CDP installability check returned no error and `/health` is not cached. A real OS installation and other browsers are still to be checked. `gzip -9cn` per file over `dist`, HTTP excluded: 179,889 B before, 183,882 B after. Over 100 trips at 960 × 540, before → after: median 46.7 → 46.7 ms, p95 52.7 → 52.9 ms, p99 170.9 → 158.8 ms, total 4,992 → 5,030 ms, JS heap delta +273,032 vs +274,244 B, frame p50 16.7 ms.
 
 ### Build the distributions
 
