@@ -2,7 +2,8 @@ import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 
 // Usage: node scripts/perf/pages.mjs http://127.0.0.1:8941/Babelion/
-// Checks the already-served Pages site (root, then beta/) keeps nothing on the visitor's device.
+// Checks the already-served Pages site (root, then beta/) shows its version label, keeps nothing
+// on the visitor's device and never asks for persistent storage.
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 assert(process.argv[2], 'base URL required, e.g. http://127.0.0.1:8941/Babelion/')
 const base = new URL(process.argv[2].replace(/\/?$/, '/'))
@@ -12,13 +13,15 @@ try {
   // A fresh context is a throwaway profile; root and beta/ share it, as they share the origin.
   const context = await browser.newContext({ viewport: { width: 960, height: 540 }, locale: 'fr-FR' })
   context.setDefaultTimeout(20000)
-  const opened = []
-  await context.exposeFunction('idbOpened', name => { opened.push(name) })
+  const asked = []
+  await context.exposeFunction('asked', what => { asked.push(what) })
   await context.addInitScript(() => {
-    const open = IDBFactory.prototype.open
-    IDBFactory.prototype.open = function (...args) {
-      window.idbOpened(String(args[0]))
-      return open.apply(this, args)
+    for (const [proto, method] of [[IDBFactory.prototype, 'open'], [self.StorageManager?.prototype, 'persist']]) {
+      const original = proto?.[method]
+      if (original) proto[method] = function (...args) {
+        window.asked([method, ...args].join(' '))
+        return original.apply(this, args)
+      }
     }
   })
   const visit = async url => {
@@ -28,8 +31,9 @@ try {
     return page
   }
   // The stored German must be ignored: the intro and its picker come back on every opening.
-  const intro = async page => {
+  const intro = async (page, label) => {
     await page.waitForSelector('#intro #languages button[data-lang="fr"]')
+    assert.equal(await page.textContent('#demo-note b'), label)
     assert.notEqual(await page.getAttribute('html', 'lang'), 'de', 'stored language was read')
   }
   const untouched = async (page, where) => {
@@ -37,12 +41,13 @@ try {
       local: Object.entries(localStorage).sort(),
       session: sessionStorage.length,
       databases: await indexedDB.databases(),
+      persisted: await navigator.storage?.persisted() ?? false,
       workers: (await navigator.serviceWorker?.getRegistrations())?.length ?? 0,
       caches: await self.caches?.keys() ?? [],
       manifest: document.querySelectorAll('link[rel~="manifest"]').length,
     }))
-    assert.deepEqual(state, { local: seed, session: 0, databases: [], workers: 0, caches: [], manifest: 0 }, where)
-    assert.deepEqual(opened, [], 'IndexedDB opened ' + where)
+    assert.deepEqual(state, { local: seed, session: 0, databases: [], persisted: false, workers: 0, caches: [], manifest: 0 }, where)
+    assert.deepEqual(asked, [], 'IndexedDB opened or persistent storage requested ' + where)
     assert.equal(context.serviceWorkers().length, 0, 'service worker ' + where)
   }
 
@@ -53,10 +58,11 @@ try {
   await blank.evaluate(seed => { for (const [key, value] of seed) localStorage.setItem(key, value) }, seed)
   await blank.close()
 
-  for (const path of ['', 'beta/']) {
+  // Exact labels while both are previews: update them when beta.6, beta.7 or a stable is published.
+  for (const [path, label] of [['', 'Démo bêta · v0.1.0-beta.6 preview'], ['beta/', 'Démo bêta · v0.1.0-beta.7 preview']]) {
     const url = new URL(path, base), where = path || 'root'
     let page = await visit(url)
-    await intro(page)
+    await intro(page, label)
     await page.click('#languages button[data-lang="fr"]')
     // First visit: the comfort panel asks for a reticle.
     await page.waitForSelector('#comfort[open]')
@@ -74,11 +80,11 @@ try {
     await page.close()
 
     page = await visit(url)
-    await intro(page)
+    await intro(page, label)
     await untouched(page, where + ' reopened')
     await page.close()
   }
-  console.log('Pages root and beta: intro, language, comfort, phone, ::1 without persistent storage OK')
+  console.log('Pages root and beta: labels, intro, language, comfort, phone, ::1 without persistent storage or a request for it OK')
 } finally {
   await browser.close()
 }

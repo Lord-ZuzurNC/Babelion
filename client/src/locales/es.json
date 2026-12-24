@@ -174,5 +174,21 @@
   "qAgain": "Jugar de nuevo",
   "gMap": "Abre Teléfono → Plano para ver dónde estás. El atrio guarda el plano completo.",
   "install": "Instalar Babelion",
-  "offlineReady": "Listo sin conexión."
+  "offlineReady": "Listo sin conexión.",
+  "sTitle": "Guardado",
+  "sExport": "Exportar",
+  "sImport": "Importar",
+  "sExported": "Guardado exportado.",
+  "sSaved": "Guardado escrito en {path}",
+  "sExportFail": "No se pudo exportar.",
+  "sTooBig": "Archivo demasiado grande (máximo 4 MiB).",
+  "sAsk": "¿Reemplazar los ajustes, los favoritos y el historial de este dispositivo por “{name}”?",
+  "sReplace": "Reemplazar",
+  "sImportFail": "Archivo rechazado: ilegible o de una versión más reciente. Tus datos siguen intactos.",
+  "sPersisted": "Almacenamiento persistente concedido.",
+  "sVolatile": "El navegador puede borrar estos datos.",
+  "sPersist": "Guardado persistente",
+  "sDenied": "El navegador rechazó el almacenamiento persistente. Nada más cambia.",
+  "sNoPersist": "Almacenamiento persistente no disponible en este navegador.",
+  "sDemo": "Los guardados están desactivados en la demo."
 }

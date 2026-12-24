@@ -21,6 +21,11 @@ function bindings(values: string[]) {
   return keys
 }
 
+// The stored form: five comma-separated values. Pure, so save.ts can check a file with it.
+export function validKeys(text: string) {
+  return !!bindings(text.split(','))
+}
+
 let active = bindings(defaults)!
 export function actionFor(key: string) {
   return active.get(key)

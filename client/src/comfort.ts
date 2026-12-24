@@ -2,9 +2,20 @@ import { onLanguage, t } from './i18n.ts'
 
 const key = 'babelion.comfort'
 export const comfort = { x: 100, y: 100, limit: 0, fov: 0, pixels: 0, motion: 'soft', invertX: false, invertY: false }
-const shapes = ['None', 'Dot', 'Four', 'Cross']
-const colors = { White: '#fff', Black: '#000', Green: '#40ff60', Red: '#ff3535', Blue: '#367aff',
+export const shapes = ['None', 'Dot', 'Four', 'Cross']
+export const colors = { White: '#fff', Black: '#000', Green: '#40ff60', Red: '#ff3535', Blue: '#367aff',
   Yellow: '#ffef36', Pink: '#ff77ba', Orange: '#ff932e', Purple: '#b376ff', Cyan: '#28ffff' }
+export const options = {
+  motion: ['soft', 'normal', 'off'], limit: [0, 90, 180, 270, 360, 540, 720],
+  x: [25, 50, 75, 100, 125, 150, 200], y: [25, 50, 75, 100, 125, 150, 200],
+  fov: [0, 45, 50, 55, 60, 65, 68, 70, 75, 80, 85, 90], pixels: [0, 90, 135, 180],
+}
+
+// The selected settings, saved or not; setupComfort adds what only the panel knows.
+let selected = (): Record<string, unknown> => ({ ...comfort })
+export function currentComfort(): Record<string, unknown> {
+  return selected()
+}
 
 export function setupComfort(resize: () => void) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -13,11 +24,6 @@ export function setupComfort(resize: () => void) {
   const outline = document.querySelector<HTMLInputElement>('#outline')!
   const tuning = document.querySelector<HTMLElement>('#tuning')!
   const done = document.querySelector<HTMLButtonElement>('#continue')!
-  const options = {
-    motion: ['soft', 'normal', 'off'], limit: [0, 90, 180, 270, 360, 540, 720],
-    x: [25, 50, 75, 100, 125, 150, 200], y: [25, 50, 75, 100, 125, 150, 200],
-    fov: [0, 45, 50, 55, 60, 65, 68, 70, 75, 80, 85, 90], pixels: [0, 90, 135, 180],
-  }
   let saved: Record<string, unknown> = {}
   try {
     const data = JSON.parse(localStorage.getItem(key) || 'null')
@@ -27,6 +33,7 @@ export function setupComfort(resize: () => void) {
   let shape = shapes.find(name => name === saved.shape) ?? 'None'
   let color = Object.keys(colors).find(name => name === saved.color) ?? 'White'
   outline.checked = saved.outline !== false
+  selected = () => ({ ...comfort, motion: preference, shape, color, outline: outline.checked })
   const buttons = new Map<string, HTMLButtonElement>()
   function update() {
     for (const [name, button] of buttons) button.ariaPressed = String(name === shape || name === color)
@@ -111,7 +118,7 @@ export function setupComfort(resize: () => void) {
   document.getElementById('settings')!.onclick = () => show(false)
   done.onclick = () => panel.close()
   panel.onclose = () => {
-    try { localStorage.setItem(key, JSON.stringify({ ...comfort, motion: preference, shape, color, outline: outline.checked })) } catch { /* Session only. */ }
+    try { localStorage.setItem(key, JSON.stringify(currentComfort())) } catch { /* Session only. */ }
   }
   if (saved.shape !== shape) show(true)
   return panel

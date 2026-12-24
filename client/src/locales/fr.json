@@ -174,5 +174,21 @@
   "qAgain": "Rejouer",
   "gMap": "Ouvre Téléphone → Plan pour voir où tu es. L’atrium abrite le plan complet.",
   "install": "Installer Babelion",
-  "offlineReady": "Prêt hors ligne."
+  "offlineReady": "Prêt hors ligne.",
+  "sTitle": "Sauvegarde",
+  "sExport": "Exporter",
+  "sImport": "Importer",
+  "sExported": "Sauvegarde exportée.",
+  "sSaved": "Sauvegarde enregistrée : {path}",
+  "sExportFail": "Export impossible.",
+  "sTooBig": "Fichier trop volumineux (4 Mio maximum).",
+  "sAsk": "Remplacer les réglages, les favoris et l’historique de cet appareil par « {name} » ?",
+  "sReplace": "Remplacer",
+  "sImportFail": "Fichier refusé : illisible ou d’une version plus récente. Tes données restent intactes.",
+  "sPersisted": "Stockage persistant accordé.",
+  "sVolatile": "Le navigateur peut effacer ces données.",
+  "sPersist": "Stockage persistant",
+  "sDenied": "Stockage persistant refusé par le navigateur. Rien d’autre ne change.",
+  "sNoPersist": "Stockage persistant indisponible sur ce navigateur.",
+  "sDemo": "Sauvegardes désactivées dans la démo."
 }

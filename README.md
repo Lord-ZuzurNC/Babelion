@@ -4,8 +4,8 @@ English · [Français](README_fr.md)
 
 Explore a vast 3D library in pixel art. Walk between shelves, take a door to a random room and save your favorite places on your in-game phone.
 
-<sub>Try it in your browser, no install: [latest stable](https://lord-zuzurnc.github.io/Babelion/) (beta 5 until the first stable release) · [beta preview](https://lord-zuzurnc.github.io/Babelion/beta/) (beta 6 preview until it ships, then the latest beta).</sub><br>
-<sub>Demo game data is temporary: reloading or closing the tab erases it. These demos cannot be installed as an app. The usual installs below are unchanged.</sub>
+<sub>Try it in your browser, no install: [beta 6 preview](https://lord-zuzurnc.github.io/Babelion/) (Universality, archived as a demo) · [beta 7 preview](https://lord-zuzurnc.github.io/Babelion/beta/) (Portability, in progress).</sub><br>
+<sub>Demo game data is temporary: reloading or closing the tab erases it. These demos cannot be installed as an app, and save export, import and persistent storage are disabled on both. Neither is an official release: the usual installs below are unchanged.</sub>
 
 ## Play Genesis · v0.1.0-beta.5
 
@@ -153,7 +153,7 @@ For direct access to page 203, the proposed decoder needs the first block and bl
 
 For `P` moving players at 10 updates per second and at most `K` recipients per player, the estimated outgoing payload is `180 × P × min(P − 1, K)` bytes/s. With 1,000 players and 32 recipients that is 5.76 MB/s before framing. This is a calculation for a future server. See [the protocol proposal](PRODUCT.md).
 
-### Build and test the web app (v0.1.0-beta.6, in progress)
+### Build and test the web app (beta 6 archived, beta 7 in progress)
 
 The progressive web app is becoming the single official client. See the [transition and its contracts](ROADMAP.md#client-transition--beta-6-to-stable). The beta 5 downloads above stay published and the desktop build below stays available until the web app is validated.
 
@@ -164,9 +164,11 @@ The progressive web app is becoming the single official client. See the [transit
 - **Update.** A new version takes over after every Babelion tab and window is closed.
 - **ZIP archive.** Extract it and serve the folder over HTTP on `localhost` (or HTTPS elsewhere). Opening `index.html` through `file://` does not work.
 - **Per-origin limits.** Cache, settings and favorites belong to one origin (scheme, host and port). `http://localhost:8080` and `https://library.example.org` do not share them, and the browser can evict them.
+- **Save.** In a regular web app (not the demos), **Comfort** has a **Save** section. Export writes one versioned JSON file with your language, settings, favorites, history and last location. Import replaces the current data after you confirm. Persistent storage is requested only when you ask for it, and the browser decides whether to grant it.
+- **Move from the desktop app.** Use a desktop build compatible with beta 7: export the save, which goes to your Downloads folder, then import it in the web app. The published beta 5 has no export. Until you have imported, do not uninstall the desktop app or delete its profile.
 - **Test.** Run `node scripts/perf/pwa.mjs` against the production build to check registration, the offline reload and the update path.
 
-Beta 6 is not published. Local results on one machine, not guaranteed: 65 client tests, six languages at five sizes. In Chromium (SwiftShader, persistent profile, `localhost`), with the Rust server stopped, a new browser process opened Aleph offline and reached `::1`, the CDP installability check returned no error and `/health` is not cached. A real OS installation and other browsers are still to be checked. `gzip -9cn` per file over `dist`, HTTP excluded: 179,889 B before, 183,882 B after. Over 100 trips at 960 × 540, before → after: median 46.7 → 46.7 ms, p95 52.7 → 52.9 ms, p99 170.9 → 158.8 ms, total 4,992 → 5,030 ms, JS heap delta +273,032 vs +274,244 B, frame p50 16.7 ms.
+Beta 6 (Universality) is archived as the demo above and is not a release. Beta 7 (Portability) is in progress, with no results recorded yet. Beta 6 local results on one machine, not guaranteed: 65 client tests, six languages at five sizes. In Chromium (SwiftShader, persistent profile, `localhost`), with the Rust server stopped, a new browser process opened Aleph offline and reached `::1`, the CDP installability check returned no error and `/health` is not cached. A real OS installation and other browsers are still to be checked. `gzip -9cn` per file over `dist`, HTTP excluded: 179,889 B before, 183,882 B after. Over 100 trips at 960 × 540, before → after: median 46.7 → 46.7 ms, p95 52.7 → 52.9 ms, p99 170.9 → 158.8 ms, total 4,992 → 5,030 ms, JS heap delta +273,032 vs +274,244 B, frame p50 16.7 ms.
 
 ### Build the distributions
 

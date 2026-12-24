@@ -1,6 +1,8 @@
 // GitHub Pages demo build. Copied to client/pages.vite.mjs of each archived version, then:
-//   DEMO_CHANNEL=fallback|stable|beta DEMO_VERSION='v0.1.0-beta.5' npx --no-install vite build --config pages.vite.mjs
+//   DEMO_CHANNEL=fallback|stable|beta DEMO_VERSION='v0.1.0-beta.7 preview' npx --no-install vite build --config pages.vite.mjs
 // Player data lives only in the page's memory: no localStorage, IndexedDB, cache, worker or install.
+// From beta.7 the client sees globalThis.__babelionDemoStorage and turns its save API off
+// (export, import, persistent storage request): that switch is the client's, at run time.
 
 const channel = process.env.DEMO_CHANNEL
 const version = process.env.DEMO_VERSION?.trim()
@@ -92,8 +94,8 @@ export default {
   define: {
     'window.localStorage': store,
     localStorage: store,
-    'window.indexedDB': 'undefined',
-    indexedDB: 'undefined',
+    // Every spelling, so a guarded globalThis.indexedDB is neutralised instead of tripping the self-check.
+    ...Object.fromEntries(['', 'window.', 'globalThis.', 'self.'].map(owner => [owner + 'indexedDB', 'undefined'])),
   },
   plugins: [demo()],
 }

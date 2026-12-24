@@ -161,6 +161,15 @@ body:has(dialog[open]) #shaft { visibility: hidden; }
   .phone:not(.dial) nav button { display: block; font-size: 12px; }
   #keys button, #notebook button { font-size: 13px; }
 }
+/* Save section of Comfort. It follows #tuning, so it stays out of the first-start panel.
+   #comfort prefixes outrank comfort.css, which loads later with main.ts. */
+#save { border-top: 1px solid #715130; padding-block: 8px; }
+#comfort #save h3 { margin-top: 0; }
+#save .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+#comfort #save button { min-height: 44px; padding: 4px 8px; }
+#persist { width: 100%; }
+#comfort #save p { margin: 4px 0 8px; overflow-wrap: anywhere; }
+#save p:empty, #save [hidden], #tuning[hidden] + #save { display: none; }
 /* Touch phone, portrait: icon beside label, so each nav row is one touch target high. */
 @media (any-pointer: coarse) and (orientation: portrait) and (min-width: 351px) {
   dialog.phone { bottom: 6px; }
@@ -189,11 +198,16 @@ body:has(dialog[open]) #shaft { visibility: hidden; }
   #message { margin: 3px 0; }
   #apps { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 10px; align-items: start; }
   #apps nav { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
-  #apps section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; align-items: start; }
+  /* Each row is full width so no summary wraps. Only the short ones share the last row:
+     closed #keys, then #settings and #install, which wrap instead of breaking their label. */
+  #apps section { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  #apps section > * { flex: 1 1 100%; }
+  #apps section > :is(#settings, #install, #keys:not([open])) { flex: 1 1 auto; }
+  /* width: auto beats comfort.css's #settings { width: 100% }, which forced a row of its own. */
+  #apps section > :is(#settings, #install) { order: 1; width: auto; margin: 0; }
   #apps summary { line-height: 1.3; min-height: var(--target); align-content: center; }
-  #apps section > :is(.locale, #offline, details[open]) { grid-column: 1 / -1; }
   #offline { margin: 0; }
-  .locale { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .locale { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: var(--target); }
   .locale select { min-height: var(--target); }
   #pad { grid-template-columns: repeat(8, 1fr); }
   .rail, .dial #pad { margin-top: 6px; }
