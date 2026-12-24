@@ -2,6 +2,8 @@
 
 ## Genesis progress
 
+**Atrium readability follow-up.** Both inward-facing plans use screen-space detail over the pixel world. Chromium with SwiftShader at 180p passed front, reverse, rear occlusion, angled view and click checks. The production build and 80 tests passed. Main JS and CSS grew by 579 bytes combined with gzip -n. Stryker scored 95.45% on its configured modules, which exclude the atlas. Check real mobile GPUs before release.
+
 The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.5). Beta 8 and beta 9 are [previews](#github-pages-previews), with no new official release. The beta 8 Compatibility preview is frozen. Beta 9 Performance is in progress.
 
 | Step | Version | Status | Evidence and remaining work |

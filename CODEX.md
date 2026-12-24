@@ -1,5 +1,7 @@
 # Resuming Babelion in Codex
 
+The [atrium plan check](ROADMAP.md#genesis-progress) covers the higher-resolution wall faces. Keep the low-resolution mesh for picking and as a fallback when a corner crosses the camera clipping plane.
+
 AGENTS.md is the automatic entry point for repository instructions. This handoff captures key decisions so work can continue without the original conversation.
 
 **Foundation (v0.0.1b).** The client scaffold uses strict TypeScript, Vite and Three.js. From `client/` with Node 26 and npm, run `npm ci`, `npm test`, `npm run build` and `npm run dev`. No engine or server yet. See ROADMAP.md for tag and release rules.

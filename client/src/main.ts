@@ -76,10 +76,12 @@ function resize() {
   camera.updateProjectionMatrix()
   renderer.setSize(width, height, false)
   // Centre the buffer on whole device pixels; the leftover is a margin of under one pixel step per side.
-  canvas.style.padding = scale ? `${(clientHeight - height * scale) / 2}px ${(clientWidth - width * scale) / 2}px` : ''
+  const left = scale ? (clientWidth - width * scale) / 2 : 0
+  const top = scale ? (clientHeight - height * scale) / 2 : 0
+  canvas.style.padding = scale ? `${top}px ${left}px` : ''
+  atlas.resize(left, top, clientWidth - 2 * left, clientHeight - 2 * top)
 }
 const settings = setupComfort(resize)
-resize()
 window.addEventListener('resize', resize)
 canvas.addEventListener('webglcontextrestored', resize)
 
@@ -182,6 +184,7 @@ function ride(target: bigint) {
   const points = [[from.x, 0, from.z], [-side, 0, 4], [-side, 4 * delta, -4.6],
     [side, 4 * delta, -4.6], [side, 8 * delta, 4], [0, 8 * delta, 5.5]]
   let offset = 0
+  atlas.place()
   riding = now => {
     const t = reduced ? 1 : Math.max(0, (now - start) / duration)
     if (t >= 1) {
@@ -357,6 +360,7 @@ const exit = setupExit(() => scene === lobby, () => {
   stopJump()
   movement.reset()
   dialog.close()
+  atlas.place()
   // The lamp is already off: draw the room once more so the dark frame is not stale.
   if (scene === room) renderer.render(room, camera)
 })
@@ -426,6 +430,7 @@ const labels = [...lobby.children, ...room.children].filter(object => object.use
 })
 const atlas = setupAtlas(() => state.current, () => guide.act('map'), zoneName)
 room.add(...atlas.boards)
+resize()
 function refreshLanguage() {
   for (const { door, label } of labels) {
     if (door.parent === lobby) label.textContent = t(door.userData.label)
@@ -489,6 +494,7 @@ renderer.setAnimationLoop(now => {
   camera.rotation.set(pose.pitch, pose.yaw, 0, 'YXZ')
   if (scene === room) lamp(pose.x, pose.z)
   renderer.render(scene, camera)
+  atlas.place(scene === room ? camera : undefined)
   if (reveal) {
     jump.play(reveal === 'chance' ? pose.geo : undefined)
     reveal = undefined
