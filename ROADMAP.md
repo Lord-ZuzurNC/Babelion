@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.5).
+The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.5). Beta 6 and beta 7 exist only as [GitHub Pages previews](#github-pages-previews), with no new official release.
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -24,8 +24,8 @@ The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babe
 | First visit | v0.1.0-beta.3 | Prerelease | Optional fountain guide, offline phone tasks, route hints, GEO and favorites. [Packages](docs/GENESIS.md) |
 | Comfort | v0.1.0-beta.4 | Prerelease | Automatic ultrawide framing, motion, look controls, reticles and adaptive resolution. [Packages](docs/GENESIS.md) |
 | Orientation | v0.1.0-beta.5 | Prerelease | Four corridors and four equal junctions, paired rooms, local plan, exit, automatic rendering and fixes. [Packages](docs/GENESIS.md) |
-| Universality | v0.1.0-beta.6 | In progress | Installable PWA, offline app shell, non-interrupting updates and a static ZIP archive. [Contracts](#universality--v010-beta6) |
-| Portability | v0.1.0-beta.7 | Planned | Save export and import, migration from the Tauri desktop, persistent storage. [Contracts](#portability--v010-beta7) |
+| Universality | v0.1.0-beta.6 | Archived as demo, not released | Installable PWA, offline app shell, non-interrupting updates and a static ZIP archive. [Contracts](#universality--v010-beta6) |
+| Portability | v0.1.0-beta.7 | In progress | Save export and import, migration from the Tauri desktop, persistent storage. [Contracts](#portability--v010-beta7) |
 | Compatibility | v0.1.0-beta.8 | Planned | Browser, mobile and touch QA. [Contracts](#compatibility--v010-beta8) |
 | Candidate | v0.1.0-rc.1 | Planned | Performance pass and final validation. [Contracts](#candidate--v010-rc1) |
 | Genesis | v0.1.0 | Planned | Stable PWA, static archive, Linux server packages and Docker Compose distribution. |
@@ -67,9 +67,15 @@ Accepted decision: the progressive web app (PWA) is the single official target c
 
 Each step below lists contracts that a check can pass or fail. An unchecked contract is not a feature.
 
+### GitHub Pages previews
+
+- The root `https://lord-zuzurnc.github.io/Babelion/` serves the beta 6 preview. `/beta/` serves the beta 7 preview.
+- Both are ephemeral: reloading or closing the tab erases game data, and neither can be installed. Save export, import and persistent storage are therefore disabled on both.
+- Neither is an official release. No tag, package or download is added for beta 6 or beta 7.
+
 ### Universality · v0.1.0-beta.6
 
-In progress.
+Archived as the Pages root demo. Not released.
 
 - **Build.** `npm run build` in `client/` writes the complete client to `client/dist`, including the web manifest and the service worker.
 - **Secure context.** The service worker registers only over HTTPS or on `localhost`. On plain HTTP elsewhere the game still loads and plays online, with no installation and no offline cache.
@@ -94,9 +100,12 @@ Local results, not published. Measured on one machine, not guaranteed.
 
 ### Portability · v0.1.0-beta.7
 
-- **Export and import.** The visitor exports settings, favorites, recent rooms and last location to one versioned file and imports it on another origin or device. A malformed or newer file is refused and existing data stays untouched.
-- **Tauri migration.** A save exported from the desktop app imports into the PWA with the same favorites, settings and last location.
-- **Persistent storage.** The app requests persistent storage and shows whether the browser granted it. A refusal changes nothing else.
+In progress. No results recorded yet.
+
+- **Export and import.** In a regular PWA, the **Save** section of Comfort exports language, settings, favorites, history and last location to one versioned JSON file and imports it on another origin or device. Import replaces the existing data, only after confirmation. A malformed or newer file is refused and existing data stays untouched.
+- **Tauri migration.** A desktop build compatible with beta 7 exports the save to the Downloads folder. Imported into the PWA, it gives the same favorites, settings and last location. The published beta 5 has no export. As a precaution, the visitor keeps the desktop app and its profile until the import is confirmed.
+- **Persistent storage.** The app requests persistent storage only on the visitor's request and shows whether the browser granted it, which depends on the browser. A refusal changes nothing else.
+- **Demos.** On the Pages previews the Save section is disabled. See [GitHub Pages previews](#github-pages-previews).
 
 ### Compatibility · v0.1.0-beta.8
 
@@ -133,6 +142,7 @@ Version 1.0 targets the first public demonstration of the complete text experien
 | 0.4 Vestigia | Door 2, posts, likes, routes, collections and visits | Demonstrate signing, hiding, ranking, deduplication and pagination of 3,200 traces concentrated on one page and then dispersed. |
 | 0.5 Constellation | Door 4, full atlas, federation, Docker and recovery | Two participating nodes share a discovery, disconnect and converge without duplicates. Test density and 10,000 sessions where possible. |
 | Before 1.0.0 · Planetary identities | Publish the visual generator and its mathematical specification alongside the atlas | Verify deterministic reconstruction, compatibility of asset families, distribution and collision measurements, versioning and reference vectors. |
+| Before 1.0.0 · Game sound | Sound effects and ambient music for the game itself. Distinct from Sonus audio content | Settings adjust effects and music volume separately, with a mute. Check accessibility: no information carried by sound alone and reduced-motion and comfort choices respected. Load audio lightly, after the first playable frame and outside the initial bundle. |
 | 1.0 Logos | Stable text world, all doors, PWA, published formats and protocol | Complete PRODUCT acceptance tests, save compatibility, documented hardware benchmarks and standalone reconstruction instructions. Publish deviations. |
 | 2.0 Imago | Images with versioned resolution, palette and pixel order | Decode a region and reproduce a reference image on two devices. Provide display controls. |
 | 3.0 Sonus | Audio with defined duration, channels and sample rate | Reproducible seeking, opt-in playback, bounded volume and collections. |

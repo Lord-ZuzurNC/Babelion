@@ -22,6 +22,8 @@ import { controls } from './controls.ts'
 import { setupAtlas } from './atlas.ts'
 import './atlas.css'
 import { setupExit } from './exit.ts'
+import { setupPortability } from './portability.ts'
+import { takeArrival } from './save.ts'
 
 const canvas = document.querySelector<HTMLCanvasElement>('canvas.world')!
 const dialog = document.querySelector<HTMLDialogElement>('dialog.phone')!
@@ -439,6 +441,13 @@ function refreshLanguage() {
 onLanguage(refreshLanguage)
 refreshLanguage()
 const point = new Vector3()
+setupPortability(() => state.current)
+// An imported save reloads the app: resume where the save was made.
+const restored = takeArrival()
+if (restored) {
+  arrive(restored)
+  state.last = null // Aleph, left a moment ago, is not a room to recall
+}
 
 let previous = performance.now()
 renderer.setAnimationLoop(now => {

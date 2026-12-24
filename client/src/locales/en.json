@@ -174,5 +174,21 @@
   "qAgain": "Play again",
   "gMap": "Open Phone → Map to see where you are. The Atrium holds the full map.",
   "install": "Install Babelion",
-  "offlineReady": "Ready offline."
+  "offlineReady": "Ready offline.",
+  "sTitle": "Save",
+  "sExport": "Export",
+  "sImport": "Import",
+  "sExported": "Save exported.",
+  "sSaved": "Save written to {path}",
+  "sExportFail": "Export failed.",
+  "sTooBig": "File too large (4 MiB maximum).",
+  "sAsk": "Replace the settings, favorites and history on this device with “{name}”?",
+  "sReplace": "Replace",
+  "sImportFail": "File refused: unreadable or from a newer version. Your data is untouched.",
+  "sPersisted": "Persistent storage granted.",
+  "sVolatile": "The browser may clear this data.",
+  "sPersist": "Persist storage",
+  "sDenied": "Persistent storage refused by the browser. Nothing else changes.",
+  "sNoPersist": "Persistent storage unavailable in this browser.",
+  "sDemo": "Saves are disabled in the demo."
 }

@@ -174,5 +174,21 @@
   "qAgain": "Rigioca",
   "gMap": "Apri Telefono → Mappa per vedere dove sei. L’atrio ospita la mappa completa.",
   "install": "Installa Babelion",
-  "offlineReady": "Pronto offline."
+  "offlineReady": "Pronto offline.",
+  "sTitle": "Salvataggio",
+  "sExport": "Esporta",
+  "sImport": "Importa",
+  "sExported": "Salvataggio esportato.",
+  "sSaved": "Salvataggio scritto in {path}",
+  "sExportFail": "Esportazione non riuscita.",
+  "sTooBig": "File troppo grande (massimo 4 MiB).",
+  "sAsk": "Sostituire impostazioni, preferiti e cronologia di questo dispositivo con “{name}”?",
+  "sReplace": "Sostituisci",
+  "sImportFail": "File rifiutato: illeggibile o di una versione più recente. I tuoi dati restano intatti.",
+  "sPersisted": "Archiviazione persistente concessa.",
+  "sVolatile": "Il browser può cancellare questi dati.",
+  "sPersist": "Memoria persistente",
+  "sDenied": "Archiviazione persistente rifiutata dal browser. Non cambia nient’altro.",
+  "sNoPersist": "Archiviazione persistente non disponibile in questo browser.",
+  "sDemo": "I salvataggi sono disattivati nella demo."
 }

@@ -119,6 +119,18 @@
     <label><input id="outline" type="checkbox" checked><span data-t="cOutline"></span></label>
     <p data-t="cHelp"></p>
     <section id="tuning"><label><input id="invertX" type="checkbox"><span data-t="cInvertX"></span></label><label><input id="invertY" type="checkbox"><span data-t="cInvertY"></span></label></section>
+    <section id="save" aria-labelledby="saveTitle">
+      <h3 id="saveTitle" data-t="sTitle"></h3>
+      <p id="saveDemo" data-t="sDemo" hidden></p>
+      <div id="saveTools">
+        <div class="pair"><button id="saveExport" data-t="sExport"></button><button id="saveImport" data-t="sImport"></button></div>
+        <input id="saveFile" type="file" accept=".json,application/json" data-aria="sImport" hidden>
+        <p id="saveStatus" role="status"></p>
+        <div class="pair" id="saveConfirm" hidden><button id="saveReplace" data-t="sReplace"></button><button id="saveCancel" data-t="cancel"></button></div>
+        <p id="persistState" role="status"></p>
+        <button id="persist" data-t="sPersist" hidden></button>
+      </div>
+    </section>
     <button id="continue" autofocus data-t="cGo"></button>
   </dialog>
   <script type="module" src="./src/start.ts"></script>

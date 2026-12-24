@@ -28,9 +28,14 @@ export async function page(key: Page, edit?: Edit) {
         const request = store.get(key)
         let entries: Entry[]
         request.onsuccess = () => {
-          const saved = request.result
+          const saved = request.result ?? []
           entries = Array.isArray(saved) ? saved.filter(item =>
             validRoom(item?.address) && typeof item.name === 'string') : []
+          // A list that does not read back whole is never written over: its readable part serves this session only.
+          if (!Array.isArray(saved) || entries.length !== saved.length) {
+            if (!temporary[key]) memory[key] = entries
+            return tx.abort()
+          }
           if (edit) {
             if (!temporary[key]) memory[key] = entries
             entries = edit(entries)
@@ -46,4 +51,18 @@ export async function page(key: Page, edit?: Edit) {
   } else temporary[key] = true
   if (temporary[key] && edit) memory[key] = edit(memory[key])
   return { entries: memory[key], temporary: temporary[key] }
+}
+
+// An import replaces both lists in one transaction, or changes nothing and rejects.
+export async function replace(lists: Record<Page, Entry[]>) {
+  const db = await database
+  if (!db) throw Error('Storage unavailable')
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction('lists', 'readwrite')
+    for (const key of ['recent', 'stars'] as const) tx.objectStore('lists').put(lists[key], key)
+    tx.oncomplete = () => resolve()
+    tx.onabort = () => reject(tx.error ?? Error('Storage unavailable'))
+  })
+  Object.assign(memory, lists)
+  temporary.recent = temporary.stars = false
 }

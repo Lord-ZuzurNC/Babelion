@@ -174,5 +174,21 @@
   "qAgain": "Nochmal spielen",
   "gMap": "Öffne Telefon → Plan, um zu sehen, wo du bist. Das Atrium zeigt den ganzen Plan.",
   "install": "Babelion installieren",
-  "offlineReady": "Offline bereit."
+  "offlineReady": "Offline bereit.",
+  "sTitle": "Spielstand",
+  "sExport": "Exportieren",
+  "sImport": "Importieren",
+  "sExported": "Spielstand exportiert.",
+  "sSaved": "Spielstand gespeichert: {path}",
+  "sExportFail": "Export fehlgeschlagen.",
+  "sTooBig": "Datei zu groß (höchstens 4 MiB).",
+  "sAsk": "Einstellungen, Favoriten und Verlauf auf diesem Gerät durch „{name}“ ersetzen?",
+  "sReplace": "Ersetzen",
+  "sImportFail": "Datei abgelehnt: unlesbar oder aus einer neueren Version. Deine Daten bleiben unverändert.",
+  "sPersisted": "Dauerhafter Speicher gewährt.",
+  "sVolatile": "Der Browser kann diese Daten löschen.",
+  "sPersist": "Dauerhaft speichern",
+  "sDenied": "Dauerhafter Speicher vom Browser abgelehnt. Sonst ändert sich nichts.",
+  "sNoPersist": "Dauerhafter Speicher in diesem Browser nicht verfügbar.",
+  "sDemo": "Spielstände sind in der Demo deaktiviert."
 }
