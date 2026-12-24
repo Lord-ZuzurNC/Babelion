@@ -151,6 +151,17 @@ Documentation only for now. Page numbering and the mathematics in [CORE](docs/CO
 - **Page 410.** Alone, with Previous or Choose.
 - **Inside back cover.** The immutable pseudonym of the book's first reader, the discoverer. Network authority arrives later with Nexus.
 
+### Reader Card · Nexus v0.3
+
+Documentation only, no implementation. Requirements are in [PRODUCT](PRODUCT.md#7-identity-messages-and-traces). Acceptance:
+
+- The guide offers the card only after the completed tutorial, the phone later. Declining keeps local anonymous play intact.
+- Opt-in sync to a chosen home node is end-to-end encrypted on the client. The node stores no keys and offers no reset. Local device settings never sync. Offline edits on two devices converge without silent loss.
+- A second online session takes over only by explicit transfer. Device linking uses a confirmed ephemeral QR; revoking a device ends its access.
+- Offline identity recovery (QR PNG scan or import, or generated words) is separate from linking. Words carry at least 128 bits of random entropy from a maintained library; eight words stays provisional. Restoring the identity without a save snapshot restores no saves, and the player is told so.
+- Measure real save sizes before choosing a QR format; the 10 KB target is unmeasured and already exceeds QR capacity.
+- Keep the smartphone companion for the PC in-game phone and Constellation home-node migration in scope.
+
 ## Milestones
 
 Version 1.0 targets the first public demonstration of the complete text experience. The 0.x releases validate individual risks. Names and scope may change.
@@ -159,9 +170,9 @@ Version 1.0 targets the first public demonstration of the complete text experien
 |---|---|---|
 | 0.1 Genesis | Local scene, lobby, six labeled arches, fountain, walking, basic phone, GEO, doors 0/1/5 and an [optional first visit](#optional-first-visit) | Complete mouse-only, keyboard and touch journeys. Restore the exact last location outside the lobby. Preserve position on error. Keep memory stable over 100 trips. Label unavailable social doors. |
 | 0.2 Codex | Rust/WASM text engine, reader and guided first page, FULL, import, export and inverse search | Exhaustive collision-free miniature, rank boundaries, isolated page 203, offline bookmark reopening and native/browser parity. |
-| 0.3 Nexus | Tokio node, sessions, presence, groups, chat, door 3 and identity | Two clients meet and separate. Reading survives outages. Verify chat cleanup, disconnection, zone changes and load up to 1,000 simulated clients. Animate only the avatar of a player who leaves voluntarily. Scramble the silhouette of one who disconnects by accident into pixels, with no blur. |
+| 0.3 Nexus | Tokio node, sessions, presence, groups, chat, door 3, identity and optional [Reader Card](#reader-card--nexus-v03) | Two clients meet and separate. Reading survives outages. Verify chat cleanup, disconnection, zone changes and load up to 1,000 simulated clients. Animate only the avatar of a player who leaves voluntarily. Scramble the silhouette of one who disconnects by accident into pixels, with no blur. |
 | 0.4 Vestigia | Door 2, posts, likes, routes, collections and visits | Demonstrate signing, hiding, ranking, deduplication and pagination of 3,200 traces concentrated on one page and then dispersed. |
-| 0.5 Constellation | Door 4, full atlas, federation, Docker and recovery | Two participating nodes share a discovery, disconnect and converge without duplicates. Test density and 10,000 sessions where possible. |
+| 0.5 Constellation | Door 4, full atlas, federation, Docker, recovery and Reader Card home-node migration | Two participating nodes share a discovery, disconnect and converge without duplicates. Test density and 10,000 sessions where possible. |
 | Before 1.0.0 · Planetary identities | Publish the visual generator and its mathematical specification alongside the atlas | Verify deterministic reconstruction, compatibility of asset families, distribution and collision measurements, versioning and reference vectors. |
 | Before 1.0.0 · Game sound | Sound effects and ambient music for the game itself. Distinct from Sonus audio content | Settings adjust effects and music volume separately, with a mute. Check accessibility: no information carried by sound alone and reduced-motion and comfort choices respected. Load audio lightly, after the first playable frame and outside the initial bundle. |
 | 1.0 Logos | Stable text world, all doors, PWA, published formats and protocol | Complete PRODUCT acceptance tests, save compatibility, documented hardware benchmarks and standalone reconstruction instructions. Publish deviations. |
