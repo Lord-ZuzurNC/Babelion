@@ -59,6 +59,28 @@ export function roomLabel(geo: bigint) {
 }
 
 const W = 256, H = 192, CX = 128, CY = 108, U = 24
+
+// CSS columns for the top-left, top-right, bottom-left and bottom-right screen points.
+export function planMatrix(points: readonly { x: number, y: number }[], out = new Array<number>(16)) {
+  const a = points[0], b = points[1], c = points[2], d = points[3]
+  const bx = b.x - d.x, by = b.y - d.y, cx = c.x - d.x, cy = c.y - d.y
+  const dx = a.x - b.x - cx, dy = a.y - b.y - cy
+  const det = bx * cy - by * cx
+  const g = (dx * cy - dy * cx) / det
+  const h = (bx * dy - by * dx) / det
+  out[0] = (b.x * (1 + g) - a.x) / W
+  out[1] = (b.y * (1 + g) - a.y) / W
+  out[3] = g / W
+  out[4] = (c.x * (1 + h) - a.x) / H
+  out[5] = (c.y * (1 + h) - a.y) / H
+  out[7] = h / H
+  out[12] = a.x
+  out[13] = a.y
+  out[2] = out[6] = out[8] = out[9] = out[11] = out[14] = 0
+  out[10] = out[15] = 1
+  return out
+}
+
 const wings = ['A', 'B', 'C', 'D']
 const axes = [[0, -1], [1, 0], [0, 1], [-1, 0]]
 
@@ -266,6 +288,34 @@ export function setupAtlas(current: () => Pose, onLocal: () => void, zoneName: (
     mesh.layers.set(1) // off the raycast layer until visible
     return mesh
   })
+  const plans = document.createElement('div')
+  plans.className = 'plans'
+  plans.hidden = true
+  const copy = canvas.cloneNode() as HTMLCanvasElement
+  const copyCtx = copy.getContext('2d')!
+  plans.append(canvas, copy)
+  document.querySelector('canvas.world')!.after(plans)
+  const inner = boardSize.x - depth / 2
+  const points = Array.from({ length: 4 }, () => new THREE.Vector3())
+  const matrix = new Array<number>(16)
+  let boxWidth = 0, boxHeight = 0
+
+  function placeFace(camera: THREE.Camera, element: HTMLCanvasElement, side: number) {
+    for (let i = 0; i < 4; i++) {
+      // BoxGeometry increases U towards +Z on the -X face and -Z on the +X face.
+      const p = points[i].set(side * inner, boardSize.y + (i < 2 ? height : -height) / 2,
+        side * (i % 2 ? width : -width) / 2).project(camera)
+      if (!(Math.abs(p.z) <= 1)) {
+        element.hidden = true
+        return
+      }
+      p.x = (1 + p.x) * boxWidth / 2
+      p.y = (1 - p.y) * boxHeight / 2
+    }
+    element.style.transform = `matrix3d(${planMatrix(points, matrix).join(',')})`
+    element.hidden = false
+  }
+
   const mapButton = document.querySelector<HTMLButtonElement>('#map')
   // Keyboard entry, right before #talk so Shift+Tab order is unchanged; Atrium only.
   const keyButton = document.createElement('button')
@@ -332,6 +382,20 @@ export function setupAtlas(current: () => Pose, onLocal: () => void, zoneName: (
   }
   const api = {
     boards,
+    resize(left: number, top: number, width: number, height: number) {
+      boxWidth = width
+      boxHeight = height
+      plans.style.inset = `${top}px ${left}px`
+    },
+    place(camera?: THREE.Camera) {
+      if (!camera || !boards[0].visible || Math.abs(camera.position.x) >= inner) {
+        if (!plans.hidden) plans.hidden = true
+        return
+      }
+      plans.hidden = false
+      placeFace(camera, canvas, 1)
+      placeFace(camera, copy, -1)
+    },
     openFull() {
       if (aleph()) return
       local.close()
@@ -345,7 +409,11 @@ export function setupAtlas(current: () => Pose, onLocal: () => void, zoneName: (
       for (const board of boards) { board.visible = visible; board.layers.set(visible ? 0 : 1) }
       keyButton.hidden = !visible
       keyButton.textContent = t('mMap')
-      if (visible) { draw(ctx, pose, markers); texture.needsUpdate = true }
+      if (visible) {
+        draw(ctx, pose, markers)
+        copyCtx.drawImage(canvas, 0, 0)
+        texture.needsUpdate = true
+      } else plans.hidden = true
       if (mapButton) mapButton.disabled = aleph()
       if (local.open) labels()
       if (full.open) { labels(); draw(bigCtx, pose, markers) }
@@ -359,6 +427,7 @@ export function setupAtlas(current: () => Pose, onLocal: () => void, zoneName: (
     dispose() {
       mapButton?.removeEventListener('click', showLocal)
       local.remove(); full.remove(); keyButton.remove()
+      plans.remove()
       geometry.dispose(); stone.dispose(); face.dispose(); texture.dispose()
     }
   }

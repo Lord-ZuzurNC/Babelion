@@ -26,3 +26,6 @@ dialog.atlas::backdrop { background: #07070b80; }
 }
 .atlas button:focus-visible { outline: 3px solid #fff1cf; outline-offset: 2px; }
 @media (forced-colors: active) { .atlas button { border-color: ButtonText; } }
+
+.plans { position: fixed; overflow: hidden; pointer-events: none; }
+.plans canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; image-rendering: pixelated; }

@@ -2,6 +2,8 @@
 
 ## Genesis progress
 
+**Atrium readability follow-up.** Both inward-facing plans use screen-space detail over the pixel world. Chromium with SwiftShader at 180p passed front, reverse, rear occlusion, angled view and click checks. The production build and 80 tests passed. Main JS and CSS grew by 579 bytes combined with gzip -n. Stryker scored 95.45% on its configured modules, which exclude the atlas. Check real mobile GPUs before release.
+
 The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.5). Beta 8 and beta 9 are [previews](#github-pages-previews), with no new official release. The beta 8 Compatibility preview is frozen. Beta 9 Performance is in progress.
 
 | Step | Version | Status | Evidence and remaining work |
@@ -9,17 +11,17 @@ The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babe
 | Foundation | [v0.0.1b](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.0.1b) | Merged, tagged | Clean npm install, strict type check, production build and documentation checks passed. |
 | Coordinates | v0.0.2b | Merged, tagged | GEO parsing, canonical form, random selection and pose restoration. Main adds regression and mutation tests after the tag. |
 | Architecture | v0.0.3b | Merged, tagged | Reciprocal room passages, floor boundaries, a simulated fountain and four walls of shelves. Tested in Chromium and with seven GEO tests. |
-| Movement | v0.0.4b | Merged, tagged | Remapping, storage, collision handling, drag, ground clicks and simultaneous touch inputs tested. A physical phone check remains part of Genesis validation. |
+| Movement | v0.0.4b | Merged, tagged | Remapping, storage, collision handling, drag, ground clicks and simultaneous touch inputs tested. A physical phone check remains part of Genesis validation (v0.1.0-rc.1). |
 | Atmosphere | v0.0.5b | Merged, tagged | Aleph ℵ, floating arches, planetary palettes and motifs, deterministic room details. Checked all six arches and identical rendering after revisiting a room. |
-| Atrium | v0.0.6b | Merged, tagged | Enlarged Aleph, raised gold numeral, suspended arches and 32 simulated standing positions. Online capacity tests belong to Nexus. |
+| Atrium | v0.0.6b | Merged, tagged | Enlarged Aleph, raised gold numeral, suspended arches and 32 simulated standing positions. Online capacity tests belong to Nexus v0.3.0. |
 | Fountain | v0.0.7b | Merged, tagged | Animated streams and raised Cistercian strokes on six faces. Verified all digits, 9,999, 10,000, stacked groups and disconnection in Chromium. |
-| Phone | v0.0.8b | Merged, tagged | Amber phone, retractable keypad, oil lamp and hand occupancy. Book selection only. Page reading belongs to Codex. |
+| Phone | v0.0.8b | Merged, tagged | Amber phone, retractable keypad, oil lamp and hand occupancy. Book selection only. Page reading belongs to Codex v0.2.0. |
 | Circulation | v0.0.9b | Merged, tagged | Four wings with corridors, junctions, vestibules and a central atrium. Walkable thresholds, reciprocal exits and passage recall. |
 | Verticality | v0.0.10b | Merged, tagged | Suspended stairs, engraved lift and sixteen stops. Tested floor boundaries, touch controls and interrupted rides. |
 | Travel | v0.0.11b | Merged, tagged | GEO fold, 16-cell Chance reveal, staged room generation, retry and reduced motion. |
 | Navigation | v0.0.12b | Merged, tagged | Full GEO copy and native sharing, named local favorites, 64 recent rooms. Reload, concurrent tabs and storage failures tested. |
 | Performance | v0.0.13b | Merged, tagged | [Rendering, images, local relay and framed simulation](docs/perf/README.md). Physical GPU, mobile hardware and production networking remain open. |
-| Genesis beta | v0.1.0-beta.1 | Prerelease | [Desktop, Linux server and Docker](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.1). Test WebView compatibility and remote HTTPS before stable. |
+| Genesis beta | v0.1.0-beta.1 | Prerelease | [Desktop, Linux server and Docker](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.1). Test WebView compatibility and remote HTTPS before stable v0.1.0. |
 | Identity and languages | v0.1.0-beta.2 | Prerelease | 01A arch and 02A lettering, transparent language transitions, six languages, keyboard navigation and a WebKit scene refresh fix. The AppImage defaults to sharp pixel rendering and respects WebKit overrides. |
 | First visit | v0.1.0-beta.3 | Prerelease | Optional fountain guide, offline phone tasks, route hints, GEO and favorites. [Packages](docs/GENESIS.md) |
 | Comfort | v0.1.0-beta.4 | Prerelease | Automatic ultrawide framing, motion, look controls, reticles and adaptive resolution. [Packages](docs/GENESIS.md) |
@@ -39,7 +41,7 @@ Keep lightweight regression checks on every step. Reserve a full performance pas
 
 ### Comfort · v0.1.0-beta.4
 
-A beta 3 tester reported smooth gameplay but discomfort during movement, fast turns and prolonged stationary views of the fountain or background on a 21:9 display. Check these separately before stable Genesis. Compare 16:9 and ultrawide framing at the same turn speed, then compare sensitivity settings. For idle views, compare animated Aleph with a fixed session count and animation disabled. Verify that any comfort setting keeps guide cues and click targets aligned. Confirm comfort with player feedback independently of frame timing.
+A beta 3 tester reported smooth gameplay but discomfort during movement, fast turns and prolonged stationary views of the fountain or background on a 21:9 display. Check these separately before stable Genesis v0.1.0. Compare 16:9 and ultrawide framing at the same turn speed, then compare sensitivity settings. For idle views, compare animated Aleph with a fixed session count and animation disabled. Verify that any comfort setting keeps guide cues and click targets aligned. Confirm comfort with player feedback independently of frame timing.
 
 - Adapt field of view to the viewport and allow manual adjustment.
 - Offer normal, gentle (default) and disabled ambient animation.
@@ -49,7 +51,7 @@ A beta 3 tester reported smooth gameplay but discomfort during movement, fast tu
 
 ### Orientation · v0.1.0-beta.5
 
-- Lead four corridors from the atrium to four equal junctions. Each has five accesses (hall and four rooms) and one wall.
+- Lead four corridors from the atrium to four equal junctions. Each has five accesses (hall and four rooms) and one wall. Only exception: on the origin floor, junction A has four accesses (hall and rooms 1, 2 and 3) because `::` is Aleph. Every other junction on every floor serves four rooms. `client/test/circulation.test.ts` asserts this.
 - Pair rooms 0–1, 2–3 and so on without losing shelves. `::1` has no `::0` partner. Wings A and C are not linked.
 - Add a local phone plan, a tablet plan that unfolds from the phone at any screen size, two facing panels at the atrium center, a prepared offline group palette and a guide step that asks the visitor to consult the map.
 - Exit with the phone Ø button, the fountain medallion or `Ø::` on a physical keyboard. Confirm first. The three routes are unchanged. Exit A is validated: the real phone floats, the fingerless arms come apart into letters (turquoise on Aleph, amber in the library), the screen shows Ø and then goes black. The world stays intact. With animations off, cut straight to the end. The web client shows an end screen.
@@ -149,26 +151,37 @@ Documentation only for now. Page numbering and the mathematics in [CORE](docs/CO
 - **Page 1.** Alone, with Next or Choose.
 - **Pages 2–3, then 3–4, up to 408–409.** Sliding double pages with Previous, Next and Choose.
 - **Page 410.** Alone, with Previous or Choose.
-- **Inside back cover.** The immutable pseudonym of the book's first reader, the discoverer. Network authority arrives later with Nexus.
+- **Inside back cover.** The immutable pseudonym of the book's first reader, the discoverer. Network authority arrives later with Nexus v0.3.0.
+
+### Reader Card · Nexus v0.3.0
+
+Documentation only, no implementation. Requirements are in [PRODUCT](PRODUCT.md#7-identity-messages-and-traces). Acceptance:
+
+- The guide offers the card only after the completed tutorial, the phone later. Declining keeps local anonymous play intact.
+- Opt-in sync to a chosen home node is end-to-end encrypted on the client. The node stores no keys and offers no reset. Local device settings never sync. Offline edits on two devices converge without silent loss.
+- A second online session takes over only by explicit transfer. Device linking uses a confirmed ephemeral QR; revoking a device ends its access.
+- Offline recovery is separate from linking. Front PNG: encrypted identity QR. Back PNG, dated with the export node and a privacy warning: independent ordered QR fragments of an encrypted, authenticated snapshot, read left to right. Scanning in any order or importing the image works; mixed, missing or corrupted sets are rejected. No QR holds a raw key.
+- Size limits and a file fallback are set after a benchmark of real saves; the 10 KB target is unmeasured.
+- Recovery words: 12 random mnemonic words (128 bits) from a maintained library, generated once on the client, downloadable as a library-receipt PNG. No cache, persistence or telemetry; temporary resources are released after download or close; no claim of erasing downloads. Restoring the identity alone restores no saves, and the player is told so.
+- The smartphone companion for the PC in-game phone can be switched on or off at any time. Home-node migration stays in scope for Constellation v0.5.0.
 
 ## Milestones
 
-Version 1.0 targets the first public demonstration of the complete text experience. The 0.x releases validate individual risks. Names and scope may change.
+Version v1.0.0 targets the first public demonstration of the complete text experience. The 0.x releases validate individual risks. Names and scope may change.
 
 | Version | Deliverable | Exit criteria |
 |---|---|---|
-| 0.1 Genesis | Local scene, lobby, six labeled arches, fountain, walking, basic phone, GEO, doors 0/1/5 and an [optional first visit](#optional-first-visit) | Complete mouse-only, keyboard and touch journeys. Restore the exact last location outside the lobby. Preserve position on error. Keep memory stable over 100 trips. Label unavailable social doors. |
-| 0.2 Codex | Rust/WASM text engine, reader and guided first page, FULL, import, export and inverse search | Exhaustive collision-free miniature, rank boundaries, isolated page 203, offline bookmark reopening and native/browser parity. |
-| 0.3 Nexus | Tokio node, sessions, presence, groups, chat, door 3 and identity | Two clients meet and separate. Reading survives outages. Verify chat cleanup, disconnection, zone changes and load up to 1,000 simulated clients. Animate only the avatar of a player who leaves voluntarily. Scramble the silhouette of one who disconnects by accident into pixels, with no blur. |
-| 0.4 Vestigia | Door 2, posts, likes, routes, collections and visits | Demonstrate signing, hiding, ranking, deduplication and pagination of 3,200 traces concentrated on one page and then dispersed. |
-| 0.5 Constellation | Door 4, full atlas, federation, Docker and recovery | Two participating nodes share a discovery, disconnect and converge without duplicates. Test density and 10,000 sessions where possible. |
-| Before 1.0.0 · Planetary identities | Publish the visual generator and its mathematical specification alongside the atlas | Verify deterministic reconstruction, compatibility of asset families, distribution and collision measurements, versioning and reference vectors. |
-| Before 1.0.0 · Game sound | Sound effects and ambient music for the game itself. Distinct from Sonus audio content | Settings adjust effects and music volume separately, with a mute. Check accessibility: no information carried by sound alone and reduced-motion and comfort choices respected. Load audio lightly, after the first playable frame and outside the initial bundle. |
-| 1.0 Logos | Stable text world, all doors, PWA, published formats and protocol | Complete PRODUCT acceptance tests, save compatibility, documented hardware benchmarks and standalone reconstruction instructions. Publish deviations. |
-| 2.0 Imago | Images with versioned resolution, palette and pixel order | Decode a region and reproduce a reference image on two devices. Provide display controls. |
-| 3.0 Sonus | Audio with defined duration, channels and sample rate | Reproducible seeking, opt-in playback, bounded volume and collections. |
-| 4.0 Motus | Video with defined duration and frame rate | Chunked playback, frame seeking, immediate stop and stable memory use. |
-| 5.0 Omnia | Binary files of defined sizes | Verified explicit export, no automatic execution and preserved older destinations. |
+| v0.1.0 Genesis | Local scene, lobby, six labeled arches, fountain, walking, basic phone, GEO, doors 0/1/5 and an [optional first visit](#optional-first-visit) | Complete mouse-only, keyboard and touch journeys. Restore the exact last location outside the lobby. Preserve position on error. Keep memory stable over 100 trips. Label unavailable social doors. |
+| v0.2.0 Codex | Rust/WASM text engine, reader and guided first page, FULL, import, export and inverse search | Exhaustive collision-free miniature, rank boundaries, isolated page 203, offline bookmark reopening and native/browser parity. |
+| v0.3.0 Nexus | Tokio node, sessions, presence, groups, chat, door 3, identity and optional [Reader Card](#reader-card--nexus-v030): opt-in end-to-end encrypted save sync to a home node; ephemeral QR device pairing, distinct from the offline QR backup (front PNG identity QR, back PNG segmented encrypted snapshot); 12-word recovery receipt PNG; optional smartphone companion that can be toggled at any time | Two clients meet and separate. Reading survives outages. Verify chat cleanup, disconnection, zone changes and load up to 1,000 simulated clients. Animate only the avatar of a player who leaves voluntarily. Scramble the silhouette of one who disconnects by accident into pixels, with no blur. |
+| v0.4.0 Vestigia | Door 2, posts, likes, routes, collections and visits | Demonstrate signing, hiding, ranking, deduplication and pagination of 3,200 traces concentrated on one page and then dispersed. |
+| v0.5.0 Constellation | Door 4, full atlas, federation, Docker, recovery and Reader Card home-node migration. [Planetary identities](#planetary-identities--constellation-v050): publish the visual generator and its mathematical specification alongside the atlas | Two participating nodes share a discovery, disconnect and converge without duplicates. Test density and 10,000 sessions where possible. For planetary identities, verify deterministic reconstruction, compatibility of asset families, distribution and collision measurements, versioning and reference vectors. |
+| v0.6.0 Echo | Game sound: sound effects and ambient music for the game itself. Distinct from v3.0.0 Sonus audio content | Settings adjust effects and music volume separately, with a mute. Check accessibility: no information carried by sound alone and reduced-motion and comfort choices respected. Load audio lightly, after the first playable frame and outside the initial bundle. |
+| v1.0.0 Logos | Stable text world, all doors, PWA, published formats and protocol | Complete PRODUCT acceptance tests, save compatibility, documented hardware benchmarks and standalone reconstruction instructions. Publish deviations. |
+| v2.0.0 Imago | Images with versioned resolution, palette and pixel order | Decode a region and reproduce a reference image on two devices. Provide display controls. |
+| v3.0.0 Sonus | Audio with defined duration, channels and sample rate | Reproducible seeking, opt-in playback, bounded volume and collections. |
+| v4.0.0 Motus | Video with defined duration and frame rate | Chunked playback, frame seeking, immediate stop and stable memory use. |
+| v5.0.0 Omnia | Binary files of defined sizes | Verified explicit export, no automatic execution and preserved older destinations. |
 
 ## First Genesis iteration
 
@@ -180,34 +193,37 @@ Version 1.0 targets the first public demonstration of the complete text experien
 
 ## Optional first visit
 
-Genesis beta 3 includes steps 1–5. A returning beta tester who previously got lost completed the tour in a few minutes. A first-time playtest remains open. Extend it in Codex when the reader is available. The goal is for a new visitor to understand what they can explore, how to get home and how to find a place again without consulting the README.
+Genesis beta 3 includes steps 1–5. A returning beta tester who previously got lost completed the tour in a few minutes. A first-time playtest remains open before v0.1.0-rc.1. Extend it in Codex v0.2.0 when the reader is available. The goal is for a new visitor to understand what they can explore, how to get home and how to find a place again without consulting the README.
 
 The only being who witnessed the creation of Babelion sits on the rim of the fountain. They created Aleph, outside time and space, to guide visitors. Make the seated figure visible from the arrival point and offer a short invitation to talk. Visitors can walk straight past. Only accepting the invitation starts the tour.
 
 Start with a short message from the guide. “Every possible book has a place here. Even a story you haven’t written yet. Shall we find one?” Send one small task at a time through the phone. Let the player put the phone away. Completing the action in the world triggers the guide’s acknowledgment and next message.
 
-1. **Find a shelf.** Take door 0, Origin, to `::1`. Approach a shelf and pick any book. In Genesis, put it back. In Codex, open and read a page before returning the book.
+1. **Find a shelf.** Take door 0, Origin, to `::1`. Approach a shelf and pick any book. In Genesis v0.1.0, put it back. In Codex v0.2.0, open and read a page before returning the book.
 2. **Find home.** Use Back to return to the fountain. Explain that `::` always means Aleph and that door 5, Recall, leads back to the last place visited.
 3. **Explore freely.** Take door 1, Random. Let the visitor choose a direction, follow a corridor into an atrium and leave by another wing. If they wander off, offer a hint from their current location and keep the way home visible.
-4. **Dial a place (GEO, Genesis).** Ask the visitor to type `b::` on the phone and travel. Explain that GEO locates a room. Point out the double-colon key if needed. Confirm arrival on the ruined planet by comparing the parsed destination, accepting equivalent spellings. A typo leaves the visitor in place with a chance to retry.
+4. **Dial a place (GEO, Genesis v0.1.0).** Ask the visitor to type `b::` on the phone and travel. Explain that GEO locates a room. Point out the double-colon key if needed. Confirm arrival on the ruined planet by comparing the parsed destination, accepting equivalent spellings. A typo leaves the visitor in place with a chance to retry.
 5. **Find the place again.** Inspect the room’s coordinates and save a favorite. Return to Aleph and reopen the room from Favorites. Point out History and address sharing.
-6. **Follow a page (FULL, Codex).** The guide sends a clickable full address with a short readable label. Explain that FULL identifies a particular book and page. Following it takes the visitor to the shelf and opens a mysterious account of Babelion and the creation of Aleph. Confirm the step when the correct page opens, then leave the next destination to the visitor.
+6. **Follow a page (FULL, Codex v0.2.0).** The guide sends a clickable full address with a short readable label. Explain that FULL identifies a particular book and page. Following it takes the visitor to the shelf and opens a mysterious account of Babelion and the creation of Aleph. Confirm the step when the correct page opens, then leave the next destination to the visitor.
 
 **The story already exists in the library.** Prepare one rendering of the story per supported language using the [catalog alphabet and inverse](docs/CORE.md). Derive and verify each versioned FULL address through the normal text engine. The page must be reproducible offline from its address alone. Keep the long address behind the link and let the visitor inspect or copy it. Changing the interface language updates the guide’s link to the corresponding edition. A page already open or bookmarked keeps its address and text.
 
-Keep the guide’s messages local and translated. They work offline before Nexus chat exists. Allow visitors to pause, resume or leave at any step without locking doors or losing their place. Keep the current task available on the phone without repeating completed steps.
+Keep the guide’s messages local and translated. They work offline before Nexus v0.3.0 chat exists. Allow visitors to pause, resume or leave at any step without locking doors or losing their place. Keep the current task available on the phone without repeating completed steps.
 
-**Acceptance.** Watch a first-time player complete the route without outside instructions, then return to Aleph unaided. Verify that ignoring the guide leaves free exploration unchanged and that a detour or an early return never strands an active tour. Check that `b::` still leads to ruins. In Codex, follow each localized link and reopen its address offline in a different interface language. Verify the same book, page and text.
+**Acceptance.** Watch a first-time player complete the route without outside instructions, then return to Aleph unaided. Verify that ignoring the guide leaves free exploration unchanged and that a detour or an early return never strands an active tour. Check that `b::` still leads to ruins. In Codex v0.2.0, follow each localized link and reopen its address offline in a different interface language. Verify the same book, page and text.
 
-## Planetary identities before 1.0.0
+## Planetary identities · Constellation v0.5.0
 
-Schedule this work with the Constellation atlas and complete it before Logos. Keep the visual rules in a dedicated `docs/PLANETS.md` and link them from the atlas and design guide. Keep book ranking and inversion in [CORE](docs/CORE.md).
+Ship this work with the v0.5.0 Constellation atlas, before v1.0.0 Logos. Keep the visual rules in a dedicated `docs/PLANETS.md` and link them from the atlas and design guide. Keep book ranking and inversion in [CORE](docs/CORE.md).
 
 The first seven hexadecimal GEO digits give 28 bits, or 268,435,456 planet prefixes. The remaining 36 bits address locations within each planet. Store versioned generators and compatible asset families instead of enumerating all planets. Specify which properties come from each scale, how seeds map to choices, what constitutes a repeated identity and which differences remain visible at 160 × 90. Measure repetition and publish examples across clients before freezing the format. Aleph is outside this system.
 
 ## Decisions before publication
 
-Freeze address vocabulary and the text profile after proof and measurement. Choose reference devices, node storage and first-visit rules. Define lobby authority, counter scope and federation conflict handling before claiming a worldwide total.
+- **v0.1.0-rc.1.** Choose reference devices for the full performance pass.
+- **v0.2.0 Codex.** Freeze address vocabulary and the text profile after proof and measurement. Settle the first-visit rules for the FULL step.
+- **v0.3.0 Nexus.** Choose node storage. Define lobby authority and counter scope.
+- **v0.5.0 Constellation.** Define federation conflict handling before claiming a worldwide total.
 
 ## Branches and releases
 
