@@ -4,16 +4,18 @@ English · [Français](README_fr.md)
 
 Explore a vast 3D library in pixel art. Walk between shelves, take a door to a random room and save your favorite places on your in-game phone.
 
-<sub>Try it in your browser, no install: [beta 8 preview](https://lord-zuzurnc.github.io/Babelion/) (Compatibility, frozen) · [beta 9 preview](https://lord-zuzurnc.github.io/Babelion/beta/) (Performance, in progress).</sub><br>
-<sub>Demo game data is temporary: reloading or closing the tab erases it. These demos cannot be installed as an app, and save export, import and persistent storage are disabled on both. Neither is an official release: the usual installs below are unchanged.</sub>
+<sub>Try it in your browser, no install: [beta 9 preview](https://lord-zuzurnc.github.io/Babelion/) (Performance, frozen) · [rc.1 preview](https://lord-zuzurnc.github.io/Babelion/beta/) (Candidate).</sub><br>
+<sub>Demo game data is temporary: reloading or closing the tab erases it. These demos cannot be installed as an app, and save export, import and persistent storage are disabled on both. Neither is an official release.</sub>
 
-## Play Genesis · v0.1.0-beta.5
+## Play Genesis · v0.1.0-rc.1
+
+Release candidate for Genesis v0.1.0, not a stable release. See the [release notes and known limitations](docs/GENESIS.md).
 
 **First visit?** At the fountain in Aleph, choose **Talk to the guide** then **Show me**. Follow the messages on your phone. You can pause, resume or leave the tour at any time.
 
-**1. Download the game for your PC.** You can play offline without an account or a server.
+**1. Get the web app.** You can play offline without an account or a server. Download [babelion-web-0.1.0-rc.1.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/babelion-web-0.1.0-rc.1.zip), extract it to a `babelion-web` folder and serve it on `localhost`, for example with `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Then open `http://127.0.0.1:8080`. Opening `index.html` through `file://` does not work. Once the phone shows **Ready offline.**, you can install it as an app.
 
-[Windows 64-bit (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/Babelion_0.1.0-beta.5_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/Babelion_0.1.0-beta.5_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/Babelion_0.1.0-beta.5_amd64.AppImage)
+Desktop alternative · [Windows 64-bit (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/Babelion_0.1.0-rc.1_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/Babelion_0.1.0-rc.1_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/Babelion_0.1.0-rc.1_amd64.AppImage)
 
 On Windows, run the `.exe`. On Linux, open the `.deb` in your software installer or allow the AppImage to run in its file properties.
 
@@ -24,9 +26,9 @@ On Windows, run the `.exe`. On Linux, open the `.deb` in your software installer
 - **Existing server** — Enter the address your host gave you, such as `https://library.example.org`, then click **Test**.
 - **Your own server** — On a Linux PC, install the AMD64 server package alongside the game. Enter `http://127.0.0.1:8080` and click **Test**.
 
-Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/babelion-server_0.1.0-beta.5_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/babelion-server_0.1.0-beta.5_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/docker-compose.yml)
+Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/babelion-server_0.1.0-rc.1_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/babelion-server_0.1.0-rc.1_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/docker-compose.yml)
 
-**What works in this beta?** The test shows the server version and response time. You still play solo. You can pick up books, but reading and multiplayer are coming later.
+**What works in this prerelease?** The test shows the server version and response time. You still play solo. You can pick up books, but reading and multiplayer are coming later.
 
 <details>
 <summary>Using Docker or a Raspberry Pi</summary>
@@ -37,7 +39,7 @@ For a Raspberry Pi running 64-bit Linux, choose the ARM64 server. By default, th
 
 </details>
 
-[Installation help](docs/GENESIS.md) · [Game guide](#explore) · [Contribute](#contribute) · [Architecture](#architecture) · [Measurements](#measurements) · [Roadmap](ROADMAP.md)
+[Installation help](docs/GENESIS.md) · [Previous prerelease (beta 5)](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) · [Game guide](#explore) · [Contribute](#contribute) · [Architecture](#architecture) · [Measurements](#measurements) · [Roadmap](ROADMAP.md)
 
 ## Explore
 
@@ -45,7 +47,7 @@ For a Raspberry Pi running 64-bit Linux, choose the ARM64 server. By default, th
 
 Change the language under **Phone → Language**. The game remembers it on this device.
 
-**Linux AppImage.** Pixel art stays sharp by default with the WebKit DMA-BUF renderer disabled. If you see graphics issues or reduced performance, try `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.5_amd64.AppImage`. The DEB keeps the system default.
+**Linux AppImage.** Pixel art stays sharp by default with the WebKit DMA-BUF renderer disabled. If you see graphics issues or reduced performance, try `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-rc.1_amd64.AppImage`. The DEB keeps the system default.
 
 > Everything that can be written has already been written.<br>
 > Everything that can be seen already exists.<br>
@@ -153,9 +155,9 @@ For direct access to page 203, the proposed decoder needs the first block and bl
 
 For `P` moving players at 10 updates per second and at most `K` recipients per player, the estimated outgoing payload is `180 × P × min(P − 1, K)` bytes/s. With 1,000 players and 32 recipients that is 5.76 MB/s before framing. This is a calculation for a future server. See [the protocol proposal](PRODUCT.md).
 
-### Build and test the web app (beta 8 frozen, beta 9 in progress)
+### Build and test the web app
 
-The progressive web app is becoming the single official client. See the [transition and its contracts](ROADMAP.md#client-transition--beta-6-to-stable). The beta 5 downloads above stay published and the desktop build below stays available until the web app is validated.
+The progressive web app is the official client. See the [transition and its contracts](ROADMAP.md#client-transition--beta-6-to-stable). Earlier downloads stay published and the desktop build below stays available until stable validation.
 
 - **Build.** Run `npm ci` then `npm run build` in `client/`. The complete client is written to `client/dist`.
 - **Serve.** Host `client/dist` on any static server. The service worker needs HTTPS or `localhost`. On plain HTTP elsewhere the game loads but cannot be installed or cached.
@@ -165,10 +167,10 @@ The progressive web app is becoming the single official client. See the [transit
 - **ZIP archive.** Extract it and serve the folder over HTTP on `localhost` (or HTTPS elsewhere). Opening `index.html` through `file://` does not work.
 - **Per-origin limits.** Cache, settings and favorites belong to one origin (scheme, host and port). `http://localhost:8080` and `https://library.example.org` do not share them, and the browser can evict them.
 - **Save.** In a regular web app (not the demos), **Comfort** has a **Save** section. Export writes one versioned JSON file with your language, settings, favorites, history and last location. Import replaces the current data after you confirm. Persistent storage is requested only when you ask for it, and the browser decides whether to grant it.
-- **Move from the desktop app.** Use a desktop build compatible with beta 7: export the save, which goes to your Downloads folder, then import it in the web app. The published beta 5 has no export. Until you have imported, do not uninstall the desktop app or delete its profile.
+- **Move from the desktop app.** Use the rc.1 desktop build: export the save, which goes to your Downloads folder, then import it in the web app. The beta 5 desktop app has no export. Until you have imported, do not uninstall the desktop app or delete its profile.
 - **Test.** Run `node scripts/perf/pwa.mjs` against the production build to check registration, the offline reload and the update path.
 
-Beta 6 (Universality) and beta 7 (Portability) are archived, with the beta 7 local results in the [roadmap](ROADMAP.md#portability--v010-beta7). Beta 8 (Compatibility) is frozen as the first demo above. Its automated results on three browser engines are in [docs/compatibility.md](docs/compatibility.md). Beta 9 (Performance) is in progress as the second demo. It is an intermediate step before rc.1 to optimize and measure, and it replaces none of the final validations. Its measurements will be in [docs/perf/beta9.md](docs/perf/beta9.md) once the runs are done. Real hardware and Safari are still to test. None of the four is a release. Beta 6 local results on one machine, not guaranteed: 65 client tests, six languages at five sizes. In Chromium (SwiftShader, persistent profile, `localhost`), with the Rust server stopped, a new browser process opened Aleph offline and reached `::1`, the CDP installability check returned no error and `/health` is not cached. A real OS installation and other browsers are still to be checked. `gzip -9cn` per file over `dist`, HTTP excluded: 179,889 B before, 183,882 B after. Over 100 trips at 960 × 540, before → after: median 46.7 → 46.7 ms, p95 52.7 → 52.9 ms, p99 170.9 → 158.8 ms, total 4,992 → 5,030 ms, JS heap delta +273,032 vs +274,244 B, frame p50 16.7 ms.
+Betas 6 to 9 were never released. Beta 6 (Universality) and beta 7 (Portability) are archived, with the beta 7 local results in the [roadmap](ROADMAP.md#portability--v010-beta7). Beta 8 (Compatibility) is archived, with automated results on three browser engines in [docs/compatibility.md](docs/compatibility.md). Beta 9 (Performance) is frozen as the first demo above, with measurements in [docs/perf/beta9.md](docs/perf/beta9.md). The second demo is the rc.1 candidate, measured in [docs/perf/rc1.md](docs/perf/rc1.md). Real hardware, Safari and human playtests are still open. Beta 6 local results on one machine, not guaranteed: 65 client tests, six languages at five sizes. In Chromium (SwiftShader, persistent profile, `localhost`), with the Rust server stopped, a new browser process opened Aleph offline and reached `::1`, the CDP installability check returned no error and `/health` is not cached. A real OS installation and other browsers are still to be checked. `gzip -9cn` per file over `dist`, HTTP excluded: 179,889 B before, 183,882 B after. Over 100 trips at 960 × 540, before → after: median 46.7 → 46.7 ms, p95 52.7 → 52.9 ms, p99 170.9 → 158.8 ms, total 4,992 → 5,030 ms, JS heap delta +273,032 vs +274,244 B, frame p50 16.7 ms.
 
 ### Build the distributions
 

@@ -4,16 +4,18 @@
 
 Explore une immense bibliothèque en 3D et en pixel art. Promène-toi entre les étagères, franchis une porte au hasard et garde tes salles préférées dans le téléphone du jeu.
 
-<sub>Essaie dans ton navigateur, sans installation : [aperçu de la bêta 8](https://lord-zuzurnc.github.io/Babelion/) (Compatibility, figée) · [aperçu de la bêta 9](https://lord-zuzurnc.github.io/Babelion/beta/) (Performance, en cours).</sub><br>
-<sub>Les données de jeu des démos sont temporaires : recharger ou fermer l’onglet les efface. Ces démos ne s’installent pas comme application, et l’export, l’import de sauvegarde et le stockage persistant y sont désactivés. Aucune n’est une version officielle : les installations habituelles ci-dessous ne changent pas.</sub>
+<sub>Essaie dans ton navigateur, sans installation : [aperçu de la bêta 9](https://lord-zuzurnc.github.io/Babelion/) (Performance, figée) · [aperçu de la rc.1](https://lord-zuzurnc.github.io/Babelion/beta/) (Candidate).</sub><br>
+<sub>Les données de jeu des démos sont temporaires : recharger ou fermer l’onglet les efface. Ces démos ne s’installent pas comme application, et l’export, l’import de sauvegarde et le stockage persistant y sont désactivés. Aucune n’est une version officielle.</sub>
 
-## Jouer à Genesis · v0.1.0-beta.5
+## Jouer à Genesis · v0.1.0-rc.1
+
+Version candidate de Genesis v0.1.0, pas une version stable. Voir les [notes de version et limites connues](docs/GENESIS.md) (en anglais).
 
 **Première visite ?** À la fontaine d’Aleph, choisis **Parler au guide** puis **Guide-moi**. Suis ses messages sur ton téléphone. Tu peux interrompre, reprendre ou quitter la visite à tout moment.
 
-**1. Télécharge le jeu pour ton PC.** Tu peux jouer hors ligne, sans compte ni serveur.
+**1. Récupère l’application Web.** Tu peux jouer hors ligne, sans compte ni serveur. Télécharge [babelion-web-0.1.0-rc.1.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/babelion-web-0.1.0-rc.1.zip), extrais-le dans un dossier `babelion-web` et sers-le sur `localhost`, par exemple avec `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Ouvre ensuite `http://127.0.0.1:8080`. Ouvrir `index.html` via `file://` ne fonctionne pas. Dès que le téléphone affiche **Prêt hors ligne.**, tu peux l’installer comme application.
 
-[Windows 64 bits (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/Babelion_0.1.0-beta.5_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/Babelion_0.1.0-beta.5_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/Babelion_0.1.0-beta.5_amd64.AppImage)
+Alternative de bureau · [Windows 64 bits (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/Babelion_0.1.0-rc.1_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/Babelion_0.1.0-rc.1_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/Babelion_0.1.0-rc.1_amd64.AppImage)
 
 Sous Windows, lance le fichier `.exe`. Sous Linux, ouvre le `.deb` avec la logithèque ou autorise l’exécution de l’AppImage dans ses propriétés.
 
@@ -24,9 +26,9 @@ Sous Windows, lance le fichier `.exe`. Sous Linux, ouvre le `.deb` avec la logit
 - **Serveur existant** — Saisis l’adresse fournie par la personne qui l’héberge, par exemple `https://bibliotheque.example.org`, puis clique sur **Tester**.
 - **Ton propre serveur** — Sur un PC Linux, installe aussi le paquet serveur AMD64. Saisis ensuite `http://127.0.0.1:8080` et clique sur **Tester**.
 
-Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/babelion-server_0.1.0-beta.5_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/babelion-server_0.1.0-beta.5_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-beta.5/docker-compose.yml)
+Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/babelion-server_0.1.0-rc.1_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/babelion-server_0.1.0-rc.1_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/docker-compose.yml)
 
-**Que permet cette bêta ?** Le test affiche la version du serveur et son temps de réponse. Tu joues encore en solo. Tu peux prendre un livre en main. La lecture et le multijoueur arriveront plus tard.
+**Que permet cette préversion ?** Le test affiche la version du serveur et son temps de réponse. Tu joues encore en solo. Tu peux prendre un livre en main. La lecture et le multijoueur arriveront plus tard.
 
 <details>
 <summary>Utiliser Docker ou un Raspberry Pi</summary>
@@ -37,7 +39,7 @@ Sur un Raspberry Pi sous Linux 64 bits, choisis le serveur ARM64. Par défaut, l
 
 </details>
 
-[Guide de jeu](#explorer) · [Contribuer](#contribuer) · [Architecture](#architecture) · [Mesures](#mesures) · [Feuille de route en anglais](ROADMAP.md)
+[Préversion précédente (bêta 5)](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) · [Guide de jeu](#explorer) · [Contribuer](#contribuer) · [Architecture](#architecture) · [Mesures](#mesures) · [Feuille de route en anglais](ROADMAP.md)
 
 ## Explorer
 
@@ -45,7 +47,7 @@ Dans **Téléphone → Confort**, tu peux changer le réticule, sa couleur et so
 
 Pour changer de langue, ouvre **Téléphone → Langue**. Le jeu mémorise ton choix sur cet appareil.
 
-**AppImage Linux.** Pour garder les pixels nets, le jeu désactive par défaut le rendu DMA-BUF de WebKit. En cas de problème graphique ou de baisse de performances, essaie `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.5_amd64.AppImage`. Le paquet DEB conserve le réglage du système.
+**AppImage Linux.** Pour garder les pixels nets, le jeu désactive par défaut le rendu DMA-BUF de WebKit. En cas de problème graphique ou de baisse de performances, essaie `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-rc.1_amd64.AppImage`. Le paquet DEB conserve le réglage du système.
 
 > Tout ce qui peut être écrit a déjà été écrit.<br>
 > Tout ce qui peut être vu a déjà été vu.<br>
@@ -159,9 +161,9 @@ Pour accéder directement à la page 203, le décodeur proposé utilise le premi
 
 Pour `P` joueurs en mouvement à 10 mises à jour par seconde et au plus `K` destinataires par joueur, le débit sortant estimé est de `180 × P × min(P − 1, K)` octets/s. Pour 1 000 joueurs et 32 destinataires, cela donne 5,76 Mo/s avant encapsulation. Cette estimation concerne le futur serveur multijoueur. Voir la [proposition de protocole](PRODUCT.md).
 
-### Compiler et tester l’application Web (bêta 8 figée, bêta 9 en cours)
+### Compiler et tester l’application Web
 
-L’application Web progressive (PWA) devient le seul client officiel. Voir la [transition et ses contrats](ROADMAP.md#client-transition--beta-6-to-stable). Les téléchargements de la bêta 5 ci-dessus restent publiés et la version de bureau ci-dessous reste disponible jusqu’à la validation de l’application Web.
+L’application Web progressive (PWA) est le client officiel. Voir la [transition et ses contrats](ROADMAP.md#client-transition--beta-6-to-stable). Les téléchargements précédents restent publiés et la version de bureau ci-dessous reste disponible jusqu’à la validation de la version stable.
 
 - **Compiler.** Dans `client/`, lance `npm ci` puis `npm run build`. Le client complet est écrit dans `client/dist`.
 - **Servir.** Héberge `client/dist` sur n’importe quel serveur statique. Le service worker exige HTTPS ou `localhost`. En HTTP simple ailleurs, le jeu se charge mais ne peut être ni installé ni mis en cache.
@@ -171,10 +173,10 @@ L’application Web progressive (PWA) devient le seul client officiel. Voir la [
 - **Archive ZIP.** Extrais-la et sers le dossier en HTTP sur `localhost` (ou en HTTPS ailleurs). Ouvrir `index.html` en `file://` ne fonctionne pas.
 - **Limites par origine.** Le cache, les réglages et les favoris appartiennent à une seule origine (schéma, hôte et port). `http://localhost:8080` et `https://library.example.org` ne les partagent pas, et le navigateur peut les effacer.
 - **Sauvegarder.** Dans une application Web normale (pas les démos), **Confort** contient une section **Sauvegarde**. L’export écrit un seul fichier JSON versionné avec ta langue, tes réglages, tes favoris, ton historique et ton dernier lieu. L’import remplace les données actuelles après confirmation. Le stockage persistant n’est demandé que sur ta demande, et c’est le navigateur qui l’accorde ou non.
-- **Venir de l’application de bureau.** Utilise une version de bureau compatible avec la bêta 7 : exporte la sauvegarde, qui arrive dans ton dossier Téléchargements, puis importe-la dans l’application Web. La bêta 5 publiée n’a pas d’export. Tant que tu n’as pas importé, ne désinstalle pas l’application de bureau et ne supprime pas son profil.
+- **Venir de l’application de bureau.** Utilise la version de bureau rc.1 : exporte la sauvegarde, qui arrive dans ton dossier Téléchargements, puis importe-la dans l’application Web. L’application de bureau de la bêta 5 n’a pas d’export. Tant que tu n’as pas importé, ne désinstalle pas l’application de bureau et ne supprime pas son profil.
 - **Tester.** Lance `node scripts/perf/pwa.mjs` sur la version compilée pour vérifier l’enregistrement, le rechargement hors ligne et le chemin de mise à jour.
 
-La bêta 6 (Universality) et la bêta 7 (Portability) sont archivées, avec les résultats locaux de la bêta 7 dans la [feuille de route](ROADMAP.md#portability--v010-beta7). La bêta 8 (Compatibility) est figée dans la première démo ci-dessus. Ses résultats automatisés sur trois moteurs de navigateur sont dans [docs/compatibility.md](docs/compatibility.md). La bêta 9 (Performance) est en cours dans la seconde démo. C’est une étape intermédiaire avant la rc.1 pour optimiser et mesurer, qui ne dispense d’aucune validation finale. Ses mesures seront dans [docs/perf/beta9.md](docs/perf/beta9.md) une fois les essais faits. Le matériel réel et Safari restent à tester. Aucune des quatre n’est une version publiée. Résultats locaux de la bêta 6 sur une seule machine, non garantis : 65 tests client, six langues en cinq tailles. Dans Chromium (SwiftShader, profil persistant, `localhost`), serveur Rust arrêté, un nouveau processus du navigateur a ouvert Aleph hors ligne et rejoint `::1`, le contrôle d’installabilité CDP n’a renvoyé aucune erreur et `/health` n’est pas mis en cache. L’installation réelle dans un système et les autres navigateurs restent à contrôler. `gzip -9cn` par fichier sur `dist`, hors HTTP : 179 889 o avant, 183 882 o après. Sur 100 voyages en 960 × 540, avant → après : médiane 46,7 → 46,7 ms, p95 52,7 → 52,9 ms, p99 170,9 → 158,8 ms, total 4 992 → 5 030 ms, delta du tas JS +273 032 contre +274 244 o, image p50 16,7 ms.
+Les bêtas 6 à 9 n’ont jamais été publiées. La bêta 6 (Universality) et la bêta 7 (Portability) sont archivées, avec les résultats locaux de la bêta 7 dans la [feuille de route](ROADMAP.md#portability--v010-beta7). La bêta 8 (Compatibility) est archivée, avec ses résultats automatisés sur trois moteurs de navigateur dans [docs/compatibility.md](docs/compatibility.md). La bêta 9 (Performance) est figée dans la première démo ci-dessus, avec ses mesures dans [docs/perf/beta9.md](docs/perf/beta9.md). La seconde démo est la candidate rc.1, mesurée dans [docs/perf/rc1.md](docs/perf/rc1.md). Le matériel réel, Safari et les tests avec de vrais joueurs restent à faire. Résultats locaux de la bêta 6 sur une seule machine, non garantis : 65 tests client, six langues en cinq tailles. Dans Chromium (SwiftShader, profil persistant, `localhost`), serveur Rust arrêté, un nouveau processus du navigateur a ouvert Aleph hors ligne et rejoint `::1`, le contrôle d’installabilité CDP n’a renvoyé aucune erreur et `/health` n’est pas mis en cache. L’installation réelle dans un système et les autres navigateurs restent à contrôler. `gzip -9cn` par fichier sur `dist`, hors HTTP : 179 889 o avant, 183 882 o après. Sur 100 voyages en 960 × 540, avant → après : médiane 46,7 → 46,7 ms, p95 52,7 → 52,9 ms, p99 170,9 → 158,8 ms, total 4 992 → 5 030 ms, delta du tas JS +273 032 contre +274 244 o, image p50 16,7 ms.
 
 ### Construire les paquets
 
