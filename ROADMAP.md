@@ -4,7 +4,7 @@
 
 **Atrium readability follow-up.** Both inward-facing plans use screen-space detail over the pixel world. Chromium with SwiftShader at 180p passed front, reverse, rear occlusion, angled view and click checks. The production build and 80 tests passed. Main JS and CSS grew by 579 bytes combined with gzip -n. Stryker scored 95.45% on its configured modules, which exclude the atlas. Check real mobile GPUs before release.
 
-The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/tree/v0.1.0-beta.5). Beta 8 and beta 9 are [previews](#github-pages-previews), with no new official release. The beta 8 Compatibility preview is frozen. Beta 9 Performance is in progress.
+The latest prerelease is [v0.1.0-rc.1](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1), the Genesis candidate ([release notes](docs/GENESIS.md)). [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) stays published. Betas 6 to 9 were never released. The frozen beta 9 and the rc.1 build are served as [previews](#github-pages-previews).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -28,9 +28,9 @@ The latest validated tag is [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babe
 | Orientation | v0.1.0-beta.5 | Prerelease | Four corridors and four equal junctions, paired rooms, local plan, exit, automatic rendering and fixes. [Packages](docs/GENESIS.md) |
 | Universality | v0.1.0-beta.6 | Archived, not released | Installable PWA, offline app shell, non-interrupting updates and a static ZIP archive. [Contracts](#universality--v010-beta6) |
 | Portability | v0.1.0-beta.7 | Archived, not released | Save export and import, migration from the Tauri desktop, persistent storage. Other hardware still to test. [Contracts](#portability--v010-beta7) |
-| Compatibility | v0.1.0-beta.8 | Frozen preview, not released | Browser, mobile and touch QA. [Automated results](docs/compatibility.md) on Chromium, Firefox and Playwright WebKit. Safari and physical devices still open. [Contracts](#compatibility--v010-beta8) |
-| Performance | v0.1.0-beta.9 | In progress, not released | Optimize and measure the PWA before the candidate. Measurements in [docs/perf/beta9.md](docs/perf/beta9.md). Real hardware and Safari still open. [Contracts](#performance--v010-beta9) |
-| Candidate | v0.1.0-rc.1 | Planned | Final validation, including the full performance pass. [Contracts](#candidate--v010-rc1) |
+| Compatibility | v0.1.0-beta.8 | Archived, not released | Browser, mobile and touch QA. [Automated results](docs/compatibility.md) on Chromium, Firefox and Playwright WebKit. Safari and physical devices still open. [Contracts](#compatibility--v010-beta8) |
+| Performance | v0.1.0-beta.9 | Frozen preview, not released | Optimize and measure the PWA before the candidate. Measurements in [docs/perf/beta9.md](docs/perf/beta9.md). Real hardware and Safari still open. [Contracts](#performance--v010-beta9) |
+| Candidate | v0.1.0-rc.1 | Prerelease | PWA ZIP as the official client, desktop alternatives, Linux server packages and Compose. [Release notes](docs/GENESIS.md) · [Measurements](docs/perf/rc1.md). Real hardware, Safari and human playtests still open. [Contracts](#candidate--v010-rc1) |
 | Genesis | v0.1.0 | Planned | Stable PWA, static archive, Linux server packages and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
@@ -72,9 +72,9 @@ Each step below lists contracts that a check can pass or fail. An unchecked cont
 
 ### GitHub Pages previews
 
-- The root `https://lord-zuzurnc.github.io/Babelion/` serves the frozen beta 8 preview (Compatibility). `/beta/` serves the beta 9 preview (Performance, in progress). Beta 6 and beta 7 are archived and no longer served.
+- The root `https://lord-zuzurnc.github.io/Babelion/` serves the frozen beta 9 preview (Performance). `/beta/` serves the rc.1 preview (Candidate). Betas 6 to 8 are archived and no longer served.
 - Both are ephemeral: reloading or closing the tab erases game data, and neither can be installed. Save export, import and persistent storage are therefore disabled on both.
-- Neither is an official release. No tag, package or download is added for beta 6, beta 7, beta 8 or beta 9.
+- Neither preview is a release. No tag, package or download exists for betas 6 to 9. The rc.1 downloads come from its GitHub prerelease.
 
 ### Universality · v0.1.0-beta.6
 
@@ -121,7 +121,7 @@ Archived, no longer served on Pages. Not released. Local results:
 
 ### Compatibility · v0.1.0-beta.8
 
-Frozen preview at the Pages root. Not released. The automated results on Chromium, Firefox and Playwright WebKit are in [docs/compatibility.md](docs/compatibility.md). Safari and physical phones and tablets are still open.
+Archived. Not released. The automated results on Chromium, Firefox and Playwright WebKit are in [docs/compatibility.md](docs/compatibility.md). Safari and physical phones and tablets are still open.
 
 - Run the mouse-only, keyboard and touch journeys on current Chromium, Firefox and Safari, desktop and mobile, and on physical phones and tablets.
 - Record per browser whether installation, offline reload, update and persistent storage work. Publish the table, including failures.
@@ -129,7 +129,7 @@ Frozen preview at the Pages root. Not released. The automated results on Chromiu
 
 ### Performance · v0.1.0-beta.9
 
-In progress on the Pages `/beta/` preview. Not released. An intermediate step before rc.1, to optimize and measure early. It replaces none of the final validations of the candidate. Measurements are recorded in [docs/perf/beta9.md](docs/perf/beta9.md) after the runs, and nowhere before.
+Frozen preview at the Pages root. Not released. An intermediate step before rc.1, to optimize and measure early. It replaces none of the final validations of the candidate. Measurements are in [docs/perf/beta9.md](docs/perf/beta9.md).
 
 - Measure before and after every optimization, on the same journeys and the same machine. Keep measured, simulated and projected costs separate.
 - Keep an optimization only if every contract from beta 6 to beta 8 still passes.
@@ -138,9 +138,13 @@ In progress on the Pages `/beta/` preview. Not released. An intermediate step be
 
 ### Candidate · v0.1.0-rc.1
 
+Linux validation on the candidate passed 80 client tests and five traffic tests. Chromium 155, Firefox 159 and Playwright WebKit 27.2 each passed five input journeys and the offline restart, update and cache checks. Chromium also launched offline after explicitly selecting standalone mode in a temporary profile. Save round trips between web origins passed. Repeat the desktop export with the packaged candidate before stable.
+
 - Run the full performance pass described above against the PWA and compare it with beta 5. The beta 9 measurements do not stand in for it.
 - Repeat every contract from beta 6 to beta 9 on the candidate build.
 - Publish stable v0.1.0 only after these pass. The retirement of Tauri packages is decided after that validation, not before.
+- Record the candidate measurements in [docs/perf/rc1.md](docs/perf/rc1.md) with machine, browser and renderer. Real hardware, Safari and human playtests stay open until run.
+- [Release notes](docs/GENESIS.md). The prerelease ships the PWA ZIP, Tauri desktop installers as alternatives, Linux server DEBs for amd64 and arm64, Compose, Docker archives and `SHA256SUMS`. Beta 5 stays published.
 
 ### Codex reader · v0.2.0
 
@@ -193,7 +197,7 @@ Version v1.0.0 targets the first public demonstration of the complete text exper
 
 ## Optional first visit
 
-Genesis beta 3 includes steps 1–5. A returning beta tester who previously got lost completed the tour in a few minutes. A first-time playtest remains open before v0.1.0-rc.1. Extend it in Codex v0.2.0 when the reader is available. The goal is for a new visitor to understand what they can explore, how to get home and how to find a place again without consulting the README.
+Genesis beta 3 includes steps 1–5. A returning beta tester who previously got lost completed the tour in a few minutes. A first-time playtest remains open before stable v0.1.0. Extend it in Codex v0.2.0 when the reader is available. The goal is for a new visitor to understand what they can explore, how to get home and how to find a place again without consulting the README.
 
 The only being who witnessed the creation of Babelion sits on the rim of the fountain. They created Aleph, outside time and space, to guide visitors. Make the seated figure visible from the arrival point and offer a short invitation to talk. Visitors can walk straight past. Only accepting the invitation starts the tour.
 

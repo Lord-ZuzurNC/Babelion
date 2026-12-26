@@ -1,55 +1,82 @@
-# Genesis · 0.1.0-beta.5
+# Genesis · 0.1.0-rc.1
 
-Explore Aleph and the library offline. The server is optional. This beta tests orientation and comfort, plus deployment and HTTP connectivity. Multiplayer and readable pages are still in development.
+Release candidate for Genesis v0.1.0 and the first prerelease where the progressive web app (PWA) is the official client. Explore Aleph and the library offline. The server is optional. Multiplayer and readable pages are still in development. This is a candidate, not a stable release.
 
-## Changes since beta 4
+## Changes since beta 5
 
-- Four corridors connect the atrium to four junctions. Rooms now come in pairs. At Origin, room 1 stands alone because `::0` leads to Aleph.
-- Open **Phone → Map** to see nearby exits and unfold the full floor plan. The guide shows you how. Two maps also face each other in the atrium.
-- Leave using the phone's **Ø** button, the fountain medallion or `Ø::`. After you confirm, the phone floats, your hands dissolve into letters and Ø lights up. Turn animations off to skip the sequence. In a browser, you reach an end screen.
-- Distant floor tiles in Aleph show less detail to reduce shimmer. Automatic resolution uses integer scaling to keep pixels sharp.
-- Keep walking through doorways without releasing the movement key. Moss no longer blocks books in ruins.
-- The language transition now lines up with the phone's **Close** button.
+Betas 6 to 9 were internal steps and were never published. Their work ships for the first time in rc.1.
 
-## Desktop
+- **Installable web app.** Install Babelion from a browser on HTTPS or `localhost`. The app shell works offline after one successful load. An update takes over once every Babelion tab is closed. The client also ships as a static ZIP.
+- **Save export and import.** Comfort → Save exports and imports one versioned JSON file of at most 4 MiB: language, settings, favorites, 64 recent places and the last location. Import replaces existing data only after confirmation. Persistent storage is requested on demand and the browser may refuse it.
+- **Touch.** The phone overlay is compact on touch screens, a drag looks the way the finger moves, and Comfort offers independent X and Y inversion. Landscape controls stay on screen.
+- **Browsers.** Mouse, keyboard and simulated touch journeys pass on Chromium, Firefox and Playwright WebKit ([results](https://github.com/Lord-ZuzurNC/Babelion/blob/v0.1.0-rc.1/docs/compatibility.md)).
+- **Performance.** Aleph no longer rewrites sign visibility every frame. Measurements for this build are in the [rc.1 performance report](https://github.com/Lord-ZuzurNC/Babelion/blob/v0.1.0-rc.1/docs/perf/rc1.md).
+- **Atrium maps.** The two plans at the atrium center draw their detail in screen space over the low-resolution world, so they stay readable from the front, reversed and at an angle, and remain clickable.
 
-Download one client from [the release](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5). Check the file against `SHA256SUMS`. These test packages are unsigned.
+## Web app (official client)
 
-- **Windows x64** — run the setup EXE. The installer may need internet access to install WebView2.
-- **Linux x86-64** — open the client DEB in your software installer or make the AppImage executable and launch it. Use a recent WebKitGTK 4.1 system with WebGL 2 support. Ubuntu 24.04 is the Linux build baseline.
+Download [babelion-web-0.1.0-rc.1.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/babelion-web-0.1.0-rc.1.zip) and check it against `SHA256SUMS`. Extract it and serve the folder over HTTP on `localhost`, or over HTTPS elsewhere. Any static server works. Opening `index.html` through `file://` does not work.
 
-The AppImage sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` unless you already set it. To try the other renderer on your GPU, launch `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-beta.5_amd64.AppImage`. This setting does not affect the DEB or other applications.
+```sh
+unzip babelion-web-0.1.0-rc.1.zip -d babelion-web
+python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web
+```
 
-Launch Babelion and open **Phone → Server · HTTP test**. Enter the server origin, for example `https://library.example.org`, and choose **Test**. This sends one request to `/health`. The time includes connection setup and reading the response. A success shows the remote version and saves the origin locally when storage is available. Clear the field to forget it. The result describes the last test. The game never loads remote executable code or needs a persistent connection. Fountain counts remain simulated.
+Open `http://127.0.0.1:8080`. Once the phone shows **Ready offline.**, install from the phone's **Install Babelion** button or from the browser menu. Cache, settings and favorites belong to one origin (scheme, host and port), and the browser can evict them, so export your save.
+
+**Moving from the desktop app.** The beta 5 desktop app has no save export. Install the rc.1 desktop build, export from Comfort → Save to your Downloads folder, then import the file in the web app. Keep the desktop app and its profile until the import is confirmed.
+
+## Desktop (alternative)
+
+The Tauri desktop builds remain available until stable validation. These test packages are unsigned.
+
+- **Windows x64** — [Babelion_0.1.0-rc.1_x64-setup.exe](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/Babelion_0.1.0-rc.1_x64-setup.exe). The installer may need internet access to install WebView2.
+- **Linux x86-64** — [DEB](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/Babelion_0.1.0-rc.1_amd64.deb) or [AppImage](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/Babelion_0.1.0-rc.1_amd64.AppImage). Use a recent WebKitGTK 4.1 system with WebGL 2. Ubuntu 24.04 is the build baseline. The AppImage sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` unless you already set it. Launch with `WEBKIT_DISABLE_DMABUF_RENDERER=0` to try the other renderer.
+
+Open **Phone → Server · HTTP test**, enter a server origin such as `https://library.example.org` and choose **Test**. This sends one request to `/health` and shows the remote version and response time. The game never loads remote executable code. Fountain counts remain simulated.
 
 ## Linux server
 
-Choose either the native CLI or Docker. Both serve a browser copy at `/` and return a public JSON version at `/health`. They bind to localhost by default. For a VPS, put an HTTPS reverse proxy in front of port 8080. Forward both paths and preserve the health response's CORS header. Some WebViews block plain HTTP from secure origins.
+Choose the native package or Docker. Both serve the web client at `/` and a public JSON version at `/health`, bound to localhost by default. For a VPS, put an HTTPS reverse proxy in front of port 8080, forward both paths and preserve the health response's CORS header.
 
 ### Native
 
-Use amd64 for x86-64 and arm64 for a 64-bit ARM system, including compatible Raspberry Pi installations. Check package dependencies on your distribution. The server has no desktop component.
+[amd64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/babelion-server_0.1.0-rc.1_amd64.deb) for x86-64, [arm64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/babelion-server_0.1.0-rc.1_arm64.deb) for 64-bit ARM, including compatible Raspberry Pi installations.
 
 ```sh
-sudo apt install "./babelion-server_0.1.0-beta.5_$(dpkg --print-architecture).deb"
+sudo apt install "./babelion-server_0.1.0-rc.1_$(dpkg --print-architecture).deb"
 systemctl status babelion-server
 curl -fsS http://127.0.0.1:8080/health
 journalctl -u babelion-server -n 20
 ```
 
-Set `BABELION_BIND` or `BABELION_ROOT` in `/etc/default/babelion-server` and restart with `sudo systemctl restart babelion-server`. The root must contain index.html and only public files. Avoid symlinks. For a foreground instance on a different port, run `babelion-server --bind 127.0.0.1:8081`. CLI arguments override environment settings.
+Set `BABELION_BIND` or `BABELION_ROOT` in `/etc/default/babelion-server` and run `sudo systemctl restart babelion-server`. The root must contain index.html and only public files. Avoid symlinks. CLI arguments such as `--bind 127.0.0.1:8081` override environment settings.
 
 ### Docker
 
-Download `docker-compose.yml` to an empty directory on Linux AMD64 or ARM64. Compose selects the native image. Set `BABELION_LISTEN` to change the host address and port.
+Download [docker-compose.yml](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.1/docker-compose.yml) to an empty directory on Linux AMD64 or ARM64. Set `BABELION_LISTEN` to change the host address and port.
 
 ```sh
 docker compose up -d
-docker compose logs
 curl -fsS http://127.0.0.1:8080/health
 docker compose down
 ```
 
-If the registry requires authentication, download the matching Linux Docker archive from the release. Load it with `docker load -i babelion-server-0.1.0-beta.5-linux-amd64.tar.gz` (replace amd64 with arm64 on ARM) and run `docker compose up -d --pull never`.
+The image is `ghcr.io/lord-zuzurnc/babelion-server:0.1.0-rc.1`. `latest` is untouched. Without registry access, load `babelion-server-0.1.0-rc.1-linux-amd64.tar.gz` (or `arm64`) from the release with `docker load -i` and run `docker compose up -d --pull never`.
 
-The versioned image is `ghcr.io/lord-zuzurnc/babelion-server:0.1.0-beta.5`. This beta leaves `latest` untouched.
+## Browser previews
+
+`https://lord-zuzurnc.github.io/Babelion/` serves the frozen beta 9 preview and `/beta/` the rc.1 preview. Both are ephemeral: reloading or closing the tab erases game data, they cannot be installed, and save export, import and persistent storage are disabled. Neither replaces the downloads above.
+
+## Known limitations
+
+- **Hardware.** Automated checks and measurements ran on one Linux machine with SwiftShader software rendering. Physical GPUs, phones and tablets are untested.
+- **Safari.** Safari on macOS and iOS is untested. WebKit coverage comes from Playwright WebKit only. Installation is verified only on Chromium for Linux.
+- **Human testing.** No first-time player playtest and no hands-on test on physical devices have been run.
+- **Storage.** A fresh profile refused persistent storage in Chromium and WebKit. Firefox gave no answer within 5 s.
+- **Desktop migration.** Tested on Linux only.
+- **Scope.** Solo play, no readable pages, simulated fountain counts, unsigned packages.
+
+## Earlier prerelease
+
+[v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) (Orientation) stays published with its desktop, server and Docker downloads. It added four corridors to four junctions with paired rooms, the phone map and atrium plans, the confirmed Ø exit, Aleph floor levels of detail with integer scaling, and fixes for held movement through doorways and moss blocking books.
