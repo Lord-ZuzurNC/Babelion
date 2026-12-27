@@ -633,3 +633,66 @@ test('behind the phone, touch taps still pick while touch, other buttons, cancel
   send('click', 90, 50)
   assert.deepEqual(picks, [[10, 50]])
 })
+
+test('a backdrop drag starts at exactly five pixels from the press and then counts every pixel', () => {
+  const { send, step, pose } = phone()
+  send('pointerdown', 10, 50)
+  for (const [x, y] of [[12, 50], [13, 53]]) send('pointermove', x, y)
+  step(.05)
+  assert.equal(pose.yaw, 0)
+  send('pointermove', 13, 54)
+  send('pointermove', 14, 54)
+  step(.05)
+  assert.ok(Math.abs(pose.yaw + .024) < 1e-9)
+  assert.ok(Math.abs(pose.pitch + .024) < 1e-9)
+})
+
+test('another pointer, lost capture and blur cannot steer or end a backdrop drag wrongly', () => {
+  const { send, step, pose, ui, keyboard, picks } = phone()
+  send('pointerdown', 10, 50)
+  send('pointermove', 20, 50)
+  for (const type of ['pointermove', 'pointerup', 'lostpointercapture', 'pointercancel']) send(type, 90, 90, { pointerId: 8 })
+  send('pointermove', 30, 50)
+  step(.05)
+  assert.ok(Math.abs(pose.yaw + .12) < 1e-9)
+  assert.equal(pose.pitch, 0)
+  send('lostpointercapture', 30, 50)
+  send('pointermove', 80, 50)
+  step(.05)
+  assert.ok(Math.abs(pose.yaw + .12) < 1e-9)
+  send('click', 30, 50)
+  assert.deepEqual(picks, [])
+  send('pointerdown', 10, 50, { pointerId: 9 })
+  assert.equal(ui.captured, 9)
+  send('pointermove', 30, 50, { pointerId: 9 })
+  keyboard.dispatchEvent(new Event('blur'))
+  send('pointermove', 60, 50, { pointerId: 9 })
+  step(.05)
+  assert.ok(Math.abs(pose.yaw + .12) < 1e-9)
+  send('pointerdown', 10, 50, { pointerId: 10 })
+  assert.equal(ui.captured, 10)
+})
+
+test('backdrop clicks pick only strictly outside the phone box and only on the dialog itself', () => {
+  const { send, step, pose, picks, ui, dialog } = phone()
+  const outside = [[201, 50], [150, -1], [150, 101], [99, 50]]
+  const edges = [[100, 50], [200, 50], [150, 0], [150, 100], [150, 50]]
+  for (const [x, y] of [...outside, ...edges]) send('click', x, y)
+  assert.deepEqual(picks, outside)
+  for (const [x, y] of edges) {
+    send('pointerdown', x, y)
+    send('pointermove', x + 50, y)
+    send('pointerup', x + 50, y)
+  }
+  // Dialog content is the real target even where its coordinates fall on the backdrop.
+  const content = (type: string, x: number) => dialog.dispatchEvent(Object.defineProperty(
+    Object.assign(new Event(type), { clientX: x, clientY: 50, button: 0, pointerId: 7, pointerType: 'mouse' }), 'target', { value: {} }))
+  content('pointerdown', 10)
+  content('pointermove', 60)
+  content('pointerup', 60)
+  content('click', 10)
+  step()
+  assert.equal(ui.captured, 0)
+  assert.equal(pose.yaw, 0)
+  assert.deepEqual(picks, outside)
+})
