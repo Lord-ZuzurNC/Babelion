@@ -51,7 +51,8 @@ try {
   await step('put')
   await click('#book')
   await step('home')
-  await click('#back')
+  await click('#phone')
+  await click('[data-target="::"]')
   await step('random')
 
   // Draw room 1 once so we can traverse a known sequence of real exits.
@@ -103,9 +104,10 @@ try {
   await page.press('#notebook input', 'Enter')
   await page.waitForSelector('#notebook button:has-text("Ruines")')
   await step('return')
-  await click('#close')
-  await click('#back')
+  await click('#home')
+  await click('[data-target="::"]')
   await step('reopen')
+  assert.equal(await page.innerText('#location'), 'ℵ Aleph · ::')
   await click('#phone')
   await click('#stars')
   await click('#notebook button:has-text("Ruines")')

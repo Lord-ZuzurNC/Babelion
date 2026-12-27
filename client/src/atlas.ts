@@ -58,7 +58,10 @@ export function roomLabel(geo: bigint) {
   return t('mRoom') + ' ' + (geo & 15n).toString(16).toUpperCase()
 }
 
-const W = 256, H = 192, CX = 128, CY = 108, U = 24
+// Layout stays in 256 x 192 logical units; canvases are S times denser so type and strokes stay crisp.
+export const W = 256, H = 192, S = 4
+const CX = 128, CY = 106, U = 24
+const fit = (ctx: CanvasRenderingContext2D) => ctx.setTransform(ctx.canvas.width / W, 0, 0, ctx.canvas.height / H, 0, 0)
 
 // CSS columns for the top-left, top-right, bottom-left and bottom-right screen points.
 export function planMatrix(points: readonly { x: number, y: number }[], out = new Array<number>(16)) {
@@ -85,7 +88,7 @@ const wings = ['A', 'B', 'C', 'D']
 const axes = [[0, -1], [1, 0], [0, 1], [-1, 0]]
 
 // shortcut: unknown places are not drawn (still listed in the local view); add them here if circulation grows.
-function position(key: string): [number, number] | undefined {
+export function position(key: string): [number, number] | undefined {
   const P = (x: number, y: number): [number, number] => [Math.round(x), Math.round(y)] // integer pixels only
   if (key === 'Atrium') return P(CX, CY)
   if (key === 'Escalier') return P(CX + .7 * U, CY + .7 * U)
@@ -99,12 +102,12 @@ function position(key: string): [number, number] | undefined {
   if (/^[0-9a-f]$/.test(key)) {
     const n = parseInt(key, 16)
     const [dx, dz] = axes[n >> 2]
-    const side = ((n & 3) - 1.5) * .8 * U
+    const side = ((n & 3) - 1.5) * U
     return P(CX + dx * 3 * U + dz * side, CY + dz * 3 * U + dx * side)
   }
 }
 
-const radius = (key: string) => key === 'Atrium' ? 13 : key.length === 1 ? 9 : key.startsWith('Couloir') ? 5 : key.startsWith('Carrefour') ? 7 : 6
+export const radius = (key: string) => key === 'Atrium' ? 13 : key.length === 1 ? 10 : key.startsWith('Couloir') ? 7 : key.startsWith('Carrefour') ? 8 : 6
 
 // 7 hex = planet, 8 hex = continent down to floor; the room digit is left out.
 const floorParts = (geo: bigint): [string, string] => {
@@ -112,29 +115,26 @@ const floorParts = (geo: bigint): [string, string] => {
   return [a.slice(0, 7), a.slice(7, 15)]
 }
 
-const font: Record<string, string> = {
-  0: '111101101101111', 1: '010110010010111', 2: '111001111100111', 3: '111001111001111',
-  4: '101101111001001', 5: '111100111001111', 6: '111100111101111', 7: '111001010010010',
-  8: '111101111101111', 9: '111101111001111', A: '010101111101101', B: '110101110101110',
-  C: '011100100100011', D: '110101101101110', E: '111100110100111', F: '111100110100100'
-}
 const icons: Record<string, string[]> = {
   Escalier: ['0000011', '0000111', '0001110', '0011100', '0111000', '1110000', '1100000'],
   Ascenseur: ['0010100', '0111110', '1000001', '1010101', '1000001', '1111111', '0000000']
 }
 
-function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, scale: number, color: string) {
+function label(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, px: number, color: string, family = 'system-ui, sans-serif') {
+  ctx.font = `700 ${px}px ${family}`
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
   ctx.fillStyle = color
-  x = Math.round(x); y = Math.round(y); scale = Math.max(1, Math.round(scale))
-  for (const [i, c] of [...s.toUpperCase()].entries()) { // the font only has capitals
-    const glyph = font[c]
-    if (glyph) for (let k = 0; k < 15; k++) if (glyph[k] === '1') {
-      ctx.fillRect(x + (i * 4 + k % 3) * scale, y + Math.floor(k / 3) * scale, scale, scale)
-    }
-  }
+  ctx.fillText(s, x, y + px * .06) // capitals sit slightly high on the middle baseline
 }
 
-const textWidth = (s: string, scale: number) => s.length * 4 * scale - scale
+// Room digit, wing letter or pictogram, centred on the node.
+function glyph(ctx: CanvasRenderingContext2D, key: string, p: [number, number], color: string) {
+  if (key.length === 1) label(ctx, key.toUpperCase(), p[0], p[1], 12, color)
+  else if (/^(Couloir|Carrefour) /.test(key)) label(ctx, key.slice(-1), p[0], p[1], key.startsWith('Couloir') ? 10 : 11, color)
+  else if (icons[key]) icons[key].forEach((row, y) => [...row].forEach((c, x) => {
+    if (c === '1') { ctx.fillStyle = color; ctx.fillRect(p[0] - 3 + x, p[1] - 3 + y, 1, 1) }
+  }))
+}
 
 function hex(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, fill: string, lip: string, edge: string) {
   const path = (rr: number, dx = 0, dy = 0) => {
@@ -147,8 +147,8 @@ function hex(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, fil
   path(r); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = edge; ctx.stroke()
 }
 
-function draw(ctx: CanvasRenderingContext2D, pose: Pose, markers: Marker[]) {
-  ctx.imageSmoothingEnabled = false
+export function draw(ctx: CanvasRenderingContext2D, pose: Pose, markers: Marker[]) {
+  fit(ctx)
   ctx.fillStyle = '#1b1d21'
   ctx.fillRect(0, 0, W, H)
   for (let i = 0; i < 90; i++) { // fixed speckle, no randomness between draws
@@ -160,12 +160,7 @@ function draw(ctx: CanvasRenderingContext2D, pose: Pose, markers: Marker[]) {
   const floor = base(pose.geo)
   const { nodes, edges } = crawl(floor)
   // Header: PLANET (7) · CONTINENT..FLOOR (8), room digit omitted.
-  const [planet, rest] = floorParts(floor)
-  const gap = 12, total = textWidth(planet, 3) + gap + textWidth(rest, 3)
-  const x0 = Math.round((W - total) / 2)
-  text(ctx, planet, x0, 8, 3, '#c9a56a')
-  ctx.fillStyle = '#ffd58a'; ctx.fillRect(x0 + textWidth(planet, 3) + 5, 14, 3, 3)
-  text(ctx, rest, x0 + textWidth(planet, 3) + gap, 8, 3, '#ffd58a')
+  label(ctx, floorParts(floor).join(' · '), CX, 13, 13, '#ffd58a', 'ui-monospace, monospace')
   const at = (key: string) => position(key)
   for (const [a, b] of edges) {
     const p = at(a), q = at(b)
@@ -179,14 +174,8 @@ function draw(ctx: CanvasRenderingContext2D, pose: Pose, markers: Marker[]) {
   for (const key of nodes.keys()) {
     const p = at(key)
     if (!p) continue
-    const room = key.length === 1, r = radius(key)
-    hex(ctx, p[0], p[1], r, '#3b4048', '#08090b', '#b4bbc7')
-    if (room) text(ctx, key, p[0] - 3, p[1] - 5, 2, '#f4f6f8')
-    else if (key.startsWith('Carrefour')) text(ctx, key.slice(-1), p[0] - 3, p[1] - 5, 2, '#d5dae2')
-    else if (key.startsWith('Couloir')) text(ctx, key.slice(-1), p[0] - 1, p[1] - 2, 1, '#d5dae2')
-    else if (icons[key]) icons[key].forEach((row, y) => [...row].forEach((c, x) => {
-      if (c === '1') { ctx.fillStyle = '#f4f6f8'; ctx.fillRect(p[0] - 3 + x, p[1] - 3 + y, 1, 1) }
-    }))
+    hex(ctx, p[0], p[1], radius(key), '#3b4048', '#08090b', '#b4bbc7')
+    glyph(ctx, key, p, '#f4f6f8')
   }
   // Group markers: one 3-wide block of 4px swatches per place, so members sharing a place keep distinct hues.
   const blocks = new Map<string, Marker[]>()
@@ -233,7 +222,7 @@ function dot(ctx: CanvasRenderingContext2D, p: [number, number], key: string) {
 
 // Same glyphs as the map; each exit sits at the angle of its side (0 = north, clockwise).
 function drawLocal(ctx: CanvasRenderingContext2D, pose: Pose) {
-  ctx.imageSmoothingEnabled = false
+  fit(ctx)
   ctx.fillStyle = '#1b1d21'; ctx.fillRect(0, 0, W, H)
   ctx.strokeStyle = '#2f333a'; ctx.lineWidth = 2; ctx.strokeRect(2, 2, W - 4, H - 4)
   const centre: [number, number] = [CX, H / 2]
@@ -255,26 +244,22 @@ function drawLocal(ctx: CanvasRenderingContext2D, pose: Pose) {
 const LOCAL_SCALE = 2
 
 function node(ctx: CanvasRenderingContext2D, key: string, p: [number, number]) {
-  const room = key.length === 1
   ctx.save() // scale around the node centre: positions stay, node and glyph double
   ctx.translate(p[0], p[1]); ctx.scale(LOCAL_SCALE, LOCAL_SCALE); ctx.translate(-p[0], -p[1])
   hex(ctx, p[0], p[1], radius(key), '#2a2d33', '#555b66', '#08090b')
-  if (room) text(ctx, key, p[0] - 1, p[1] - 2, 1, '#c9ced6')
-  else if (/^(Couloir|Carrefour)/.test(key)) text(ctx, key.slice(-1), p[0] - 1, p[1] - 2, 1, '#7d838e')
-  else if (icons[key]) icons[key].forEach((row, y) => [...row].forEach((c, x) => {
-    if (c === '1') { ctx.fillStyle = '#c9ced6'; ctx.fillRect(p[0] - 3 + x, p[1] - 3 + y, 1, 1) }
-  }))
+  glyph(ctx, key, p, '#d5dae2')
   ctx.restore()
 }
 
 export function setupAtlas(current: () => Pose, onLocal: () => void, zoneName: (zone: string) => string) {
   let markers: Marker[] = []
   const canvas = document.createElement('canvas')
-  canvas.width = W; canvas.height = H
+  const wall = innerWidth <= 768 ? 2 : S // 4x is 3 MiB per copy (canvas + texture); small viewports keep 2x
+  canvas.width = W * wall; canvas.height = H * wall
   const ctx = canvas.getContext('2d')!
   const texture = new THREE.CanvasTexture(canvas)
   texture.colorSpace = THREE.SRGBColorSpace
-  texture.magFilter = texture.minFilter = THREE.NearestFilter
+  texture.magFilter = texture.minFilter = THREE.LinearFilter
   texture.generateMipmaps = false
   const { width, height, depth } = boardSize
   const geometry = new THREE.BoxGeometry(depth, height, width) // faces +x / -x carry the plan
@@ -291,29 +276,24 @@ export function setupAtlas(current: () => Pose, onLocal: () => void, zoneName: (
   const plans = document.createElement('div')
   plans.className = 'plans'
   plans.hidden = true
-  const copy = canvas.cloneNode() as HTMLCanvasElement
-  const copyCtx = copy.getContext('2d')!
-  plans.append(canvas, copy)
+  plans.append(canvas)
   document.querySelector('canvas.world')!.after(plans)
   const inner = boardSize.x - depth / 2
   const points = Array.from({ length: 4 }, () => new THREE.Vector3())
   const matrix = new Array<number>(16)
   let boxWidth = 0, boxHeight = 0
 
-  function placeFace(camera: THREE.Camera, element: HTMLCanvasElement, side: number) {
+  function placeFace(camera: THREE.Camera, side: number) {
     for (let i = 0; i < 4; i++) {
       // BoxGeometry increases U towards +Z on the -X face and -Z on the +X face.
       const p = points[i].set(side * inner, boardSize.y + (i < 2 ? height : -height) / 2,
         side * (i % 2 ? width : -width) / 2).project(camera)
-      if (!(Math.abs(p.z) <= 1)) {
-        element.hidden = true
-        return
-      }
+      if (!(Math.abs(p.z) <= 1)) return false
       p.x = (1 + p.x) * boxWidth / 2
       p.y = (1 - p.y) * boxHeight / 2
     }
-    element.style.transform = `matrix3d(${planMatrix(points, matrix).join(',')})`
-    element.hidden = false
+    canvas.style.transform = `matrix3d(${planMatrix(points, matrix).join(',')})`
+    return true
   }
 
   const mapButton = document.querySelector<HTMLButtonElement>('#map')
@@ -327,7 +307,7 @@ export function setupAtlas(current: () => Pose, onLocal: () => void, zoneName: (
   const full = document.createElement('dialog')
   local.className = 'atlas'; full.className = 'atlas full'
   const bigCanvas = document.createElement('canvas')
-  bigCanvas.width = W; bigCanvas.height = H
+  bigCanvas.width = W * 3; bigCanvas.height = H * 3 // the full dialog is at most 768 CSS px wide
   bigCanvas.setAttribute('role', 'img')
   const bigCtx = bigCanvas.getContext('2d')!
   const mk = <K extends keyof HTMLElementTagNameMap>(tag: K, parent: HTMLElement, onclick?: () => void) => {
@@ -340,7 +320,7 @@ export function setupAtlas(current: () => Pose, onLocal: () => void, zoneName: (
   local.setAttribute('aria-labelledby', 'atlasTitle')
   const here = mk('p', local), floor = mk('p', local)
   const miniCanvas = mk('canvas', local)
-  miniCanvas.width = W; miniCanvas.height = H
+  miniCanvas.width = W * 2; miniCanvas.height = H * 2 // the local dialog is at most 346 CSS px wide
   miniCanvas.setAttribute('role', 'img')
   const miniCtx = miniCanvas.getContext('2d')!
   const links = mk('p', local), list = mk('ul', local)
@@ -393,8 +373,8 @@ export function setupAtlas(current: () => Pose, onLocal: () => void, zoneName: (
         return
       }
       plans.hidden = false
-      placeFace(camera, canvas, 1)
-      placeFace(camera, copy, -1)
+      // Between the panels at board height, at most one face has all four corners in front of the camera.
+      canvas.hidden = !placeFace(camera, 1) && !placeFace(camera, -1)
     },
     openFull() {
       if (aleph()) return
@@ -411,7 +391,6 @@ export function setupAtlas(current: () => Pose, onLocal: () => void, zoneName: (
       keyButton.textContent = t('mMap')
       if (visible) {
         draw(ctx, pose, markers)
-        copyCtx.drawImage(canvas, 0, 0)
         texture.needsUpdate = true
       } else plans.hidden = true
       if (mapButton) mapButton.disabled = aleph()

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { crawl, groupColors, groupPalette, planMatrix } from '../src/atlas.ts'
+import { crawl, draw, groupColors, groupPalette, H, planMatrix, position, radius, S, W } from '../src/atlas.ts'
 import { destination, exits } from '../src/circulation.ts'
 
 test('group colours are deterministic, permuted by block of six, then repeat', () => {
@@ -46,4 +46,34 @@ test('plan projection maps pixel corners and the centre to the diagonal intersec
   check(0, 192, points[2])
   check(256, 192, points[3])
   check(128, 96, { x: 10 + 400 / 7, y: 20 + 240 / 7 })
+})
+
+test('plan nodes keep clear gaps and stay inside the board below the address', () => {
+  const keys = [...crawl(0x30n).nodes.keys()].filter(k => position(k))
+  assert.ok(keys.length >= 16 + 8 + 3)
+  for (const [i, a] of keys.entries()) {
+    const [x, y] = position(a)!, r = radius(a)
+    assert.ok(x - r >= 4 && x + r <= W - 4 && y - r >= 22 && y + r <= H - 3, a)
+    for (const b of keys.slice(i + 1)) {
+      const [u, v] = position(b)!
+      assert.ok(Math.hypot(x - u, y - v) >= r + radius(b) + 3, a + ' / ' + b)
+    }
+  }
+})
+
+test('the wall plan is drawn at high density with real type for the address and every label', () => {
+  const texts: { s: string, px: number }[] = []
+  let scale = 0
+  const target: any = {
+    canvas: { width: W * S, height: H * S }, font: '',
+    setTransform(a: number) { scale = a },
+    fillText(s: string) { texts.push({ s, px: Number(/(\d+)px/.exec(target.font)![1]) * scale }) }
+  }
+  const ctx = new Proxy(target, { get: (o, k) => k in o ? o[k] : () => {} })
+  draw(ctx, { geo: 0x30n, zone: 'Atrium', x: 0, z: 0, yaw: 0, pitch: 0 }, [])
+  assert.equal(scale, S)
+  assert.ok(texts.some(t => t.s.includes(' · ') && t.px >= 48), 'address')
+  for (const c of '0123456789ABCDEF') assert.ok(texts.some(t => t.s === c && t.px >= 48), 'room ' + c)
+  // Room A-D, its corridor and its crossing: the smallest corridor letter is still 40 device px.
+  for (const c of 'ABCD') assert.equal(texts.filter(t => t.s === c && t.px >= 40).length, 3, 'wing ' + c)
 })

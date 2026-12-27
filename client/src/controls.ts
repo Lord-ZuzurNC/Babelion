@@ -69,6 +69,9 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
   let pointer: PointerEvent | undefined
   let dragging = false
   let dx = 0, dy = 0
+  // A mouse drag on a modal's backdrop; `looked` stays set until the next press so its click never picks.
+  let look: PointerEvent | undefined
+  let looked = false
 
   function reset(preserveKeys = false) {
     if (!preserveKeys) keys.clear()
@@ -82,7 +85,10 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
     if (key !== 'shift') target = undefined
   }
 
-  window.addEventListener('blur', () => reset())
+  window.addEventListener('blur', () => {
+    look = undefined
+    reset()
+  })
   window.addEventListener('keydown', event => {
     if (paused() || event.ctrlKey || event.altKey || event.metaKey) return
     const key = actionFor(event.key.toLowerCase())
@@ -123,16 +129,66 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
     if (!paused()) back()
   })
 
-  function step(pose: Pose, dt: number) {
-    if (!keys.size && !target && !dx && !dy && !pointer) return
-    if (paused()) return reset()
-    dt = Math.min(dt, 0.1)
-    const yaw = (held('arrowleft') - held('arrowright')) * dt * 2 - dx * 0.006 * (settings.x / 100)
+  // Looks around with the world's sensitivity and comfort limit, from mouse deltas plus held arrows.
+  function turn(pose: Pose, dt: number, arrows: number) {
+    const yaw = arrows * dt * 2 - dx * 0.006 * (settings.x / 100)
     const pitch = -dy * 0.006 * (settings.y / 100)
     const scale = turnScale(yaw, pitch, settings.limit, dt)
     pose.yaw += yaw * scale
     pose.pitch = Math.max(-1.45, Math.min(1.45, pose.pitch + pitch * scale))
     dx = dy = 0
+  }
+
+  // A mouse dragged across an open modal's backdrop turns the camera; touch, keys and a still click keep their roles.
+  function backdrop(dialog: HTMLElement, pick: (x: number, y: number) => void) {
+    const outside = (event: MouseEvent) => {
+      const box = dialog.getBoundingClientRect()
+      return event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)
+    }
+    dialog.addEventListener('pointerdown', event => {
+      if (look) return
+      looked = false
+      if (event.pointerType !== 'mouse' || event.button !== 0 || !outside(event)) return
+      dialog.setPointerCapture(event.pointerId)
+      look = event
+    })
+    dialog.addEventListener('pointermove', event => {
+      if (look?.pointerId !== event.pointerId) return
+      const x = event.clientX - look.clientX, y = event.clientY - look.clientY
+      if (!looked && Math.hypot(x, y) < 5) return
+      looked = true
+      dx += x
+      dy += y
+      look = event
+    })
+    const end = (event: PointerEvent) => {
+      if (look?.pointerId === event.pointerId) look = undefined
+    }
+    dialog.addEventListener('pointerup', end)
+    dialog.addEventListener('lostpointercapture', end)
+    dialog.addEventListener('pointercancel', event => {
+      if (look?.pointerId !== event.pointerId) return
+      look = undefined
+      dx = dy = 0
+    })
+    dialog.addEventListener('close', () => {
+      look = undefined
+      dx = dy = 0
+    })
+    dialog.addEventListener('click', event => {
+      if (!looked && outside(event)) pick(event.clientX, event.clientY)
+    })
+  }
+
+  function step(pose: Pose, dt: number) {
+    if (!keys.size && !target && !dx && !dy && !pointer) return
+    dt = Math.min(dt, 0.1)
+    if (paused()) {
+      // Behind a dialog only a backdrop drag turns; nothing walks.
+      if (looked) turn(pose, dt, 0)
+      return reset()
+    }
+    turn(pose, dt, held('arrowleft') - held('arrowright'))
 
     const forward = held('w') - held('s')
     const right = held('d') - held('a')
@@ -181,5 +237,5 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
     if (target && pose.zone === 'Atrium' && Math.hypot(pose.x - before.x, pose.z - before.z) < .05 * speed * dt) target = undefined
   }
 
-  return { step, walk(x: number, z: number) { target = { x, z } }, reset, press }
+  return { step, walk(x: number, z: number) { target = { x, z } }, reset, press, backdrop }
 }

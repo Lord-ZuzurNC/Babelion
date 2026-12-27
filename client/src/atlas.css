@@ -17,7 +17,7 @@ dialog.atlas::backdrop { background: #07070b80; }
 .atlas h2 { margin: 0 0 8px; font-size: 16px; text-wrap: balance; }
 .atlas p { margin: 4px 0; text-wrap: pretty; }
 .atlas ul { margin: 0 0 10px; padding-left: 20px; }
-.atlas canvas { display: block; width: min(92vw, 768px); height: auto; margin-bottom: 10px; image-rendering: pixelated; }
+.atlas canvas { display: block; width: min(92vw, 768px); height: auto; margin-bottom: 10px; }
 /* 4:3 canvas capped by both viewport axes; 140px = dialog chrome, title and button. */
 .atlas.full canvas { width: min(calc(96vw - 40px), calc((100vh - 140px) * 4 / 3), 768px); }
 .atlas button {
@@ -28,4 +28,5 @@ dialog.atlas::backdrop { background: #07070b80; }
 @media (forced-colors: active) { .atlas button { border-color: ButtonText; } }
 
 .plans { position: fixed; overflow: hidden; pointer-events: none; }
-.plans canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; image-rendering: pixelated; }
+/* Box held at the 256 x 192 logical size planMatrix expects; the denser bitmap supplies the detail. */
+.plans canvas { position: absolute; top: 0; left: 0; width: 256px; height: 192px; transform-origin: 0 0; }
