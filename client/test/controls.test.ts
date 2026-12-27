@@ -20,7 +20,7 @@ function player(geo = 1n, z = 0, settings?: Parameters<typeof controls>[3]) {
       { clientX, clientY, button: 0, pointerId: 1, isPrimary: true }, options))
   }
   return {
-    pose, ui, keyboard, canvas, press: movement.press, reset: movement.reset,
+    pose, ui, keyboard, canvas, press: movement.press, reset: movement.reset, backdrop: movement.backdrop,
     step: (dt = 0.1) => movement.step(pose, dt),
     pointer,
     key(key: string, down = true, code = '') {
@@ -558,4 +558,141 @@ test('reset(true) cancels target, pointer and deltas but keeps held keys until r
   keyboard.dispatchEvent(new Event('blur'))
   step()
   assert.ok(Math.abs(pose.z + 0.6) < 1e-9)
+})
+
+// An open phone pauses the world; its box spans x 100..200, the backdrop is everything else.
+function phone(settings = { x: 100, y: 100, limit: 0 }) {
+  const world = player(1n, 0, settings)
+  world.ui.open = true
+  const dialog = new EventTarget() as HTMLDialogElement
+  Object.assign(dialog, {
+    getBoundingClientRect: () => ({ left: 100, right: 200, top: 0, bottom: 100 }),
+    setPointerCapture(id: number) { world.ui.captured = id },
+  })
+  const picks: number[][] = []
+  world.backdrop(dialog, (x, y) => picks.push([x, y]))
+  function send(type: string, clientX: number, clientY: number, options = {}) {
+    dialog.dispatchEvent(Object.assign(new Event(type), { clientX, clientY, button: 0, pointerId: 7, pointerType: 'mouse' }, options))
+  }
+  return { ...world, dialog, picks, send, settings }
+}
+
+test('a mouse dragged on the phone backdrop turns with comfort settings, never walks, and never picks', () => {
+  const { send, step, pose, picks, ui, settings } = phone({ x: 50, y: 100, limit: 0 })
+  send('pointerdown', 10, 50)
+  assert.equal(ui.captured, 7)
+  send('pointermove', 13, 50)
+  step(.05)
+  assert.equal(pose.yaw, 0)
+  send('pointermove', 30, 50)
+  send('pointerdown', 40, 50, { pointerId: 8 })
+  step(.05)
+  assert.ok(Math.abs(pose.yaw + .06) < 1e-9)
+  send('pointermove', 30, 60)
+  step(.05)
+  assert.ok(Math.abs(pose.pitch + .06) < 1e-9)
+  send('pointerup', 30, 60)
+  send('click', 30, 60)
+  assert.deepEqual(picks, [])
+  assert.deepEqual([pose.x, pose.z], [0, 0])
+  settings.limit = 90
+  send('pointerdown', 10, 50)
+  send('pointermove', 110, 50)
+  step(.05)
+  assert.ok(Math.abs(pose.yaw + .06 + Math.PI / 2 * .05) < 1e-9)
+  send('pointerup', 110, 50)
+  send('pointerdown', 20, 20)
+  send('pointerup', 20, 20)
+  send('click', 20, 20)
+  assert.deepEqual(picks, [[20, 20]])
+  send('pointerdown', 150, 50, { pointerId: 9 })
+  assert.equal(ui.captured, 7)
+  send('click', 150, 50)
+  assert.deepEqual(picks, [[20, 20]])
+})
+
+test('behind the phone, touch taps still pick while touch, other buttons, cancels and closing never turn', () => {
+  const { send, step, pose, picks, dialog } = phone()
+  send('pointerdown', 10, 50, { pointerType: 'touch' })
+  send('pointermove', 60, 50, { pointerType: 'touch' })
+  send('click', 10, 50)
+  send('pointerdown', 10, 50, { button: 2 })
+  send('pointermove', 60, 50)
+  step()
+  assert.deepEqual(picks, [[10, 50]])
+  send('pointerdown', 10, 50)
+  send('pointermove', 60, 50)
+  send('pointercancel', 60, 50)
+  step()
+  send('pointerdown', 10, 50)
+  send('pointermove', 60, 50)
+  dialog.dispatchEvent(new Event('close'))
+  send('pointermove', 90, 50)
+  step()
+  assert.equal(pose.yaw, 0)
+  send('click', 90, 50)
+  assert.deepEqual(picks, [[10, 50]])
+})
+
+test('a backdrop drag starts at exactly five pixels from the press and then counts every pixel', () => {
+  const { send, step, pose } = phone()
+  send('pointerdown', 10, 50)
+  for (const [x, y] of [[12, 50], [13, 53]]) send('pointermove', x, y)
+  step(.05)
+  assert.equal(pose.yaw, 0)
+  send('pointermove', 13, 54)
+  send('pointermove', 14, 54)
+  step(.05)
+  assert.ok(Math.abs(pose.yaw + .024) < 1e-9)
+  assert.ok(Math.abs(pose.pitch + .024) < 1e-9)
+})
+
+test('another pointer, lost capture and blur cannot steer or end a backdrop drag wrongly', () => {
+  const { send, step, pose, ui, keyboard, picks } = phone()
+  send('pointerdown', 10, 50)
+  send('pointermove', 20, 50)
+  for (const type of ['pointermove', 'pointerup', 'lostpointercapture', 'pointercancel']) send(type, 90, 90, { pointerId: 8 })
+  send('pointermove', 30, 50)
+  step(.05)
+  assert.ok(Math.abs(pose.yaw + .12) < 1e-9)
+  assert.equal(pose.pitch, 0)
+  send('lostpointercapture', 30, 50)
+  send('pointermove', 80, 50)
+  step(.05)
+  assert.ok(Math.abs(pose.yaw + .12) < 1e-9)
+  send('click', 30, 50)
+  assert.deepEqual(picks, [])
+  send('pointerdown', 10, 50, { pointerId: 9 })
+  assert.equal(ui.captured, 9)
+  send('pointermove', 30, 50, { pointerId: 9 })
+  keyboard.dispatchEvent(new Event('blur'))
+  send('pointermove', 60, 50, { pointerId: 9 })
+  step(.05)
+  assert.ok(Math.abs(pose.yaw + .12) < 1e-9)
+  send('pointerdown', 10, 50, { pointerId: 10 })
+  assert.equal(ui.captured, 10)
+})
+
+test('backdrop clicks pick only strictly outside the phone box and only on the dialog itself', () => {
+  const { send, step, pose, picks, ui, dialog } = phone()
+  const outside = [[201, 50], [150, -1], [150, 101], [99, 50]]
+  const edges = [[100, 50], [200, 50], [150, 0], [150, 100], [150, 50]]
+  for (const [x, y] of [...outside, ...edges]) send('click', x, y)
+  assert.deepEqual(picks, outside)
+  for (const [x, y] of edges) {
+    send('pointerdown', x, y)
+    send('pointermove', x + 50, y)
+    send('pointerup', x + 50, y)
+  }
+  // Dialog content is the real target even where its coordinates fall on the backdrop.
+  const content = (type: string, x: number) => dialog.dispatchEvent(Object.defineProperty(
+    Object.assign(new Event(type), { clientX: x, clientY: 50, button: 0, pointerId: 7, pointerType: 'mouse' }), 'target', { value: {} }))
+  content('pointerdown', 10)
+  content('pointermove', 60)
+  content('pointerup', 60)
+  content('click', 10)
+  step()
+  assert.equal(ui.captured, 0)
+  assert.equal(pose.yaw, 0)
+  assert.deepEqual(picks, outside)
 })

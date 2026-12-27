@@ -304,9 +304,12 @@ function reach(x: number, y: number) {
   hold(hit && bookAt(hit))
 }
 take.onclick = () => book.hidden ? reach(0, 0) : putBack()
-dialog.onclick = event => {
-  if (event.target === dialog && scene === room && !state.current.zone && event.clientX < dialog.getBoundingClientRect().left) {
-    reach(2 * event.clientX / canvas.clientWidth - 1, 1 - 2 * event.clientY / canvas.clientHeight)
+// A still click on the phone's backdrop: the visible held book goes back first, so the shelf behind it is never taken.
+function pick(x: number, y: number) {
+  const { left, right, top, bottom } = book.getBoundingClientRect()
+  if (!book.hidden && x >= left && x <= right && y >= top && y <= bottom) return putBack()
+  if (scene === room && !state.current.zone && x < dialog.getBoundingClientRect().left) {
+    reach(2 * x / canvas.clientWidth - 1, 1 - 2 * y / canvas.clientHeight)
   }
 }
 dialog.onclose = () => {
@@ -356,6 +359,7 @@ function back() {
   else openPhone()
 }
 const movement = controls(canvas, interact, back, comfort)
+movement.backdrop(dialog, pick)
 const exit = setupExit(() => scene === lobby, () => {
   stopJump()
   movement.reset()
@@ -475,7 +479,7 @@ renderer.setAnimationLoop(now => {
   }
   let pose = state.current
   const { x, z } = pose
-  if (!dialog.open) movement.step(pose, Math.min(0.05, (now - previous) / 1000))
+  movement.step(pose, Math.min(0.05, (now - previous) / 1000)) // behind the phone, only a backdrop drag turns
   previous = now
   if (scene === room && (pose.x !== x || pose.z !== z) && pose.x ** 2 + pose.z ** 2 >= 49) {
     const path = threshold(pose)
@@ -525,9 +529,11 @@ renderer.setAnimationLoop(now => {
     point.y -= .95 * scene.scale.y
     point.project(camera)
     let hidden = Math.abs(point.z) > 1 || Math.abs(point.x) > .95 || Math.abs(point.y) > .9
-    if (!hidden && scene === lobby) {
+    if (!hidden && (scene === lobby || pose.zone === 'Atrium')) {
       ray.setFromCamera(screen.set(point.x, point.y), camera)
-      hidden = ray.intersectObject(monolith, true, hits).length > 0
+      hidden = scene === lobby
+        ? ray.intersectObject(monolith, true, hits).length > 0
+        : ray.intersectObjects(atlas.boards, false, hits).length > 0
       hits.length = 0
     }
     if (label.hidden !== hidden) label.hidden = hidden

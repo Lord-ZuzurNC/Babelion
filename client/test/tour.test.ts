@@ -45,6 +45,18 @@ test('ruins must be dialed, saved and revisited using the favorite', () => {
   }
 })
 
+test('every return to Aleph names the phone Aleph button, never Back', () => {
+  for (const catalog of Object.values(catalogs)) {
+    for (const key of ['gHome', 'gReturn', 'gLost'] as const) {
+      assert.match(catalog[key], new RegExp(`${catalog.phone}|${catalog.home}`, 'i'), key)
+      assert.match(catalog[key], /Aleph/, key)
+      assert.ok(!catalog[key].includes(catalog.pBack), key)
+    }
+    // Aleph is the action; Home is only the way out of Favorites, where saving leaves the phone.
+    for (const label of [catalog.home, catalog.pStars]) assert.ok(catalog.gReturn.includes(label), label)
+  }
+})
+
 test('recover from detours without repeating tasks', () => {
   assert.equal(instruction('random', origin), 'gHome')
   assert.equal(instruction('random', home), 'gRandom')

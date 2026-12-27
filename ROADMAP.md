@@ -4,6 +4,8 @@
 
 **Atrium readability follow-up.** Both inward-facing plans use screen-space detail over the pixel world. Chromium with SwiftShader at 180p passed front, reverse, rear occlusion, angled view and click checks. The production build and 80 tests passed. Main JS and CSS grew by 579 bytes combined with gzip -n. Stryker scored 95.45% on its configured modules, which exclude the atlas. Check real mobile GPUs before release.
 
+**PC follow-up after rc.1 (pending, not released).** Dragging outside the phone turns the camera, clicking the held book puts it back, and higher-resolution plans hide signs behind walls. The guide sends visitors home through the phone's Aleph (`::`) entry, choosing Home first when Favorites is open. Build, browser and real-hardware checks are still open.
+
 The latest prerelease is [v0.1.0-rc.1](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1), the Genesis candidate ([release notes](docs/GENESIS.md)). [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) stays published. Betas 6 to 9 were never released. The frozen beta 9 and the rc.1 build are served as [previews](#github-pages-previews).
 
 | Step | Version | Status | Evidence and remaining work |
@@ -204,7 +206,7 @@ The only being who witnessed the creation of Babelion sits on the rim of the fou
 Start with a short message from the guide. “Every possible book has a place here. Even a story you haven’t written yet. Shall we find one?” Send one small task at a time through the phone. Let the player put the phone away. Completing the action in the world triggers the guide’s acknowledgment and next message.
 
 1. **Find a shelf.** Take door 0, Origin, to `::1`. Approach a shelf and pick any book. In Genesis v0.1.0, put it back. In Codex v0.2.0, open and read a page before returning the book.
-2. **Find home.** Use Back to return to the fountain. Explain that `::` always means Aleph and that door 5, Recall, leads back to the last place visited.
+2. **Find home.** Open the phone and choose Aleph (`::`) to return to the fountain. If Favorites is open, choose Home first. Explain that `::` always means Aleph and that door 5, Recall, leads back to the last place visited.
 3. **Explore freely.** Take door 1, Random. Let the visitor choose a direction, follow a corridor into an atrium and leave by another wing. If they wander off, offer a hint from their current location and keep the way home visible.
 4. **Dial a place (GEO, Genesis v0.1.0).** Ask the visitor to type `b::` on the phone and travel. Explain that GEO locates a room. Point out the double-colon key if needed. Confirm arrival on the ruined planet by comparing the parsed destination, accepting equivalent spellings. A typo leaves the visitor in place with a chance to retry.
 5. **Find the place again.** Inspect the room’s coordinates and save a favorite. Return to Aleph and reopen the room from Favorites. Point out History and address sharing.
