@@ -4,9 +4,9 @@
 
 **Atrium readability follow-up.** Both inward-facing plans use screen-space detail over the pixel world. Chromium with SwiftShader at 180p passed front, reverse, rear occlusion, angled view and click checks. The production build and 80 tests passed. Main JS and CSS grew by 579 bytes combined with gzip -n. Stryker scored 95.45% on its configured modules, which exclude the atlas. Check real mobile GPUs before release.
 
-**PC follow-up after rc.1 (pending, not released).** Dragging outside the phone turns the camera, clicking the held book puts it back, and higher-resolution plans hide signs behind walls. The guide sends visitors home through the phone's Aleph (`::`) entry, choosing Home first when Favorites is open. Build, browser and real-hardware checks are still open.
+**Candidate v0.1.0-rc.2 (PR #17).** Four PC fixes after rc.1. Dragging outside an open phone turns the camera, with a five-pixel threshold and tested handling of extra pointers, lost capture and the phone box edges. Clicking the held book puts it back instead of taking the shelf book behind it. Higher-resolution atrium plans hide signs behind walls. The guide sends visitors home through the phone's Aleph (`::`) entry, choosing Home first when Favorites is open. 88 client tests pass and Stryker scores 95.59%. No new performance pass was run: the [rc.1 measurements](docs/perf/rc1.md) remain historical. Real hardware, Safari and human playtests are still open.
 
-The latest prerelease is [v0.1.0-rc.1](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1), the Genesis candidate ([release notes](docs/GENESIS.md)). [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) stays published. Betas 6 to 9 were never released. The frozen beta 9 and the rc.1 build are served as [previews](#github-pages-previews).
+[v0.1.0-rc.2](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) is the second Genesis candidate prerelease ([release notes](docs/GENESIS.md)). [v0.1.0-rc.1](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1) was the first candidate. rc.1 and [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) stay published. Betas 6 to 9 were never released. The frozen rc.1 and the rc.2 build are served as [previews](#github-pages-previews).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -31,8 +31,9 @@ The latest prerelease is [v0.1.0-rc.1](https://github.com/Lord-ZuzurNC/Babelion/
 | Universality | v0.1.0-beta.6 | Archived, not released | Installable PWA, offline app shell, non-interrupting updates and a static ZIP archive. [Contracts](#universality--v010-beta6) |
 | Portability | v0.1.0-beta.7 | Archived, not released | Save export and import, migration from the Tauri desktop, persistent storage. Other hardware still to test. [Contracts](#portability--v010-beta7) |
 | Compatibility | v0.1.0-beta.8 | Archived, not released | Browser, mobile and touch QA. [Automated results](docs/compatibility.md) on Chromium, Firefox and Playwright WebKit. Safari and physical devices still open. [Contracts](#compatibility--v010-beta8) |
-| Performance | v0.1.0-beta.9 | Frozen preview, not released | Optimize and measure the PWA before the candidate. Measurements in [docs/perf/beta9.md](docs/perf/beta9.md). Real hardware and Safari still open. [Contracts](#performance--v010-beta9) |
-| Candidate | v0.1.0-rc.1 | Prerelease | PWA ZIP as the official client, desktop alternatives, Linux server packages and Compose. [Release notes](docs/GENESIS.md) · [Measurements](docs/perf/rc1.md). Real hardware, Safari and human playtests still open. [Contracts](#candidate--v010-rc1) |
+| Performance | v0.1.0-beta.9 | Archived, not released | Optimize and measure the PWA before the candidate. Measurements in [docs/perf/beta9.md](docs/perf/beta9.md). Real hardware and Safari still open. [Contracts](#performance--v010-beta9) |
+| Candidate | v0.1.0-rc.1 | Prerelease | PWA ZIP as the official client, desktop alternatives, Linux server packages and Compose. [Release notes](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1) · [Measurements](docs/perf/rc1.md). Real hardware, Safari and human playtests still open. [Contracts](#candidate--v010-rc1) |
+| Candidate | v0.1.0-rc.2 | Prerelease | rc.1 plus four PC fixes: camera drag with the phone open, held-book return, atrium plan occlusion and the guide's way home. 88 tests, 95.59% mutation score. [Prerelease](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) · [Release notes](docs/GENESIS.md). Real hardware, Safari and human playtests still open. |
 | Genesis | v0.1.0 | Planned | Stable PWA, static archive, Linux server packages and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
@@ -74,9 +75,9 @@ Each step below lists contracts that a check can pass or fail. An unchecked cont
 
 ### GitHub Pages previews
 
-- The root `https://lord-zuzurnc.github.io/Babelion/` serves the frozen beta 9 preview (Performance). `/beta/` serves the rc.1 preview (Candidate). Betas 6 to 8 are archived and no longer served.
+- The root `https://lord-zuzurnc.github.io/Babelion/` serves the frozen rc.1 preview (Candidate). `/beta/` serves the rc.2 preview. Betas 6 to 9 are archived and no longer served.
 - Both are ephemeral: reloading or closing the tab erases game data, and neither can be installed. Save export, import and persistent storage are therefore disabled on both.
-- Neither preview is a release. No tag, package or download exists for betas 6 to 9. The rc.1 downloads come from its GitHub prerelease.
+- Neither preview is a release. No tag, package or download exists for betas 6 to 9. The rc.1 and rc.2 downloads come from their GitHub prereleases.
 
 ### Universality · v0.1.0-beta.6
 
@@ -131,7 +132,7 @@ Archived. Not released. The automated results on Chromium, Firefox and Playwrigh
 
 ### Performance · v0.1.0-beta.9
 
-Frozen preview at the Pages root. Not released. An intermediate step before rc.1, to optimize and measure early. It replaces none of the final validations of the candidate. Measurements are in [docs/perf/beta9.md](docs/perf/beta9.md).
+Archived, formerly the frozen preview at the Pages root. Not released. An intermediate step before rc.1, to optimize and measure early. It replaces none of the final validations of the candidate. Measurements are in [docs/perf/beta9.md](docs/perf/beta9.md).
 
 - Measure before and after every optimization, on the same journeys and the same machine. Keep measured, simulated and projected costs separate.
 - Keep an optimization only if every contract from beta 6 to beta 8 still passes.
@@ -146,7 +147,8 @@ Linux validation on the candidate passed 80 client tests and five traffic tests.
 - Repeat every contract from beta 6 to beta 9 on the candidate build.
 - Publish stable v0.1.0 only after these pass. The retirement of Tauri packages is decided after that validation, not before.
 - Record the candidate measurements in [docs/perf/rc1.md](docs/perf/rc1.md) with machine, browser and renderer. Real hardware, Safari and human playtests stay open until run.
-- [Release notes](docs/GENESIS.md). The prerelease ships the PWA ZIP, Tauri desktop installers as alternatives, Linux server DEBs for amd64 and arm64, Compose, Docker archives and `SHA256SUMS`. Beta 5 stays published.
+- [Release notes](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1). The prerelease shipped the PWA ZIP, Tauri desktop installers as alternatives, Linux server DEBs for amd64 and arm64, Compose, Docker archives and `SHA256SUMS`. Beta 5 stays published.
+- [rc.2](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) carries the four PR #17 fixes listed in [Genesis progress](#genesis-progress) with the same assets. Every point above still applies to it.
 
 ### Codex reader · v0.2.0
 

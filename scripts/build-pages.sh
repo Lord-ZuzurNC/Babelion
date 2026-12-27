@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# Builds the GitHub Pages demos from official release tags into site/ (stable,
-# else beta.9) and site/beta/ (latest prerelease). Until beta.9 and rc.1 are
-# published, a frozen commit and HEAD stand in as their previews. Creates no
-# release. Run from a checkout of main with all tags.
+# Builds the GitHub Pages demos into site/ (latest stable, else the frozen rc.1
+# tag) and site/beta/ (the rc.2 tag). Both previews stay pinned to their tags,
+# never HEAD, and are labelled "preview" until their release is published.
+# Creates no release. Run from a checkout of main with all tags.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-BETA9=v0.1.0-beta.9
-# Root preview, frozen on the beta.9 merge the /beta/ preview was built from (SHA-256 repository).
-BETA9_PREVIEW=9709a85c6221dbecb836b744d5bf85fc6c94a9657b47694caf34fb4d13af6e74
-RC1=v0.1.0-rc.1
+ROOT=v0.1.0-rc.1
+BETA=v0.1.0-rc.2
+for tag in "$ROOT" "$BETA"; do
+  git rev-parse -q --verify "refs/tags/$tag^{commit}" >/dev/null || { echo "missing tag $tag" >&2; exit 1; }
+done
 
 # One line per published release: "<prerelease> <tag>".
 releases=$(gh api --paginate "repos/${GITHUB_REPOSITORY:-Lord-ZuzurNC/Babelion}/releases" \
@@ -19,8 +20,8 @@ unset GH_TOKEN GITHUB_TOKEN
 
 latest() { grep -E "^$1\$" <<<"$releases" | cut -d' ' -f2 | sort -V | tail -n1 || true; }
 stable=$(latest 'false v[0-9]+\.[0-9]+\.[0-9]+')
-beta=$(latest 'true v[0-9]+\.[0-9]+\.[0-9]+-(beta|rc)\.[0-9]+')
-test -n "$beta" || { echo "no official beta release found" >&2; exit 1; }
+# A pinned tag is labelled a preview until its prerelease is published.
+label() { if grep -qxF "true $1" <<<"$releases"; then echo "$1"; else echo "$1 preview"; fi; }
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -46,14 +47,7 @@ build() {
 rm -rf site
 if [ -n "$stable" ]; then
   build "refs/tags/$stable^{commit}" "$stable" stable site
-elif grep -qxF "true $BETA9" <<<"$releases"; then
-  build "refs/tags/$BETA9^{commit}" "$BETA9" fallback site
 else
-  build "$BETA9_PREVIEW" "$BETA9 preview" fallback site
+  build "refs/tags/$ROOT^{commit}" "$(label "$ROOT")" fallback site
 fi
-# The latest prerelease once it is rc.1 or newer; until then HEAD is the rc.1 preview.
-if [ "$(printf '%s\n' "$RC1" "$beta" | sort -V | tail -n1)" = "$beta" ]; then
-  build "refs/tags/$beta^{commit}" "$beta" beta site/beta
-else
-  build HEAD "$RC1 preview" beta site/beta
-fi
+build "refs/tags/$BETA^{commit}" "$(label "$BETA")" beta site/beta
