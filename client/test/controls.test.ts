@@ -502,6 +502,16 @@ test('atrium map walls let the avatar slide along them and keep the central axis
   assert.deepEqual([door.pose.x, door.pose.z], [0, 3])
 })
 
+test('atrium map slabs block their whole 3 m width and leave the space beyond it free', () => {
+  for (const [z, x] of [[1.7, 1.55], [-1.7, 1.55], [1.85, 3]]) {
+    const { pose, step, click } = player(1n, z)
+    Object.assign(pose, { zone: 'Atrium' })
+    click(3, z)
+    for (let i = 0; i < 30; i++) step()
+    assert.ok(Math.abs(pose.x - x) < 1e-9, `z ${z}`)
+  }
+})
+
 test('atrium clicks behind or inside a map wall stop at its face without sticking', () => {
   for (const x of [3, 2]) {
     const { pose, step, click } = player()

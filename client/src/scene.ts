@@ -54,25 +54,14 @@ function portalMaterial(i?: number, closed = false) {
   return new THREE.MeshBasicMaterial({ map, alphaTest: .5, fog: false })
 }
 
-// Mip chain by pure texel decimation (smoothing off): distant floor picks a coarser level, no averaging, no new colours.
-function nearestMips(map: THREE.CanvasTexture) {
-  const canvas = map.image as HTMLCanvasElement
-  const levels = [canvas]
-  for (let size = canvas.width >> 1; size >= 1; size >>= 1) {
-    const level = document.createElement('canvas')
-    level.width = level.height = size
-    const ctx = level.getContext('2d')!
-    ctx.imageSmoothingEnabled = false
-    ctx.drawImage(levels.at(-1)!, 0, 0, size, size)
-    levels.push(level)
-  }
-  map.mipmaps = levels
-  map.minFilter = THREE.NearestMipmapNearestFilter
-  map.needsUpdate = true
-}
+// Aleph floor art; rooms keep `reference` joints. `reference` = art before the anti-shimmer pass, kept for scripts/perf/shimmer.
+// `base`: full-texel joints closer to the tiles, dimmer gold, marks and rings widened, which reduces flicker under nearest sampling.
+const floorArt = {
+  reference: { joint: '#242f36', gap: .5, gold: '#b29358', mark: '#af915a', markWidth: 2, rings: [[16, 1], [18, 1], [50, 1]] },
+  base: { joint: '#374349', gap: 1, gold: '#8c7a55', mark: '#8c7a55', markWidth: 4, rings: [[17, 3], [50, 2]] },
+} as const
 
-// `mips` only affects the Aleph floor; pass false to bench it without LOD.
-export function createScene(lobby: boolean, mips = true) {
+export function createScene(lobby: boolean, look: keyof typeof floorArt = 'base') {
   const scene = new THREE.Scene()
   let gold = 0xffcc69, stone = 0x385174, shadow = 0x101931
   if (lobby) scene.scale.setScalar(alephScale)
@@ -92,14 +81,15 @@ export function createScene(lobby: boolean, mips = true) {
   const sky = new THREE.HemisphereLight(0xc3dfff, 0x7787ae, 2.5)
   scene.add(sun, sky)
 
+  const art = floorArt[lobby ? look : 'reference']
   const paving = texture(ctx => {
-    ctx.fillStyle = '#242f36'
+    ctx.fillStyle = art.joint
     ctx.fillRect(0, 0, 128, 128)
     const tiles = lobby ? 16 : 8
     const width = 128 / tiles
     for (let i = 0; i < tiles * tiles; i++) {
       ctx.fillStyle = ['#435158', '#45545b', '#48575d'][i * 7 % 5 % 3]!
-      ctx.fillRect(i % tiles * width, Math.floor(i / tiles) * width, width - .5, width - .5)
+      ctx.fillRect(i % tiles * width, Math.floor(i / tiles) * width, width - art.gap, width - art.gap)
     }
     if (lobby) {
       const pool = ctx.createRadialGradient(64, 64, 8, 64, 64, 55)
@@ -108,18 +98,19 @@ export function createScene(lobby: boolean, mips = true) {
       pool.addColorStop(1, '#04051b88')
       ctx.fillStyle = pool
       ctx.fillRect(0, 0, 128, 128)
-      ctx.strokeStyle = '#b29358'
+      ctx.strokeStyle = art.gold
       for (let i = 0; i < 6; i++) {
         ctx.save()
         ctx.translate(64, 64)
         ctx.rotate(i * turn)
         ctx.fillStyle = '#17203766'
         ctx.fillRect(-6, 15, 12, 41)
-        ctx.fillStyle = '#af915a'
-        ctx.fillRect(-1, 47, 2, 6)
+        ctx.fillStyle = art.mark
+        ctx.fillRect(-art.markWidth / 2, 47, art.markWidth, 6)
         ctx.restore()
       }
-      for (const r of [16, 18, 50]) {
+      for (const [r, line] of art.rings) {
+        ctx.lineWidth = line
         ctx.beginPath()
         for (let i = 0; i < 6; i++) ctx.lineTo(64 + r * Math.cos(i * turn), 64 + r * Math.sin(i * turn))
         ctx.closePath()
@@ -129,7 +120,6 @@ export function createScene(lobby: boolean, mips = true) {
   })
   paving.wrapS = paving.wrapT = THREE.RepeatWrapping
   if (!lobby) paving.repeat.set(2, 2)
-  else if (mips) nearestMips(paving)
   const floor = new THREE.Mesh(new THREE.CircleGeometry(16 / Math.sqrt(3), 6),
     new THREE.MeshBasicMaterial({ map: paving, color: 0xb6d6ff }))
   floor.rotation.x = -Math.PI / 2

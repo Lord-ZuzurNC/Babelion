@@ -3,18 +3,21 @@ import type { Pose } from './geo.ts'
 import { turnScale } from './view.ts'
 import { actionFor } from './bindings.ts'
 
+// Atrium map slabs (drawn by atlas.ts): two flat-top hexagons (R 1.5 m) face to face at x = ±2, floating from .45 m.
+export const boardSize = { width: 3, height: 1.5 * Math.sqrt(3), depth: .3, y: 1.75, x: 2 }
+
 const walls = Array.from({ length: 6 }, (_, i) => ({
   x: Math.sin(i * Math.PI / 3), z: -Math.cos(i * Math.PI / 3),
 }))
 const radius = basinRadius + .3
 type Point = { x: number, z: number }
 
-// Atrium map walls: x=±2 (.30 deep), z in ±1.2, grown by the avatar radius .3.
-const atriumHalfX = .15 + .3, atriumHalfZ = 1.2 + .3
+// Atrium map slabs: their footprint grown by the avatar radius .3 (the hexagon's widest row, as it floats low).
+const atriumHalfX = boardSize.depth / 2 + .3, atriumHalfZ = boardSize.width / 2 + .3
 
 // Push a point out of the nearest side, choosing the side `prev` came from so fast steps never tunnel.
 function atriumWalls(point: Point, prev: Point) {
-  for (const cx of [-2, 2]) {
+  for (const cx of [-boardSize.x, boardSize.x]) {
     if (Math.abs(point.x - cx) >= atriumHalfX || Math.abs(point.z) >= atriumHalfZ) continue
     const outX = Math.abs(prev.x - cx) >= atriumHalfX, outZ = Math.abs(prev.z) >= atriumHalfZ
     const sx = (outX ? prev.x : point.x) < cx ? -1 : 1, sz = (outZ ? prev.z : point.z) < 0 ? -1 : 1

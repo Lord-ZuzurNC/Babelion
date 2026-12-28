@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { crawl, draw, groupColors, groupPalette, H, planMatrix, position, radius, S, W } from '../src/atlas.ts'
+import { crawl, draw, groupColors, groupPalette, H, planMatrix, position, radius, W, wallBox, wallPosition, wallRadius, wallSvg } from '../src/atlas.ts'
 import { destination, exits } from '../src/circulation.ts'
 
 test('group colours are deterministic, permuted by block of six, then repeat', () => {
@@ -46,6 +46,49 @@ test('plan projection maps pixel corners and the centre to the diagonal intersec
   check(0, 192, points[2])
   check(256, 192, points[3])
   check(128, 96, { x: 10 + 400 / 7, y: 20 + 240 / 7 })
+  // A custom box (the wall plan's 1200 x 1040) lands its far corner on the same point.
+  const n = planMatrix(points, undefined, 1200, 1040)
+  const w = n[3] * 1200 + n[7] * 1040 + n[15]
+  assert.ok(Math.abs((n[0] * 1200 + n[4] * 1040 + n[12]) / w - 90) < 1e-6)
+  assert.ok(Math.abs((n[1] * 1200 + n[5] * 1040 + n[13]) / w - 68) < 1e-6)
+})
+
+const texts = (svg: string) => [...svg.matchAll(/<text[^>]*font-size="([\d.]+)"[^>]*>([^<]*)<\/text>/g)]
+  .map(([, px, s]) => ({ s, px: Number(px) }))
+
+test('the wall slab plan is static vector art with a planet-to-floor header and large room digits', () => {
+  const svg = wallSvg(0x123456789abcdef3n)
+  assert.ok(svg.startsWith('<svg') && !/gradient|filter|<image|animate/.test(svg))
+  const all = texts(svg)
+  const header = all.find(t => t.s.includes(' · '))!
+  assert.equal(header.s, '1234567 · 89ABCDEF') // planet then continent to floor, room digit left out
+  assert.ok(header.px >= 14)
+  for (const c of '0123456789ABCDEF') assert.ok(all.some(t => t.s === c && t.px >= 22), 'room ' + c)
+  assert.equal(svg.match(/fill="#ffbf5b"/g)?.length, 1, 'one fixed Atrium highlight')
+  // Only the header differs between floors and planets.
+  const strip = (s: string) => s.replace(/>[0-9A-F]{7} · [0-9A-F]{8}</, '><')
+  assert.equal(strip(wallSvg(0x40n)), strip(svg))
+  assert.equal(strip(wallSvg(0x3n)), strip(wallSvg(0x0n))) // same floor whatever the room
+  assert.ok(!wallSvg(0n).includes('>0<') && wallSvg(0x10n).includes('>0<'))
+})
+
+test('wall slab nodes stay inside the bevelled hexagon, below the header, with clear gaps', () => {
+  const { cx, cy, r, inset } = wallBox
+  const apothem = r * Math.sqrt(3) / 2 - inset
+  for (const floor of [0n, 0x30n]) {
+    const keys = [...crawl(floor).nodes.keys()]
+    assert.ok(keys.every(k => wallPosition(k)), 'every place is drawn')
+    for (const [i, a] of keys.entries()) {
+      const [x, y] = wallPosition(a)!, ra = wallRadius(a)
+      const dx = Math.abs(x - cx), dy = Math.abs(y - cy)
+      assert.ok(dy <= apothem - ra + 1e-9 && dx * Math.sqrt(3) / 2 + dy / 2 <= apothem - ra + 1e-9, a)
+      assert.ok(y - ra >= 40, a + ' under header')
+      for (const b of keys.slice(i + 1)) {
+        const [u, v] = wallPosition(b)!
+        assert.ok(Math.hypot(x - u, y - v) >= ra + wallRadius(b) + 3 - 1e-9, a + ' / ' + b)
+      }
+    }
+  }
 })
 
 test('plan nodes keep clear gaps and stay inside the board below the address', () => {
@@ -61,7 +104,8 @@ test('plan nodes keep clear gaps and stay inside the board below the address', (
   }
 })
 
-test('the wall plan is drawn at high density with real type for the address and every label', () => {
+test('the dialog plan is drawn at high density with real type for the address and every label', () => {
+  const S = 4
   const texts: { s: string, px: number }[] = []
   let scale = 0
   const target: any = {
