@@ -6,7 +6,9 @@
 
 **Candidate v0.1.0-rc.2 (PR #17).** Four PC fixes after rc.1. Dragging outside an open phone turns the camera, with a five-pixel threshold and tested handling of extra pointers, lost capture and the phone box edges. Clicking the held book puts it back instead of taking the shelf book behind it. Higher-resolution atrium plans hide signs behind walls. The guide sends visitors home through the phone's Aleph (`::`) entry, choosing Home first when Favorites is open. 88 client tests pass and Stryker scores 95.59%. No new performance pass was run: the [rc.1 measurements](docs/perf/rc1.md) remain historical. Real hardware, Safari and human playtests are still open.
 
-[v0.1.0-rc.2](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) is the second Genesis candidate prerelease ([release notes](docs/GENESIS.md)). [v0.1.0-rc.1](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1) was the first candidate. rc.1 and [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) stay published. Betas 6 to 9 were never released. The frozen rc.1 and the rc.2 build are served as [previews](#github-pages-previews).
+**Candidate v0.1.0-rc.3.** The two atrium plans become floating hexagonal basalt slabs drawn as vector art with fixed SVG labels: a planet and floor header, large room digits and one amber Atrium marker. Regular floors show 16 rooms and the origin floor 15, because `::` is Aleph. The Aleph floor keeps fixed nearest filtering without mipmaps, with wider, lower-contrast joints, rings and marks to reduce flicker. 91 client tests pass and Stryker scores 95.82%. The [rc.1 measurements](docs/perf/rc1.md) remain the latest full performance pass. Real hardware, Safari and human playtests are still open.
+
+[v0.1.0-rc.3](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.3) is the third Genesis candidate prerelease ([release notes](docs/GENESIS.md)). [v0.1.0-rc.1](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1) and [v0.1.0-rc.2](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) were the first and second candidates. They and [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) stay published. Betas 6 to 9 were never released. The rc.2 and rc.3 builds are served as [previews](#github-pages-previews).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -33,7 +35,8 @@
 | Compatibility | v0.1.0-beta.8 | Archived, not released | Browser, mobile and touch QA. [Automated results](docs/compatibility.md) on Chromium, Firefox and Playwright WebKit. Safari and physical devices still open. [Contracts](#compatibility--v010-beta8) |
 | Performance | v0.1.0-beta.9 | Archived, not released | Optimize and measure the PWA before the candidate. Measurements in [docs/perf/beta9.md](docs/perf/beta9.md). Real hardware and Safari still open. [Contracts](#performance--v010-beta9) |
 | Candidate | v0.1.0-rc.1 | Prerelease | PWA ZIP as the official client, desktop alternatives, Linux server packages and Compose. [Release notes](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1) · [Measurements](docs/perf/rc1.md). Real hardware, Safari and human playtests still open. [Contracts](#candidate--v010-rc1) |
-| Candidate | v0.1.0-rc.2 | Prerelease | rc.1 plus four PC fixes: camera drag with the phone open, held-book return, atrium plan occlusion and the guide's way home. 88 tests, 95.59% mutation score. [Prerelease](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) · [Release notes](docs/GENESIS.md). Real hardware, Safari and human playtests still open. |
+| Candidate | v0.1.0-rc.2 | Prerelease | rc.1 plus four PC fixes: camera drag with the phone open, held-book return, atrium plan occlusion and the guide's way home. 88 tests, 95.59% mutation score. [Prerelease and release notes](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2). Real hardware, Safari and human playtests still open. |
+| Candidate | v0.1.0-rc.3 | Prerelease | rc.2 plus floating hexagonal atrium plans with fixed vector labels and an Aleph floor with less flicker and no mipmaps. 91 tests, 95.82% mutation score. [Prerelease](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.3) · [Release notes](docs/GENESIS.md). Real hardware, Safari and human playtests still open. |
 | Genesis | v0.1.0 | Planned | Stable PWA, static archive, Linux server packages and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
@@ -58,7 +61,7 @@ A beta 3 tester reported smooth gameplay but discomfort during movement, fast tu
 - Pair rooms 0–1, 2–3 and so on without losing shelves. `::1` has no `::0` partner. Wings A and C are not linked.
 - Add a local phone plan, a tablet plan that unfolds from the phone at any screen size, two facing panels at the atrium center, a prepared offline group palette and a guide step that asks the visitor to consult the map.
 - Exit with the phone Ø button, the fountain medallion or `Ø::` on a physical keyboard. Confirm first. The three routes are unchanged. Exit A is validated: the real phone floats, the fingerless arms come apart into letters (turquoise on Aleph, amber in the library), the screen shows Ø and then goes black. The world stays intact. With animations off, cut straight to the end. The web client shows an end screen.
-- Draw the Aleph floor at its original resolution with nearest filtering and no mipmaps (no level-of-detail jumps on approach) and, in Auto resolution only, upscale the game image by whole-number factors.
+- Draw the Aleph floor with discrete levels of detail (nearest mipmaps) and, in Auto resolution only, upscale the game image by whole-number factors. rc.3 replaced the mipmaps with fixed nearest filtering and lower-contrast engraving.
 - Fix Ranger, held movement and moss.
 - Treat `scripts/perf/shimmer.mjs` as an experimental comparison outside production.
 - Check the layout, pairs, exit paths and the three fixes on touch and keyboard. `scripts/perf/orientation.mjs` covers cancelling, the immediate cut with animations off and the full exit sequence in normal motion.
@@ -75,9 +78,9 @@ Each step below lists contracts that a check can pass or fail. An unchecked cont
 
 ### GitHub Pages previews
 
-- The root `https://lord-zuzurnc.github.io/Babelion/` serves the frozen rc.1 preview (Candidate). `/beta/` serves the rc.2 preview. Betas 6 to 9 are archived and no longer served.
+- The root `https://lord-zuzurnc.github.io/Babelion/` serves the rc.2 preview (Candidate). `/beta/` serves the rc.3 preview. The rc.1 preview and betas 6 to 9 are no longer served.
 - Both are ephemeral: reloading or closing the tab erases game data, and neither can be installed. Save export, import and persistent storage are therefore disabled on both.
-- Neither preview is a release. No tag, package or download exists for betas 6 to 9. The rc.1 and rc.2 downloads come from their GitHub prereleases.
+- Neither preview is a release. No tag, package or download exists for betas 6 to 9. The rc.1, rc.2 and rc.3 downloads come from their GitHub prereleases.
 
 ### Universality · v0.1.0-beta.6
 
@@ -148,7 +151,7 @@ Linux validation on the candidate passed 80 client tests and five traffic tests.
 - Publish stable v0.1.0 only after these pass. The retirement of Tauri packages is decided after that validation, not before.
 - Record the candidate measurements in [docs/perf/rc1.md](docs/perf/rc1.md) with machine, browser and renderer. Real hardware, Safari and human playtests stay open until run.
 - [Release notes](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1). The prerelease shipped the PWA ZIP, Tauri desktop installers as alternatives, Linux server DEBs for amd64 and arm64, Compose, Docker archives and `SHA256SUMS`. Beta 5 stays published.
-- [rc.2](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) carries the four PR #17 fixes listed in [Genesis progress](#genesis-progress) with the same assets. Every point above still applies to it.
+- [rc.2](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) carries the four PR #17 fixes listed in [Genesis progress](#genesis-progress) with the same assets. [rc.3](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.3) adds the atrium plan and Aleph floor changes listed there, also with the same assets. Every point above still applies to both.
 
 ### Codex reader · v0.2.0
 
