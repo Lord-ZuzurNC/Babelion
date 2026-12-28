@@ -1,4 +1,5 @@
-// Shimmer demo + bench of the real Aleph scene (createScene(true, lod) + guardian). Page code: shimmer.js.
+// Shimmer demo + bench of the real Aleph scene (createScene(true, art) + guardian). Page code: shimmer.js.
+// Variants: reference (previous floor art), base (default art), stable (base + snapped camera), integer (base + whole scale).
 //   PLAYWRIGHT_PATH=... node scripts/perf/shimmer.mjs [outDir=/tmp/babel6]
 // Pass 1: 240 native-size PNGs per variant. Pass 2: separate hot bench per variant (CSV on stdout).
 // Scale with nearest in ffmpeg (see end of file). Run from the repo root.
@@ -10,8 +11,8 @@ import assert from 'node:assert/strict'
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 const out = process.argv[2] || '/tmp/babel6'
-const variants = ['base', 'lod', 'stable', 'integer', 'combo']
-const declared = v => (v === 'integer' || v === 'combo' ? '384x160' : '432x180')
+const variants = ['reference', 'base', 'stable', 'integer']
+const declared = v => (v === 'integer' ? '384x160' : '432x180')
 
 const bundle = await build({
   configFile: false, logLevel: 'error',
@@ -29,6 +30,11 @@ async function fresh(variant) {
   return p
 }
 try {
+  { // production default: 1003 = Nearest min and mag, no generated or explicit mipmaps
+    const p = await fresh('base')
+    assert.deepEqual(await p.evaluate(() => window.shimmer.production()), { min: 1003, mag: 1003, generate: false, mips: 0 })
+    await p.close()
+  }
   for (const variant of variants) { // pass 1: frames
     const dir = resolve(out, variant)
     mkdirSync(dir, { recursive: true })
@@ -46,13 +52,8 @@ try {
     const size = declared(variant)
     assert.equal(proof.canvas, size) // declared == real canvas
     assert.equal(proof.buffer, size) // == GL drawing buffer
-    if (variant === 'lod' || variant === 'combo') { // 1004 = NearestMipmapNearest, full chain down to 1
-      assert.equal(proof.filter, '1004')
-      assert.match(proof.mips, /^(\d+\/)+1$/)
-    } else { // 1003 = Nearest: createScene(true, false) really built no chain
-      assert.equal(proof.filter, '1003')
-      assert.equal(proof.mips, 'none')
-    }
+    assert.equal(proof.filter, '1003') // 1003 = Nearest, in reference and base alike
+    assert.equal(proof.mips, 'none') // no mip chain built
     const [calls, triangles, ...ms] = await p.evaluate(() => window.view.bench())
     assert([calls, triangles, ...ms].every(n => Number.isFinite(n) && n > 0)) // a blank or skipped render fails here
     console.log([variant, size, proof.canvas, proof.buffer, proof.filter, proof.mips, calls, triangles,
@@ -63,7 +64,7 @@ try {
   await browser.close()
 }
 // ffmpeg (nearest, 1680x720 screen; 432x180 and 384x160 both land on 1536x640):
-//   base/lod/stable (x3.5556 non-integer):
+//   reference/base/stable (x3.5556 non-integer):
 //     ffmpeg -framerate 30 -i /tmp/babel6/base/%04d.png -vf scale=1536:640:flags=neighbor,pad=1680:720:72:40 -pix_fmt yuv420p base.mp4
-//   integer and combo (x4 exact):
+//   integer (x4 exact):
 //     ffmpeg -framerate 30 -i /tmp/babel6/integer/%04d.png -vf scale=1536:640:flags=neighbor,pad=1680:720:72:40 -pix_fmt yuv420p integer.mp4

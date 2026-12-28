@@ -58,7 +58,7 @@ A beta 3 tester reported smooth gameplay but discomfort during movement, fast tu
 - Pair rooms 0–1, 2–3 and so on without losing shelves. `::1` has no `::0` partner. Wings A and C are not linked.
 - Add a local phone plan, a tablet plan that unfolds from the phone at any screen size, two facing panels at the atrium center, a prepared offline group palette and a guide step that asks the visitor to consult the map.
 - Exit with the phone Ø button, the fountain medallion or `Ø::` on a physical keyboard. Confirm first. The three routes are unchanged. Exit A is validated: the real phone floats, the fingerless arms come apart into letters (turquoise on Aleph, amber in the library), the screen shows Ø and then goes black. The world stays intact. With animations off, cut straight to the end. The web client shows an end screen.
-- Draw the Aleph floor with discrete levels of detail (nearest mipmaps) and, in Auto resolution only, upscale the game image by whole-number factors.
+- Draw the Aleph floor at its original resolution with nearest filtering and no mipmaps (no level-of-detail jumps on approach) and, in Auto resolution only, upscale the game image by whole-number factors.
 - Fix Ranger, held movement and moss.
 - Treat `scripts/perf/shimmer.mjs` as an experimental comparison outside production.
 - Check the layout, pairs, exit paths and the three fixes on touch and keyboard. `scripts/perf/orientation.mjs` covers cancelling, the immediate cut with animations off and the full exit sequence in normal motion.

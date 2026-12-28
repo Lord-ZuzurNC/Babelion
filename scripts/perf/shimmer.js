@@ -15,15 +15,23 @@ const progress = i => {
 }
 const snap = (v, q) => Math.round(v / q) * q
 
+// Aleph floor exactly as production builds it: createScene(true), default art.
+export function production() {
+  let map
+  createScene(true).scene.traverse(o => { if (o.userData.floor) map = o.material.map })
+  return { min: map.minFilter, mag: map.magFilter, generate: map.generateMipmaps, mips: map.mipmaps.length }
+}
+
 export function open(variant) {
-  const lod = variant === 'lod' || variant === 'combo', whole = variant === 'integer' || variant === 'combo'
+  const whole = variant === 'integer'
   // Same sizing as the game for a 1536x640 CSS box at dpr 1: auto (pixels 0) = whole factor, else fixed 180 rows.
   const { width: w, height: h } = renderSize(1536, 640, 1, whole ? 0 : 180)
   const renderer = new THREE.WebGLRenderer({ antialias: false })
   renderer.setPixelRatio(1)
   renderer.setSize(w, h, false)
   const gl = renderer.getContext()
-  const { scene, animate } = createScene(true, lod) // the game's own nearest mip chain, or none
+  // `reference` = previous floor art; every other variant renders the default art.
+  const { scene, animate } = createScene(true, variant === 'reference' ? 'reference' : 'base')
   guardian(scene)
   const floors = []
   scene.traverse(o => { if (o.userData.floor) floors.push(o) })
@@ -46,7 +54,7 @@ export function open(variant) {
   const percentile = (v, p) => v[Math.ceil(v.length * p) - 1]
   return {
     width: w, height: h,
-    // Effective sizes after one real render: canvas, GL drawing buffer, floor mip chain as the scene built it.
+    // Effective sizes after one real render: canvas, GL drawing buffer, floor filter and mip chain as the scene built them.
     proof() {
       draw(0)
       const el = renderer.domElement
