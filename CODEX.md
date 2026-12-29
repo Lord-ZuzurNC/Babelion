@@ -1,5 +1,9 @@
 # Resuming Babelion in Codex
 
+**After rc.3 — Aleph interactions.** World targets use the 2.5 m ground range in client/src/reach.ts. The first distant activation walks to a stop. A fresh activation acts. Portal range uses the matching island edge. Keep direct accessibility controls for stairs and the lift. The seated Guide and the double-sided Ø now share the fountain rim.
+
+Run the guide, orientation, atrium, phone-camera, comfort and journey scripts in scripts/perf after building. The last two share enterOrigin and wait for the full approach before pressing Enter again. The Windows smoke retries Enter only while waiting for Origin. See [Genesis progress](ROADMAP.md#genesis-progress) for measurements and pending device checks.
+
 The [atrium plan check](ROADMAP.md#genesis-progress) covers the higher-resolution wall faces. Keep the low-resolution mesh for picking and as a fallback when a corner crosses the camera clipping plane.
 
 AGENTS.md is the automatic entry point for repository instructions. This handoff captures key decisions so work can continue without the original conversation.

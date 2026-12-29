@@ -99,6 +99,10 @@ try {
     const x = box.x + box.w / 2, y = box.y + box.h / 2
     assert(x > 0 && x < 960 && y > 0 && y < 540, 'plan centre off screen ' + place)
     await page.mouse.click(x, y)
+    if (place === 'far') {
+      assert(!await page.isVisible('dialog.atlas.full[open]'), 'plan beyond reach')
+      return
+    }
     await page.waitForSelector('dialog.atlas.full[open]')
     await page.click('dialog.atlas.full button')
     assert(!await page.isVisible('dialog.atlas.full'), 'full map left open ' + place)

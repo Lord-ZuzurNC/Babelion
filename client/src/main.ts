@@ -14,11 +14,12 @@ import { setupPhone } from './phone.ts'
 import { alephScale } from './aleph.ts'
 import { setupTouch } from './touch.ts'
 import { setupBindings } from './bindings.ts'
+import { alephDoor, alephDoorStop, approach, roomDoorStop, within } from './reach.ts'
 import { type Intersection, PerspectiveCamera, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
 import { changeFloor, level, destination, exits, threshold, type Exit } from './circulation.ts'
 import { formatGeo, parseGeo, randomGeo, travel, type Pose, type State } from './geo.ts'
 import { createScene } from './scene.ts'
-import { controls } from './controls.ts'
+import { constrain, controls } from './controls.ts'
 import { setupAtlas } from './atlas.ts'
 import './atlas.css'
 import { setupExit } from './exit.ts'
@@ -301,7 +302,13 @@ function hold(volume?: number) {
 function reach(x: number, y: number) {
   ray.setFromCamera(screen.set(x, y), camera)
   const hit = ray.intersectObjects(room.children)[0]
-  hold(hit && bookAt(hit))
+  const volume = hit && bookAt(hit)
+  if (!volume || within(state.current, hit.point)) return hold(volume)
+  // Out of reach: put the phone away and walk now, so no walk waits for a later close.
+  const stop = approach(state.current, hit.point, clamp)
+  if (!stop) return hold()
+  dialog.close()
+  movement.walk(stop.x, stop.z)
 }
 take.onclick = () => book.hidden ? reach(0, 0) : putBack()
 // A still click on the phone's backdrop: the visible held book goes back first, so the shelf behind it is never taken.
@@ -324,34 +331,35 @@ function interact(x: number, y: number) {
   if (riding || exit.active) return
   const hit = ray.intersectObjects(scene.children)[0]
   if (!hit) return
-  if (hit.object === keeper) return guide.talkToGuide()
-  if (hit.object.userData.quit) return exit.ask()
-  if (atlas.boards.some(board => board === hit.object)) return atlas.openFull()
-  const { door, floor } = hit.object.userData
+  const { door, floor, quit } = hit.object.userData
   if (floor) return movement.walk(hit.point.x, hit.point.z)
-  if (door === undefined) {
-    if (state.current.zone === 'Ascenseur') {
-      if (hit.object === slab) panel.click()
-      return
+  const { geo, zone } = state.current
+  const portal = scene === lobby && door !== undefined
+  const path = scene === room && door !== undefined ? exits(geo, zone).get(door) : undefined
+  const stairs = zone === 'Escalier' && hit.point.z < 4 && Math.abs(hit.point.x) < 3.8
+  const volume = door === undefined && zone !== 'Escalier' && zone !== 'Ascenseur' ? bookAt(hit) : undefined
+  const act = hit.object === keeper ? () => guide.talkToGuide()
+    : quit ? exit.ask
+    : atlas.boards.some(board => board === hit.object) ? () => atlas.openFull()
+    : portal ? () => {
+      const target = ['::1', '*', null, null, null, '~'][door]
+      if (target) go(target)
+      else error('wClosed')
     }
-    if (state.current.zone === 'Escalier') {
-      if (hit.point.z < 4 && Math.abs(hit.point.x) < 3.8) (hit.point.x < 0 ? up : down).click()
-      return
-    }
-    const volume = bookAt(hit)
-    if (volume) hold(volume)
-    return
-  }
-  if (scene === room) {
-    const path = exits(state.current.geo, state.current.zone).get(door)
-    if (!path) return
-    arrive(path)
-    return
-  }
-  const target = ['::1', '*', null, null, null, '~'][door]
-  if (target) go(target)
-  else error('wClosed')
+    : path ? () => arrive(path)
+    : stairs ? () => (hit.point.x < 0 ? up : down).click()
+    : zone === 'Ascenseur' && hit.object === slab ? () => panel.click()
+    : volume ? () => hold(volume)
+    : undefined
+  if (!act) return // scenery
+  // The flight answers from its foot, which the landing (z >= 4.3) reaches.
+  const goal = stairs ? { x: hit.point.x, z: 4 } : hit.point
+  if (portal ? alephDoor(state.current, door) : within(state.current, goal)) return act()
+  // Beyond arm's length: walk into reach and stop there; only a new click acts.
+  const stop = portal ? alephDoorStop(door) : path ? roomDoorStop(door) : approach(state.current, goal, clamp)
+  if (stop) movement.walk(stop.x, stop.z)
 }
+const clamp = (point: { x: number, z: number }) => constrain(point, scene === lobby, state.current.zone, state.current)
 
 function back() {
   if (dialog.open) dialog.close()
@@ -516,8 +524,9 @@ renderer.setAnimationLoop(now => {
   let direction = ''
   if (scene === lobby && !guide.talk.hidden) {
     keeper.getWorldPosition(point)
+    const near = within(pose, point)
     point.project(camera)
-    guide.talk.style.visibility = Math.abs(point.x) <= 1 && Math.abs(point.z) <= 1 ? '' : 'hidden'
+    guide.talk.style.visibility = near && Math.abs(point.x) <= 1 && Math.abs(point.z) <= 1 ? '' : 'hidden'
     guide.talk.style.left = `clamp(106px, ${(point.x + 1) * 50}%, 100% - 106px)`
   }
   for (const { door, label } of labels) {

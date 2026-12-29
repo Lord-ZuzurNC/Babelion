@@ -243,7 +243,7 @@ export function createScene(lobby: boolean, look: keyof typeof floorArt = 'base'
     const tower = new THREE.Group()
     for (const [r, h, y, color] of [
       [1.4, .09, .045, shadow], [1.32, .15, .16, stone], [1.36, .04, .255, gold],
-      [1.36, .06, .30, shadow], [1.25, .045, .34, 0xffffff], [.94, .24, .45, 0xffffff],
+      [1.36, .06, .30, shadow], [1.08, .045, .34, 0xffffff], [.94, .24, .45, 0xffffff],
       [.88, .04, .59, gold], [.88, 2.98, 2.1, shadow], [.92, .07, 3.625, gold],
     ] as const) {
       const part = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 6, 1, false, Math.PI / 6),
@@ -260,32 +260,27 @@ export function createScene(lobby: boolean, look: keyof typeof floorArt = 'base'
       upload(masonry.instanceMatrix, masonry.count)
     })
 
-    // Quit medallion, an upright basalt disc with a gold rim and a big gold Ø, one draw, facing the arrival.
-    // The raycast reads userData.quit.
-    const sign = texture(ctx => {
-      ctx.fillStyle = '#101931'
-      ctx.beginPath()
-      ctx.arc(64, 64, 64, 0, 2 * Math.PI)
-      ctx.fill()
-      ctx.strokeStyle = '#ffcc69'
-      ctx.lineWidth = 8
-      ctx.beginPath()
-      ctx.arc(64, 64, 58, 0, 2 * Math.PI)
-      ctx.stroke()
-      ctx.lineWidth = 12
-      ctx.beginPath()
-      ctx.arc(64, 64, 34, 0, 2 * Math.PI)
-      ctx.stroke()
-      ctx.beginPath()
-      ctx.moveTo(32, 96)
-      ctx.lineTo(96, 32)
-      ctx.stroke()
-    })
-    const quit = new THREE.Mesh(new THREE.CircleGeometry(.3, 32), new THREE.MeshBasicMaterial({ map: sign }))
-    quit.position.set(-.22, .65, 1.42)
-    quit.rotation.y = -.44
+    // Quit rune, an upright basalt Ø inlaid with gold on both faces, standing on the front flat rim, clear of the guide.
+    // It joins the masonry batch, so it costs no draw. An invisible box around it carries userData.quit.
+    pivot.position.set(-.34, .33, 1.055)
+    pivot.rotation.y = 0
+    pivot.updateMatrix()
+    box(0, .03, 0, .32, .06, .16, shadow)
+    // Centre .215: the gold ring's lower vertex and slash tip reach the base top (.06).
+    for (const [width, depth, color] of [[.06, .09, shadow], [.026, .11, gold]] as const) {
+      for (let k = 0; k < 6; k++) {
+        const a = k * turn
+        box(.121 * Math.cos(a), .215 + .121 * Math.sin(a), 0, .14 + width / 2, width, depth, color, a + Math.PI / 2)
+      }
+      box(0, .215, 0, .34 + width / 2, width, depth, color, Math.PI / 3)
+    }
+    const quit = new THREE.Mesh(new THREE.BoxGeometry(.36, .44, .18))
+    quit.position.set(0, .21, 0).applyMatrix4(pivot.matrix)
+    quit.rotation.y = pivot.rotation.y
+    quit.visible = false
     quit.userData.quit = true
     scene.add(quit)
+    pivot.position.set(0, 0, 0)
   }
 
   // Shift only the gallery batch during a lift ride. The slab stays under the camera.

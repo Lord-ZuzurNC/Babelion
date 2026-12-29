@@ -85,6 +85,8 @@ Refresh every few seconds. Show what the counter covers, active sessions on the 
 | Wheel or swipe | Turn pages or scroll menus |
 | Tab, Escape | Phone, then menu or close according to context |
 
+Click, tap or press Enter to interact within 2.5 m on the ground. Approach Aleph portals from the corresponding edge of the island. For distant targets, the first input starts walking and a second input activates the target once in range. If no valid stopping point exists, the player stays put. On-screen controls and the stair and lift shortcuts remain available throughout their respective landings.
+
 Manual movement cancels automatic walking. Prioritize UI controls, then objects, then the floor. While typing, suppress world shortcuts, release the pointer and preserve Tab navigation. Provide explicit touch controls and a back button. The entire reference journey must work with a mouse alone.
 
 Each wall has five shelves of 32 books. Raycast against the shelf face and convert local coordinates to row and column. Test edges and gaps. Animate only the selected volume. Read, turn pages, jump to a page, copy the bookmark and put the book back. Other players retain access to the book. See the [Codex reader](ROADMAP.md#codex-reader--v020) for spreads and covers.

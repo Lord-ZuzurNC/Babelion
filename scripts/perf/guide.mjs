@@ -1,3 +1,4 @@
+import { approach, walk } from './approach.mjs'
 import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
@@ -19,16 +20,34 @@ try {
   const ready = () => page.waitForSelector('#location:not(:empty)')
   // Wait for the camera matrices to follow a just-committed location before raycasting.
   const rendered = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
-  const door = async name => {
+  const approachGuide = async () => {
     await rendered()
+    assert(!await page.isVisible('#talk'))
+    await walk(page, 2.7, 'd')
+    await walk(page, 15.7)
+  }
+  const sign = async name => {
     const box = await page.locator('.sign:visible').filter({ hasText: name }).boundingBox()
     assert(box, name)
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
   }
+  const door = async name => {
+    await rendered()
+    await sign(name)
+  }
+  await page.clock.install()
   await page.goto('http://localhost/')
   await click('[data-lang=fr]')
   await click('#continue')
   await ready()
+  // The Guide at spawn, 960 × 540. The first click walks without starting the tour.
+  await rendered()
+  assert(!await page.isVisible('#talk'))
+  await page.clock.pauseAt(await page.evaluate(() => Date.now()) + 100)
+  await page.mouse.click(550, 316)
+  await page.clock.runFor(7200)
+  await page.clock.resume()
+  assert(!await page.isVisible('dialog.phone'))
   await click('#talk')
   await click('#guideDecline')
   await page.waitForSelector('dialog.phone', { state: 'hidden' })
@@ -46,8 +65,7 @@ try {
   await click('[data-target="::1"]')
   await step('book')
   await page.waitForSelector('#hint')
-  await rendered()
-  await page.mouse.click(440, 225)
+  await approach(page, () => page.mouse.click(440, 225), async () => assert(!await page.isVisible('#book'), 'shelf out of reach'))
   await step('put')
   await click('#book')
   await step('home')
@@ -80,11 +98,19 @@ try {
   await page.mouse.down()
   await page.mouse.move(674, 265, { steps: 5 })
   await page.mouse.up()
-  await door('Carrefour A')
+  await approach(page, () => sign('Carrefour A'), async () => assert.equal(await page.innerText('#location'), '::1', 'door out of reach'))
+  await walk(page, 5.5)
+  await page.mouse.move(150, 265)
+  await page.mouse.down()
+  await page.mouse.move(325, 265, { steps: 4 })
+  await page.mouse.up()
+  await walk(page, 6)
   await door('Couloir A')
   await step('atrium')
+  await walk(page, 11.5)
   await door('Atrium')
   await step('wing')
+  await walk(page, 11.5)
   await door('Couloir C')
   await step('dial')
 
@@ -118,11 +144,13 @@ try {
   await click('#guideDone')
   assert(!await page.isVisible('#hint'))
   await click('#back')
+  await approachGuide()
   await click('#talk')
   await click('#guideStart')
   await click('#guideLeave')
   await page.reload()
   await ready()
+  await approachGuide()
   await page.waitForSelector('#talk')
   assert(!await page.isVisible('#hint'))
   console.log('Offline guide, book, atrium, GEO and favorite round trip OK')

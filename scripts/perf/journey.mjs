@@ -1,3 +1,4 @@
+import { enterOrigin } from './approach.mjs'
 import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
@@ -48,8 +49,7 @@ try {
     }
     return samples
   }, count)
-  await page.keyboard.press('Enter')
-  assert.equal(await page.innerText('#location'), '::1')
+  await enterOrigin(page)
   await trip(10)
   const before = await heap()
   const samples = await trip(100)

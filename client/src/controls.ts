@@ -27,7 +27,7 @@ function atriumWalls(point: Point, prev: Point) {
   }
 }
 
-function constrain(point: Point, lobby: boolean, zone: string | undefined, prev: Point) {
+export function constrain(point: Point, lobby: boolean, zone: string | undefined, prev: Point) {
   if (zone?.startsWith('Couloir')) point.x = Math.max(-2.44, Math.min(2.44, point.x))
   if (zone === 'Atrium') atriumWalls(point, prev)
   if (zone === 'Escalier' || zone === 'Ascenseur') {

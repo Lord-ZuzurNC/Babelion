@@ -85,6 +85,8 @@ jobs:
                 }
                 $shot.Dispose()
                 if ($matchesScene -gt 100 -and (!$needGold -or $gold -ge 3)) { return }
+                # Newer builds walk 43 m at 3 m/s toward Origin on the first Enter, then need a second Enter.
+                if ($name -eq 'origin' -and $attempt -eq 16) { [System.Windows.Forms.SendKeys]::SendWait('{ENTER}') }
               }
               throw "No rendered scene for $name"
             }
