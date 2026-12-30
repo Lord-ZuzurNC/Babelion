@@ -40,11 +40,16 @@ async function precache() {
 // No skipWaiting or clients.claim: the new version waits until the old one is closed.
 self.addEventListener('install', event => event.waitUntil(precache()))
 
-self.addEventListener('activate', event => event.waitUntil(
-  caches.keys().then(keys => Promise.all(
-    keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key)),
-  )),
-))
+// Deletes this scope's other builds, unless a newer worker is installing or waiting with its own.
+// Idempotent, so navigations repeat it: a browser restart can cut activate short (seen in WebKit).
+async function prune() {
+  const keys = await caches.keys()
+  // Check after taking the snapshot so an update started during keys() is protected too.
+  if (self.registration.installing || self.registration.waiting) return
+  await Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key)))
+}
+
+self.addEventListener('activate', event => event.waitUntil(prune()))
 
 self.addEventListener('fetch', event => {
   const { request } = event
@@ -54,8 +59,10 @@ self.addEventListener('fetch', event => {
   if (key === SCOPE) key = INDEX
   // Outside the closed list (/health, game server, other origin, unknown route): network, untouched.
   if (!SHELL.has(key)) return
+  // A failed prune never blocks the shell; offline it only touches CacheStorage.
+  const pruned = request.mode === 'navigate' ? prune().catch(() => {}) : Promise.resolve()
   event.respondWith(
-    caches.open(CACHE)
+    pruned.then(() => caches.open(CACHE))
       .then(cache => cache.match(key))
       // Cache evicted by the browser: the same resource from the network, never an HTML fallback.
       .then(hit => hit ?? fetch(request)),

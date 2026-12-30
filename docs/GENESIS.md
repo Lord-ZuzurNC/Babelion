@@ -1,8 +1,14 @@
-# Genesis · 0.1.0-rc.3
+# Genesis · 0.1.0-rc.4
 
-Third release candidate for Genesis v0.1.0, not a stable release. The progressive web app (PWA) is the official client and plays offline. The server is optional. Multiplayer and readable pages are still in development.
+Fourth release candidate for Genesis v0.1.0, not a stable release. The progressive web app (PWA) is the official client and plays offline. The server is optional. Multiplayer and readable pages are still in development.
 
-## Changes since rc.2
+## Changes since rc.3
+
+- **Approach and interact.** Select a distant target to walk into reach. Select it again to interact.
+- **Guide.** The seated voxel Guide writes, looks up when you approach and offers the book during dialogue. Reduced motion switches poses immediately.
+- **Offline updates.** The app retries cleanup of stale shell caches after interrupted activation in WebKit. It preserves pending updates and unrelated caches.
+
+## Changes from rc.2 to rc.3
 
 91 client tests pass and the Stryker mutation score is 95.82%.
 
@@ -33,23 +39,23 @@ Betas 6 to 9 were internal steps and were never published. Their work shipped fo
 
 ## Web app (official client)
 
-Download [babelion-web-0.1.0-rc.3.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.3/babelion-web-0.1.0-rc.3.zip) and check it against `SHA256SUMS`. Extract it and serve the folder over HTTP on `localhost`, or over HTTPS elsewhere. Any static server works. Opening `index.html` through `file://` does not work.
+Download [babelion-web-0.1.0-rc.4.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-web-0.1.0-rc.4.zip) and check it against `SHA256SUMS`. Extract it and serve the folder over HTTP on `localhost`, or over HTTPS elsewhere. Any static server works. Opening `index.html` through `file://` does not work.
 
 ```sh
-unzip babelion-web-0.1.0-rc.3.zip -d babelion-web
+unzip babelion-web-0.1.0-rc.4.zip -d babelion-web
 python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web
 ```
 
 Open `http://127.0.0.1:8080`. Once the phone shows **Ready offline.**, install from the phone's **Install Babelion** button or from the browser menu. Cache, settings and favorites belong to one origin (scheme, host and port), and the browser can evict them, so export your save.
 
-**Moving from the desktop app.** The beta 5 desktop app has no save export. Install the rc.3 desktop build, export from Comfort → Save to your Downloads folder, then import the file in the web app. Keep the desktop app and its profile until the import is confirmed.
+**Moving from the desktop app.** The beta 5 desktop app has no save export. Install the rc.4 desktop build, export from Comfort → Save to your Downloads folder, then import the file in the web app. Keep the desktop app and its profile until the import is confirmed.
 
 ## Desktop (alternative)
 
 The Tauri desktop builds remain available until stable validation. These test packages are unsigned.
 
-- **Windows x64** — [Babelion_0.1.0-rc.3_x64-setup.exe](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.3/Babelion_0.1.0-rc.3_x64-setup.exe). The installer may need internet access to install WebView2.
-- **Linux x86-64** — [DEB](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.3/Babelion_0.1.0-rc.3_amd64.deb) or [AppImage](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.3/Babelion_0.1.0-rc.3_amd64.AppImage). Use a recent WebKitGTK 4.1 system with WebGL 2. Ubuntu 24.04 is the build baseline. The AppImage sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` unless you already set it. Launch with `WEBKIT_DISABLE_DMABUF_RENDERER=0` to try the other renderer.
+- **Windows x64** — [Babelion_0.1.0-rc.4_x64-setup.exe](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/Babelion_0.1.0-rc.4_x64-setup.exe). The installer may need internet access to install WebView2.
+- **Linux x86-64** — [DEB](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/Babelion_0.1.0-rc.4_amd64.deb) or [AppImage](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/Babelion_0.1.0-rc.4_amd64.AppImage). Use a recent WebKitGTK 4.1 system with WebGL 2. Ubuntu 24.04 is the build baseline. The AppImage sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` unless you already set it. Launch with `WEBKIT_DISABLE_DMABUF_RENDERER=0` to try the other renderer.
 
 Open **Phone → Server · HTTP test**, enter a server origin such as `https://library.example.org` and choose **Test**. This sends one request to `/health` and shows the remote version and response time. The game never loads remote executable code. Fountain counts remain simulated.
 
@@ -59,10 +65,10 @@ Choose the native package or Docker. Both serve the web client at `/` and a publ
 
 ### Native
 
-[amd64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.3/babelion-server_0.1.0-rc.3_amd64.deb) for x86-64, [arm64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.3/babelion-server_0.1.0-rc.3_arm64.deb) for 64-bit ARM, including compatible Raspberry Pi installations.
+[amd64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-server_0.1.0-rc.4_amd64.deb) for x86-64, [arm64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-server_0.1.0-rc.4_arm64.deb) for 64-bit ARM, including compatible Raspberry Pi installations.
 
 ```sh
-sudo apt install "./babelion-server_0.1.0-rc.3_$(dpkg --print-architecture).deb"
+sudo apt install "./babelion-server_0.1.0-rc.4_$(dpkg --print-architecture).deb"
 systemctl status babelion-server
 curl -fsS http://127.0.0.1:8080/health
 journalctl -u babelion-server -n 20
@@ -72,7 +78,7 @@ Set `BABELION_BIND` or `BABELION_ROOT` in `/etc/default/babelion-server` and run
 
 ### Docker
 
-Download [docker-compose.yml](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.3/docker-compose.yml) to an empty directory on Linux AMD64 or ARM64. Set `BABELION_LISTEN` to change the host address and port.
+Download [docker-compose.yml](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/docker-compose.yml) to an empty directory on Linux AMD64 or ARM64. Set `BABELION_LISTEN` to change the host address and port.
 
 ```sh
 docker compose up -d
@@ -80,15 +86,15 @@ curl -fsS http://127.0.0.1:8080/health
 docker compose down
 ```
 
-The image is `ghcr.io/lord-zuzurnc/babelion-server:0.1.0-rc.3`. `latest` is untouched. Without registry access, load `babelion-server-0.1.0-rc.3-linux-amd64.tar.gz` (or `arm64`) from the release with `docker load -i` and run `docker compose up -d --pull never`.
+The image is `ghcr.io/lord-zuzurnc/babelion-server:0.1.0-rc.4`. `latest` is untouched. Without registry access, load `babelion-server-0.1.0-rc.4-linux-amd64.tar.gz` (or `arm64`) from the release with `docker load -i` and run `docker compose up -d --pull never`.
 
 ## Browser previews
 
-`https://lord-zuzurnc.github.io/Babelion/` serves the rc.2 preview and `/beta/` the rc.3 preview. Both are ephemeral: reloading or closing the tab erases game data, they cannot be installed, and save export, import and persistent storage are disabled. Neither replaces the downloads above.
+`https://lord-zuzurnc.github.io/Babelion/` serves the rc.3 preview and `/beta/` the rc.4 preview. Both are ephemeral: reloading or closing the tab erases game data, they cannot be installed, and save export, import and persistent storage are disabled. Neither replaces the downloads above.
 
 ## Known limitations
 
-- **Hardware.** Automated checks and measurements ran on one Linux machine with SwiftShader software rendering. Physical GPUs, phones and tablets are untested.
+- **Hardware.** Linux tests included SwiftShader and an RTX 4070 Ti. Edge ran in a Windows 11 VM. Phone and tablet profiles were emulated.
 - **Safari.** Safari on macOS and iOS is untested. WebKit coverage comes from Playwright WebKit only. Installation is verified only on Chromium for Linux.
 - **Human testing.** No first-time player playtest and no hands-on test on physical devices have been run.
 - **Storage.** A fresh profile refused persistent storage in Chromium and WebKit. Firefox gave no answer within 5 s.
