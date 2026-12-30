@@ -58,10 +58,10 @@ try {
   await blank.evaluate(seed => { for (const [key, value] of seed) localStorage.setItem(key, value) }, seed)
   await blank.close()
 
-  // Exact labels from scripts/build-pages.sh: frozen rc.3 tag at root, rc.4 tag on beta/.
+  // Exact labels from scripts/build-pages.sh: frozen rc.4 tag at root, rc.5 tag on beta/.
   // ROOT_PREVIEW=1 / BETA_PREVIEW=1 check a build made before that tag's release was published.
   const tag = (name, flag) => 'Démo bêta · ' + name + (process.env[flag] === '1' ? ' preview' : '')
-  for (const [path, label] of [['', tag('v0.1.0-rc.3', 'ROOT_PREVIEW')], ['beta/', tag('v0.1.0-rc.4', 'BETA_PREVIEW')]]) {
+  for (const [path, label] of [['', tag('v0.1.0-rc.4', 'ROOT_PREVIEW')], ['beta/', tag('v0.1.0-rc.5', 'BETA_PREVIEW')]]) {
     const url = new URL(path, base), where = path || 'root'
     let page = await visit(url)
     await intro(page, label)

@@ -4,16 +4,16 @@
 
 Explore une immense bibliothèque en 3D et en pixel art. Promène-toi entre les étagères, franchis une porte au hasard et garde tes salles préférées dans le téléphone du jeu.
 
-<sub>Essaie dans ton navigateur, sans installation : [aperçu de la rc.3](https://lord-zuzurnc.github.io/Babelion/) (Candidate) · [aperçu de la rc.4](https://lord-zuzurnc.github.io/Babelion/beta/) (Candidate).</sub><br>
+<sub>Essaie dans ton navigateur, sans installation : [aperçu de la rc.4](https://lord-zuzurnc.github.io/Babelion/) (Candidate) · [aperçu de la rc.5](https://lord-zuzurnc.github.io/Babelion/beta/) (Candidate).</sub><br>
 <sub>Les données de jeu des démos sont temporaires : recharger ou fermer l’onglet les efface. Ces démos ne s’installent pas comme application, et l’export, l’import de sauvegarde et le stockage persistant y sont désactivés. Aucune n’est une version officielle.</sub>
 
-## Jouer à Genesis · v0.1.0-rc.4
+## Jouer à Genesis · v0.1.0-rc.5
 
 Version candidate de Genesis v0.1.0, pas une version stable. Voir les [notes de version et limites connues](docs/GENESIS.md) (en anglais).
 
 **Première visite ?** À la fontaine d’Aleph, choisis **Parler au guide** puis **Guide-moi**. Suis ses messages sur ton téléphone. Tu peux interrompre, reprendre ou quitter la visite à tout moment.
 
-**1. Récupère l’application Web.** Tu peux jouer hors ligne, sans compte ni serveur. Télécharge [babelion-web-0.1.0-rc.4.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-web-0.1.0-rc.4.zip), extrais-le dans un dossier `babelion-web` et sers-le sur `localhost`, par exemple avec `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Ouvre ensuite `http://127.0.0.1:8080`. Ouvrir `index.html` via `file://` ne fonctionne pas. Dès que le téléphone affiche **Prêt hors ligne.**, tu peux l’installer comme application.
+**1. Récupère l’application Web.** Tu peux jouer hors ligne, sans compte ni serveur. Télécharge [babelion-web-0.1.0-rc.5.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-web-0.1.0-rc.5.zip), extrais-le dans un dossier `babelion-web` et sers-le sur `localhost`, par exemple avec `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Ouvre ensuite `http://127.0.0.1:8080`. Ouvrir `index.html` via `file://` ne fonctionne pas. Dès que le téléphone affiche **Prêt hors ligne.**, tu peux l’installer comme application.
 
 **2. Choisis ta langue et ton réticule, puis clique sur Origine.** Clique au sol pour marcher et fais glisser la souris pour regarder autour de toi. Pour découvrir une autre bibliothèque, ouvre **Téléphone → Hasard**.
 
@@ -24,7 +24,7 @@ Dans Confort, le réglage initial est 360p sur ordinateur et Auto sur écran tac
 - **Serveur existant** — Saisis l’adresse fournie par la personne qui l’héberge, par exemple `https://bibliotheque.example.org`, puis clique sur **Tester**.
 - **Ton propre serveur** — Sur un PC Linux, installe aussi le paquet serveur AMD64. Saisis ensuite `http://127.0.0.1:8080` et clique sur **Tester**.
 
-Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-server_0.1.0-rc.4_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-server_0.1.0-rc.4_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/docker-compose.yml)
+Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/docker-compose.yml)
 
 **Que permet cette préversion ?** Le test affiche la version du serveur et son temps de réponse. Tu joues encore en solo. Tu peux prendre un livre en main. La lecture et le multijoueur arriveront plus tard.
 

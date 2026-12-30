@@ -4,16 +4,16 @@ English · [Français](README_fr.md)
 
 Explore a vast 3D library in pixel art. Walk between shelves, take a door to a random room and save your favorite places on your in-game phone.
 
-<sub>Try it in your browser, no install: [rc.3 preview](https://lord-zuzurnc.github.io/Babelion/) (Candidate) · [rc.4 preview](https://lord-zuzurnc.github.io/Babelion/beta/) (Candidate).</sub><br>
+<sub>Try it in your browser, no install: [rc.4 preview](https://lord-zuzurnc.github.io/Babelion/) (Candidate) · [rc.5 preview](https://lord-zuzurnc.github.io/Babelion/beta/) (Candidate).</sub><br>
 <sub>Demo game data is temporary: reloading or closing the tab erases it. These demos cannot be installed as an app, and save export, import and persistent storage are disabled on both. Neither is an official release.</sub>
 
-## Play Genesis · v0.1.0-rc.4
+## Play Genesis · v0.1.0-rc.5
 
 Release candidate for Genesis v0.1.0, not a stable release. See the [release notes and known limitations](docs/GENESIS.md).
 
 **First visit?** At the fountain in Aleph, choose **Talk to the guide** then **Show me**. Follow the messages on your phone. You can pause, resume or leave the tour at any time.
 
-**1. Get the web app.** You can play offline without an account or a server. Download [babelion-web-0.1.0-rc.4.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-web-0.1.0-rc.4.zip), extract it to a `babelion-web` folder and serve it on `localhost`, for example with `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Then open `http://127.0.0.1:8080`. Opening `index.html` through `file://` does not work. Once the phone shows **Ready offline.**, you can install it as an app.
+**1. Get the web app.** You can play offline without an account or a server. Download [babelion-web-0.1.0-rc.5.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-web-0.1.0-rc.5.zip), extract it to a `babelion-web` folder and serve it on `localhost`, for example with `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Then open `http://127.0.0.1:8080`. Opening `index.html` through `file://` does not work. Once the phone shows **Ready offline.**, you can install it as an app.
 
 **2. Choose your language and reticle, then click Origin.** Click the floor to walk and drag to look around. Try **Phone → Random** to discover another library.
 
@@ -24,7 +24,7 @@ Comfort starts at 360p on desktop and Auto on touch devices. A saved resolution 
 - **Existing server** — Enter the address your host gave you, such as `https://library.example.org`, then click **Test**.
 - **Your own server** — On a Linux PC, install the AMD64 server package alongside the game. Enter `http://127.0.0.1:8080` and click **Test**.
 
-Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-server_0.1.0-rc.4_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-server_0.1.0-rc.4_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/docker-compose.yml)
+Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/docker-compose.yml)
 
 **What works in this prerelease?** The test shows the server version and response time. You still play solo. You can pick up books, but reading and multiplayer are coming later.
 
