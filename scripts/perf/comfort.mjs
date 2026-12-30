@@ -1,3 +1,4 @@
+import { enterOrigin } from './approach.mjs'
 import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
@@ -78,8 +79,7 @@ try {
   assert(still.equals(await page.screenshot()), 'Stationary Aleph changed with animations off')
   await page.setViewportSize({width:840,height:360})
   await page.waitForFunction(() => document.querySelector('canvas.world').height === 90)
-  await page.keyboard.press('Enter')
-  assert.equal(await page.innerText('#location'), '::1')
+  await enterOrigin(page)
   console.log('Comfort, keyboard, ultrawide, persistence and stationary Aleph OK')
 } finally {
   await browser.close()

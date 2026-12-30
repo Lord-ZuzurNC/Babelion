@@ -227,6 +227,11 @@ try {
   assert.equal(await version(page), null)
   assert(!(await evaluate(page, 'old index', () => fetch('./').then(reply => reply.text()))).includes('test-version'), 'old worker served the next index.html')
   assert.deepEqual((await shellCaches(page)).sort(), [shell.build, nextBuild].map(cacheOf).sort())
+  // A navigation through the old worker leaves the waiting worker's cache alone.
+  const second = await aleph(await open(), origin + '/', true)
+  assert.equal(await version(second), null)
+  assert.deepEqual((await shellCaches(second)).sort(), [shell.build, nextBuild].map(cacheOf).sort(), 'navigation deleted the waiting cache')
+  await second.close()
 
   // Browser restarted: the new worker is in charge and left the cache it does not own alone.
   await restart()
@@ -236,6 +241,11 @@ try {
   assert.deepEqual(await evaluate(page, 'updated worker', activated), { script: '/sw.js', scope: origin + '/', pending: false })
   assert.equal(await evaluate(page, 'foreign cache', async name =>
     await caches.has(name) && (await (await caches.open(name)).match('/foreign'))?.text(), foreign), 'kept', 'activation deleted a cache it does not own')
+  // Activation cut short by a restart (seen in WebKit) leaves the old cache: the next navigation prunes it.
+  await evaluate(page, 'stale cache', async name => (await caches.open(name)).put('/stale', new Response('old')), cacheOf(shell.build))
+  await aleph(await open(), origin + '/', true)
+  assert.deepEqual(await shellCaches(page), [cacheOf(nextBuild)], 'navigation kept a stale shell cache')
+  assert(await evaluate(page, 'foreign cache', name => caches.has(name), foreign), 'navigation deleted a cache it does not own')
 
   // The updated worker still carries the whole game offline.
   await stop()

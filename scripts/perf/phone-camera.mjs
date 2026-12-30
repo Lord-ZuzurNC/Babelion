@@ -1,4 +1,5 @@
 // Desktop mouse behind the open phone: a backdrop drag turns the camera without picking, and a click on the held book puts it back.
+import { approach } from './approach.mjs'
 import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
@@ -18,6 +19,7 @@ try {
   const click = selector => page.click(selector)
   const rendered = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   const view = () => page.screenshot({ clip: { x: 0, y: 0, width: 200, height: 540 } })
+  await page.clock.install()
   await page.goto('http://localhost/')
   await click('[data-lang=fr]')
   await click('#continue')
@@ -25,8 +27,7 @@ try {
   await click('#phone')
   await click('[data-target="::1"]')
   await page.waitForSelector('dialog.phone', { state: 'hidden' })
-  await rendered()
-  await page.mouse.click(440, 225)
+  await approach(page, () => page.mouse.click(440, 225), async () => assert(!await page.isVisible('#book'), 'shelf out of reach'))
   assert(await page.isVisible('#book'), 'a shelf click takes a book')
 
   await click('#phone')

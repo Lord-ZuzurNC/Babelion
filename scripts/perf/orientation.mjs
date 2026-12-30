@@ -1,3 +1,4 @@
+import { walk } from './approach.mjs'
 import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
@@ -23,6 +24,7 @@ try {
       localStorage.setItem('babelion.language', 'fr')
       localStorage.setItem('babelion.comfort', JSON.stringify({ shape: 'None', motion }))
     }, motion)
+    await page.clock.install()
     await page.goto('http://localhost/')
     await page.waitForSelector('#location:not(:empty)')
   }
@@ -112,7 +114,10 @@ try {
       // The fountain medallion asks the same question; Annuler gives the game back.
       const { width, height } = page.viewportSize()
       assert.equal(width * 9, height * 16, 'medallion mark needs a 16:9 viewport')
-      await page.mouse.click(width * 830 / 1280, height * 425 / 720)
+      await walk(page, 5.3, 'd')
+      await walk(page, 15)
+      await shot('Rune')
+      await page.mouse.click(width * .46, height * .61)
       await page.waitForSelector('#exitAsk[open]')
       await click('#exitAsk button:last-of-type')
       assert(!await page.isVisible('#exitAsk'))

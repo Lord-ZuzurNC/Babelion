@@ -1,5 +1,13 @@
 # Resuming Babelion in Codex
 
+**Candidate v0.1.0-rc.4.** Client, Tauri and server manifests and locks target `0.1.0-rc.4`. Pages serves rc.3 at the root and rc.4 at beta/. rc.4 is rc.3 plus the Aleph interactions and Guide H2 below, and a service worker fix: a browser restart could cut `activate` short in WebKit and leave the previous shell cache, the intermittent failure at line 235 of scripts/perf/pwa.mjs. Every navigation now repeats the idempotent pruning first, skipped while a newer worker is installing or waiting. pwa.mjs covers it by restoring the stale cache and checking that a navigation through the old worker keeps the waiting cache. The final worker passed five consecutive WebKit runs and one run each on Chromium and Firefox. 107 client tests pass.
+
+**Guide H2 — ivory voxel Guide.** The seated Guide is one instanced ivory voxel draw with shorter legs. It writes until the visitor is within 2.5 m of the seat, offers the book on talk, and snaps its poses when motion is off or reduced. 107 client tests pass. A WebKit stale-cache failure at line 235 of scripts/perf/pwa.mjs also occurs intermittently on the 06 prototype. Physical phones and the installer remain untested. See [Genesis progress](ROADMAP.md#genesis-progress) for measurements.
+
+**After rc.3 — Aleph interactions.** World targets use the 2.5 m ground range in client/src/reach.ts. The first distant activation walks to a stop. A fresh activation acts. Portal range uses the matching island edge. Keep direct accessibility controls for stairs and the lift. The seated Guide and the double-sided Ø now share the fountain rim.
+
+Run the guide, orientation, atrium, phone-camera, comfort and journey scripts in scripts/perf after building. The last two share enterOrigin and wait for the full approach before pressing Enter again. The Windows smoke retries Enter only while waiting for Origin. See [Genesis progress](ROADMAP.md#genesis-progress) for measurements and pending device checks.
+
 The [atrium plan check](ROADMAP.md#genesis-progress) covers the higher-resolution wall faces. Keep the low-resolution mesh for picking and as a fallback when a corner crosses the camera clipping plane.
 
 AGENTS.md is the automatic entry point for repository instructions. This handoff captures key decisions so work can continue without the original conversation.
