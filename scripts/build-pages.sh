@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Builds the GitHub Pages demos into site/ (latest stable, else the frozen rc.4
-# tag) and site/beta/ (the rc.5 tag). Both previews stay pinned to their tags,
+# Builds the GitHub Pages demos into site/ (latest stable release, else the v0.1.0
+# tag as a preview) and site/beta/ (the rc.5 tag). Both previews stay pinned to their tags,
 # never HEAD, and are labelled "preview" until their release is published.
 # Creates no release. Run from a checkout of main with all tags.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-ROOT=v0.1.0-rc.4
+ROOT=v0.1.0
 BETA=v0.1.0-rc.5
 for tag in "$ROOT" "$BETA"; do
   git rev-parse -q --verify "refs/tags/$tag^{commit}" >/dev/null || { echo "missing tag $tag" >&2; exit 1; }

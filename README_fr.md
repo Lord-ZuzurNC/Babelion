@@ -4,16 +4,16 @@
 
 Explore une immense bibliothèque en 3D et en pixel art. Promène-toi entre les étagères, franchis une porte au hasard et garde tes salles préférées dans le téléphone du jeu.
 
-<sub>Essaie dans ton navigateur, sans installation : [aperçu de la rc.4](https://lord-zuzurnc.github.io/Babelion/) (Candidate) · [aperçu de la rc.5](https://lord-zuzurnc.github.io/Babelion/beta/) (Candidate).</sub><br>
+<sub>Essaie dans ton navigateur, sans installation : [démo stable](https://lord-zuzurnc.github.io/Babelion/) (Genesis) · [aperçu de la rc.5](https://lord-zuzurnc.github.io/Babelion/beta/) (Candidate).</sub><br>
 <sub>Les données de jeu des démos sont temporaires : recharger ou fermer l’onglet les efface. Ces démos ne s’installent pas comme application, et l’export, l’import de sauvegarde et le stockage persistant y sont désactivés. Aucune n’est une version officielle.</sub>
 
-## Jouer à Genesis · v0.1.0-rc.5
+## Jouer à Genesis · v0.1.0
 
-Version candidate de Genesis v0.1.0, pas une version stable. Voir les [notes de version et limites connues](docs/GENESIS.md) (en anglais).
+Première version stable. Voir la [liste des fonctionnalités](docs/GENESIS.md) (en anglais).
 
 **Première visite ?** À la fontaine d’Aleph, choisis **Parler au guide** puis **Guide-moi**. Suis ses messages sur ton téléphone. Tu peux interrompre, reprendre ou quitter la visite à tout moment.
 
-**1. Récupère l’application Web.** Tu peux jouer hors ligne, sans compte ni serveur. Télécharge [babelion-web-0.1.0-rc.5.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-web-0.1.0-rc.5.zip), extrais-le dans un dossier `babelion-web` et sers-le sur `localhost`, par exemple avec `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Ouvre ensuite `http://127.0.0.1:8080`. Ouvrir `index.html` via `file://` ne fonctionne pas. Dès que le téléphone affiche **Prêt hors ligne.**, tu peux l’installer comme application.
+**1. Récupère l’application Web.** Tu peux jouer hors ligne, sans compte ni serveur. Télécharge [babelion-web-0.1.0.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0/babelion-web-0.1.0.zip), extrais-le dans un dossier `babelion-web` et sers-le sur `localhost`, par exemple avec `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Ouvre ensuite `http://127.0.0.1:8080`. Ouvrir `index.html` via `file://` ne fonctionne pas. Dès que le téléphone affiche **Prêt hors ligne.**, tu peux l’installer comme application.
 
 **2. Choisis ta langue et ton réticule, puis clique sur Origine.** Clique au sol pour marcher et fais glisser la souris pour regarder autour de toi. Pour découvrir une autre bibliothèque, ouvre **Téléphone → Hasard**.
 
@@ -24,24 +24,24 @@ Dans Confort, le réglage initial est 360p sur ordinateur et Auto sur écran tac
 - **Serveur existant** — Saisis l’adresse fournie par la personne qui l’héberge, par exemple `https://bibliotheque.example.org`, puis clique sur **Tester**.
 - **Ton propre serveur** — Sur un PC Linux, installe aussi le paquet serveur AMD64. Saisis ensuite `http://127.0.0.1:8080` et clique sur **Tester**.
 
-Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/docker-compose.yml)
+Télécharger le serveur · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0/babelion-server_0.1.0-stable.1_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0/babelion-server_0.1.0-stable.1_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0/docker-compose.yml)
 
-**Que permet cette préversion ?** Le test affiche la version du serveur et son temps de réponse. Tu joues encore en solo. Tu peux prendre un livre en main. La lecture et le multijoueur arriveront plus tard.
+**Que permet Genesis ?** Le test affiche la version du serveur et son temps de réponse. Tu joues encore en solo. Tu peux prendre un livre en main. La lecture et le multijoueur arriveront plus tard.
 
 <details>
 <summary>Utiliser Docker ou un Raspberry Pi</summary>
 
 Avec Docker, télécharge le fichier Compose et lance `docker compose up -d` dans son dossier. Sur le même PC, teste `http://127.0.0.1:8080`.
 
-Sur un Raspberry Pi sous Linux 64 bits, choisis le serveur ARM64. Par défaut, le serveur accepte uniquement les connexions depuis la machine qui l’héberge. Pour le joindre depuis un autre PC, configure un accès HTTPS en suivant le [guide d’hébergement en anglais](docs/GENESIS.md), puis saisis cette adresse dans le jeu.
+Sur un Raspberry Pi sous Linux 64 bits, choisis le serveur ARM64. Par défaut, le serveur accepte uniquement les connexions depuis la machine qui l’héberge. Pour le joindre depuis un autre PC, configure un accès HTTPS en suivant le [guide d’hébergement en anglais](docs/GENESIS-INSTALL.md), puis saisis cette adresse dans le jeu.
 
 </details>
 
-[Préversion précédente (bêta 5)](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) · [Guide de jeu](#explorer) · [Contribuer](#contribuer) · [Architecture](#architecture) · [Mesures](#mesures) · [Feuille de route en anglais](ROADMAP.md)
+[Candidate précédente (rc.5)](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.5) · [Guide de jeu](#explorer) · [Contribuer](#contribuer) · [Architecture](#architecture) · [Mesures](#mesures) · [Feuille de route en anglais](ROADMAP.md)
 
 ## Explorer
 
-Dans **Téléphone → Confort**, tu peux changer le réticule, sa couleur et son contour. Si les rotations rapides te gênent, essaie une limite de 180°/s ou réduis la sensibilité de chaque axe. Les animations sont douces par défaut. Choisis **Désactivées** pour figer Aleph et passer les effets de voyage. Le cadrage automatique limite le champ de vision horizontal sur les écrans larges. Les angles manuels sont verticaux. La résolution automatique utilise 180p dès 540 pixels de hauteur de fenêtre, 135p entre 405 et 539 et 90p en dessous.
+Dans **Téléphone → Confort**, tu peux changer le réticule, sa couleur et son contour. Si les rotations rapides te gênent, essaie une limite de 180°/s ou réduis la sensibilité de chaque axe. Les animations sont douces par défaut. Choisis **Désactivées** pour figer Aleph et passer les effets de voyage. Le cadrage automatique limite le champ de vision horizontal sur les écrans larges. Les angles manuels sont verticaux. La résolution automatique utilise 180p dès 540 pixels de hauteur de fenêtre, 135p entre 405 et 539 et 90p en dessous. Les choix manuels vont de 90p à 540p.
 
 Pour changer de langue, ouvre **Téléphone → Langue**. Le jeu mémorise ton choix sur cet appareil.
 
@@ -159,7 +159,7 @@ Pour `P` joueurs en mouvement à 10 mises à jour par seconde et au plus `K` des
 
 ### Compiler et tester l’application Web
 
-L’application Web progressive (PWA) est le client officiel. Voir la [transition et ses contrats](ROADMAP.md#client-transition--beta-6-to-stable). Les téléchargements précédents restent publiés et la version de bureau ci-dessous reste disponible jusqu’à la validation de la version stable.
+L’application Web progressive (PWA) est le client officiel. Voir la [transition et ses contrats](ROADMAP.md#client-transition--beta-6-to-stable). Les téléchargements précédents restent publiés. Les versions de bureau sont retirées ; la version de bureau rc.4 archivée reste disponible pour exporter une sauvegarde.
 
 - **Compiler.** Dans `client/`, lance `npm ci` puis `npm run build`. Le client complet est écrit dans `client/dist`.
 - **Servir.** Héberge `client/dist` sur n’importe quel serveur statique. Le service worker exige HTTPS ou `localhost`. En HTTP simple ailleurs, le jeu se charge mais ne peut être ni installé ni mis en cache.
@@ -172,7 +172,7 @@ L’application Web progressive (PWA) est le client officiel. Voir la [transitio
 - **Venir de l’application de bureau.** Utilise la version de bureau rc.4 : exporte la sauvegarde, qui arrive dans ton dossier Téléchargements, puis importe-la dans l’application Web. L’application de bureau de la bêta 5 n’a pas d’export. Tant que tu n’as pas importé, ne désinstalle pas l’application de bureau et ne supprime pas son profil.
 - **Tester.** Lance `node scripts/perf/pwa.mjs` sur la version compilée pour vérifier l’enregistrement, le rechargement hors ligne et le chemin de mise à jour.
 
-Les bêtas 6 à 9 n’ont jamais été publiées. La bêta 6 (Universality) et la bêta 7 (Portability) sont archivées, avec les résultats locaux de la bêta 7 dans la [feuille de route](ROADMAP.md#portability--v010-beta7). La bêta 8 (Compatibility) est archivée, avec ses résultats automatisés sur trois moteurs de navigateur dans [docs/compatibility.md](docs/compatibility.md). La bêta 9 (Performance) est archivée et n’est plus servie, avec ses mesures dans [docs/perf/beta9.md](docs/perf/beta9.md). La candidate rc.1 est mesurée dans [docs/perf/rc1.md](docs/perf/rc1.md) et n’est plus servie. La première démo ci-dessus est la rc.2 : la rc.1 plus quatre corrections sur PC (tourner la caméra téléphone ouvert, reposer le livre tenu, plans de l’atrium qui masquent les panneaux, retour par l’entrée Aleph du téléphone dans la visite guidée), avec 88 tests client et un score de mutation de 95,59 %. La seconde démo est la rc.3 : plans de l’atrium en dalles hexagonales de basalte flottantes, avec des étiquettes vectorielles fixes et un seul repère Atrium ambré (16 salles par étage, 15 à l’étage d’origine), et un sol d’Aleph en filtrage au plus proche fixe, sans mipmaps, avec une gravure plus large et moins contrastée pour réduire le scintillement, avec 91 tests client et un score de mutation de 95,82 %. Les mesures de la rc.1 restent la dernière passe de performance complète. Le matériel réel, Safari et les tests avec de vrais joueurs restent à faire. Résultats locaux de la bêta 6 sur une seule machine, non garantis : 65 tests client, six langues en cinq tailles. Dans Chromium (SwiftShader, profil persistant, `localhost`), serveur Rust arrêté, un nouveau processus du navigateur a ouvert Aleph hors ligne et rejoint `::1`, le contrôle d’installabilité CDP n’a renvoyé aucune erreur et `/health` n’est pas mis en cache. L’installation réelle dans un système et les autres navigateurs restent à contrôler. `gzip -9cn` par fichier sur `dist`, hors HTTP : 179 889 o avant, 183 882 o après. Sur 100 voyages en 960 × 540, avant → après : médiane 46,7 → 46,7 ms, p95 52,7 → 52,9 ms, p99 170,9 → 158,8 ms, total 4 992 → 5 030 ms, delta du tas JS +273 032 contre +274 244 o, image p50 16,7 ms.
+Les bêtas 6 à 9 n’ont jamais été publiées. Leurs résultats sont archivés dans la [feuille de route](ROADMAP.md#genesis-progress), [docs/compatibility.md](docs/compatibility.md) et [docs/perf/beta9.md](docs/perf/beta9.md). Les [mesures de la rc.1](docs/perf/rc1.md) restent la dernière passe de performance complète. Le matériel réel, Safari et les tests avec de vrais joueurs restent à faire.
 
 ### Construire les paquets
 

@@ -2,6 +2,8 @@
 
 ## Genesis progress
 
+**Stable v0.1.0.** rc.5 plus version 0.1.0 and the Dependabot #7 fix ([GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr)): the Stryker `minimatch` override moves from 11.0.19 to 11.0.31, development only. See [Stable](#stable--v010). The rc.1 hardware, Safari and playtest gates were not run, so publishing accepts them as known limitations.
+
 **Candidate v0.1.0-rc.5.** rc.4 plus the pixel PWA below: desktop starts at 360p and touch devices at Auto, a saved choice always wins, Tauri packaging is retired and the Linux server serves precompressed Brotli and gzip assets. Existing desktop exports remain importable and the archived rc.4 desktop builds stay linked for save export. 107 client tests, the production build, the documentation check and locked server checks pass. Packaging runs in Genesis CI.
 
 **Pixel PWA after rc.4.** On first use, desktop defaults to 360p and devices with a coarse primary pointer retain Auto. A saved choice, including Auto, always wins. Manual 90p, 135p, 180p, 240p, 270p, 360p and 540p coexist with unchanged Auto tiers. Curved scenery and H2 are unchanged. The resolution changes alone added 40 gzip bytes summed per file. On Chromium 156 and RTX 4070 Ti, 120 warm rotating frames per scene at 1280 × 720 gave identical median and p99 intervals (16.7 and 16.8 ms) at 180p and 360p. GPU timer p95 rose from 0.23 to 0.62 ms in Aleph and 0.49 to 1.02 ms in Origin. At 960 × 540 after ten warmups, 100 recall trips took 3317.9 and 3318.7 ms, with 33.3 ms median in both cases. Sampled JS allocations were 5.16 and 4.89 MB respectively, subject to sampling noise. Physical mobile costs remain unknown.
@@ -26,7 +28,7 @@ Compared with rc.3 on an i7-13700KF at 960 × 540, production HTML, CSS and JS e
 
 **Candidate v0.1.0-rc.3.** The two atrium plans become floating hexagonal basalt slabs drawn as vector art with fixed SVG labels: a planet and floor header, large room digits and one amber Atrium marker. Regular floors show 16 rooms and the origin floor 15, because `::` is Aleph. The Aleph floor keeps fixed nearest filtering without mipmaps, with wider, lower-contrast joints, rings and marks to reduce flicker. 91 client tests pass and Stryker scores 95.82%. The [rc.1 measurements](docs/perf/rc1.md) remain the latest full performance pass. Real hardware, Safari and human playtests are still open.
 
-[v0.1.0-rc.3](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.3) is the third Genesis candidate prerelease ([release notes](docs/GENESIS.md)). [v0.1.0-rc.1](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1) and [v0.1.0-rc.2](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) were the first and second candidates. They and [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) stay published. Betas 6 to 9 were never released. The rc.2 and rc.3 builds are served as [previews](#github-pages-previews).
+[v0.1.0-rc.1](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1) to [v0.1.0-rc.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.5) and [v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) stay published. Betas 6 to 9 were never released. Stable v0.1.0 notes and the full feature inventory are in [docs/GENESIS.md](docs/GENESIS.md). See [previews](#github-pages-previews).
 
 | Step | Version | Status | Evidence and remaining work |
 |---|---|---|---|
@@ -55,7 +57,9 @@ Compared with rc.3 on an i7-13700KF at 960 × 540, production HTML, CSS and JS e
 | Candidate | v0.1.0-rc.1 | Prerelease | PWA ZIP as the official client, desktop alternatives, Linux server packages and Compose. [Release notes](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1) · [Measurements](docs/perf/rc1.md). Real hardware, Safari and human playtests still open. [Contracts](#candidate--v010-rc1) |
 | Candidate | v0.1.0-rc.2 | Prerelease | rc.1 plus four PC fixes: camera drag with the phone open, held-book return, atrium plan occlusion and the guide's way home. 88 tests, 95.59% mutation score. [Prerelease and release notes](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2). Real hardware, Safari and human playtests still open. |
 | Candidate | v0.1.0-rc.3 | Prerelease | rc.2 plus floating hexagonal atrium plans with fixed vector labels and an Aleph floor with less flicker and no mipmaps. 91 tests, 95.82% mutation score. [Prerelease](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.3) · [Release notes](docs/GENESIS.md). Real hardware, Safari and human playtests still open. |
-| Genesis | v0.1.0 | Planned | Stable PWA, static archive, Linux server packages and Docker Compose distribution. |
+| Candidate | v0.1.0-rc.4 | Prerelease | rc.3 plus approach-then-interact, the ivory voxel Guide and a WebKit stale-cache fix. 107 tests. Archived desktop builds kept for save export. [Prerelease](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.4) |
+| Candidate | v0.1.0-rc.5 | Prerelease | rc.4 plus 360p desktop default, manual 90p–540p, retired desktop packaging and precompressed server assets. 107 tests. [Prerelease](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.5) |
+| Genesis | v0.1.0 | Stable distribution | Stable PWA ZIP, Linux server DEBs `0.1.0-stable.1`, Compose and versioned Docker plus `latest`. Hardware, Safari and playtest gates still open. See [Stable](#stable--v010). |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
 
@@ -96,9 +100,9 @@ Each step below lists contracts that a check can pass or fail. An unchecked cont
 
 ### GitHub Pages previews
 
-- The root `https://lord-zuzurnc.github.io/Babelion/` serves the rc.4 preview (Candidate). `/beta/` serves the rc.5 preview. The rc.1 to rc.3 previews and betas 6 to 9 are no longer served.
+- The root `https://lord-zuzurnc.github.io/Babelion/` serves the latest published stable release, v0.1.0 once it exists; before that, scripts/build-pages.sh builds the v0.1.0 tag labelled as a preview. `/beta/` serves the rc.5 preview. The rc.1 to rc.4 previews and betas 6 to 9 are no longer served.
 - Both are ephemeral: reloading or closing the tab erases game data, and neither can be installed. Save export, import and persistent storage are therefore disabled on both.
-- Neither preview is a release. No tag, package or download exists for betas 6 to 9. The rc.1 to rc.4 downloads come from their GitHub prereleases.
+- Neither demo replaces a download. No tag, package or download exists for betas 6 to 9. The rc.1 to rc.5 downloads come from their GitHub prereleases.
 
 ### Universality · v0.1.0-beta.6
 
@@ -170,6 +174,15 @@ Linux validation on the candidate passed 80 client tests and five traffic tests.
 - Record the candidate measurements in [docs/perf/rc1.md](docs/perf/rc1.md) with machine, browser and renderer. Real hardware, Safari and human playtests stay open until run.
 - [Release notes](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1). The prerelease shipped the PWA ZIP, Tauri desktop installers as alternatives, Linux server DEBs for amd64 and arm64, Compose, Docker archives and `SHA256SUMS`. Beta 5 stays published.
 - [rc.2](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) carries the four PR #17 fixes listed in [Genesis progress](#genesis-progress) with the same assets. [rc.3](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.3) adds the atrium plan and Aleph floor changes listed there, also with the same assets. Every point above still applies to both.
+
+### Stable · v0.1.0
+
+Release branch `codex/v0.1.0-genesis`. Client, server, locks and Compose target `0.1.0`. The Genesis workflow runs on that exact branch and the exact `v0.1.0` tag. Only an exact `X.Y.Z` tag publishes a regular release marked latest and moves the Docker `latest` tag; betas and candidates stay prereleases. Pages serves the latest stable release at the root and rc.5 at `/beta/`.
+
+- **Debian.** Packages use `0.1.0-stable.1`. `dpkg --compare-versions` places it above 0.1.0-beta.1, beta.5, rc.1 and rc.5 and below 0.1.1-beta.1; plain `0.1.0` would sort below beta.1. A local amd64 package built with that version. An in-place `apt` upgrade from rc.5 was not run.
+- **Checks run locally.** `npm ci`, `npm audit` (0 vulnerabilities), 107 client tests, production build, Stryker at concurrency 7 (96.05%: 1,399 killed, 11 timeouts, 58 survivors, unchanged from rc.5 since no covered logic changed), locked `cargo fmt`, `clippy`, `test` and release build, documentation check, and `scripts/perf/pages.mjs` against a local stable root and rc.5 `/beta/` build.
+- **Hosted checks.** Genesis CI builds amd64 and arm64 packages and Docker images and runs PWA tests on Linux and Windows.
+- **Gates still open from rc.1 and earlier.** Physical phones, tablets and mobile GPUs; Safari on macOS and iOS; a first-time player playtest; comfort confirmed by player feedback; remote VPS HTTPS; installation beyond Chromium on Linux; desktop migration beyond Linux; a full performance pass after rc.1. None is claimed as passed.
 
 ### Codex reader · v0.2.0
 
@@ -267,4 +280,4 @@ Use full SemVer for new tags and preserve v0.0.1b through v0.0.13b. Prefix Git t
 | Candidate | `v0.1.0-rc.1` | Same as beta. |
 | Stable | `v0.1.0` | GitHub release, PWA client as a static ZIP with no client installers, Linux server packages, Compose and versioned Docker. Update latest only on the newest stable line. |
 
-For a blocking or security fix to Genesis, test `v0.1.1-beta.1` and publish `v0.1.1` as Genesis after approval. Keep Codex development on `v0.2.0-alpha.N`. Debian uses the literal beta version. For stable packaging use `0.1.0-stable.1` because dpkg sorts plain `0.1.0` below `0.1.0-beta.1`. Check the upgrade path before publication.
+For a blocking or security fix to Genesis, test `v0.1.1-beta.1` and publish `v0.1.1` as Genesis after approval. Keep Codex development on `v0.2.0-alpha.N`. Debian uses the literal beta version. For stable packaging use `0.1.0-stable.1` because dpkg sorts plain `0.1.0` below `0.1.0-beta.1`. scripts/package-server.sh appends `-stable.1` to a plain version. Version ordering was checked for v0.1.0; check a real upgrade before publication.

@@ -4,16 +4,16 @@ English · [Français](README_fr.md)
 
 Explore a vast 3D library in pixel art. Walk between shelves, take a door to a random room and save your favorite places on your in-game phone.
 
-<sub>Try it in your browser, no install: [rc.4 preview](https://lord-zuzurnc.github.io/Babelion/) (Candidate) · [rc.5 preview](https://lord-zuzurnc.github.io/Babelion/beta/) (Candidate).</sub><br>
+<sub>Try it in your browser, no install: [stable demo](https://lord-zuzurnc.github.io/Babelion/) (Genesis) · [rc.5 preview](https://lord-zuzurnc.github.io/Babelion/beta/) (Candidate).</sub><br>
 <sub>Demo game data is temporary: reloading or closing the tab erases it. These demos cannot be installed as an app, and save export, import and persistent storage are disabled on both. Neither is an official release.</sub>
 
-## Play Genesis · v0.1.0-rc.5
+## Play Genesis · v0.1.0
 
-Release candidate for Genesis v0.1.0, not a stable release. See the [release notes and known limitations](docs/GENESIS.md).
+First stable release. See the [release notes](docs/GENESIS.md).
 
 **First visit?** At the fountain in Aleph, choose **Talk to the guide** then **Show me**. Follow the messages on your phone. You can pause, resume or leave the tour at any time.
 
-**1. Get the web app.** You can play offline without an account or a server. Download [babelion-web-0.1.0-rc.5.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-web-0.1.0-rc.5.zip), extract it to a `babelion-web` folder and serve it on `localhost`, for example with `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Then open `http://127.0.0.1:8080`. Opening `index.html` through `file://` does not work. Once the phone shows **Ready offline.**, you can install it as an app.
+**1. Get the web app.** You can play offline without an account or a server. Download [babelion-web-0.1.0.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0/babelion-web-0.1.0.zip), extract it to a `babelion-web` folder and serve it on `localhost`, for example with `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Then open `http://127.0.0.1:8080`. Opening `index.html` through `file://` does not work. Once the phone shows **Ready offline.**, you can install it as an app.
 
 **2. Choose your language and reticle, then click Origin.** Click the floor to walk and drag to look around. Try **Phone → Random** to discover another library.
 
@@ -24,24 +24,24 @@ Comfort starts at 360p on desktop and Auto on touch devices. A saved resolution 
 - **Existing server** — Enter the address your host gave you, such as `https://library.example.org`, then click **Test**.
 - **Your own server** — On a Linux PC, install the AMD64 server package alongside the game. Enter `http://127.0.0.1:8080` and click **Test**.
 
-Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/docker-compose.yml)
+Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0/babelion-server_0.1.0-stable.1_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0/babelion-server_0.1.0-stable.1_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0/docker-compose.yml)
 
-**What works in this prerelease?** The test shows the server version and response time. You still play solo. You can pick up books, but reading and multiplayer are coming later.
+**What works in Genesis?** The test shows the server version and response time. You still play solo. You can pick up books, but reading and multiplayer are coming later.
 
 <details>
 <summary>Using Docker or a Raspberry Pi</summary>
 
 With Docker, download the Compose file and run `docker compose up -d` in its folder. On the same PC, test `http://127.0.0.1:8080`.
 
-For a Raspberry Pi running 64-bit Linux, choose the ARM64 server. By default, the server only accepts connections from its own machine. To reach it from another PC, follow the [hosting guide](docs/GENESIS.md) to set up HTTPS and enter that address in the game.
+For a Raspberry Pi running 64-bit Linux, choose the ARM64 server. By default, the server only accepts connections from its own machine. To reach it from another PC, follow the [hosting guide](docs/GENESIS-INSTALL.md) to set up HTTPS and enter that address in the game.
 
 </details>
 
-[Installation help](docs/GENESIS.md) · [Previous prerelease (beta 5)](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) · [Game guide](#explore) · [Contribute](#contribute) · [Architecture](#architecture) · [Measurements](#measurements) · [Roadmap](ROADMAP.md)
+[Installation help](docs/GENESIS-INSTALL.md) · [Previous candidate (rc.5)](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.5) · [Game guide](#explore) · [Contribute](#contribute) · [Architecture](#architecture) · [Measurements](#measurements) · [Roadmap](ROADMAP.md)
 
 ## Explore
 
-**Phone → Comfort** lets you change the reticle, its color and outline. If quick turns feel uncomfortable, try a rotation limit of 180°/s or lower the horizontal and vertical sensitivities. Gentle animations are on by default. Choose Off to freeze Aleph and skip travel effects. Automatic framing limits the horizontal field of view on wide screens. Manual angles are vertical. Automatic resolution uses 180p at window heights of 540 pixels and above, 135p from 405 to 539 and 90p below that.
+**Phone → Comfort** lets you change the reticle, its color and outline. If quick turns feel uncomfortable, try a rotation limit of 180°/s or lower the horizontal and vertical sensitivities. Gentle animations are on by default. Choose Off to freeze Aleph and skip travel effects. Automatic framing limits the horizontal field of view on wide screens. Manual angles are vertical. Automatic resolution uses 180p at window heights of 540 pixels and above, 135p from 405 to 539 and 90p below that. Manual choices run from 90p to 540p.
 
 Change the language under **Phone → Language**. The game remembers it on this device.
 
@@ -153,7 +153,7 @@ For `P` moving players at 10 updates per second and at most `K` recipients per p
 
 ### Build and test the web app
 
-The progressive web app is the official client. See the [transition and its contracts](ROADMAP.md#client-transition--beta-6-to-stable). Earlier downloads stay published and the desktop build below stays available until stable validation.
+The progressive web app is the official client. See the [transition and its contracts](ROADMAP.md#client-transition--beta-6-to-stable). Earlier downloads stay published. Desktop builds are retired; the archived rc.4 desktop build remains available for save export.
 
 - **Build.** Run `npm ci` then `npm run build` in `client/`. The complete client is written to `client/dist`.
 - **Serve.** Host `client/dist` on any static server. The service worker needs HTTPS or `localhost`. On plain HTTP elsewhere the game loads but cannot be installed or cached.
@@ -166,7 +166,7 @@ The progressive web app is the official client. See the [transition and its cont
 - **Move from the desktop app.** Use the rc.4 desktop build: export the save, which goes to your Downloads folder, then import it in the web app. The beta 5 desktop app has no export. Until you have imported, do not uninstall the desktop app or delete its profile.
 - **Test.** Run `node scripts/perf/pwa.mjs` against the production build to check registration, the offline reload and the update path.
 
-Betas 6 to 9 were never released. Beta 6 (Universality) and beta 7 (Portability) are archived, with the beta 7 local results in the [roadmap](ROADMAP.md#portability--v010-beta7). Beta 8 (Compatibility) is archived, with automated results on three browser engines in [docs/compatibility.md](docs/compatibility.md). Beta 9 (Performance) is archived and no longer served, with measurements in [docs/perf/beta9.md](docs/perf/beta9.md). The rc.1 candidate is measured in [docs/perf/rc1.md](docs/perf/rc1.md) and is no longer served. The first demo above is rc.2: rc.1 plus four PC fixes (camera drag with the phone open, held-book return, atrium plan occlusion and the guide's way home through the phone's Aleph entry), with 88 client tests and a 95.59% mutation score. The second demo is rc.3: floating hexagonal basalt atrium plans with fixed vector labels and one amber Atrium marker (16 rooms per floor, 15 on the origin floor), and an Aleph floor with fixed nearest filtering, no mipmaps and wider, lower-contrast engraving to reduce flicker, with 91 client tests and a 95.82% mutation score. The rc.1 measurements remain the latest full performance pass. Real hardware, Safari and human playtests are still open. Beta 6 local results on one machine, not guaranteed: 65 client tests, six languages at five sizes. In Chromium (SwiftShader, persistent profile, `localhost`), with the Rust server stopped, a new browser process opened Aleph offline and reached `::1`, the CDP installability check returned no error and `/health` is not cached. A real OS installation and other browsers are still to be checked. `gzip -9cn` per file over `dist`, HTTP excluded: 179,889 B before, 183,882 B after. Over 100 trips at 960 × 540, before → after: median 46.7 → 46.7 ms, p95 52.7 → 52.9 ms, p99 170.9 → 158.8 ms, total 4,992 → 5,030 ms, JS heap delta +273,032 vs +274,244 B, frame p50 16.7 ms.
+Betas 6 to 9 were never released. Their results are archived in the [roadmap](ROADMAP.md#genesis-progress), [docs/compatibility.md](docs/compatibility.md) and [docs/perf/beta9.md](docs/perf/beta9.md). The [rc.1 measurements](docs/perf/rc1.md) remain the latest full performance pass. Real hardware, Safari and human playtests are still open.
 
 ### Build the distributions
 

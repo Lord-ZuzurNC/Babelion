@@ -1,8 +1,8 @@
 name: Genesis
 on:
   push:
-    branches: ['codex/v0.1.0-beta.*-genesis', 'codex/v0.1.0-rc.*-genesis', 'codex/v0.1.0-beta.6-universality']
-    tags: ['v0.1.0-beta.*', 'v0.1.0-rc.*']
+    branches: ['codex/v0.1.0-beta.*-genesis', 'codex/v0.1.0-rc.*-genesis', 'codex/v0.1.0-genesis']
+    tags: ['v0.1.0-beta.*', 'v0.1.0-rc.*', 'v0.1.0']
 permissions:
   contents: read
 env:
@@ -143,7 +143,14 @@ jobs:
             docker tag genesis "$IMAGE:$version-$arch"
             docker push "$IMAGE:$version-$arch"
           done
-          docker buildx imagetools create -t "$IMAGE:$version" "$IMAGE:$version-X64" "$IMAGE:$version-ARM64"
+          # Only an exact stable tag such as v0.1.0 moves latest; betas and candidates stay prereleases.
+          channel=(--prerelease --latest=false)
+          tags=(-t "$IMAGE:$version")
+          if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            channel=(--latest)
+            tags+=(-t "$IMAGE:latest")
+          fi
+          docker buildx imagetools create "${tags[@]}" "$IMAGE:$version-X64" "$IMAGE:$version-ARM64"
           (cd assets && sha256sum * > SHA256SUMS)
-          gh release create --repo "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" assets/* --verify-tag --prerelease --latest=false \
+          gh release create --repo "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" assets/* --verify-tag "${channel[@]}" \
             --title "Genesis · $GITHUB_REF_NAME" --notes-file docs/GENESIS.md

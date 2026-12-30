@@ -1,6 +1,8 @@
 # Resuming Babelion in Codex
 
-**Candidate v0.1.0-rc.5.** Client and server manifests and locks, and Compose, target `0.1.0-rc.5`. Pages serves rc.4 at the root and rc.5 at beta/. rc.5 is rc.4 plus the pixel PWA below: 360p on desktop and Auto on touch at first use, retired Tauri packaging and precompressed server assets. The archived rc.4 desktop links stay pinned to rc.4 for save export. 107 client tests, the production build, the documentation check and locked server checks pass.
+**Stable v0.1.0.** Client and server manifests and locks, and Compose, target `0.1.0`; Debian packages are `0.1.0-stable.1` (scripts/package-server.sh). The Genesis workflow runs on `codex/v0.1.0-genesis` and the `v0.1.0` tag; only an exact `X.Y.Z` tag publishes a non-prerelease marked latest and pushes Docker `latest`. Pages builds the latest stable release at the root (the v0.1.0 tag as a preview until published) and rc.5 at beta/. Dependabot #7 is fixed by the Stryker `minimatch` override 11.0.31. The release body is [docs/GENESIS.md](docs/GENESIS.md) (feature inventory and Codex preview) with install details in [docs/GENESIS-INSTALL.md](docs/GENESIS-INSTALL.md). Hardware, Safari, playtest and VPS HTTPS gates remain open: see [Stable](ROADMAP.md#stable--v010).
+
+**Candidate v0.1.0-rc.5.** Client and server manifests and locks, and Compose, targeted `0.1.0-rc.5`. Pages served rc.4 at the root and rc.5 at beta/. rc.5 is rc.4 plus the pixel PWA below: 360p on desktop and Auto on touch at first use, retired Tauri packaging and precompressed server assets. The archived rc.4 desktop links stay pinned to rc.4 for save export. 107 client tests, the production build, the documentation check and locked server checks pass.
 
 **Pixel PWA after rc.4.** On first use, desktop defaults to 360p and devices with a coarse primary pointer retain Auto. A saved choice, including Auto, always wins. Preserve the rc.4 curves and H2. Comfort offers Auto and seven manual heights from 90p through 540p, including 360p. Auto retains its original tiers. Only the PWA and Linux server are built on this branch. Existing desktop exports remain importable. After building, run `node scripts/precompress.mjs client/dist` only on the server copy to enable Brotli and gzip.
 
@@ -36,7 +38,7 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Atrium (v0.0.6b).** Only Aleph uses the threefold scene scale. The viewpoint and walking speed stay at human scale. The collision radius is 4.5 m and the island edge has a 30 cm margin. All six distant arches respond to clicks. A temporary overhead view used 32 static figures, excluded from the build. The production gzip estimate is 142.34 kB.
 
-**Fountain (v0.0.7b).** Six streams share the basin texture. Gold strokes retract and emerge over 1.6 seconds. Only Aleph redraws at rest during animation, at up to 10 Hz. The phone controls simulated counts and reduced motion. All 10,000 groups have distinct stroke sets. The next step is phone polish. Remove the scoped npm overrides once Stryker permits patched versions of minimatch and qs.
+**Fountain (v0.0.7b).** Six streams share the basin texture. Gold strokes retract and emerge over 1.6 seconds. Only Aleph redraws at rest during animation, at up to 10 Hz. The phone controls simulated counts and reduced motion. All 10,000 groups have distinct stroke sets. The next step is phone polish. Remove the scoped npm overrides once Stryker permits patched versions of minimatch and qs (Stryker 10.3.0 still requires minimatch ~10.2.4; the override pins 11.0.31).
 
 **Aleph follow-up.** Separate upper basalt columns and floating architecture share the fountain clock. The walkable island stays fixed. The production gzip estimate is 143.78 kB.
 

@@ -4,6 +4,8 @@ set -eu
 cd "$(dirname "$0")/.."
 root=$PWD
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' server/Cargo.toml)
+# dpkg sorts plain 0.1.0 below 0.1.0-beta.1, so a stable release ships as 0.1.0-stable.1.
+case "$version" in *-*) ;; *) version="$version-stable.1" ;; esac
 arch=$(dpkg --print-architecture)
 case "$arch" in amd64|arm64) ;; *) echo "Unsupported architecture: $arch" >&2; exit 1 ;; esac
 test -s client/dist/index.html
