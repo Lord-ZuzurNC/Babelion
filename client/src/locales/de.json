@@ -179,7 +179,6 @@
   "sExport": "Exportieren",
   "sImport": "Importieren",
   "sExported": "Spielstand exportiert.",
-  "sSaved": "Spielstand gespeichert: {path}",
   "sExportFail": "Export fehlgeschlagen.",
   "sTooBig": "Datei zu groß (höchstens 4 MiB).",
   "sAsk": "Einstellungen, Favoriten und Verlauf auf diesem Gerät durch „{name}“ ersetzen?",

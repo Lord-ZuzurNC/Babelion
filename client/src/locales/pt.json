@@ -179,7 +179,6 @@
   "sExport": "Exportar",
   "sImport": "Importar",
   "sExported": "Cópia exportada.",
-  "sSaved": "Cópia guardada em {path}",
   "sExportFail": "Não foi possível exportar.",
   "sTooBig": "Ficheiro demasiado grande (máximo 4 MiB).",
   "sAsk": "Substituir as definições, os favoritos e o histórico deste dispositivo por “{name}”?",

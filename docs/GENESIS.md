@@ -50,9 +50,9 @@ Open `http://127.0.0.1:8080`. Once the phone shows **Ready offline.**, install f
 
 **Moving from the desktop app.** The beta 5 desktop app has no save export. Install the rc.4 desktop build, export from Comfort → Save to your Downloads folder, then import the file in the web app. Keep the desktop app and its profile until the import is confirmed.
 
-## Desktop (alternative)
+## Archived rc.4 desktop builds
 
-The Tauri desktop builds remain available until stable validation. These test packages are unsigned.
+The PWA is the only client built after rc.4. These unsigned rc.4 packages remain available for exporting existing saves.
 
 - **Windows x64** — [Babelion_0.1.0-rc.4_x64-setup.exe](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/Babelion_0.1.0-rc.4_x64-setup.exe). The installer may need internet access to install WebView2.
 - **Linux x86-64** — [DEB](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/Babelion_0.1.0-rc.4_amd64.deb) or [AppImage](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/Babelion_0.1.0-rc.4_amd64.AppImage). Use a recent WebKitGTK 4.1 system with WebGL 2. Ubuntu 24.04 is the build baseline. The AppImage sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` unless you already set it. Launch with `WEBKIT_DISABLE_DMABUF_RENDERER=0` to try the other renderer.

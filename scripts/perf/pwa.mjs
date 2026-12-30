@@ -205,6 +205,9 @@ try {
   assert.deepEqual(await healthCaches(page), [], '/health stored in a cache')
 
   // Server back with the next release: /health hits the network every time, even from a controlled page.
+  const unchanged = Object.keys(shell.files).filter(file => file.endsWith('.js'))
+  assert(unchanged.length > 0)
+  const before = { ...hits }
   next = true
   await start()
   const seen = hits['/health']
@@ -221,6 +224,8 @@ try {
     return registration.waiting ? 'waiting' : 'active'
   })
   assert(hits['/sw.js'] > scripts, 'update never fetched sw.js')
+  for (const file of unchanged) assert.equal(hits['/' + file], before['/' + file], 're-downloaded ' + file)
+  assert(hits['/index.html'] > before['/index.html'], 'the new index was never fetched')
   assert.equal(update, 'waiting', 'the next worker took over open tabs')
   // The open tab keeps its game and its release: same place, old index.html from the old cache.
   assert.equal(await page.innerText('#location'), '::1')

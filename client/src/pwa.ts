@@ -3,11 +3,7 @@ const install = document.querySelector<HTMLButtonElement>('#install')
 const ready = document.querySelector<HTMLElement>('#offline')
 let offered: (Event & { prompt(): Promise<unknown> }) | undefined
 
-// Tauri serves the bundle itself, so it never needs a worker or an install prompt.
-const tauri = '__TAURI__' in window || '__TAURI_INTERNALS__' in window
-  || location.protocol === 'tauri:' || /(^|\.)tauri\.localhost$/.test(location.hostname)
-
-if (!tauri && install) {
+if (install) {
   addEventListener('beforeinstallprompt', event => {
     // Without our button the browser keeps its own prompt.
     event.preventDefault()
@@ -27,7 +23,7 @@ if (!tauri && install) {
 }
 
 // Secure context covers https and http://localhost or 127.0.0.1; dev has no built worker.
-if (!tauri && import.meta.env.PROD && 'serviceWorker' in navigator && isSecureContext
+if (import.meta.env.PROD && 'serviceWorker' in navigator && isSecureContext
   && /^https?:$/.test(location.protocol)) {
   const register = () => {
     navigator.serviceWorker.register('./sw.js').then(async registration => {

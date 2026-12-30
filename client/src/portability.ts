@@ -35,8 +35,6 @@ export function setupPortability(pose: () => Pose) {
   exporter.onclick = async () => {
     try {
       const data = await exportSave(pose(), currentComfort())
-      const core = (window as { __TAURI__?: { core?: { invoke(command: string, args: object): Promise<string> } } }).__TAURI__?.core
-      if (core) return say(status, 'sSaved', { path: await core.invoke('export_save', { data }) })
       const link = document.createElement('a')
       link.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }))
       link.download = 'babelion-save.json'

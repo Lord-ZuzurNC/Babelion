@@ -20,7 +20,7 @@ fn app(root: &Path) -> Router {
                 )
             }),
         )
-        .fallback_service(ServeDir::new(root))
+        .fallback_service(ServeDir::new(root).precompressed_br().precompressed_gzip())
 }
 
 #[tokio::main(flavor = "current_thread")]

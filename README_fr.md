@@ -15,11 +15,9 @@ Version candidate de Genesis v0.1.0, pas une version stable. Voir les [notes de 
 
 **1. Récupère l’application Web.** Tu peux jouer hors ligne, sans compte ni serveur. Télécharge [babelion-web-0.1.0-rc.4.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-web-0.1.0-rc.4.zip), extrais-le dans un dossier `babelion-web` et sers-le sur `localhost`, par exemple avec `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Ouvre ensuite `http://127.0.0.1:8080`. Ouvrir `index.html` via `file://` ne fonctionne pas. Dès que le téléphone affiche **Prêt hors ligne.**, tu peux l’installer comme application.
 
-Alternative de bureau · [Windows 64 bits (.exe)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/Babelion_0.1.0-rc.4_x64-setup.exe) · [Linux (.deb)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/Babelion_0.1.0-rc.4_amd64.deb) · [Linux (AppImage)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/Babelion_0.1.0-rc.4_amd64.AppImage)
-
-Sous Windows, lance le fichier `.exe`. Sous Linux, ouvre le `.deb` avec la logithèque ou autorise l’exécution de l’AppImage dans ses propriétés.
-
 **2. Choisis ta langue et ton réticule, puis clique sur Origine.** Clique au sol pour marcher et fais glisser la souris pour regarder autour de toi. Pour découvrir une autre bibliothèque, ouvre **Téléphone → Hasard**.
+
+Dans Confort, le réglage initial est 360p sur ordinateur et Auto sur écran tactile. Un choix déjà enregistré reste prioritaire.
 
 **3. Envie de tester un serveur ?** Ouvre **Téléphone → Serveur · Test HTTP**.
 
@@ -46,8 +44,6 @@ Sur un Raspberry Pi sous Linux 64 bits, choisis le serveur ARM64. Par défaut, l
 Dans **Téléphone → Confort**, tu peux changer le réticule, sa couleur et son contour. Si les rotations rapides te gênent, essaie une limite de 180°/s ou réduis la sensibilité de chaque axe. Les animations sont douces par défaut. Choisis **Désactivées** pour figer Aleph et passer les effets de voyage. Le cadrage automatique limite le champ de vision horizontal sur les écrans larges. Les angles manuels sont verticaux. La résolution automatique utilise 180p dès 540 pixels de hauteur de fenêtre, 135p entre 405 et 539 et 90p en dessous.
 
 Pour changer de langue, ouvre **Téléphone → Langue**. Le jeu mémorise ton choix sur cet appareil.
-
-**AppImage Linux.** Pour garder les pixels nets, le jeu désactive par défaut le rendu DMA-BUF de WebKit. En cas de problème graphique ou de baisse de performances, essaie `WEBKIT_DISABLE_DMABUF_RENDERER=0 ./Babelion_0.1.0-rc.4_amd64.AppImage`. Le paquet DEB conserve le réglage du système.
 
 > Tout ce qui peut être écrit a déjà été écrit.<br>
 > Tout ce qui peut être vu a déjà été vu.<br>
@@ -173,14 +169,14 @@ L’application Web progressive (PWA) est le client officiel. Voir la [transitio
 - **Archive ZIP.** Extrais-la et sers le dossier en HTTP sur `localhost` (ou en HTTPS ailleurs). Ouvrir `index.html` en `file://` ne fonctionne pas.
 - **Limites par origine.** Le cache, les réglages et les favoris appartiennent à une seule origine (schéma, hôte et port). `http://localhost:8080` et `https://library.example.org` ne les partagent pas, et le navigateur peut les effacer.
 - **Sauvegarder.** Dans une application Web normale (pas les démos), **Confort** contient une section **Sauvegarde**. L’export écrit un seul fichier JSON versionné avec ta langue, tes réglages, tes favoris, ton historique et ton dernier lieu. L’import remplace les données actuelles après confirmation. Le stockage persistant n’est demandé que sur ta demande, et c’est le navigateur qui l’accorde ou non.
-- **Venir de l’application de bureau.** Utilise la version de bureau rc.3 : exporte la sauvegarde, qui arrive dans ton dossier Téléchargements, puis importe-la dans l’application Web. L’application de bureau de la bêta 5 n’a pas d’export. Tant que tu n’as pas importé, ne désinstalle pas l’application de bureau et ne supprime pas son profil.
+- **Venir de l’application de bureau.** Utilise la version de bureau rc.4 : exporte la sauvegarde, qui arrive dans ton dossier Téléchargements, puis importe-la dans l’application Web. L’application de bureau de la bêta 5 n’a pas d’export. Tant que tu n’as pas importé, ne désinstalle pas l’application de bureau et ne supprime pas son profil.
 - **Tester.** Lance `node scripts/perf/pwa.mjs` sur la version compilée pour vérifier l’enregistrement, le rechargement hors ligne et le chemin de mise à jour.
 
 Les bêtas 6 à 9 n’ont jamais été publiées. La bêta 6 (Universality) et la bêta 7 (Portability) sont archivées, avec les résultats locaux de la bêta 7 dans la [feuille de route](ROADMAP.md#portability--v010-beta7). La bêta 8 (Compatibility) est archivée, avec ses résultats automatisés sur trois moteurs de navigateur dans [docs/compatibility.md](docs/compatibility.md). La bêta 9 (Performance) est archivée et n’est plus servie, avec ses mesures dans [docs/perf/beta9.md](docs/perf/beta9.md). La candidate rc.1 est mesurée dans [docs/perf/rc1.md](docs/perf/rc1.md) et n’est plus servie. La première démo ci-dessus est la rc.2 : la rc.1 plus quatre corrections sur PC (tourner la caméra téléphone ouvert, reposer le livre tenu, plans de l’atrium qui masquent les panneaux, retour par l’entrée Aleph du téléphone dans la visite guidée), avec 88 tests client et un score de mutation de 95,59 %. La seconde démo est la rc.3 : plans de l’atrium en dalles hexagonales de basalte flottantes, avec des étiquettes vectorielles fixes et un seul repère Atrium ambré (16 salles par étage, 15 à l’étage d’origine), et un sol d’Aleph en filtrage au plus proche fixe, sans mipmaps, avec une gravure plus large et moins contrastée pour réduire le scintillement, avec 91 tests client et un score de mutation de 95,82 %. Les mesures de la rc.1 restent la dernière passe de performance complète. Le matériel réel, Safari et les tests avec de vrais joueurs restent à faire. Résultats locaux de la bêta 6 sur une seule machine, non garantis : 65 tests client, six langues en cinq tailles. Dans Chromium (SwiftShader, profil persistant, `localhost`), serveur Rust arrêté, un nouveau processus du navigateur a ouvert Aleph hors ligne et rejoint `::1`, le contrôle d’installabilité CDP n’a renvoyé aucune erreur et `/health` n’est pas mis en cache. L’installation réelle dans un système et les autres navigateurs restent à contrôler. `gzip -9cn` par fichier sur `dist`, hors HTTP : 179 889 o avant, 183 882 o après. Sur 100 voyages en 960 × 540, avant → après : médiane 46,7 → 46,7 ms, p95 52,7 → 52,9 ms, p99 170,9 → 158,8 ms, total 4 992 → 5 030 ms, delta du tas JS +273 032 contre +274 244 o, image p50 16,7 ms.
 
 ### Construire les paquets
 
-Installe les [prérequis de Tauri 2](https://v2.tauri.app/start/prerequisites/). Dans `client/`, lance `npm ci`, puis `npm exec -- tauri build --bundles deb,appimage -- --locked` sous Linux. Sous Windows, remplace `deb,appimage` par `nsis`. L’application embarque la version Web compilée.
+Dans `client/`, lance `npm ci` puis `npm run build`. Sers `dist/` en HTTPS ou sur localhost.
 
 Pour le serveur Linux, compile d’abord le client Web. Depuis la racine, lance `cargo build --manifest-path server/Cargo.toml --release --locked`. En développement, démarre le serveur avec `server/target/release/babelion-server --root client/dist`. Sur l’architecture cible, utilise `scripts/package-server.sh` avec debhelper installé ou `docker build -t babelion-server .`. Le conteneur embarque le binaire natif et la version Web.
 

@@ -19,7 +19,14 @@ async function precache() {
   // A cache of this exact build may already serve pages: never overwrite or delete it.
   const existed = await caches.has(CACHE)
   try {
+    // Reuse only a verified response from this scope. No network for unchanged assets.
+    const previous = (await caches.keys()).find(key => key.startsWith(PREFIX) && key !== CACHE)
     const entries = await Promise.all([...SHELL].map(async ([url, hash]) => {
+      if (previous) {
+        const saved = await caches.match(url, { cacheName: previous })
+        if (saved?.ok && !saved.redirected && saved.url === url &&
+          await sha256(await saved.clone().arrayBuffer()) === hash) return [url, saved]
+      }
       // Bypass the HTTP cache; a redirected response cannot answer a navigation.
       const response = await fetch(url, { cache: 'reload', redirect: 'error' })
       if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`)

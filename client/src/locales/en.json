@@ -179,7 +179,6 @@
   "sExport": "Export",
   "sImport": "Import",
   "sExported": "Save exported.",
-  "sSaved": "Save written to {path}",
   "sExportFail": "Export failed.",
   "sTooBig": "File too large (4 MiB maximum).",
   "sAsk": "Replace the settings, favorites and history on this device with “{name}”?",

@@ -2,7 +2,7 @@
   "testRunner": "command",
   "commandRunner": { "command": "node --test test/*.test.ts" },
   "coverageAnalysis": "off",
-  "ignorePatterns": ["tsconfig.json", "dist", "src-tauri"],
+  "ignorePatterns": ["tsconfig.json", "dist"],
   "mutate": ["src/geo.ts", "src/controls.ts", "src/bindings.ts", "src/style-seed.ts", "src/aleph.ts", "src/numerals.ts", "src/hands.ts", "src/circulation.ts", "src/places.ts", "src/scramble.ts", "src/tour.ts", "src/view.ts", "src/reach.ts"],
   "reporters": ["clear-text"],
   "thresholds": { "break": 95 },
