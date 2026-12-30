@@ -170,8 +170,10 @@ body:has(dialog[open]) #shaft { visibility: hidden; }
 #persist { width: 100%; }
 #comfort #save p { margin: 4px 0 8px; overflow-wrap: anywhere; }
 #save p:empty, #save [hidden], #tuning[hidden] + #save { display: none; }
-/* Touch phone, portrait: icon beside label, so each nav row is one touch target high. */
-@media (any-pointer: coarse) and (orientation: portrait) and (min-width: 351px) {
+/* Touch phone, portrait, and touch tablet, landscape: icon beside label, so each nav row is one touch
+   target high. The stacked default needs about 770px, more than 92dvh of an 820px-high tablet. */
+@media (any-pointer: coarse) and (orientation: portrait) and (min-width: 351px),
+  (any-pointer: coarse) and (orientation: landscape) and (height > 700px) {
   dialog.phone { bottom: 6px; }
   .shell { max-height: calc(100dvh - 12px); padding-block: 12px 8px; }
   #apps section { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; }
@@ -185,7 +187,7 @@ body:has(dialog[open]) #shaft { visibility: hidden; }
 }
 /* Touch phone, landscape (844x390): wide and short. Title, coordinates and dial share one row;
    #apps puts nav beside settings. Targets stay at --target. */
-@media (any-pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+@media (any-pointer: coarse) and (orientation: landscape) and (max-height: 700px) {
   dialog.phone { width: min(740px, 100vw - 24px); right: max(12px, (100vw - 740px) / 2); bottom: 4px; }
   .shell { max-height: calc(100dvh - 8px); padding: 8px 12px 8px 34px; }
   #engraving { top: 12px; bottom: 8px; overflow: hidden; }
