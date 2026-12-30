@@ -15,7 +15,7 @@ import { alephScale } from './aleph.ts'
 import { setupTouch } from './touch.ts'
 import { setupBindings } from './bindings.ts'
 import { alephDoor, alephDoorStop, approach, roomDoorStop, within } from './reach.ts'
-import { type Intersection, PerspectiveCamera, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
+import { Box3, type Intersection, PerspectiveCamera, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
 import { changeFloor, level, destination, exits, threshold, type Exit } from './circulation.ts'
 import { formatGeo, parseGeo, randomGeo, travel, type Pose, type State } from './geo.ts'
 import { createScene } from './scene.ts'
@@ -58,10 +58,15 @@ function failed(key: string, again: () => void) {
 const renderer = new WebGLRenderer({ canvas })
 const camera = new PerspectiveCamera(68, 1, 0.05, 32 * alephScale)
 const { scene: lobby, animate } = createScene(true)
-const keeper = guardian(lobby)
+const { mesh: keeper, update: poseKeeper } = guardian(lobby)
 const { scene: room, configure, bookAt, masonry, slab } = createScene(false)
 let displayed = 0n, displayedZone: string | undefined
 const monolith = lobby.getObjectByName('monolith')!
+lobby.updateMatrixWorld(true)
+// The keeper's world box hides signs behind it, gaps between book and arm included.
+// It follows each new pose; the seat itself never moves.
+const keeperBox = new Box3().setFromObject(keeper)
+const keeperAt = keeper.getWorldPosition(new Vector3())
 const arrival = { geo: 0n, x: -2.8 * alephScale, z: 6.4 * alephScale, yaw: -0.14, pitch: .14 }
 let state: State = { current: { ...arrival }, last: null }
 let scene = lobby
@@ -353,7 +358,7 @@ function interact(x: number, y: number) {
     : undefined
   if (!act) return // scenery
   // The flight answers from its foot, which the landing (z >= 4.3) reaches.
-  const goal = stairs ? { x: hit.point.x, z: 4 } : hit.point
+  const goal = stairs ? { x: hit.point.x, z: 4 } : hit.object === keeper ? keeperAt : hit.point
   if (portal ? alephDoor(state.current, door) : within(state.current, goal)) return act()
   // Beyond arm's length: walk into reach and stop there; only a new click acts.
   const stop = portal ? alephDoorStop(door) : path ? roomDoorStop(door) : approach(state.current, goal, clamp)
@@ -497,7 +502,10 @@ renderer.setAnimationLoop(now => {
     }
   }
   const animated = scene === lobby && animate!(now)
-  if (!pendingFrames && !animated && camera.position.x === pose.x && camera.position.z === pose.z &&
+  const posed = scene === lobby &&
+    poseKeeper(now, within(pose, keeperAt), guide.talking, reducedMotion.matches ? 'off' : comfort.motion)
+  if (posed) keeperBox.copy(keeper.boundingBox!).applyMatrix4(keeper.matrixWorld)
+  if (!pendingFrames && !animated && !posed && camera.position.x === pose.x && camera.position.z === pose.z &&
       camera.rotation.y === pose.yaw && camera.rotation.x === pose.pitch) {
     return
   }
@@ -523,7 +531,7 @@ renderer.setAnimationLoop(now => {
   }
   let direction = ''
   if (scene === lobby && !guide.talk.hidden) {
-    keeper.getWorldPosition(point)
+    point.copy(keeperAt)
     const near = within(pose, point)
     point.project(camera)
     guide.talk.style.visibility = near && Math.abs(point.x) <= 1 && Math.abs(point.z) <= 1 ? '' : 'hidden'
@@ -541,7 +549,7 @@ renderer.setAnimationLoop(now => {
     if (!hidden && (scene === lobby || pose.zone === 'Atrium')) {
       ray.setFromCamera(screen.set(point.x, point.y), camera)
       hidden = scene === lobby
-        ? ray.intersectObject(monolith, true, hits).length > 0
+        ? ray.ray.intersectsBox(keeperBox) || ray.intersectObject(monolith, true, hits).length > 0
         : ray.intersectObjects(atlas.boards, false, hits).length > 0
       hits.length = 0
     }

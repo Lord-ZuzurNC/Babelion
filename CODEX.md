@@ -1,5 +1,7 @@
 # Resuming Babelion in Codex
 
+**Guide H2 — ivory voxel Guide.** The seated Guide is one instanced ivory voxel draw with shorter legs. It writes until the visitor is within 2.5 m of the seat, offers the book on talk, and snaps its poses when motion is off or reduced. 107 client tests pass. A WebKit stale-cache failure at line 235 of scripts/perf/pwa.mjs also occurs intermittently on the 06 prototype. Physical phones and the installer remain untested. See [Genesis progress](ROADMAP.md#genesis-progress) for measurements.
+
 **After rc.3 — Aleph interactions.** World targets use the 2.5 m ground range in client/src/reach.ts. The first distant activation walks to a stop. A fresh activation acts. Portal range uses the matching island edge. Keep direct accessibility controls for stairs and the lift. The seated Guide and the double-sided Ø now share the fountain rim.
 
 Run the guide, orientation, atrium, phone-camera, comfort and journey scripts in scripts/perf after building. The last two share enterOrigin and wait for the full approach before pressing Enter again. The Windows smoke retries Enter only while waiting for Origin. See [Genesis progress](ROADMAP.md#genesis-progress) for measurements and pending device checks.

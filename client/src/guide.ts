@@ -13,7 +13,8 @@ export function setupGuide(current: () => Pose, openPhone: () => void, refresh: 
   const hint = button('hint')
   const key = 'babelion.guide'
   let step: Step | undefined, entry: string | undefined
-  let paused = false, invited = false
+  // talking: the phone was opened by speaking to the Guide and is still open.
+  let paused = false, invited = false, talking = false
   try {
     const saved = JSON.parse(localStorage.getItem(key) || 'null')
     if (steps.includes(saved?.step)) {
@@ -67,6 +68,7 @@ export function setupGuide(current: () => Pose, openPhone: () => void, refresh: 
     invited = !step
     render()
     openPhone()
+    talking = dialog.open
     if (dialog.open) {
       if (invited) button('guideStart').focus()
       card.scrollIntoView({ block: 'nearest' })
@@ -74,6 +76,7 @@ export function setupGuide(current: () => Pose, openPhone: () => void, refresh: 
   }
   talk.onclick = hint.onclick = talkToGuide
   dialog.addEventListener('close', () => {
+    talking = false
     if (invited) {
       invited = false
       render()
@@ -114,5 +117,6 @@ export function setupGuide(current: () => Pose, openPhone: () => void, refresh: 
   return { talk, hint, talkToGuide, act, render, checkFavorite,
     get active() { return paused ? undefined : step },
     get entry() { return entry },
+    get talking() { return talking },
   }
 }

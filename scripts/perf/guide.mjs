@@ -48,6 +48,13 @@ try {
   await page.clock.runFor(7200)
   await page.clock.resume()
   assert(!await page.isVisible('dialog.phone'))
+  // Up close, the Guide hides the Origin sign behind it; the buffer stays 180 px high.
+  await rendered()
+  const origin = page.locator('.sign').filter({ hasText: /^Origine$/ })
+  assert.equal(await origin.count(), 1)
+  assert(await origin.isHidden(), 'Origin sign hidden behind the Guide')
+  assert.equal(await page.evaluate(() => document.querySelector('canvas.world').height), 180)
+  if (process.env.SHOTS) await page.screenshot({ path: resolve(process.env.SHOTS, 'guide-near.png') })
   await click('#talk')
   await click('#guideDecline')
   await page.waitForSelector('dialog.phone', { state: 'hidden' })
