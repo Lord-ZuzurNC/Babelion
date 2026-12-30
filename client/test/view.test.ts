@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { controls } from '../src/controls.ts'
-import { renderHeight, renderSize, turnScale, verticalFov } from '../src/view.ts'
+import { manualHeights, renderHeight, renderSize, turnScale, verticalFov } from '../src/view.ts'
 
 test('auto preserves 68 degrees through 16:9 and bounds ultrawide horizontal FOV', () => {
   for (const aspect of [9 / 16, 1, 16 / 9]) assert.equal(verticalFov(aspect, 0), 68)
@@ -18,7 +18,8 @@ test('height tiers and explicit resolution are independent of aspect', () => {
   for (const width of [320, 1920]) {
     for (const [height, expected] of [[404, 90], [405, 135], [539, 135], [540, 180]]) {
       assert.equal(renderHeight(width, height, 0), expected)
-      for (const manual of [90, 135, 180]) assert.equal(renderHeight(width, height, manual), manual)
+      for (const manual of [90, 135, 180, 240, 270, 360, 540]) assert.equal(renderHeight(width, height, manual), manual)
+      for (const invalid of [1, 100, 720, -90, NaN]) assert.equal(renderHeight(width, height, invalid), expected)
     }
   }
 })
@@ -40,7 +41,8 @@ test('auto resolution is a whole divisor of the physical pixels, nearest to the 
 })
 
 test('an explicit resolution keeps its exact height and the box aspect', () => {
-  for (const pixels of [90, 135, 180]) {
+  assert.deepEqual(manualHeights, [90, 135, 180, 240, 270, 360, 540])
+  for (const pixels of manualHeights) {
     assert.deepEqual(renderSize(1680, 720, 2, pixels), { width: pixels * 7 / 3, height: pixels, scale: 0 })
   }
 })

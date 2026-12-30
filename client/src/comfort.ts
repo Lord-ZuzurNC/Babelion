@@ -1,4 +1,5 @@
 import { onLanguage, t } from './i18n.ts'
+import { manualHeights } from './view.ts'
 
 const key = 'babelion.comfort'
 export const comfort = { x: 100, y: 100, limit: 0, fov: 0, pixels: 0, motion: 'soft', invertX: false, invertY: false }
@@ -8,7 +9,7 @@ export const colors = { White: '#fff', Black: '#000', Green: '#40ff60', Red: '#f
 export const options = {
   motion: ['soft', 'normal', 'off'], limit: [0, 90, 180, 270, 360, 540, 720],
   x: [25, 50, 75, 100, 125, 150, 200], y: [25, 50, 75, 100, 125, 150, 200],
-  fov: [0, 45, 50, 55, 60, 65, 68, 70, 75, 80, 85, 90], pixels: [0, 90, 135, 180],
+  fov: [0, 45, 50, 55, 60, 65, 68, 70, 75, 80, 85, 90], pixels: [0, ...manualHeights],
 }
 
 // The selected settings, saved or not; setupComfort adds what only the panel knows.
@@ -67,6 +68,8 @@ export function setupComfort(resize: () => void) {
   }
   update()
 
+  // The stored choice below takes priority, including an explicit Auto.
+  if (!matchMedia('(pointer: coarse)').matches) comfort.pixels = 360
   const units = { x: '%', y: '%', limit: '°/s', fov: '°', pixels: 'p' }
   for (const name of Object.keys(options) as (keyof typeof options)[]) {
     const label = document.createElement('label')

@@ -156,7 +156,7 @@ Store sparse sets per depth. Compare sorted lists with Roaring 64. One million r
 
 | Layer | Decision and rationale |
 |---|---|
-| Client | TypeScript, Three.js and WebGL 2 for control over instancing and resolution. One PWA as the official target client: installable from the browser, offline app shell after a successful load, updates that do not interrupt a session. Data is per origin. Tauri stays available until the PWA is validated. |
+| Client | TypeScript, Three.js and WebGL 2 for control over instancing and resolution. One PWA as the official target client: installable from the browser, offline app shell after a successful load, updates that do not interrupt a session. Data is per origin. Existing desktop saves can be imported from JSON. |
 | Engine | Shared native and WebAssembly Rust, big integers or bounded blocks. Compare cost and size against JS BigInt. Run long computations in a Worker. |
 | Local storage | IndexedDB for history, favorites, visits, imported files and settings. Version the app cache and recover after updates. |
 | Node | Rust, Tokio for asynchronous I/O, Axum for HTTP and secure WebSockets. Bound queues and keep heavy computation off the network runtime. |

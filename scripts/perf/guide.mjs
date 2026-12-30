@@ -35,6 +35,10 @@ try {
     await rendered()
     await sign(name)
   }
+  // Pin the 180p buffer the Guide checks below; PC would otherwise start at 360p.
+  await page.addInitScript(() => {
+    if (localStorage.getItem('babelion.comfort') === null) localStorage.setItem('babelion.comfort', '{"pixels":180}')
+  })
   await page.clock.install()
   await page.goto('http://localhost/')
   await click('[data-lang=fr]')

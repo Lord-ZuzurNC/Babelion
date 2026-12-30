@@ -74,15 +74,7 @@ export function setupExit(isLobby: () => boolean, begin: () => void) {
   function finish() {
     clearTimeout(timer)
     done = true
-    const core = (window as { __TAURI__?: { core?: { invoke(command: string): Promise<unknown> } } }).__TAURI__?.core
-    // A plain browser cannot close itself.
-    if (!core) return over()
-    try {
-      core.invoke('quit_app').catch(error => { console.error(error); over() })
-    } catch (error) {
-      console.error(error)
-      over()
-    }
+    over()
   }
 
   function confirm() {

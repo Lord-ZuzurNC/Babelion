@@ -179,7 +179,6 @@
   "sExport": "Esporta",
   "sImport": "Importa",
   "sExported": "Salvataggio esportato.",
-  "sSaved": "Salvataggio scritto in {path}",
   "sExportFail": "Esportazione non riuscita.",
   "sTooBig": "File troppo grande (massimo 4 MiB).",
   "sAsk": "Sostituire impostazioni, preferiti e cronologia di questo dispositivo con “{name}”?",

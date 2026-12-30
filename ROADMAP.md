@@ -2,6 +2,12 @@
 
 ## Genesis progress
 
+**Candidate v0.1.0-rc.5.** rc.4 plus the pixel PWA below: desktop starts at 360p and touch devices at Auto, a saved choice always wins, Tauri packaging is retired and the Linux server serves precompressed Brotli and gzip assets. Existing desktop exports remain importable and the archived rc.4 desktop builds stay linked for save export. 107 client tests, the production build, the documentation check and locked server checks pass. Packaging runs in Genesis CI.
+
+**Pixel PWA after rc.4.** On first use, desktop defaults to 360p and devices with a coarse primary pointer retain Auto. A saved choice, including Auto, always wins. Manual 90p, 135p, 180p, 240p, 270p, 360p and 540p coexist with unchanged Auto tiers. Curved scenery and H2 are unchanged. The resolution changes alone added 40 gzip bytes summed per file. On Chromium 156 and RTX 4070 Ti, 120 warm rotating frames per scene at 1280 × 720 gave identical median and p99 intervals (16.7 and 16.8 ms) at 180p and 360p. GPU timer p95 rose from 0.23 to 0.62 ms in Aleph and 0.49 to 1.02 ms in Origin. At 960 × 540 after ten warmups, 100 recall trips took 3317.9 and 3318.7 ms, with 33.3 ms median in both cases. Sampled JS allocations were 5.16 and 4.89 MB respectively, subject to sampling noise. Physical mobile costs remain unknown.
+
+107 tests passed. Stryker scored 96.05% on configured files with 51/51 view mutations detected, 58 survivors and 11 timeouts overall. Chromium verified resolution persistence, cross-origin save import, and offline updates. No hosted CI or release for this branch.
+
 **Candidate v0.1.0-rc.4.** rc.3 plus the Aleph interactions and Guide H2 below, and a service worker fix for the intermittent WebKit stale-cache failure. A restart could cut activation short and leave the previous shell cache. Every navigation now repeats the idempotent pruning, except while a newer worker is installing or waiting, so offline play and other scopes' caches are kept. scripts/perf/pwa.mjs failed on the old worker with a restored stale cache, then passed five consecutive runs in WebKit 27.2 and one each in Chromium and Firefox with the fix. 107 client tests, the production build, the documentation check and locked server checks pass. Desktop packaging runs in Genesis CI.
 
 **Guide H2 — ivory voxel Guide.** The seated Guide becomes an ivory voxel figure with shorter legs, drawn in one instanced call. It writes in its book until the visitor comes within 2.5 m of the seat and offers the book when spoken to. With motion off or reduced, its poses snap. 107 client tests pass, including 8 new ones. The configured mutation suite remains at 96.07% (1,407 killed, 11 timeouts, 58 survivors). It covers reach (65/65), but excludes the rendering and dialog modules. The build, five traffic cases, Rust and Linux Tauri checks and scripted game flows passed. Chromium, Firefox and WebKit compatibility and PWA checks passed on reruns. An intermittent WebKit stale-cache failure at line 235 of scripts/perf/pwa.mjs also occurs on the 06 prototype. H2 then passed it twice. Portrait and landscape passed on emulated Pixel, Galaxy S24, Galaxy Fold (both screens) and iPhone. On a temporary Windows 11 VM, Edge 152 passed the web approach and dialog at 320 × 180. Physical phones and the installer remain untested.
@@ -90,9 +96,9 @@ Each step below lists contracts that a check can pass or fail. An unchecked cont
 
 ### GitHub Pages previews
 
-- The root `https://lord-zuzurnc.github.io/Babelion/` serves the rc.2 preview (Candidate). `/beta/` serves the rc.3 preview. The rc.1 preview and betas 6 to 9 are no longer served.
+- The root `https://lord-zuzurnc.github.io/Babelion/` serves the rc.4 preview (Candidate). `/beta/` serves the rc.5 preview. The rc.1 to rc.3 previews and betas 6 to 9 are no longer served.
 - Both are ephemeral: reloading or closing the tab erases game data, and neither can be installed. Save export, import and persistent storage are therefore disabled on both.
-- Neither preview is a release. No tag, package or download exists for betas 6 to 9. The rc.1, rc.2 and rc.3 downloads come from their GitHub prereleases.
+- Neither preview is a release. No tag, package or download exists for betas 6 to 9. The rc.1 to rc.4 downloads come from their GitHub prereleases.
 
 ### Universality · v0.1.0-beta.6
 

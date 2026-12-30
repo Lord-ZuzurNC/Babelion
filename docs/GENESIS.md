@@ -1,8 +1,14 @@
-# Genesis · 0.1.0-rc.4
+# Genesis · 0.1.0-rc.5
 
-Fourth release candidate for Genesis v0.1.0, not a stable release. The progressive web app (PWA) is the official client and plays offline. The server is optional. Multiplayer and readable pages are still in development.
+Fifth release candidate for Genesis v0.1.0, not a stable release. The progressive web app (PWA) is the official client and plays offline. The server is optional. Multiplayer and readable pages are still in development.
 
-## Changes since rc.3
+## Changes since rc.4
+
+- **Resolution.** On first use, Comfort starts at 360p on desktop and Auto on touch devices. A saved choice, including Auto, always wins. Comfort offers Auto and seven manual heights from 90p to 540p.
+- **Desktop builds retired.** The PWA is the only client. Existing desktop exports remain importable, and the archived rc.4 desktop builds below can still export a save.
+- **Server.** The Linux server serves precompressed Brotli and gzip copies of the web client when present.
+
+## Changes from rc.3 to rc.4
 
 - **Approach and interact.** Select a distant target to walk into reach. Select it again to interact.
 - **Guide.** The seated voxel Guide writes, looks up when you approach and offers the book during dialogue. Reduced motion switches poses immediately.
@@ -39,10 +45,10 @@ Betas 6 to 9 were internal steps and were never published. Their work shipped fo
 
 ## Web app (official client)
 
-Download [babelion-web-0.1.0-rc.4.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-web-0.1.0-rc.4.zip) and check it against `SHA256SUMS`. Extract it and serve the folder over HTTP on `localhost`, or over HTTPS elsewhere. Any static server works. Opening `index.html` through `file://` does not work.
+Download [babelion-web-0.1.0-rc.5.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-web-0.1.0-rc.5.zip) and check it against `SHA256SUMS`. Extract it and serve the folder over HTTP on `localhost`, or over HTTPS elsewhere. Any static server works. Opening `index.html` through `file://` does not work.
 
 ```sh
-unzip babelion-web-0.1.0-rc.4.zip -d babelion-web
+unzip babelion-web-0.1.0-rc.5.zip -d babelion-web
 python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web
 ```
 
@@ -50,9 +56,9 @@ Open `http://127.0.0.1:8080`. Once the phone shows **Ready offline.**, install f
 
 **Moving from the desktop app.** The beta 5 desktop app has no save export. Install the rc.4 desktop build, export from Comfort → Save to your Downloads folder, then import the file in the web app. Keep the desktop app and its profile until the import is confirmed.
 
-## Desktop (alternative)
+## Archived rc.4 desktop builds
 
-The Tauri desktop builds remain available until stable validation. These test packages are unsigned.
+The PWA is the only client built after rc.4. These unsigned rc.4 packages remain available for exporting existing saves.
 
 - **Windows x64** — [Babelion_0.1.0-rc.4_x64-setup.exe](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/Babelion_0.1.0-rc.4_x64-setup.exe). The installer may need internet access to install WebView2.
 - **Linux x86-64** — [DEB](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/Babelion_0.1.0-rc.4_amd64.deb) or [AppImage](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/Babelion_0.1.0-rc.4_amd64.AppImage). Use a recent WebKitGTK 4.1 system with WebGL 2. Ubuntu 24.04 is the build baseline. The AppImage sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` unless you already set it. Launch with `WEBKIT_DISABLE_DMABUF_RENDERER=0` to try the other renderer.
@@ -65,10 +71,10 @@ Choose the native package or Docker. Both serve the web client at `/` and a publ
 
 ### Native
 
-[amd64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-server_0.1.0-rc.4_amd64.deb) for x86-64, [arm64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/babelion-server_0.1.0-rc.4_arm64.deb) for 64-bit ARM, including compatible Raspberry Pi installations.
+[amd64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_amd64.deb) for x86-64, [arm64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_arm64.deb) for 64-bit ARM, including compatible Raspberry Pi installations.
 
 ```sh
-sudo apt install "./babelion-server_0.1.0-rc.4_$(dpkg --print-architecture).deb"
+sudo apt install "./babelion-server_0.1.0-rc.5_$(dpkg --print-architecture).deb"
 systemctl status babelion-server
 curl -fsS http://127.0.0.1:8080/health
 journalctl -u babelion-server -n 20
@@ -78,7 +84,7 @@ Set `BABELION_BIND` or `BABELION_ROOT` in `/etc/default/babelion-server` and run
 
 ### Docker
 
-Download [docker-compose.yml](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.4/docker-compose.yml) to an empty directory on Linux AMD64 or ARM64. Set `BABELION_LISTEN` to change the host address and port.
+Download [docker-compose.yml](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/docker-compose.yml) to an empty directory on Linux AMD64 or ARM64. Set `BABELION_LISTEN` to change the host address and port.
 
 ```sh
 docker compose up -d
@@ -86,11 +92,11 @@ curl -fsS http://127.0.0.1:8080/health
 docker compose down
 ```
 
-The image is `ghcr.io/lord-zuzurnc/babelion-server:0.1.0-rc.4`. `latest` is untouched. Without registry access, load `babelion-server-0.1.0-rc.4-linux-amd64.tar.gz` (or `arm64`) from the release with `docker load -i` and run `docker compose up -d --pull never`.
+The image is `ghcr.io/lord-zuzurnc/babelion-server:0.1.0-rc.5`. `latest` is untouched. Without registry access, load `babelion-server-0.1.0-rc.5-linux-amd64.tar.gz` (or `arm64`) from the release with `docker load -i` and run `docker compose up -d --pull never`.
 
 ## Browser previews
 
-`https://lord-zuzurnc.github.io/Babelion/` serves the rc.3 preview and `/beta/` the rc.4 preview. Both are ephemeral: reloading or closing the tab erases game data, they cannot be installed, and save export, import and persistent storage are disabled. Neither replaces the downloads above.
+`https://lord-zuzurnc.github.io/Babelion/` serves the rc.4 preview and `/beta/` the rc.5 preview. Both are ephemeral: reloading or closing the tab erases game data, they cannot be installed, and save export, import and persistent storage are disabled. Neither replaces the downloads above.
 
 ## Known limitations
 

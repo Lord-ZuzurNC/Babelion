@@ -13,7 +13,6 @@
   },
   "devDependencies": {
     "@stryker-mutator/core": "^10.2.0",
-    "@tauri-apps/cli": "^2.13.1",
     "@types/node": "^26.6.12",
     "@types/three": "^0.187.0",
     "typescript": "^7.1.2",
@@ -27,5 +26,5 @@
       }
     }
   },
-  "version": "0.1.0-rc.4"
+  "version": "0.1.0-rc.5"
 }

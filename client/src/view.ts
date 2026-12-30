@@ -6,8 +6,11 @@ export function verticalFov(aspect: number, fov: number) {
   return Math.min(68, 2 * Math.atan(Math.tan(50.5 * radians) / aspect) / radians)
 }
 
+// Manual resolutions offered in the comfort panel; any other value means Auto.
+export const manualHeights = [90, 135, 180, 240, 270, 360, 540]
+
 export function renderHeight(_width: number, height: number, pixels: number) {
-  if (pixels === 90 || pixels === 135 || pixels === 180) return pixels
+  if (manualHeights.includes(pixels)) return pixels
   return height >= 540 ? 180 : height >= 405 ? 135 : 90
 }
 
