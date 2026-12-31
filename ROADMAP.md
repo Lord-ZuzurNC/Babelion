@@ -2,6 +2,10 @@
 
 ## Genesis progress
 
+**Genesis validation after rc.5.** The [current test scope](docs/compatibility.md) supersedes older device requirements. The Pixel 8 Pro has been tried. A repeat on rc.6 is optional. Tablet touch and 21:9 framing use simulation. Apple platforms are out of scope. Remaining field checks include an unaided first visit, player feedback on motion comfort and a remote HTTPS deployment.
+
+The [systemd upgrade](docs/perf/systemd.md) and [rc.4 desktop export to PWA](docs/perf/migration.md) passed on Linux amd64. [Display simulations](docs/perf/displays.md) passed in Chromium and Firefox. The [memory comparison](docs/perf/endurance.md) found stable JavaScript use after collection over two ten-minute sessions. The hardened server unit reduced the systemd exposure score from 8.1 to 1.2 in the same VM. A [hardware run](docs/perf/rtx.md) showed stable VRAM over 27,000 trips. Resident host RAM rose on both rendering paths and fell partially during the SwiftShader idle checks.
+
 **Candidate v0.1.0-rc.5.** rc.4 plus the pixel PWA below: desktop starts at 360p and touch devices at Auto, a saved choice always wins, Tauri packaging is retired and the Linux server serves precompressed Brotli and gzip assets. Existing desktop exports remain importable and the archived rc.4 desktop builds stay linked for save export. 107 client tests, the production build, the documentation check and locked server checks pass. Packaging runs in Genesis CI.
 
 **Pixel PWA after rc.4.** On first use, desktop defaults to 360p and devices with a coarse primary pointer retain Auto. A saved choice, including Auto, always wins. Manual 90p, 135p, 180p, 240p, 270p, 360p and 540p coexist with unchanged Auto tiers. Curved scenery and H2 are unchanged. The resolution changes alone added 40 gzip bytes summed per file. On Chromium 156 and RTX 4070 Ti, 120 warm rotating frames per scene at 1280 × 720 gave identical median and p99 intervals (16.7 and 16.8 ms) at 180p and 360p. GPU timer p95 rose from 0.23 to 0.62 ms in Aleph and 0.49 to 1.02 ms in Origin. At 960 × 540 after ten warmups, 100 recall trips took 3317.9 and 3318.7 ms, with 33.3 ms median in both cases. Sampled JS allocations were 5.16 and 4.89 MB respectively, subject to sampling noise. Physical mobile costs remain unknown.
@@ -145,7 +149,7 @@ Archived, no longer served on Pages. Not released. Local results:
 
 ### Compatibility · v0.1.0-beta.8
 
-Archived. Not released. The automated results on Chromium, Firefox and Playwright WebKit are in [docs/compatibility.md](docs/compatibility.md). Safari and physical phones and tablets are still open.
+Archived. Not released. The automated results on Chromium, Firefox and Playwright WebKit are in [docs/compatibility.md](docs/compatibility.md). For Genesis, Safari and physical tablets are superseded by the [current QA scope](#genesis-progress). The Pixel 8 Pro trial is recorded there.
 
 - Run the mouse-only, keyboard and touch journeys on current Chromium, Firefox and Safari, desktop and mobile, and on physical phones and tablets.
 - Record per browser whether installation, offline reload, update and persistent storage work. Publish the table, including failures.

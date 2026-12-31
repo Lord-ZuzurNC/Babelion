@@ -1,5 +1,9 @@
 # Resuming Babelion in Codex
 
+**Post-rc.5 checks.** The [hardened systemd unit](docs/perf/systemd.md) passed an upgrade, forced process termination and reboot on Debian 12 amd64. Use the unpublished test package only as evidence. [SwiftShader](docs/perf/endurance.md) and [RTX 4070 Ti](docs/perf/rtx.md) measurements distinguish Chromium process RAM from VRAM.
+
+**Genesis validation at 3ca9978.** See [compatibility](docs/compatibility.md) for the current hardware scope and the 38 touch layout checks. Use `-gpu swiftshader_indirect` for Android emulator captures when host acceleration corrupts text.
+
 **Candidate v0.1.0-rc.5.** Client and server manifests and locks, and Compose, target `0.1.0-rc.5`. Pages serves rc.4 at the root and rc.5 at beta/. rc.5 is rc.4 plus the pixel PWA below: 360p on desktop and Auto on touch at first use, retired Tauri packaging and precompressed server assets. The archived rc.4 desktop links stay pinned to rc.4 for save export. 107 client tests, the production build, the documentation check and locked server checks pass.
 
 **Pixel PWA after rc.4.** On first use, desktop defaults to 360p and devices with a coarse primary pointer retain Auto. A saved choice, including Auto, always wins. Preserve the rc.4 curves and H2. Comfort offers Auto and seven manual heights from 90p through 540p, including 360p. Auto retains its original tiers. Only the PWA and Linux server are built on this branch. Existing desktop exports remain importable. After building, run `node scripts/precompress.mjs client/dist` only on the server copy to enable Brotli and gzip.
