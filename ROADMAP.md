@@ -2,7 +2,9 @@
 
 ## Genesis progress
 
-**Genesis validation after rc.5.** The [current test scope](docs/compatibility.md) supersedes older device requirements. The Pixel 8 Pro has been tried. A repeat on rc.6 is optional. Tablet touch and 21:9 framing use simulation. Apple platforms are out of scope. Remaining field checks include an unaided first visit, player feedback on motion comfort and a remote HTTPS deployment.
+**Genesis validation after rc.5.** The [current test scope](docs/compatibility.md) supersedes older device requirements. The [P3 checks](docs/perf/p3.md) passed for remote HTTPS, offline startup on a Pixel 8 Pro and selected file restores from the first backup repository. Off-site recovery is still unverified. A repeat on rc.6 is optional. Tablet touch and 21:9 framing use simulation. Apple platforms are out of scope. Remaining field checks include an unaided first visit and player feedback on motion comfort.
+
+The [HTTP follow-up](docs/perf/p3.md#local-http-follow-up) removed the 40 ms delay on reused local connections and fixed HTTP 500 responses for oversized static paths. These server changes have only been tested locally.
 
 The [systemd upgrade](docs/perf/systemd.md) and [rc.4 desktop export to PWA](docs/perf/migration.md) passed on Linux amd64. [Display simulations](docs/perf/displays.md) passed in Chromium and Firefox. The [memory comparison](docs/perf/endurance.md) found stable JavaScript use after collection over two ten-minute sessions. The hardened server unit reduced the systemd exposure score from 8.1 to 1.2 in the same VM. A [hardware run](docs/perf/rtx.md) showed stable VRAM over 27,000 trips. Resident host RAM rose on both rendering paths and fell partially during the SwiftShader idle checks.
 

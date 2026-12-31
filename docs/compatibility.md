@@ -2,11 +2,11 @@
 
 ## Genesis after rc.5
 
-The following checks cover local builds. The historical beta 8 matrix below records earlier results. Apple platforms are outside the current Genesis test scope.
+The following checks cover local builds and the [P3 deployment](perf/p3.md). The historical beta 8 matrix below records earlier results. Apple platforms are outside the current Genesis test scope.
 
 | Check | Evidence |
 | --- | --- |
-| Physical phone | The project owner tested a Pixel 8 Pro. The build, browser and detailed observations were not recorded. A repeat on rc.6 is optional. |
+| Physical phone | Firefox on a Pixel 8 Pro running Android 17 opened the installed PWA in airplane mode. Touch navigation from Aleph to Origin passed. A repeat on rc.6 is optional. |
 | Touch layouts | After PR #27, all 19 cases passed in each of Chromium and Firefox. The phone panel fits without scrolling, and the close button remains reachable and at least 44 × 44 CSS pixels. |
 | Android 17 emulator | Garbled text also appeared on a plain HTML control page with host GPU acceleration. The same text was readable at 10–64 px with SwiftShader. This points to the emulator graphics path. |
 | Tablet | Simulated touch screens cover this requirement. No physical tablet was used. |
@@ -18,9 +18,13 @@ Run `node scripts/perf/mobile.mjs <url> [chromium|firefox]` with the setup below
 - [Memory endurance](perf/endurance.md) covered 21,500 trips across two ten-minute Chromium sessions. The JavaScript heap stabilised after collection. Process memory still needs monitoring.
 - [Display checks](perf/displays.md) passed in Chromium and Firefox. The 21:9 camera kept the same turn angle as 16:9. The 120 display checks cover framing, motion and interactions. They do not measure subjective comfort.
 - [Desktop migration](perf/migration.md) passed from the released Linux rc.4 AppImage to the current PWA. The imported save restored French, the named favourite and room `::1`.
-- [Debian service upgrade](perf/systemd.md) passed in an isolated Debian 12 amd64 VM. Both the earlier staging package and the hardened test package restarted automatically on upgrade and preserved their configuration across reboot. A remote HTTPS deployment remains untested.
+- [Debian service upgrade](perf/systemd.md) passed in an isolated Debian 12 amd64 VM. Both the earlier staging package and the hardened test package restarted automatically on upgrade and preserved their configuration across reboot. The later [Debian 13 HTTPS check](perf/p3.md) used a tunnel.
 
-## VPS check before public DNS
+## Checking a public deployment
+
+For a tunnel, keep the HTTP listeners on loopback. Run the two requests below against the public hostname **without** `--resolve`. Verify that a new browser profile can install the service worker, restart offline and enter the world. A successful HTML response alone cannot confirm this. If an intermediary changes the HTML, send `Cache-Control: no-cache, no-transform` on both `/` and `/index.html`. Preserve the hash checks in the worker.
+
+### Direct HTTPS proxy before public DNS
 
 Use an existing HTTPS reverse proxy with the server bound to loopback. The proxy must have a certificate valid for the chosen hostname and forward both the root and `/health`. From another machine, substitute the actual hostname and server IP below. The temporary address override applies to curl alone.
 
@@ -31,7 +35,7 @@ curl --resolve "$host:443:$ip" -fsS -D - "https://$host/health"
 curl --resolve "$host:443:$ip" -fsS -o /dev/null -D - "https://$host/"
 ```
 
-Check for HTTP 200 on both requests, the expected version in the health JSON, and the health headers `Cache-Control: no-store` and `Access-Control-Allow-Origin: *`. Certificate verification stays enabled. This procedure has not been run on a public VPS.
+Check for HTTP 200 on both requests, the expected version in the health JSON, and the health headers `Cache-Control: no-store` and `Access-Control-Allow-Origin: *`. Certificate verification stays enabled. The direct-IP variant was not used for the tunnel deployment.
 
 ## Historical: v0.1.0-beta.8
 

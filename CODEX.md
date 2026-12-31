@@ -1,5 +1,9 @@
 # Resuming Babelion in Codex
 
+**[P3 deployment](docs/perf/p3.md).** The internal build from `49161d4` passed public HTTPS and offline launch on Firefox Android. Preserve HTML bytes across proxies. Recheck the worker in a fresh profile after every proxy change. Two selective restores passed from the first repository. Off-site recovery remains open.
+
+**HTTP follow-up.** The server enables TCP_NODELAY on accepted connections. Keep the tests for oversized names and compressed variants when changing static serving. The deployed P3 baseline predates both fixes.
+
 **Post-rc.5 checks.** The [hardened systemd unit](docs/perf/systemd.md) passed an upgrade, forced process termination and reboot on Debian 12 amd64. Use the unpublished test package only as evidence. [SwiftShader](docs/perf/endurance.md) and [RTX 4070 Ti](docs/perf/rtx.md) measurements distinguish Chromium process RAM from VRAM.
 
 **Genesis validation at 3ca9978.** See [compatibility](docs/compatibility.md) for the current hardware scope and the 38 touch layout checks. Use `-gpu swiftshader_indirect` for Android emulator captures when host acceleration corrupts text.
