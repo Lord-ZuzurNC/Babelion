@@ -69,6 +69,8 @@ Open **Phone → Server · HTTP test**, enter a server origin such as `https://l
 
 Choose the native package or Docker. Both serve the web client at `/` and a public JSON version at `/health`, bound to localhost by default. For a VPS, put an HTTPS reverse proxy in front of port 8080, forward both paths and preserve the health response's CORS header.
 
+If a proxy or CDN injects scripts, set `Cache-Control: no-cache, no-transform` on `/` and `/index.html`. The worker checks the HTML against the packaged hash and rejects altered copies. [Check offline installation](compatibility.md#checking-a-public-deployment) after changing the proxy.
+
 ### Native
 
 [amd64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_amd64.deb) for x86-64, [arm64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_arm64.deb) for 64-bit ARM, including compatible Raspberry Pi installations.
