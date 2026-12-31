@@ -1,8 +1,43 @@
-# Compatibility: v0.1.0-beta.8
+# Compatibility
+
+## Genesis after rc.5
+
+The following checks cover local builds. The historical beta 8 matrix below records earlier results. Apple platforms are outside the current Genesis test scope.
+
+| Check | Evidence |
+| --- | --- |
+| Physical phone | The project owner tested a Pixel 8 Pro. The build, browser and detailed observations were not recorded. A repeat on rc.6 is optional. |
+| Touch layouts | After PR #27, all 19 cases passed in each of Chromium and Firefox. The phone panel fits without scrolling, and the close button remains reachable and at least 44 × 44 CSS pixels. |
+| Android 17 emulator | Garbled text also appeared on a plain HTML control page with host GPU acceleration. The same text was readable at 10–64 px with SwiftShader. This points to the emulator graphics path. |
+| Tablet | Simulated touch screens cover this requirement. No physical tablet was used. |
+
+Run `node scripts/perf/mobile.mjs <url> [chromium|firefox]` with the setup below. The nine French layouts include 1180 × 820 and both sides of the layout switch at 1024 × 700 and 1024 × 701. The other five languages run at 390 × 844 and 1180 × 820.
+
+## Additional checks on 2026-12-30
+
+- [Memory endurance](perf/endurance.md) covered 21,500 trips across two ten-minute Chromium sessions. The JavaScript heap stabilised after collection. Process memory still needs monitoring.
+- [Display checks](perf/displays.md) passed in Chromium and Firefox. The 21:9 camera kept the same turn angle as 16:9. The 120 display checks cover framing, motion and interactions. They do not measure subjective comfort.
+- [Desktop migration](perf/migration.md) passed from the released Linux rc.4 AppImage to the current PWA. The imported save restored French, the named favourite and room `::1`.
+- [Debian service upgrade](perf/systemd.md) passed in an isolated Debian 12 amd64 VM. Both the earlier staging package and the hardened test package restarted automatically on upgrade and preserved their configuration across reboot. A remote HTTPS deployment remains untested.
+
+## VPS check before public DNS
+
+Use an existing HTTPS reverse proxy with the server bound to loopback. The proxy must have a certificate valid for the chosen hostname and forward both the root and `/health`. From another machine, substitute the actual hostname and server IP below. The temporary address override applies to curl alone.
+
+```sh
+host=babelion.example.org
+ip=192.0.2.1
+curl --resolve "$host:443:$ip" -fsS -D - "https://$host/health"
+curl --resolve "$host:443:$ip" -fsS -o /dev/null -D - "https://$host/"
+```
+
+Check for HTTP 200 on both requests, the expected version in the health JSON, and the health headers `Cache-Control: no-store` and `Access-Control-Allow-Origin: *`. Certificate verification stays enabled. This procedure has not been run on a public VPS.
+
+## Historical: v0.1.0-beta.8
 
 Automated results for the production build (`client/dist`) served on `localhost`, on Linux x64. They cover three browser engines driven by Playwright. They say nothing about Safari or about physical devices.
 
-## Engines
+### Engines
 
 | Engine | Version | Setup |
 | --- | --- | --- |
@@ -10,7 +45,7 @@ Automated results for the production build (`client/dist`) served on `localhost`
 | Firefox | 159.0 | Headed under Xvfb, `webgl.force-enabled` |
 | WebKit | Playwright WebKit 27.2 | Playwright's own build. **Not Safari.** |
 
-## Results
+### Results
 
 Each journey is a first visit: French intro, comfort panel, Aleph, phone, Origin `::1`.
 
@@ -31,20 +66,20 @@ Each journey is a first visit: French intro, comfort panel, Aleph, phone, Origin
 
 Touch is emulated: a touch screen of the given viewport, with `isMobile` on Chromium and WebKit only, since Firefox refuses it. The touch journeys check that the pad and the forward tap respond. They do not measure the distance moved.
 
-## Scope
+### Scope
 
 - The PWA rows apply to the normal ZIP build. The temporary Pages demos ship without a service worker.
 - A separate Chromium test under Xvfb used a temporary profile and isolated desktop folders. The phone install button opened the native prompt. After confirmation, two shortcuts appeared. The installed app reopened standalone with the server stopped. Uninstalling removed both shortcuts.
 - Persistent storage was refused on a fresh profile in Chromium and WebKit. Firefox is undetermined: it gave no answer within 5 s. Do not assume saved data is protected from eviction in any engine.
 
-## Still open
+### Still open (beta 8, superseded by the criteria above)
 
 - Safari, on macOS and iOS.
 - Physical Android phones, iPhones and tablets.
 - Installation outside Chromium on Linux.
 - Installability on Firefox and WebKit.
 
-## Reproduce
+### Reproduce
 
 From the repository root, with Node 26, an external Playwright installation, Chromium at `/usr/bin/chromium` (or set `CHROMIUM`) and `xvfb-run` for Firefox.
 
