@@ -257,7 +257,11 @@ The first seven hexadecimal GEO digits give 28 bits, or 268,435,456 planet prefi
 
 Not assigned to a version and not implemented. Each proposal needs its own review before it enters a milestone.
 
-- **Debian 13 interactive installer.** Start in audit-only mode that reports findings and changes nothing. Then offer a preflight for packages and hardening, a Caddy hostname, and the systemd service. Disable SSH password login only after a separate session successfully authenticates with the supplied SSH key. Record each step so it can be rolled back.
+- **Setup methods.** Let the Debian package install unattended and launch a separate setup command for first use. Offer the same choices in a lightweight Docker setup page published only on the host loopback interface. Require a one-time setup credential and disable the page after setup. Both interfaces open with **Interactive** and **Manual** and end with **Install Babelion Server**.
+- **Interactive setup.** Audit Debian 13, packages and hardening before making changes. Review proposed changes with the operator, including the Caddy hostname and systemd service. Verify key login in a separate session before disabling SSH password login. Record rollback steps. Docker setup handles the container only. Keep host administration and the Docker socket outside the web interface.
+- **Manual setup.** Provide a checklist of prerequisites, hardening and configuration. Let the operator return and rerun checks. Explain which missing prerequisites prevent startup and which affect federation permissions.
+- **Federation trust.** Record the installation method separately from verification. Each peer decides whether to trust a node for a specific capability under a versioned policy. Require fresh evidence from an accepted verifier, with expiry and revocation. A node's own report cannot establish host security. Offer identical checks to both setup paths. Restrict unverified peers and explain what failed or expired.
+- **Security updates.** Distribute signed notices identifying affected versions and fixes. Let each operator choose notification only or automatic updates from configured package repositories with local maintenance and reboot windows. Rebuild and redeploy container images separately from host patches. Federation messages cannot execute commands on peers.
 - **Private federation over Tailscale.** Optional, never a required dependency. Give federation its own least-privilege identity and access rules, isolated from administration and backup access.
 
 ## Decisions before publication
