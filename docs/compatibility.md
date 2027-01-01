@@ -1,5 +1,9 @@
 # Compatibility
 
+## Local rc.6 candidate
+
+The [rc.6 validation report](perf/rc6.md) covers Chromium, Firefox and Playwright WebKit. All 38 phone and tablet cases passed again in Chromium and Firefox. Chromium also exercised the touch Run toggle with multiple pointers. The physical Pixel result below belongs to the earlier build.
+
 ## Genesis after rc.5
 
 The following checks cover local builds and the [P3 deployment](perf/p3.md). The historical beta 8 matrix below records earlier results. Apple platforms are outside the current Genesis test scope.

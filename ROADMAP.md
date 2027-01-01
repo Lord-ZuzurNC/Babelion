@@ -2,6 +2,8 @@
 
 ## Genesis progress
 
+**Candidate v0.1.0-rc.6 (local, unpublished).** [Validation and measurements](docs/perf/rc6.md) cover the touch Run toggle, fresh builds, offline upgrades, local Pages previews, Linux packages and Docker. The [candidate notes](docs/GENESIS.md) include a cumulative changelog and a Codex preview. Human playtests remain with the project owner. Before stable, record an unaided first visit and feedback on movement, turns and stationary views. Do not treat scripted tests as comfort ratings.
+
 **Genesis validation after rc.5.** The [current test scope](docs/compatibility.md) supersedes older device requirements. The [P3 checks](docs/perf/p3.md) passed for remote HTTPS, offline startup on a Pixel 8 Pro and selected file restores from both the NAS and Hetzner. The first scheduled 03:00 Paris off-site sync passed. The [isolated Debian 13 rebuild](docs/perf/p3.md#isolated-debian-13-rebuild) passed from the full Hetzner snapshot. Public cutover and recovery without the NAS remain untested. A repeat on rc.6 is optional. Tablet touch and 21:9 framing use simulation. Apple platforms are out of scope. Remaining field checks include an unaided first visit and player feedback on motion comfort.
 
 The [HTTP follow-up](docs/perf/p3.md#local-http-follow-up) removed the 40 ms delay on reused local connections and fixed HTTP 500 responses for oversized static paths. The P3 measurements from `49161d4` predate these changes. They were deployed later from `151c273`, and the deployed server binary and web files were verified on 2027-01-01.
@@ -61,6 +63,9 @@ Compared with rc.3 on an i7-13700KF at 960 × 540, production HTML, CSS and JS e
 | Candidate | v0.1.0-rc.1 | Prerelease | PWA ZIP as the official client, desktop alternatives, Linux server packages and Compose. [Release notes](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1) · [Measurements](docs/perf/rc1.md). Real hardware, Safari and human playtests still open. [Contracts](#candidate--v010-rc1) |
 | Candidate | v0.1.0-rc.2 | Prerelease | rc.1 plus four PC fixes: camera drag with the phone open, held-book return, atrium plan occlusion and the guide's way home. 88 tests, 95.59% mutation score. [Prerelease and release notes](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2). Real hardware, Safari and human playtests still open. |
 | Candidate | v0.1.0-rc.3 | Prerelease | rc.2 plus floating hexagonal atrium plans with fixed vector labels and an Aleph floor with less flicker and no mipmaps. 91 tests, 95.82% mutation score. [Prerelease](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.3) · [Release notes](docs/GENESIS.md). Real hardware, Safari and human playtests still open. |
+| Candidate | v0.1.0-rc.4 | Prerelease | Atrium plans and approach interactions. Final desktop packages for save export. |
+| Candidate | v0.1.0-rc.5 | Prerelease | PWA-only client, default 360p desktop and Auto touch. |
+| Candidate | v0.1.0-rc.6 | In preparation | Touch Run toggle, tablet layout, hardened service and HTTP fixes. |
 | Genesis | v0.1.0 | Planned | Stable PWA, static archive, Linux server packages and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
@@ -92,19 +97,19 @@ A beta 3 tester reported smooth gameplay but discomfort during movement, fast tu
 
 ### Client transition · beta 6 to stable
 
-Accepted decision: the progressive web app (PWA) is the single official target client. The transition runs from beta 6 to stable Genesis. Until the PWA passes rc.1 validation:
+The PWA became the sole official client in rc.5. Earlier validation plans below are historical. The current Genesis progress section defines the device scope.
 
 - v0.1.0-beta.5 stays published and every existing release, download link and tag keeps working.
-- The Tauri desktop sources and builds stay in the repository. No Tauri package is withdrawn.
+- Desktop sources and packaging were retired. Published downloads remain available for migration through rc.4.
 - The Linux server packages and Docker images are kept. The game server stays independent of the client: the PWA plays solo with no server, and a server can serve the client without being required by it.
 
 Each step below lists contracts that a check can pass or fail. An unchecked contract is not a feature.
 
 ### GitHub Pages previews
 
-- The root `https://lord-zuzurnc.github.io/Babelion/` serves the rc.4 preview (Candidate). `/beta/` serves the rc.5 preview. The rc.1 to rc.3 previews and betas 6 to 9 are no longer served.
+- The root `https://lord-zuzurnc.github.io/Babelion/` serves the rc.4 preview (Candidate). `/beta/` serves the rc.5 preview. After rc.6 publication, the prepared Pages build moves rc.5 to the root and rc.6 to `/beta/`.
 - Both are ephemeral: reloading or closing the tab erases game data, and neither can be installed. Save export, import and persistent storage are therefore disabled on both.
-- Neither preview is a release. No tag, package or download exists for betas 6 to 9. The rc.1 to rc.4 downloads come from their GitHub prereleases.
+- Neither preview is a release. No tag, package or download exists for betas 6 to 9. The rc.1 to rc.5 downloads come from their GitHub prereleases.
 
 ### Universality · v0.1.0-beta.6
 
@@ -164,16 +169,16 @@ Archived, formerly the frozen preview at the Pages root. Not released. An interm
 - Measure before and after every optimization, on the same journeys and the same machine. Keep measured, simulated and projected costs separate.
 - Keep an optimization only if every contract from beta 6 to beta 8 still passes.
 - Record the machine, browser and renderer with each figure. A software-rendered run is not a hardware result.
-- Still open: real hardware (physical GPUs, phones and tablets) and Safari.
+- See the current compatibility matrix for later hardware runs and scope changes.
 
 ### Candidate · v0.1.0-rc.1
 
-Linux validation on the candidate passed 80 client tests and five traffic tests. Chromium 155, Firefox 159 and Playwright WebKit 27.2 each passed five input journeys and the offline restart, update and cache checks. Chromium also launched offline after explicitly selecting standalone mode in a temporary profile. Save round trips between web origins passed. Repeat the desktop export with the packaged candidate before stable.
+Linux validation on the candidate passed 80 client tests and five traffic tests. Chromium 155, Firefox 159 and Playwright WebKit 27.2 each passed five input journeys and the offline restart, update and cache checks. Chromium also launched offline after explicitly selecting standalone mode in a temporary profile. Save round trips between web origins passed. The packaged rc.4 desktop export and PWA import passed on Linux.
 
 - Run the full performance pass described above against the PWA and compare it with beta 5. The beta 9 measurements do not stand in for it.
 - Repeat every contract from beta 6 to beta 9 on the candidate build.
-- Publish stable v0.1.0 only after these pass. The retirement of Tauri packages is decided after that validation, not before.
-- Record the candidate measurements in [docs/perf/rc1.md](docs/perf/rc1.md) with machine, browser and renderer. Real hardware, Safari and human playtests stay open until run.
+- Publish stable v0.1.0 only after these pass. Desktop packaging was subsequently retired in rc.5.
+- Record the candidate measurements in [docs/perf/rc1.md](docs/perf/rc1.md) with machine, browser and renderer. The current hardware scope and pending human playtests are listed above.
 - [Release notes](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1). The prerelease shipped the PWA ZIP, Tauri desktop installers as alternatives, Linux server DEBs for amd64 and arm64, Compose, Docker archives and `SHA256SUMS`. Beta 5 stays published.
 - [rc.2](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) carries the four PR #17 fixes listed in [Genesis progress](#genesis-progress) with the same assets. [rc.3](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.3) adds the atrium plan and Aleph floor changes listed there, also with the same assets. Every point above still applies to both.
 

@@ -9,7 +9,9 @@ Explore une immense bibliothèque en 3D et en pixel art. Promène-toi entre les 
 
 ## Jouer à Genesis · v0.1.0-rc.5
 
-Version candidate de Genesis v0.1.0, pas une version stable. Voir les [notes de version et limites connues](docs/GENESIS.md) (en anglais).
+Version candidate de Genesis v0.1.0, pas une version stable. Les liens ci-dessous pointent vers la rc.5, la dernière préversion publiée. Voir les [notes de version et limites connues](docs/GENESIS.md) (en anglais).
+
+**Prochaine étape : rc.6 (candidate non publiée).** Aucun téléchargement pour l’instant. Elle ajoute un bouton **Courir** à bascule sur écran tactile et corrige l’affichage sur tablette, avec des correctifs serveur. Voir les [notes de la candidate rc.6](docs/GENESIS.md#rc6-candidate-changes-since-rc5) (en anglais).
 
 **Première visite ?** À la fontaine d’Aleph, choisis **Parler au guide** puis **Guide-moi**. Suis ses messages sur ton téléphone. Tu peux interrompre, reprendre ou quitter la visite à tout moment.
 
@@ -37,7 +39,7 @@ Sur un Raspberry Pi sous Linux 64 bits, choisis le serveur ARM64. Par défaut, l
 
 </details>
 
-[Préversion précédente (bêta 5)](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) · [Guide de jeu](#explorer) · [Contribuer](#contribuer) · [Architecture](#architecture) · [Mesures](#mesures) · [Feuille de route en anglais](ROADMAP.md)
+[Guide d’installation en anglais](docs/GENESIS.md) · [Préversions précédentes](docs/GENESIS.md#earlier-prereleases) · [Guide de jeu](#explorer) · [Contribuer](#contribuer) · [Architecture](#architecture) · [Mesures](#mesures) · [Feuille de route en anglais](ROADMAP.md)
 
 ## Explorer
 
@@ -65,12 +67,12 @@ Pour changer de langue, ouvre **Téléphone → Langue**. Le jeu mémorise ton c
 
 | Action | Commande |
 |---|---|
-| Marcher ou courir | ZQSD ou WASD, avec Maj pour courir. Sur écran tactile, maintiens une flèche et **Courir**. |
+| Marcher ou courir | ZQSD ou WASD, avec Maj pour courir. Sur écran tactile, maintiens une flèche et **Courir** (candidate rc.6 : touche **Courir** pour activer ou couper la course). |
 | Regarder autour de toi | Fais glisser la souris ou le doigt, ou tourne avec les flèches gauche et droite. |
 | Voyager | Clique sur une porte, place-toi face à elle et appuie sur Entrée, ou ouvre le **Téléphone** avec Tab. |
 | Revenir | Clic droit ou **Retour**. |
 
-Dans **Téléphone → Touches**, tu peux modifier les quatre touches de déplacement et celle de course. Chaque touche ne peut servir qu’à une action. Les flèches restent disponibles. Les réglages sont conservés sur cet appareil si le stockage local est disponible. **Réinitialiser les touches** rétablit les commandes d’origine. Sur écran tactile, maintiens une direction avec un doigt et fais glisser l’autre pour regarder autour de toi.
+Dans **Téléphone → Touches**, tu peux modifier les quatre touches de déplacement et celle de course. Chaque touche ne peut servir qu’à une action. Les flèches restent disponibles. Les réglages sont conservés sur cet appareil si le stockage local est disponible. **Réinitialiser les touches** rétablit les commandes d’origine. Sur écran tactile, maintiens une direction avec un doigt et fais glisser l’autre pour regarder autour de toi. À partir de la candidate rc.6, **Courir** fonctionne comme un interrupteur : touche-le une fois pour courir, une seconde fois pour marcher. Il change seulement la vitesse et se coupe quand le téléphone s’ouvre ou que la fenêtre perd le focus. Au clavier, la touche de course se maintient toujours.
 
 Choisis **Lampe** pour éclairer les étagères de la main gauche. Clique sur le dos d’un livre pour le prendre de la main droite. Si le téléphone est sorti, clique sur un livre visible ou appuie sur **Livre** pour saisir celui au centre de l’écran. Il faut une main libre. **Reposer** remet le livre à sa place. Quand tu ranges le téléphone, le livre passe dans ta main droite. Un voyage le renvoie sur son étagère.
 
@@ -159,7 +161,7 @@ Pour `P` joueurs en mouvement à 10 mises à jour par seconde et au plus `K` des
 
 ### Compiler et tester l’application Web
 
-L’application Web progressive (PWA) est le client officiel. Voir la [transition et ses contrats](ROADMAP.md#client-transition--beta-6-to-stable). Les téléchargements précédents restent publiés et la version de bureau ci-dessous reste disponible jusqu’à la validation de la version stable.
+L’application Web progressive (PWA) est le client officiel. Voir la [transition et ses contrats](ROADMAP.md#client-transition--beta-6-to-stable). Les téléchargements précédents restent publiés. Les versions de bureau ont été abandonnées après la rc.4, et les versions de bureau rc.4 archivées restent disponibles pour exporter une sauvegarde.
 
 - **Compiler.** Dans `client/`, lance `npm ci` puis `npm run build`. Le client complet est écrit dans `client/dist`.
 - **Servir.** Héberge `client/dist` sur n’importe quel serveur statique. Le service worker exige HTTPS ou `localhost`. En HTTP simple ailleurs, le jeu se charge mais ne peut être ni installé ni mis en cache.
@@ -172,7 +174,7 @@ L’application Web progressive (PWA) est le client officiel. Voir la [transitio
 - **Venir de l’application de bureau.** Utilise la version de bureau rc.4 : exporte la sauvegarde, qui arrive dans ton dossier Téléchargements, puis importe-la dans l’application Web. L’application de bureau de la bêta 5 n’a pas d’export. Tant que tu n’as pas importé, ne désinstalle pas l’application de bureau et ne supprime pas son profil.
 - **Tester.** Lance `node scripts/perf/pwa.mjs` sur la version compilée pour vérifier l’enregistrement, le rechargement hors ligne et le chemin de mise à jour.
 
-Les bêtas 6 à 9 n’ont jamais été publiées. La bêta 6 (Universality) et la bêta 7 (Portability) sont archivées, avec les résultats locaux de la bêta 7 dans la [feuille de route](ROADMAP.md#portability--v010-beta7). La bêta 8 (Compatibility) est archivée, avec ses résultats automatisés sur trois moteurs de navigateur dans [docs/compatibility.md](docs/compatibility.md). La bêta 9 (Performance) est archivée et n’est plus servie, avec ses mesures dans [docs/perf/beta9.md](docs/perf/beta9.md). La candidate rc.1 est mesurée dans [docs/perf/rc1.md](docs/perf/rc1.md) et n’est plus servie. La première démo ci-dessus est la rc.2 : la rc.1 plus quatre corrections sur PC (tourner la caméra téléphone ouvert, reposer le livre tenu, plans de l’atrium qui masquent les panneaux, retour par l’entrée Aleph du téléphone dans la visite guidée), avec 88 tests client et un score de mutation de 95,59 %. La seconde démo est la rc.3 : plans de l’atrium en dalles hexagonales de basalte flottantes, avec des étiquettes vectorielles fixes et un seul repère Atrium ambré (16 salles par étage, 15 à l’étage d’origine), et un sol d’Aleph en filtrage au plus proche fixe, sans mipmaps, avec une gravure plus large et moins contrastée pour réduire le scintillement, avec 91 tests client et un score de mutation de 95,82 %. Les mesures de la rc.1 restent la dernière passe de performance complète. Le matériel réel, Safari et les tests avec de vrais joueurs restent à faire. Résultats locaux de la bêta 6 sur une seule machine, non garantis : 65 tests client, six langues en cinq tailles. Dans Chromium (SwiftShader, profil persistant, `localhost`), serveur Rust arrêté, un nouveau processus du navigateur a ouvert Aleph hors ligne et rejoint `::1`, le contrôle d’installabilité CDP n’a renvoyé aucune erreur et `/health` n’est pas mis en cache. L’installation réelle dans un système et les autres navigateurs restent à contrôler. `gzip -9cn` par fichier sur `dist`, hors HTTP : 179 889 o avant, 183 882 o après. Sur 100 voyages en 960 × 540, avant → après : médiane 46,7 → 46,7 ms, p95 52,7 → 52,9 ms, p99 170,9 → 158,8 ms, total 4 992 → 5 030 ms, delta du tas JS +273 032 contre +274 244 o, image p50 16,7 ms.
+Les bêtas 6 à 9 n’ont jamais été publiées. La bêta 6 (Universality) et la bêta 7 (Portability) sont archivées, avec les résultats locaux de la bêta 7 dans la [feuille de route](ROADMAP.md#portability--v010-beta7). La bêta 8 (Compatibility) est archivée, avec ses résultats automatisés sur trois moteurs de navigateur dans [docs/compatibility.md](docs/compatibility.md). La bêta 9 (Performance) est archivée et n’est plus servie, avec ses mesures dans [docs/perf/beta9.md](docs/perf/beta9.md). La candidate rc.1 est mesurée dans [docs/perf/rc1.md](docs/perf/rc1.md) et n’est plus servie. Les démos ci-dessus servent la rc.4 et la rc.5. Les changements de chaque candidate figurent dans le [journal des changements de Genesis](docs/GENESIS.md#genesis-changelog) (en anglais). Les nouvelles mesures figurent dans le [bilan local de la rc.6](docs/perf/rc6.md). Après la rc.5, un Pixel 8 Pro avec Firefox, une RTX 4070 Ti et un déploiement HTTPS distant ont été vérifiés ([P3](docs/perf/p3.md), [compatibilité](docs/compatibility.md)). Les plateformes Apple sont hors du périmètre de test de Genesis. Les tests avec de vrais joueurs restent à faire. Résultats locaux de la bêta 6 sur une seule machine, non garantis : 65 tests client, six langues en cinq tailles. Dans Chromium (SwiftShader, profil persistant, `localhost`), serveur Rust arrêté, un nouveau processus du navigateur a ouvert Aleph hors ligne et rejoint `::1`, le contrôle d’installabilité CDP n’a renvoyé aucune erreur et `/health` n’est pas mis en cache. L’installation réelle dans un système et les autres navigateurs restent à contrôler. `gzip -9cn` par fichier sur `dist`, hors HTTP : 179 889 o avant, 183 882 o après. Sur 100 voyages en 960 × 540, avant → après : médiane 46,7 → 46,7 ms, p95 52,7 → 52,9 ms, p99 170,9 → 158,8 ms, total 4 992 → 5 030 ms, delta du tas JS +273 032 contre +274 244 o, image p50 16,7 ms.
 
 ### Construire les paquets
 

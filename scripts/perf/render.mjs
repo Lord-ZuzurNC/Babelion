@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
 const [root = 'client', mode = 'batch', height = '180'] = process.argv.slice(2)
-assert(['batch', 'individual'].includes(mode) && ['90', '180'].includes(height))
+assert(['batch', 'individual'].includes(mode) && ['90', '180', '360'].includes(height))
 const bundle = await build({
   configFile: false, logLevel: 'error',
   resolve: { alias: { three: resolve('client/node_modules/three/build/three.module.js'), game: resolve(root, 'src') } },

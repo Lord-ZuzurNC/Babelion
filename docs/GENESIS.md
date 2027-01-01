@@ -1,54 +1,25 @@
-# Genesis · 0.1.0-rc.5
+# Genesis · 0.1.0-rc.6 candidate
 
-Fifth release candidate for Genesis v0.1.0, not a stable release. The progressive web app (PWA) is the official client and plays offline. The server is optional. Multiplayer and readable pages are still in development.
+This release candidate is for testing. The [validation report](perf/rc6.md) records the automated checks. The unaided first visit and player comfort checks are still pending.
 
-## Changes since rc.4
+The progressive web app (PWA) is the official client and plays offline. The server is optional. Multiplayer and readable pages are not part of Genesis.
 
-- **Resolution.** On first use, Comfort starts at 360p on desktop and Auto on touch devices. A saved choice, including Auto, always wins. Comfort offers Auto and seven manual heights from 90p to 540p.
-- **Desktop builds retired.** The PWA is the only client. Existing desktop exports remain importable, and the archived rc.4 desktop builds below can still export a save.
-- **Server.** The Linux server serves precompressed Brotli and gzip copies of the web client when present.
+## rc.6 candidate: changes since rc.5
 
-## Changes from rc.3 to rc.4
-
-- **Approach and interact.** Select a distant target to walk into reach. Select it again to interact.
-- **Guide.** The seated voxel Guide writes, looks up when you approach and offers the book during dialogue. Reduced motion switches poses immediately.
-- **Offline updates.** The app retries cleanup of stale shell caches after interrupted activation in WebKit. It preserves pending updates and unrelated caches.
-
-## Changes from rc.2 to rc.3
-
-91 client tests pass and the Stryker mutation score is 95.82%.
-
-- **Atrium maps.** The two plans at the atrium center are now floating hexagonal basalt slabs drawn as vector art with fixed labels. Each shows the planet and floor address, large room digits and a single amber Atrium marker. Regular floors show 16 rooms. The origin floor shows 15, because `::` is Aleph.
-- **Aleph floor.** The floor keeps fixed nearest filtering without mipmaps, so it no longer switches between levels of detail. Wider joints, rings and marks with lower contrast reduce flicker.
-
-The [rc.1 performance report](https://github.com/Lord-ZuzurNC/Babelion/blob/v0.1.0-rc.1/docs/perf/rc1.md) remains the latest full measurement.
-
-## Changes from rc.1 to rc.2
-
-Four PC fixes, with 88 client tests and a 95.59% mutation score.
-
-- **Turn with the phone open.** Dragging the mouse outside the open phone turns the camera with your Comfort settings, without walking. A five-pixel threshold keeps clicks as clicks, and a second pointer, lost capture or a window switch cannot steer the turn. Touch behind the phone is unchanged.
-- **Held books.** Clicking the held book puts it back, instead of taking the shelf book behind it.
-- **Atrium maps.** The plans used a higher resolution, and room signs behind a plan were hidden.
-- **Way home in the tour.** The guide sends you back to the fountain through the phone's Aleph (`::`) entry, choosing Home first if Favorites is open. It no longer mentions Back.
-
-## Changes from beta 5 to rc.1
-
-Betas 6 to 9 were internal steps and were never published. Their work shipped for the first time in rc.1 and carries over to later candidates.
-
-- **Installable web app.** Install Babelion from a browser on HTTPS or `localhost`. The app shell works offline after one successful load. An update takes over once every Babelion tab is closed. The client also ships as a static ZIP.
-- **Save export and import.** Comfort → Save exports and imports one versioned JSON file of at most 4 MiB: language, settings, favorites, 64 recent places and the last location. Import replaces existing data only after confirmation. Persistent storage is requested on demand and the browser may refuse it.
-- **Touch.** The phone overlay is compact on touch screens, a drag looks the way the finger moves, and Comfort offers independent X and Y inversion. Landscape controls stay on screen.
-- **Browsers.** Mouse, keyboard and simulated touch journeys pass on Chromium, Firefox and Playwright WebKit ([results](https://github.com/Lord-ZuzurNC/Babelion/blob/v0.1.0-rc.1/docs/compatibility.md)).
-- **Performance.** Aleph no longer rewrites sign visibility every frame. Measurements for rc.1 were recorded in the [rc.1 performance report](https://github.com/Lord-ZuzurNC/Babelion/blob/v0.1.0-rc.1/docs/perf/rc1.md).
-- **Atrium maps.** The two plans at the atrium center drew their detail in screen space over the low-resolution world, so they stayed readable from the front, reversed and at an angle, and remained clickable.
+- **Touch Run toggles.** On touch screens, tap **Run** once to run and again to walk. The button shows its pressed state. One thumb can then hold a direction while another finger looks around. Run only changes speed and never starts walking. It turns off when the phone or another dialog opens, or when the window loses focus. The keyboard run key is still held, as before.
+- **Landscape tablets.** On a landscape touch screen taller than 700 CSS pixels, the phone uses the compact one-row navigation, so it fits an 820-pixel-high tablet without scrolling. Shorter landscape screens use the phone landscape layout. See the [touch layout checks](compatibility.md#genesis-after-rc5). No physical tablet was used.
+- **Hardened systemd service.** The Debian package's unit adds capability, address-family, device, kernel, namespace and system-call restrictions while keeping `DynamicUser`. In the same Debian 12 VM, `systemd-analyze security` went from 8.1 to 1.2 ([upgrade check](perf/systemd.md)). The web root must stay readable by all users and outside `/home`.
+- **HTTP keep-alive.** The server sends small responses immediately. Reused local HTTP/1.1 connections no longer wait about 40 ms per response ([follow-up](perf/p3.md#local-http-follow-up)).
+- **Long paths.** A request whose file name is too long for the filesystem returns 404 instead of 500, and a file stays available when only its compressed sidecar name would be too long.
+- **Dependencies.** three 0.188, Vite 8.4.6 and Tokio 1.55. Stryker's minimatch dependency is pinned to 11.0.31, fixing Dependabot alert #7. Stryker runs during development only.
+- **Evidence.** [P3 validation](perf/p3.md) records remote HTTPS, offline installation on a Pixel 8 Pro with Firefox, local HTTP load, backup restores and an isolated Debian 13 rebuild. Those load figures come from the rc.5-based build at `49161d4`, before the HTTP fixes. The fixes were deployed later from `151c273`.
 
 ## Web app (official client)
 
-Download [babelion-web-0.1.0-rc.5.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-web-0.1.0-rc.5.zip) and check it against `SHA256SUMS`. Extract it and serve the folder over HTTP on `localhost`, or over HTTPS elsewhere. Any static server works. Opening `index.html` through `file://` does not work.
+Use `babelion-web-0.1.0-rc.6.zip` from the candidate assets and verify it against `SHA256SUMS`. Extract it and serve the folder over HTTP on `localhost`, or over HTTPS elsewhere. Any static server works. Opening `index.html` through `file://` does not work.
 
 ```sh
-unzip babelion-web-0.1.0-rc.5.zip -d babelion-web
+unzip babelion-web-0.1.0-rc.6.zip -d babelion-web
 python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web
 ```
 
@@ -73,20 +44,20 @@ If a proxy or CDN injects scripts, set `Cache-Control: no-cache, no-transform` o
 
 ### Native
 
-[amd64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_amd64.deb) for x86-64, [arm64](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_arm64.deb) for 64-bit ARM, including compatible Raspberry Pi installations.
+Use the matching `.deb` from the candidate assets for amd64 or arm64.
 
 ```sh
-sudo apt install "./babelion-server_0.1.0-rc.5_$(dpkg --print-architecture).deb"
+sudo apt install "./babelion-server_0.1.0-rc.6_$(dpkg --print-architecture).deb"
 systemctl status babelion-server
 curl -fsS http://127.0.0.1:8080/health
 journalctl -u babelion-server -n 20
 ```
 
-Set `BABELION_BIND` or `BABELION_ROOT` in `/etc/default/babelion-server` and run `sudo systemctl restart babelion-server`. The root must contain index.html and only public files. Avoid symlinks. CLI arguments such as `--bind 127.0.0.1:8081` override environment settings.
+Set `BABELION_BIND` or `BABELION_ROOT` in `/etc/default/babelion-server` and run `sudo systemctl restart babelion-server`. The root must contain index.html and only public files, be readable by all users and sit outside `/home`. Avoid symlinks. Bind addresses take `IP:PORT`, not a hostname. CLI arguments such as `--bind 127.0.0.1:8081` override environment settings.
 
 ### Docker
 
-Download [docker-compose.yml](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/docker-compose.yml) to an empty directory on Linux AMD64 or ARM64. Set `BABELION_LISTEN` to change the host address and port.
+Download `docker-compose.yml` from the candidate assets to an empty directory on Linux AMD64 or ARM64. Set `BABELION_LISTEN` to change the host address and port.
 
 ```sh
 docker compose up -d
@@ -94,25 +65,86 @@ curl -fsS http://127.0.0.1:8080/health
 docker compose down
 ```
 
-The image is `ghcr.io/lord-zuzurnc/babelion-server:0.1.0-rc.5`. `latest` is untouched. Without registry access, load `babelion-server-0.1.0-rc.5-linux-amd64.tar.gz` (or `arm64`) from the release with `docker load -i` and run `docker compose up -d --pull never`.
+The image is `ghcr.io/lord-zuzurnc/babelion-server:0.1.0-rc.6`. `latest` is untouched. Without registry access, load `babelion-server-0.1.0-rc.6-linux-amd64.tar.gz` (or `arm64`) from the release with `docker load -i` and run `docker compose up -d --pull never`.
 
 ## Browser previews
 
-`https://lord-zuzurnc.github.io/Babelion/` serves the rc.4 preview and `/beta/` the rc.5 preview. Both are ephemeral: reloading or closing the tab erases game data, they cannot be installed, and save export, import and persistent storage are disabled. Neither replaces the downloads above.
+The rc.6 Pages configuration targets rc.5 at the root and rc.6 under `/beta/`. Both previews discard data on reload. Installation, save transfer and persistent storage are disabled there.
 
 ## Known limitations
 
-- **Hardware.** Linux tests included SwiftShader and an RTX 4070 Ti. Edge ran in a Windows 11 VM. Phone and tablet profiles were emulated.
-- **Safari.** Safari on macOS and iOS is untested. WebKit coverage comes from Playwright WebKit only. Installation is verified only on Chromium for Linux.
-- **Human testing.** No first-time player playtest and no hands-on test on physical devices have been run.
+- **Human testing.** Unaided first-time play and feedback on motion comfort remain pending for this candidate.
+- **Devices.** One physical phone was tested: Firefox on a Pixel 8 Pro running Android 17, on the rc.5-based build. Other phones, tablets and 21:9 framing use simulation. Hardware GPU runs used an RTX 4070 Ti on Linux. Edge ran in a Windows 11 VM.
+- **Apple platforms.** Safari, macOS and iOS are outside the Genesis test scope. WebKit coverage comes from Playwright WebKit only.
+- **Installation.** Installation is verified on Chromium for Linux and, through the home screen, on Firefox for Android.
 - **Storage.** A fresh profile refused persistent storage in Chromium and WebKit. Firefox gave no answer within 5 s.
 - **Desktop migration.** Tested on Linux only.
+- **Operations.** Public cutover and recovery without the NAS remain untested. HTTP load figures are local and cannot predict VPS or multiplayer capacity.
 - **Scope.** Solo play, no readable pages, simulated fountain counts, unsigned packages.
+
+## Genesis changelog
+
+Cumulative feature history of Genesis v0.1.0, newest first. Betas 6 to 9 were internal and never published. Their work shipped first in rc.1.
+
+### rc.6 (candidate)
+
+Touch Run toggle, landscape tablet phone layout, hardened systemd unit, HTTP keep-alive and long-path fixes, dependency updates and P3 evidence. Details above.
+
+### rc.5
+
+- **Resolution.** On first use, Comfort starts at 360p on desktop and Auto on touch devices. A saved choice, including Auto, always wins. Comfort offers Auto and seven manual heights from 90p to 540p.
+- **Desktop builds retired.** The PWA is the only client. Existing desktop exports remain importable, and the archived rc.4 desktop builds can still export a save.
+- **Server.** The Linux server serves precompressed Brotli and gzip copies of the web client when present.
+
+### rc.4
+
+- **Approach and interact.** Select a distant target to walk into reach. Select it again to interact.
+- **Guide.** The seated voxel Guide writes, looks up when you approach and offers the book during dialogue. Reduced motion switches poses immediately.
+- **Offline updates.** The app retries cleanup of stale shell caches after interrupted activation in WebKit. It preserves pending updates and unrelated caches.
+
+### rc.3
+
+- **Atrium maps.** The two plans at the atrium center became floating hexagonal basalt slabs drawn as vector art with fixed labels: planet and floor address, large room digits and one amber Atrium marker. Regular floors show 16 rooms. The origin floor shows 15, because `::` is Aleph.
+- **Aleph floor.** Fixed nearest filtering without mipmaps, with wider, lower-contrast joints, rings and marks to reduce flicker.
+
+### rc.2
+
+- **Turn with the phone open.** Dragging the mouse outside the open phone turns the camera without walking. A five-pixel threshold keeps clicks as clicks. A second pointer, lost capture or a window switch cannot steer the turn.
+- **Held books.** Clicking the held book puts it back instead of taking the shelf book behind it.
+- **Atrium maps.** Higher-resolution plans. Room signs behind a plan are hidden.
+- **Way home in the tour.** The guide sends you back through the phone's Aleph (`::`) entry.
+
+### rc.1 (with betas 6 to 9)
+
+- **Installable web app.** The PWA became the official client: install from HTTPS or `localhost`, offline app shell after one load, updates after every Babelion tab closes, and a static ZIP.
+- **Save export and import.** One versioned JSON file of at most 4 MiB with language, settings, favorites, 64 recent places and the last location. Import replaces data only after confirmation. Persistent storage on request.
+- **Touch.** Compact phone overlay, drag that looks the way the finger moves and independent X and Y inversion.
+- **Browsers.** Mouse, keyboard and simulated touch journeys on Chromium, Firefox and Playwright WebKit ([results](https://github.com/Lord-ZuzurNC/Babelion/blob/v0.1.0-rc.1/docs/compatibility.md)).
+- **Performance.** Aleph stopped rewriting sign visibility every frame ([rc.1 report](https://github.com/Lord-ZuzurNC/Babelion/blob/v0.1.0-rc.1/docs/perf/rc1.md)).
+- **Atrium maps.** Plan detail drawn in screen space so it stays readable over the low-resolution world.
+
+### beta 1 to beta 5
+
+- **beta 5 · Orientation.** Four corridors to four equal junctions, paired rooms, phone and tablet plans, atrium plans, the confirmed Ø exit and Aleph floor levels of detail with integer scaling. Fixes for held movement through doorways and moss blocking books.
+- **beta 4 · Comfort.** Automatic ultrawide framing, gentle or disabled ambient motion, reticle choices, separate horizontal and vertical sensitivity, an optional rotation limit and adaptive 180p, 135p or 90p resolution.
+- **beta 3 · First visit.** Optional fountain guide with offline phone tasks, route hints, GEO and favorites.
+- **beta 2 · Identity and languages.** Arch and lettering identity, six languages, keyboard navigation and a WebKit scene refresh fix.
+- **beta 1.** First Genesis prerelease, with desktop builds, a Linux server and Docker.
+
+### Prototype steps v0.0.1b to v0.0.13b
+
+Foundation, GEO coordinates, reciprocal room architecture, movement with remapping and touch, Aleph and planetary atmosphere, atrium, the Cistercian fountain, the phone with lamp and held books, circulation through wings and corridors, stairs and lift, GEO travel effects, copy, share, favorites and history, and the [v0.0.13b performance baseline](perf/README.md). See the [roadmap](../ROADMAP.md#genesis-progress) for each step.
+
+## Preview: Codex v0.2.0
+
+Codex is the next milestone and is not in development for Genesis. It plans a Rust/WASM text engine with a reader that opens pages as spreads, a guided first page, FULL book-and-page addresses, import, export and inverse search. See the [text format proposal](CORE.md) and the [roadmap](../ROADMAP.md#codex-reader--v020).
 
 ## Earlier prereleases
 
-[v0.1.0-rc.2](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) (Candidate) added the four PC fixes listed above. It stays published with its web, desktop, server and Docker downloads.
+[v0.1.0-rc.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.5) (Candidate) introduced the PWA-only distribution.
 
-[v0.1.0-rc.1](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1) (Candidate) was the first Genesis candidate and the first prerelease with the PWA as the official client. It stays published with its web, desktop, server and Docker downloads.
+[v0.1.0-rc.4](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.4) (Candidate) was the last release with desktop builds. It stays published for save export.
 
-[v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) (Orientation) stays published with its desktop, server and Docker downloads. It added four corridors to four junctions with paired rooms, the phone map and atrium plans, the confirmed Ø exit, Aleph floor levels of detail with integer scaling, and fixes for held movement through doorways and moss blocking books.
+[v0.1.0-rc.3](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.3), [v0.1.0-rc.2](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.2) and [v0.1.0-rc.1](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.1) (Candidate) stay published with their web, desktop, server and Docker downloads. rc.1 was the first prerelease with the PWA as the official client.
+
+[v0.1.0-beta.5](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-beta.5) (Orientation) stays published with its desktop, server and Docker downloads.

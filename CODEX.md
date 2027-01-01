@@ -1,5 +1,7 @@
 # Resuming Babelion in Codex
 
+**Local candidate v0.1.0-rc.6.** Read the [validation report](docs/perf/rc6.md) before publication. Touch Run toggles independently of the held keyboard binding. The stable pipeline uses Debian revision `0.1.0-stable.1` for app version `0.1.0`. Keep release tags, public Pages and the VPS unchanged pending approval. On publication, refresh public README download links and check both Pages paths. Human checks remain open for stable.
+
 **[P3 deployment](docs/perf/p3.md).** The internal build from `49161d4` passed public HTTPS and offline launch on Firefox Android. Preserve HTML bytes across proxies. Recheck the worker in a fresh profile after every proxy change. Selective restores passed from both the NAS and Hetzner. The first scheduled 03:00 Paris off-site sync passed. The [isolated Debian 13 rebuild](docs/perf/p3.md#isolated-debian-13-rebuild) passed from the full Hetzner snapshot. Public cutover and recovery without the NAS remain untested.
 
 **HTTP follow-up.** The server enables TCP_NODELAY on accepted connections. Keep the tests for oversized names and compressed variants when changing static serving. The P3 baseline from `49161d4` predates both fixes. `151c273` was deployed later, and its server binary and web files were verified on 2027-01-01.
