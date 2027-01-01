@@ -1,6 +1,6 @@
 # Resuming Babelion in Codex
 
-**Local candidate v0.1.0-rc.6.** Read the [validation report](docs/perf/rc6.md) before publication. Touch Run toggles independently of the held keyboard binding. The stable pipeline uses Debian revision `0.1.0-stable.1` for app version `0.1.0`. Keep release tags, public Pages and the VPS unchanged pending approval. On publication, refresh public README download links and check both Pages paths. Human checks remain open for stable.
+**Candidate v0.1.0-rc.6.** Read the [validation report](docs/perf/rc6.md) before publication. Touch Run toggles independently of the held keyboard binding. The stable pipeline uses Debian revision `0.1.0-stable.1` for app version `0.1.0`. The owner authorized rc.6 publication and VPS deployment. Verify both Pages paths and the public PWA after deployment. Human checks remain open for stable.
 
 **[P3 deployment](docs/perf/p3.md).** The internal build from `49161d4` passed public HTTPS and offline launch on Firefox Android. Preserve HTML bytes across proxies. Recheck the worker in a fresh profile after every proxy change. Selective restores passed from both the NAS and Hetzner. The first scheduled 03:00 Paris off-site sync passed. The [isolated Debian 13 rebuild](docs/perf/p3.md#isolated-debian-13-rebuild) passed from the full Hetzner snapshot. Public cutover and recovery without the NAS remain untested.
 
@@ -60,7 +60,7 @@ AGENTS.md is the automatic entry point for repository instructions. This handoff
 
 **Navigation (v0.0.12b).** Store 64 recent distinct canonical room GEO strings and named favorites in IndexedDB (babelion-navigation v1). Record only committed arrivals in reading rooms. Each list falls back to memory separately. Tested 70 rapid arrivals, two tabs, reload, denied storage, aborted writes and clipboard fallback. Native sharing was stubbed. All 35 places mutants were killed. Vite gzip estimate 153.27 kB. In Chromium software rendering, 100 warm round trips on a 390 × 844 touch viewport took 3.34 s (p50 33.3 ms, p95 35.7 ms, p99 36.8 ms). Forced-GC heap rose from 5.23 to 5.43 MB. Next, Performance (v0.0.13b).
 
-**GitHub Pages demos.** The Pages build artifact is `/site/` (git-ignored, never commit it). The root `https://lord-zuzurnc.github.io/Babelion/` serves the rc.4 preview (Candidate). `/beta/` serves the rc.5 preview. The rc.1 to rc.3 previews and betas 6 to 9 are no longer served. Demo game data is temporary (reload or close erases it), so the demos offer no PWA install and keep save export, import and persistent storage disabled. Neither preview is a release: publish no tag or package for betas 6 to 9.
+**GitHub Pages demos.** The Pages build artifact is `/site/` (git-ignored, never commit it). The root `https://lord-zuzurnc.github.io/Babelion/` serves the rc.5 preview (Candidate). `/beta/` serves the rc.6 preview. The rc.1 to rc.4 previews and betas 6 to 9 are no longer served. Demo game data is temporary (reload or close erases it), so the demos offer no PWA install and keep save export, import and persistent storage disabled. Neither preview is a release: publish no tag or package for betas 6 to 9.
 
 ## Provenance
 

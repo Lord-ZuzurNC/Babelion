@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-**Candidate v0.1.0-rc.6 (local, unpublished).** [Validation and measurements](docs/perf/rc6.md) cover the touch Run toggle, fresh builds, offline upgrades, local Pages previews, Linux packages and Docker. The [candidate notes](docs/GENESIS.md) include a cumulative changelog and a Codex preview. Human playtests remain with the project owner. Before stable, record an unaided first visit and feedback on movement, turns and stationary views. Do not treat scripted tests as comfort ratings.
+**Candidate v0.1.0-rc.6.** [Validation and measurements](docs/perf/rc6.md) cover the touch Run toggle, fresh builds, offline upgrades, local Pages previews, Linux packages and Docker. The [candidate notes](docs/GENESIS.md) include a cumulative changelog and a Codex preview. Human playtests remain with the project owner. Before stable, record an unaided first visit and feedback on movement, turns and stationary views. Do not treat scripted tests as comfort ratings.
 
 **Genesis validation after rc.5.** The [current test scope](docs/compatibility.md) supersedes older device requirements. The [P3 checks](docs/perf/p3.md) passed for remote HTTPS, offline startup on a Pixel 8 Pro and selected file restores from both the NAS and Hetzner. The first scheduled 03:00 Paris off-site sync passed. The [isolated Debian 13 rebuild](docs/perf/p3.md#isolated-debian-13-rebuild) passed from the full Hetzner snapshot. Public cutover and recovery without the NAS remain untested. A repeat on rc.6 is optional. Tablet touch and 21:9 framing use simulation. Apple platforms are out of scope. Remaining field checks include an unaided first visit and player feedback on motion comfort.
 
@@ -65,7 +65,7 @@ Compared with rc.3 on an i7-13700KF at 960 × 540, production HTML, CSS and JS e
 | Candidate | v0.1.0-rc.3 | Prerelease | rc.2 plus floating hexagonal atrium plans with fixed vector labels and an Aleph floor with less flicker and no mipmaps. 91 tests, 95.82% mutation score. [Prerelease](https://github.com/Lord-ZuzurNC/Babelion/releases/tag/v0.1.0-rc.3) · [Release notes](docs/GENESIS.md). Real hardware, Safari and human playtests still open. |
 | Candidate | v0.1.0-rc.4 | Prerelease | Atrium plans and approach interactions. Final desktop packages for save export. |
 | Candidate | v0.1.0-rc.5 | Prerelease | PWA-only client, default 360p desktop and Auto touch. |
-| Candidate | v0.1.0-rc.6 | In preparation | Touch Run toggle, tablet layout, hardened service and HTTP fixes. |
+| Candidate | v0.1.0-rc.6 | Prerelease | Touch Run toggle, tablet layout, hardened service and HTTP fixes. |
 | Genesis | v0.1.0 | Planned | Stable PWA, static archive, Linux server packages and Docker Compose distribution. |
 
 Navigation passes 44 ordinary tests. Stryker scored 97.85% across GEO, circulation, controls, Aleph dimensions, bindings, style seeds, hand occupancy, places and numerals (763 killed, nine timeouts and 17 survivors). The five surviving numeral mutations divide by a mirror sign instead of multiplying by it. Both operations are identical for ±1.
@@ -107,7 +107,7 @@ Each step below lists contracts that a check can pass or fail. An unchecked cont
 
 ### GitHub Pages previews
 
-- The root `https://lord-zuzurnc.github.io/Babelion/` serves the rc.4 preview (Candidate). `/beta/` serves the rc.5 preview. After rc.6 publication, the prepared Pages build moves rc.5 to the root and rc.6 to `/beta/`.
+- The root `https://lord-zuzurnc.github.io/Babelion/` serves the rc.5 preview (Candidate). `/beta/` serves the rc.6 preview.
 - Both are ephemeral: reloading or closing the tab erases game data, and neither can be installed. Save export, import and persistent storage are therefore disabled on both.
 - Neither preview is a release. No tag, package or download exists for betas 6 to 9. The rc.1 to rc.5 downloads come from their GitHub prereleases.
 

@@ -4,18 +4,18 @@ English · [Français](README_fr.md)
 
 Explore a vast 3D library in pixel art. Walk between shelves, take a door to a random room and save your favorite places on your in-game phone.
 
-<sub>Try it in your browser, no install: [rc.4 preview](https://lord-zuzurnc.github.io/Babelion/) (Candidate) · [rc.5 preview](https://lord-zuzurnc.github.io/Babelion/beta/) (Candidate).</sub><br>
+<sub>Try it in your browser, no install: [rc.5 preview](https://lord-zuzurnc.github.io/Babelion/) (Candidate) · [rc.6 preview](https://lord-zuzurnc.github.io/Babelion/beta/) (Candidate).</sub><br>
 <sub>Demo game data is temporary: reloading or closing the tab erases it. These demos cannot be installed as an app, and save export, import and persistent storage are disabled on both. Neither is an official release.</sub>
 
-## Play Genesis · v0.1.0-rc.5
+## Play Genesis · v0.1.0-rc.6
 
-Release candidate for Genesis v0.1.0, not a stable release. The links below are rc.5, the latest published prerelease. See the [release notes and known limitations](docs/GENESIS.md).
+Release candidate for Genesis v0.1.0, not a stable release. The links below are rc.6, the latest published prerelease. See the [release notes and known limitations](docs/GENESIS.md).
 
-**Next: rc.6 (unpublished candidate).** No downloads yet. It adds a Run toggle on touch screens and a tablet layout fix, with server fixes. See the [rc.6 candidate notes](docs/GENESIS.md#rc6-candidate-changes-since-rc5).
+**New in rc.6.** It adds a Run toggle on touch screens and a tablet layout fix, with server fixes. See the [rc.6 notes](docs/GENESIS.md#rc6-candidate-changes-since-rc5).
 
 **First visit?** At the fountain in Aleph, choose **Talk to the guide** then **Show me**. Follow the messages on your phone. You can pause, resume or leave the tour at any time.
 
-**1. Get the web app.** You can play offline without an account or a server. Download [babelion-web-0.1.0-rc.5.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-web-0.1.0-rc.5.zip), extract it to a `babelion-web` folder and serve it on `localhost`, for example with `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Then open `http://127.0.0.1:8080`. Opening `index.html` through `file://` does not work. Once the phone shows **Ready offline.**, you can install it as an app.
+**1. Get the web app.** You can play offline without an account or a server. Download [babelion-web-0.1.0-rc.6.zip](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.6/babelion-web-0.1.0-rc.6.zip), extract it to a `babelion-web` folder and serve it on `localhost`, for example with `python3 -m http.server 8080 --bind 127.0.0.1 --directory babelion-web`. Then open `http://127.0.0.1:8080`. Opening `index.html` through `file://` does not work. Once the phone shows **Ready offline.**, you can install it as an app.
 
 **2. Choose your language and reticle, then click Origin.** Click the floor to walk and drag to look around. Try **Phone → Random** to discover another library.
 
@@ -26,7 +26,7 @@ Comfort starts at 360p on desktop and Auto on touch devices. A saved resolution 
 - **Existing server** — Enter the address your host gave you, such as `https://library.example.org`, then click **Test**.
 - **Your own server** — On a Linux PC, install the AMD64 server package alongside the game. Enter `http://127.0.0.1:8080` and click **Test**.
 
-Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/babelion-server_0.1.0-rc.5_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.5/docker-compose.yml)
+Server downloads · [Linux PC (AMD64)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.6/babelion-server_0.1.0-rc.6_amd64.deb) · [Linux ARM64 (Raspberry Pi)](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.6/babelion-server_0.1.0-rc.6_arm64.deb) · [Docker Compose](https://github.com/Lord-ZuzurNC/Babelion/releases/download/v0.1.0-rc.6/docker-compose.yml)
 
 **What works in this prerelease?** The test shows the server version and response time. You still play solo. You can pick up books, but reading and multiplayer are coming later.
 
@@ -73,12 +73,12 @@ The phone edge shows the last simulated network total above the local count. Try
 
 | To… | Use |
 |---|---|
-| Walk or run | WASD or ZQSD, hold Shift to run. On touchscreens, hold an arrow and **Run** (rc.6 candidate: tap **Run** to turn running on or off) |
+| Walk or run | WASD or ZQSD, hold Shift to run. On touchscreens, hold an arrow to move and tap **Run** to toggle running in rc.6 |
 | Look around | Drag, or use the left and right arrows to turn |
 | Travel | Click a door, face it and press Enter, or open **Phone** with Tab |
 | Return | Right-click or choose **Back** |
 
-Use **Phone → Controls** to change the four walking keys and the run key. Each key can serve only one action. The arrow keys stay available. Changes are saved on this device when browser storage is available. Use **Reset keys** to restore the defaults. On touchscreens, hold a direction with one finger and drag the scene with another to look around. From the rc.6 candidate, **Run** is a toggle: tap it once to run and again to walk. It only changes speed and turns off when the phone opens or the window loses focus. The keyboard run key is still held.
+Use **Phone → Controls** to change the four walking keys and the run key. Each key can serve only one action. The arrow keys stay available. Changes are saved on this device when browser storage is available. Use **Reset keys** to restore the defaults. On touchscreens, hold a direction with one finger and drag the scene with another to look around. From rc.6, **Run** is a toggle: tap it once to run and again to walk. It only changes speed and turns off when the phone opens or the window loses focus. The keyboard run key is still held.
 
 With normal animations, a jump folds the scene into **::** and opens onto the destination. **Random** reveals all 16 hexadecimal digits in four rows, including leading zeroes. A key press or tap dismisses the effect. With reduced motion, check the address at the top of the screen. If a room cannot be prepared, **Retry** retries the same destination and **Back** keeps your current view.
 
@@ -168,7 +168,7 @@ The progressive web app is the official client. See the [transition and its cont
 - **Move from the desktop app.** Use the rc.4 desktop build: export the save, which goes to your Downloads folder, then import it in the web app. The beta 5 desktop app has no export. Until you have imported, do not uninstall the desktop app or delete its profile.
 - **Test.** Run `node scripts/perf/pwa.mjs` against the production build to check registration, the offline reload and the update path.
 
-Betas 6 to 9 were never released. Beta 6 (Universality) and beta 7 (Portability) are archived, with the beta 7 local results in the [roadmap](ROADMAP.md#portability--v010-beta7). Beta 8 (Compatibility) is archived, with automated results on three browser engines in [docs/compatibility.md](docs/compatibility.md). Beta 9 (Performance) is archived and no longer served, with measurements in [docs/perf/beta9.md](docs/perf/beta9.md). The rc.1 candidate is measured in [docs/perf/rc1.md](docs/perf/rc1.md) and is no longer served. The demos above serve rc.4 and rc.5. Changes for each candidate are in the [Genesis changelog](docs/GENESIS.md#genesis-changelog). See the [local rc.6 validation](docs/perf/rc6.md) for updated measurements. After rc.5, a Pixel 8 Pro with Firefox, an RTX 4070 Ti and a remote HTTPS deployment were checked ([P3](docs/perf/p3.md), [compatibility](docs/compatibility.md)). Apple platforms are outside the Genesis test scope. Human playtests are still open. Beta 6 local results on one machine, not guaranteed: 65 client tests, six languages at five sizes. In Chromium (SwiftShader, persistent profile, `localhost`), with the Rust server stopped, a new browser process opened Aleph offline and reached `::1`, the CDP installability check returned no error and `/health` is not cached. A real OS installation and other browsers are still to be checked. `gzip -9cn` per file over `dist`, HTTP excluded: 179,889 B before, 183,882 B after. Over 100 trips at 960 × 540, before → after: median 46.7 → 46.7 ms, p95 52.7 → 52.9 ms, p99 170.9 → 158.8 ms, total 4,992 → 5,030 ms, JS heap delta +273,032 vs +274,244 B, frame p50 16.7 ms.
+Betas 6 to 9 were never released. Beta 6 (Universality) and beta 7 (Portability) are archived, with the beta 7 local results in the [roadmap](ROADMAP.md#portability--v010-beta7). Beta 8 (Compatibility) is archived, with automated results on three browser engines in [docs/compatibility.md](docs/compatibility.md). Beta 9 (Performance) is archived and no longer served, with measurements in [docs/perf/beta9.md](docs/perf/beta9.md). The rc.1 candidate is measured in [docs/perf/rc1.md](docs/perf/rc1.md) and is no longer served. The demos above serve rc.5 and rc.6. Changes for each candidate are in the [Genesis changelog](docs/GENESIS.md#genesis-changelog). See the [local rc.6 validation](docs/perf/rc6.md) for updated measurements. After rc.5, a Pixel 8 Pro with Firefox, an RTX 4070 Ti and a remote HTTPS deployment were checked ([P3](docs/perf/p3.md), [compatibility](docs/compatibility.md)). Apple platforms are outside the Genesis test scope. Human playtests are still open. Beta 6 local results on one machine, not guaranteed: 65 client tests, six languages at five sizes. In Chromium (SwiftShader, persistent profile, `localhost`), with the Rust server stopped, a new browser process opened Aleph offline and reached `::1`, the CDP installability check returned no error and `/health` is not cached. A real OS installation and other browsers are still to be checked. `gzip -9cn` per file over `dist`, HTTP excluded: 179,889 B before, 183,882 B after. Over 100 trips at 960 × 540, before → after: median 46.7 → 46.7 ms, p95 52.7 → 52.9 ms, p99 170.9 → 158.8 ms, total 4,992 → 5,030 ms, JS heap delta +273,032 vs +274,244 B, frame p50 16.7 ms.
 
 ### Build the distributions
 
