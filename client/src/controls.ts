@@ -77,6 +77,8 @@ export function controls(canvas: HTMLCanvasElement, interact: (x: number, y: num
   let looked = false
 
   function reset(preserveKeys = false) {
+    // A dropped touch Run toggle tells its button, so it never stays pressed once running stops.
+    if (!preserveKeys && keys.delete('touch:shift')) window.dispatchEvent(new Event('runreset'))
     if (!preserveKeys) keys.clear()
     pointer = target = undefined
     dx = dy = 0

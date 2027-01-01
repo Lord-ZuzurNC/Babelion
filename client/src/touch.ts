@@ -20,6 +20,26 @@ export function setupTouch(press: (key: string, down: boolean) => void) {
     }
     translate()
     onLanguage(translate)
+    button.oncontextmenu = event => event.preventDefault()
+    pad.append(button)
+    if (key === 'shift') {
+      // Run toggles, so one thumb can steer while another looks; it only changes speed, never walks.
+      button.ariaPressed = 'false'
+      const toggle = () => {
+        const on = button.ariaPressed !== 'true'
+        button.ariaPressed = String(on)
+        press(key, on)
+      }
+      button.onpointerdown = event => {
+        if (event.button !== 0) return
+        event.preventDefault()
+        toggle()
+      }
+      // Keyboard and assistive activations click with no pointer count; a tap already toggled on pointerdown.
+      button.onclick = event => { if (!event.detail) toggle() }
+      window.addEventListener('runreset', () => { button.ariaPressed = 'false' })
+      continue
+    }
     const held = new Set<number>()
     button.onpointerdown = event => {
       if (event.button !== 0) return
@@ -31,8 +51,6 @@ export function setupTouch(press: (key: string, down: boolean) => void) {
     button.onpointerup = button.onpointercancel = button.onlostpointercapture = event => {
       if (held.delete(event.pointerId) && !held.size) press(key, false)
     }
-    button.oncontextmenu = event => event.preventDefault()
-    pad.append(button)
   }
   document.querySelector('footer')!.append(pad)
 }

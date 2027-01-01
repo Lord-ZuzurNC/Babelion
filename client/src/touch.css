@@ -22,5 +22,8 @@
   font-size: 1rem;
   padding-inline: var(--space-md);
 }
-.touch button:active { background: var(--primary); color: var(--on-primary); }
+.touch button:active, .touch [aria-pressed=true] { background: var(--primary); color: var(--on-primary); }
+@media (forced-colors: active) {
+  .touch [aria-pressed=true] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
 body:has(dialog[open]) .touch { display: none; }
