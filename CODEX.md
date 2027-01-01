@@ -1,6 +1,6 @@
 # Resuming Babelion in Codex
 
-**[P3 deployment](docs/perf/p3.md).** The internal build from `49161d4` passed public HTTPS and offline launch on Firefox Android. Preserve HTML bytes across proxies. Recheck the worker in a fresh profile after every proxy change. Selective restores passed from both the NAS and Hetzner. The first scheduled 03:00 Paris off-site sync passed. Full host recovery remains unverified.
+**[P3 deployment](docs/perf/p3.md).** The internal build from `49161d4` passed public HTTPS and offline launch on Firefox Android. Preserve HTML bytes across proxies. Recheck the worker in a fresh profile after every proxy change. Selective restores passed from both the NAS and Hetzner. The first scheduled 03:00 Paris off-site sync passed. The [isolated Debian 13 rebuild](docs/perf/p3.md#isolated-debian-13-rebuild) passed from the full Hetzner snapshot. Public cutover and recovery without the NAS remain untested.
 
 **HTTP follow-up.** The server enables TCP_NODELAY on accepted connections. Keep the tests for oversized names and compressed variants when changing static serving. The P3 baseline from `49161d4` predates both fixes. `151c273` was deployed later, and its server binary and web files were verified on 2027-01-01.
 

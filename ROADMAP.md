@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-**Genesis validation after rc.5.** The [current test scope](docs/compatibility.md) supersedes older device requirements. The [P3 checks](docs/perf/p3.md) passed for remote HTTPS, offline startup on a Pixel 8 Pro and selected file restores from both the NAS and Hetzner. The first scheduled 03:00 Paris off-site sync passed. Full host recovery remains unverified. A repeat on rc.6 is optional. Tablet touch and 21:9 framing use simulation. Apple platforms are out of scope. Remaining field checks include an unaided first visit and player feedback on motion comfort.
+**Genesis validation after rc.5.** The [current test scope](docs/compatibility.md) supersedes older device requirements. The [P3 checks](docs/perf/p3.md) passed for remote HTTPS, offline startup on a Pixel 8 Pro and selected file restores from both the NAS and Hetzner. The first scheduled 03:00 Paris off-site sync passed. The [isolated Debian 13 rebuild](docs/perf/p3.md#isolated-debian-13-rebuild) passed from the full Hetzner snapshot. Public cutover and recovery without the NAS remain untested. A repeat on rc.6 is optional. Tablet touch and 21:9 framing use simulation. Apple platforms are out of scope. Remaining field checks include an unaided first visit and player feedback on motion comfort.
 
 The [HTTP follow-up](docs/perf/p3.md#local-http-follow-up) removed the 40 ms delay on reused local connections and fixed HTTP 500 responses for oversized static paths. The P3 measurements from `49161d4` predate these changes. They were deployed later from `151c273`, and the deployed server binary and web files were verified on 2027-01-01.
 
@@ -252,6 +252,13 @@ Keep the guide’s messages local and translated. They work offline before Nexus
 Ship this work with the v0.5.0 Constellation atlas, before v1.0.0 Logos. Keep the visual rules in a dedicated `docs/PLANETS.md` and link them from the atlas and design guide. Keep book ranking and inversion in [CORE](docs/CORE.md).
 
 The first seven hexadecimal GEO digits give 28 bits, or 268,435,456 planet prefixes. The remaining 36 bits address locations within each planet. Store versioned generators and compatible asset families instead of enumerating all planets. Specify which properties come from each scale, how seeds map to choices, what constitutes a repeated identity and which differences remain visible at 160 × 90. Measure repetition and publish examples across clients before freezing the format. Aleph is outside this system.
+
+## Deferred proposals
+
+Not assigned to a version and not implemented. Each proposal needs its own review before it enters a milestone.
+
+- **Debian 13 interactive installer.** Start in audit-only mode that reports findings and changes nothing. Then offer a preflight for packages and hardening, a Caddy hostname, and the systemd service. Disable SSH password login only after a separate session successfully authenticates with the supplied SSH key. Record each step so it can be rolled back.
+- **Private federation over Tailscale.** Optional, never a required dependency. Give federation its own least-privilege identity and access rules, isolated from administration and backup access.
 
 ## Decisions before publication
 
