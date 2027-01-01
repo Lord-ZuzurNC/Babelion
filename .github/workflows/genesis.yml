@@ -1,8 +1,8 @@
 name: Genesis
 on:
   push:
-    branches: ['codex/v0.1.0-beta.*-genesis', 'codex/v0.1.0-rc.*-genesis', 'codex/v0.1.0-beta.6-universality']
-    tags: ['v0.1.0-beta.*', 'v0.1.0-rc.*']
+    branches: ['codex/v0.1.0-beta.*-genesis', 'codex/v0.1.0-rc.*-genesis', 'codex/v0.1.0-genesis', 'codex/v0.1.0-beta.6-universality']
+    tags: ['v0.1.0-beta.*', 'v0.1.0-rc.*', 'v0.1.0']
 permissions:
   contents: read
 env:
@@ -47,6 +47,8 @@ jobs:
           node scripts/perf/languages.mjs
           node scripts/perf/guide.mjs
           node scripts/perf/comfort.mjs
+          node scripts/perf/run-toggle.mjs
+          sh scripts/test-release-policy.sh
           web="$PWD/babelion-web-$(node -p "require('./client/package.json').version").zip"
           (cd client/dist && zip -X -r "$web" .)
           unzip -t "$web"
@@ -86,7 +88,7 @@ jobs:
           node scripts/precompress.mjs client/dist
           scripts/package-server.sh
           sudo apt-get install -y ./babelion-server_*.deb
-          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8080/health
+          test "$(curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8080/health | jq -r .version)" = "$(node -p "require('./client/package.json').version")"
           docker build -t genesis .
           docker run -d -p 127.0.0.1:8081:8080 genesis
           curl --retry 5 --retry-all-errors -fsS http://127.0.0.1:8081/ | grep Babelion
@@ -121,16 +123,38 @@ jobs:
           pattern: '{web,server}-*'
           path: artifacts
           merge-multiple: true
+      - id: policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Read all tags first: the policy skips stdin for prereleases, which would SIGPIPE a live pipe.
+          tags=$(git ls-remote --tags --refs "https://github.com/$GITHUB_REPOSITORY.git" 'v*' | sed 's|.*refs/tags/||')
+          scripts/package-server.sh --policy "$GITHUB_REF_NAME" <<<"$tags" | tee -a "$GITHUB_OUTPUT"
       - env:
           GH_TOKEN: ${{ github.token }}
+          version: ${{ steps.policy.outputs.version }}
+          deb: ${{ steps.policy.outputs.deb }}
+          prerelease: ${{ steps.policy.outputs.prerelease }}
+          latest: ${{ steps.policy.outputs.latest }}
+        shell: bash
         run: |
-          version=$(jq -r .version client/package.json)
-          test "$GITHUB_REF_NAME" = "v$version"
-          grep -F "$IMAGE:$version" docker-compose.yml
+          set -euo pipefail
+          : "${version:?}" "${deb:?}" "${prerelease:?}" "${latest:?}"
+          # Stop on API failure as well as an existing release before pushing images.
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+          if grep -Fxq "$GITHUB_REF_NAME" <<<"$releases"; then
+            echo "Release $GITHUB_REF_NAME already exists" >&2
+            exit 1
+          fi
           mkdir assets
           find artifacts -type f ! -name '*.tar.gz' -exec cp {} assets/ \;
           test "$(ls assets | wc -l)" = 3
           test -s "assets/babelion-web-$version.zip"
+          for arch in amd64 arm64; do
+            package="assets/babelion-server_${deb}_$arch.deb"
+            test "$(dpkg-deb -f "$package" Version)" = "$deb"
+            test "$(dpkg-deb -f "$package" Architecture)" = "$arch"
+          done
           cp docker-compose.yml assets/
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           for arch in X64 ARM64; do
@@ -143,7 +167,12 @@ jobs:
             docker tag genesis "$IMAGE:$version-$arch"
             docker push "$IMAGE:$version-$arch"
           done
-          docker buildx imagetools create -t "$IMAGE:$version" "$IMAGE:$version-X64" "$IMAGE:$version-ARM64"
+          # latest moves only for the newest stable line; prereleases never take it.
+          tags=(-t "$IMAGE:$version")
+          if [ "$latest" = true ]; then tags+=(-t "$IMAGE:latest"); fi
+          docker buildx imagetools create "${tags[@]}" "$IMAGE:$version-X64" "$IMAGE:$version-ARM64"
           (cd assets && sha256sum * > SHA256SUMS)
-          gh release create --repo "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" assets/* --verify-tag --prerelease --latest=false \
+          kind=()
+          if [ "$prerelease" = true ]; then kind=(--prerelease); fi
+          gh release create --repo "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" assets/* --verify-tag "${kind[@]}" --latest="$latest" \
             --title "Genesis · $GITHUB_REF_NAME" --notes-file docs/GENESIS.md
