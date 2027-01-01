@@ -1,8 +1,8 @@
 # Resuming Babelion in Codex
 
-**[P3 deployment](docs/perf/p3.md).** The internal build from `49161d4` passed public HTTPS and offline launch on Firefox Android. Preserve HTML bytes across proxies. Recheck the worker in a fresh profile after every proxy change. Two selective restores passed from the first repository. Off-site recovery remains open.
+**[P3 deployment](docs/perf/p3.md).** The internal build from `49161d4` passed public HTTPS and offline launch on Firefox Android. Preserve HTML bytes across proxies. Recheck the worker in a fresh profile after every proxy change. Selective restores passed from both the NAS and Hetzner. The first scheduled 03:00 Paris off-site sync passed. Full host recovery remains unverified.
 
-**HTTP follow-up.** The server enables TCP_NODELAY on accepted connections. Keep the tests for oversized names and compressed variants when changing static serving. The deployed P3 baseline predates both fixes.
+**HTTP follow-up.** The server enables TCP_NODELAY on accepted connections. Keep the tests for oversized names and compressed variants when changing static serving. The P3 baseline from `49161d4` predates both fixes. `151c273` was deployed later, and its server binary and web files were verified on 2027-01-01.
 
 **Post-rc.5 checks.** The [hardened systemd unit](docs/perf/systemd.md) passed an upgrade, forced process termination and reboot on Debian 12 amd64. Use the unpublished test package only as evidence. [SwiftShader](docs/perf/endurance.md) and [RTX 4070 Ti](docs/perf/rtx.md) measurements distinguish Chromium process RAM from VRAM.
 
