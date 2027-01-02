@@ -1,6 +1,6 @@
 # Resuming Babelion in Codex
 
-**Candidate v0.1.0-rc.6.** Read the [validation report](docs/perf/rc6.md) before publication. Touch Run toggles independently of the held keyboard binding. The stable pipeline uses Debian revision `0.1.0-stable.1` for app version `0.1.0`. The owner authorized rc.6 publication and VPS deployment. Verify both Pages paths and the public PWA after deployment. Human checks remain open for stable. The [jump memory report](docs/perf/jump-memory.md) compares rc.6 with the working tree jump fix.
+**Candidate v0.1.0-rc.6.** Read the [validation report](docs/perf/rc6.md) before publication. Touch Run toggles independently of the held keyboard binding. The stable pipeline uses Debian revision `0.1.0-stable.1` for app version `0.1.0`. The owner authorized rc.6 publication and VPS deployment. Verify both Pages paths and the public PWA after deployment. Human checks remain open for stable. The [jump memory report](docs/perf/jump-memory.md) compares rc.6 with the jump fix in `6f8cc5b`.
 
 **[P3 deployment](docs/perf/p3.md).** The internal build from `49161d4` passed public HTTPS and offline launch on Firefox Android. Preserve HTML bytes across proxies. Recheck the worker in a fresh profile after every proxy change. Selective restores passed from both the NAS and Hetzner. The first scheduled 03:00 Paris off-site sync passed. The [isolated Debian 13 rebuild](docs/perf/p3.md#isolated-debian-13-rebuild) passed from the full Hetzner snapshot. Public cutover and recovery without the NAS remain untested.
 
