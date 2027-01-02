@@ -29,14 +29,15 @@ export function setupJump(game: HTMLCanvasElement, phone: HTMLDialogElement, red
   }
 
   function play(chance?: bigint) {
-    capture(destination)
+    const soft = comfort.motion === 'soft'
+    // A soft ordinary jump only fades the source.
+    if (!soft || chance !== undefined) capture(destination)
     const w = view.width = game.width, h = view.height = game.height
     ctx.imageSmoothingEnabled = false
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     ctx.font = 'bold 12px monospace'
     const digits = chance === undefined ? '' : hexAddress(chance).toUpperCase()
-    const soft = comfort.motion === 'soft'
     const start = performance.now()
     view.hidden = false
     let previous = -1

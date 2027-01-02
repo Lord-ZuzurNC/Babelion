@@ -2,7 +2,7 @@
 
 ## Genesis progress
 
-**Candidate v0.1.0-rc.6.** [Validation and measurements](docs/perf/rc6.md) cover the touch Run toggle, fresh builds, offline upgrades, local Pages previews, Linux packages and Docker. The [candidate notes](docs/GENESIS.md) include a cumulative changelog and a Codex preview. Human playtests remain with the project owner. Before stable, record an unaided first visit and feedback on movement, turns and stationary views. Do not treat scripted tests as comfort ratings.
+**Candidate v0.1.0-rc.6.** [Validation and measurements](docs/perf/rc6.md) cover the touch Run toggle, fresh builds, offline upgrades, local Pages previews, Linux packages and Docker. The [candidate notes](docs/GENESIS.md) include a cumulative changelog and a Codex preview. Human playtests remain with the project owner. Before stable, record an unaided first visit and feedback on movement, turns and stationary views. Do not treat scripted tests as comfort ratings. The [jump memory report](docs/perf/jump-memory.md) compares rc.6 with the working tree jump fix.
 
 **Genesis validation after rc.5.** The [current test scope](docs/compatibility.md) supersedes older device requirements. The [P3 checks](docs/perf/p3.md) passed for remote HTTPS, offline startup on a Pixel 8 Pro and selected file restores from both the NAS and Hetzner. The first scheduled 03:00 Paris off-site sync passed. The [isolated Debian 13 rebuild](docs/perf/p3.md#isolated-debian-13-rebuild) passed from the full Hetzner snapshot. Public cutover and recovery without the NAS remain untested. A repeat on rc.6 is optional. Tablet touch and 21:9 framing use simulation. Apple platforms are out of scope. Remaining field checks include an unaided first visit and player feedback on motion comfort.
 
